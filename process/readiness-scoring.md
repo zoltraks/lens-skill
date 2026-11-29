@@ -64,12 +64,12 @@ and the state maps to a mastery value:
 | `NOT_ASSESSED`   | Unresolved - excluded from the point estimate             | The criteria entry's method did not run        |
 | `NOT_APPLICABLE` | Excluded from the denominator entirely                    | Cannot apply to this deployment model          |
 
-`FAIL` requires an applicable requirement and evidence of absence or defeat.
+The `FAIL` requires an applicable requirement and evidence of absence or defeat.
 
-`UNKNOWN` and `NOT_ASSESSED` are not low mastery and are never converted to `0.0` - they widen the
+The `UNKNOWN` and `NOT_ASSESSED` are not low mastery and are never converted to `0.0` - they widen the
 interval and reduce coverage instead.
 
-`NOT_APPLICABLE` requires a deployment-model justification frozen at planning,
+The `NOT_APPLICABLE` requires a deployment-model justification frozen at planning,
 and must not be used for missing evidence.
 
 ## Dimension Scoring
@@ -89,7 +89,7 @@ Map mastery to the selected scale's integer score:
 score = max(1, round(mastery * scale_max))
 ```
 
-`PARTIAL` fractions are recorded in the model with the satisfied subset named,
+The `PARTIAL` fractions are recorded in the model with the satisfied subset named,
 so a re-audit reproduces the same mastery.
 
 The band definitions in `synthesis/project-scorecard.md` describe what the resulting score means -
@@ -158,12 +158,12 @@ The scoring engine enforces this section mechanically as **scoring policy 2**
   Scale conversion is proportional for scales 5 and 3 - the only supported `scale_max`
   values are 10, 5, and 3.
 - A capped interval recomputes through the same cap, and a degenerate interval is omitted.
-- `scope.history` records `present`, `absent`,
+- The `scope.history` records `present`, `absent`,
   or `out-of-scope` so the `history-out-of-scope` basis and `historical-only` cap are auditable.
 - Multi-project models publish `scores.per_project` records - `overall.score` stays null and no
   combined mean collapses the projects.
 
-`scope.scoring_policy` records which policy produced the scores.
+The `scope.scoring_policy` records which policy produced the scores.
 models written before policy 2 fail the check until migrated or regenerated.
 
 Severity and conformance anchor two further rules:
@@ -208,14 +208,14 @@ checked by `scripts/check-model.py`):
   and the level fixes the outcome and mastery: `PASS` and `FAIL` map to `PASS` and `FAIL`,
   and `P75`, `P50`, and `P25` map to `PARTIAL` at their declared fractions.
   An unresolved criteria entry records `level: null`.
-- `NOT_APPLICABLE` cites only a basis the criteria entry's `na_rules` declare,
+- The `NOT_APPLICABLE` cites only a basis the criteria entry's `na_rules` declare,
   and the census and history outcomes make some bases deterministic:
   an `automation_census` of `none` forces `census-none`,
   and a `scope.history` of `absent` or `out-of-scope` forces `history-out-of-scope`.
-- `channel: "conformance"` criteria - `CNF-` prefixed standards and `REQ-` prefixed requirements -
+- The `channel: "conformance"` criteria - `CNF-` prefixed standards and `REQ-` prefixed requirements -
   never enter dimension scores, so a finding that cites one bounds nothing.
   `channel: "score"` criteria enter the computation as before.
-- `requirements[]` freezes the subject's declared or advertised requirements registry,
+- The `requirements[]` freezes the subject's declared or advertised requirements registry,
   `scope.requirements_baseline` records its hash,
   and a `PARTIAL` or `FAIL` requirement cites an open finding.
 - The `FNC-REQ` level is mechanical: it derives from the coverage ratio over graded mandatory
@@ -233,10 +233,10 @@ checked by `scripts/check-model.py`):
 - Multi-project models carry the three records under `scores.per_project[<name>]` while
   `scores.product`, `scores.process`, and `scores.single` stay absent,
   and `readiness` becomes `{"per_project": {<name>: {"state", "blocking"}}}`.
-- `scores.overall` from model v1 is removed and must be absent - models written before policy 3 fail
+- The `scores.overall` from model v1 is removed and must be absent - models written before policy 3 fail
   the check until regenerated.
 
-`scope.scoring_policy` records which policy produced the scores.
+The `scope.scoring_policy` records which policy produced the scores.
 Models written under policy 2 are not policy-3 models and must be regenerated under
 the fixed catalogue.
 
@@ -361,7 +361,7 @@ Use these readiness states:
 When the report language is not English,
 the readiness state is rendered per the matching `translations/` file.
 
-`READY` requires current closure evidence for every blocking gate.
+The `READY` requires current closure evidence for every blocking gate.
 
 A proposed gate is not an approved requirement until the responsible stakeholder confirms it.
 
@@ -401,7 +401,7 @@ The Validation Protocol must confirm:
   and gated dimensions render `Unknown` with their missing coverage named.
 - Every overall score reports its formula, denominator, rounding, and floor,
   and published only when more than half of the applicable dimensions scored.
-- `Unknown` and `N/A` dimensions are excluded from the mean.
+- The `Unknown` and `N/A` dimensions are excluded from the mean.
 - Blocking findings and readiness state agree.
 - Sign-off is pending when required ownership or closure evidence is missing.
 - Multi-project shared references are qualified.

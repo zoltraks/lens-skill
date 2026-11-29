@@ -9,7 +9,7 @@
 This repository is the Lens skill, an Agent Skills package for source-only engineering
 audits and review reports.
 
-`SKILL.md` is the runtime router read by agents that use the skill.
+The `SKILL.md` file is the runtime router read by agents that use the skill.
 
 This file is the entry point for agents that modify the skill.
 

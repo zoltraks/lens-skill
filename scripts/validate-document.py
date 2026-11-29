@@ -213,6 +213,8 @@ def main(path, width, payload_markdown):
     lines = text.replace("\r\n", "\n").split("\n")
     issues = []
     warnings = []
+    import os
+    base_dir = os.path.dirname(os.path.abspath(path))
     foreign_letters = {}
 
     h1 = 0
@@ -304,8 +306,30 @@ def main(path, width, payload_markdown):
             if re.search(r"(?<!\w);|;(?!\w)", prose) and not line.startswith("|"):
                 issues.append(f"line {n}: semicolon in prose")
 
-            if re.search(r"\*\* \S[^*]*\S \*\*", line):
+            if re.match(r"^[-*+]?\s*`[^`]+`\s+\w", line):
+                bullet_opener = bool(re.match(r"^[-*+]\s", line))
+                prev_indent = len(prev) - len(prev.lstrip())
+                cur_indent = len(line) - len(line.lstrip())
+                continuation = (
+                    prev.strip() != ""
+                    and not HEADING.match(prev)
+                    and not prev.lstrip().startswith(("|", ">", "```"))
+                    and cur_indent >= prev_indent
+                )
+                if bullet_opener or not continuation:
+                    issues.append(
+                        f"line {n}: sentence opens with a code span - lead with a word")
+
+            if re.search(r"\*\* \S[^*]*\S \*\*", prose):
                 issues.append(f"line {n}: spaced bold markers render literally")
+
+            for m in re.finditer(r"\]\(([^)\s#]+)", prose):
+                target = m.group(1).split("?")[0]
+                if target and not target.startswith(
+                        ("http", "mailto", "javascript:", "<")):
+                    cand = os.path.normpath(os.path.join(base_dir, target))
+                    if not os.path.exists(cand):
+                        issues.append(f"line {n}: dead link target '{target}'")
 
             if not line.lstrip().startswith("|") \
                     and line.rstrip().endswith("|"):

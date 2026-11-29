@@ -14,21 +14,21 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 Defaults are:
 
-| Parameter               | Default                                                                                                                                                                                                                            |
-|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Parameter               | Default                                                                                                                                                                                                                                                                                                                      |
+|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Report style            | a style named in the request, then the recovered previous style on re-audit - `audit` reorganized governance report (fallback default, `audit (legacy)` for the preserved metadata-first layout), `hunt` defect-hunt report (`hunt (legacy)` for the preserved verdict/domain layout), or `review` execution-register report |
-| Report delivery         | File if `audit/` or `report/` exists under `docs/`, `document/`, or `doc/` - `review/` or `reviews/` for a review report - else Inline                                                                                             |
-| Output location         | Resolved across `docs/`, `document/`, `doc/` roots or the repository root                                                                                                                                                          |
-| Output filename         | `AUDIT-1.0.md` or language-specific revisioned name, `AUDIT-<revision>.md` on re-audit - `HUNT.md`/`REVIEW.md` for a first hunt/review                                                                                             |
-| Report language         | Match the language of the user's request                                                                                                                                                                                           |
-| Language output         | `pair` when the report language is not English or a previous report was a language pair, `single` when the request scopes to one language                                                                                          |
-| Detail level            | Detailed                                                                                                                                                                                                                           |
-| Evaluation scale        | 1-10 (options: 1-5, 1-3, Stars - count via follow-up)                                                                                                                                                                              |
-| Improvement suggestions | Include with priorities (P1-P4 roadmap)                                                                                                                                                                                            |
-| Trade-off analysis      | Standalone section + embedded into relevant findings                                                                                                                                                                               |
-| Project layout          | `combined` (default) - groups every register into shared tables with a `Project` column; `separate` gives each project its own `##` block (multi-project only). The agent may ask this when intake confirms more than one project. |
-| Descriptive mode        | Enabled - a Glossary section defines every acronym used and body occurrences link to it                                                                                                                                            |
-| Evidence mode           | `Source only` (default, `source-only`), `Basic execution` (`executed-readonly`) analyzers, or `Full execution` (`executed-commands`) commissioned commands                                                                         |
+| Report delivery         | File if `audit/` or `report/` exists under `docs/`, `document/`, or `doc/` - `review/` or `reviews/` for a review report - else Inline                                                                                                                                                                                       |
+| Output location         | Resolved across `docs/`, `document/`, `doc/` roots or the repository root                                                                                                                                                                                                                                                    |
+| Output filename         | `AUDIT-1.0.md` or language-specific revisioned name, `AUDIT-<revision>.md` on re-audit - `HUNT.md`/`REVIEW.md` for a first hunt/review                                                                                                                                                                                       |
+| Report language         | Match the language of the user's request                                                                                                                                                                                                                                                                                     |
+| Language output         | `pair` when the report language is not English or a previous report was a language pair, `single` when the request scopes to one language                                                                                                                                                                                    |
+| Detail level            | Detailed                                                                                                                                                                                                                                                                                                                     |
+| Evaluation scale        | 1-10 (options: 1-5, 1-3, Stars - count via follow-up)                                                                                                                                                                                                                                                                        |
+| Improvement suggestions | Include with priorities (P1-P4 roadmap)                                                                                                                                                                                                                                                                                      |
+| Trade-off analysis      | Standalone section + embedded into relevant findings                                                                                                                                                                                                                                                                         |
+| Project layout          | `combined` (default) - groups every register into shared tables with a `Project` column; `separate` gives each project its own `##` block (multi-project only). The agent may ask this when intake confirms more than one project.                                                                                           |
+| Descriptive mode        | Enabled - a Glossary section defines every acronym used and body occurrences link to it                                                                                                                                                                                                                                      |
+| Evidence mode           | `Source only` (default, `source-only`), `Basic execution` (`executed-readonly`) analyzers, or `Full execution` (`executed-commands`) commissioned commands                                                                                                                                                                   |
 
 When intake detected a runnable suite or build - test directories, CI configuration,
 or test scripts - the presented defaults summary annotates the `Evidence mode` row with a note such
@@ -105,7 +105,7 @@ They apply the defaults unless the request names them.
 | `evidence-exclusions`   | none                                                 | User-declared paths or patterns withheld from evidence gathering         |
 | `dependency-advisories` | `off` under `source-only`, `on` under executed modes | Whether a commissioned advisory sweep may run or be fetched for the SBOM |
 
-`evidence-exclusions` lists paths, file names, or glob patterns the audit never opens, quotes,
+The `evidence-exclusions` lists paths, file names, or glob patterns the audit never opens, quotes,
 or summarizes - the canonical use is a prior report when the user asks for a
 fresh, independent audit.
 
@@ -115,7 +115,7 @@ and every parallel scout brief repeats them per `process/parallel-execution.md`.
 Excluding the previous report degrades a re-audit to a full audit - no baseline exists to diff
 against, and the report states the exclusion rather than a changes section.
 
-`dependency-advisories` permits the sweep only where the evidence mode allows it -
+The `dependency-advisories` permits the sweep only where the evidence mode allows it -
 `executed-readonly` for non-mutating scanners such as `npm audit` or `osv-scanner`,
 `executed-commands` for other commissioned commands,
 or an explicit web-fetch commission for public advisory data.

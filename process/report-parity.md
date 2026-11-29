@@ -131,7 +131,7 @@ Added structural sections are capability differences, not product changes.
 
 An item is `N/A` only when genuinely inapplicable to the subject.
 
-`N/A` never means "not checked" - the check ran and was judged inapplicable.
+The `N/A` never means "not checked" - the check ran and was judged inapplicable.
 
 Justifications live in the Validation Protocol's Evidence / Justification column.
 

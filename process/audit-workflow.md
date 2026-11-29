@@ -38,7 +38,7 @@ audit is entering and keep it loaded while that phase runs.
 | Validation              | `process/audit-workflow/report-validation.md`   | mechanical gates, evidence and decision checks |
 | Final Adjustments       | `process/audit-workflow/final-adjustments.md`   | post-write confirmation, corrections, delivery |
 
-`process/audit-workflow/regression-scenarios.md` holds the regression table exercised when
+The `process/audit-workflow/regression-scenarios.md` procedure holds the regression table exercised when
 maintaining this skill.
 
 Throughout the run the audit maintains `work/audit-model.json` - the canonical intermediate model

@@ -15,8 +15,8 @@ or makes an explicit `update` or upstream-check request.
 
 ## Procedure
 
-Run the check once per session when the request names `improvement`, `development`, or
-`training` as a working mode, or makes an explicit `update` or upstream-check request -
+Run the check once per session when the request names `improvement`, `development`,
+or `training` as a working mode, or makes an explicit `update` or upstream-check request -
 on the bare `use` that carries the mode or on the mode-carrying task.
 Reuse a check already attempted for this exact checkout in the session, unless the user
 explicitly requests another one. Record the attempted checkout and result in session state.

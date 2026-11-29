@@ -98,11 +98,11 @@ Read the sections the task needs - grep the `## ` headings for the section map.
   and the block carries no `Description` field label.
 - Finding blocks require, in order: `Pillar`, `Severity`, `Type`, `Targets`, `Basis`, `Criteria`,
   `Impact`, `Method`, `Confidence`, `Mitigation`, `Evidence`, `Recommendation`.
-- `Verification` appears only when the finding was verified - a `Yes` / `No` lead with a title-cased
+- The `Verification` appears only when the finding was verified - a `Yes` / `No` lead with a title-cased
   qualifier, never a lowercase `yes` / `no` prefix.
   `Confirmation` is required on every finding under `executed-readonly` and `executed-commands` and
   omitted under `source-only` - a `Yes` / `No` lead with a title-cased qualifier.
-- `Status` appears only when it differs from `Open`,
+- The `Status` appears only when it differs from `Open`,
   and `Change` only when it differs from `New` - both are lifecycle defaults and carry no
   information at the default value.
 - Risk blocks require: `Severity`, `Likelihood`, `Residual`, `Impact`, `Trigger`, `Controls`,
@@ -120,11 +120,11 @@ Read the sections the task needs - grep the `## ` headings for the section map.
   `In progress`, or `Resolved`.
 - Finding identifiers match `FND-<pillar>-NNN` with pillar `ARC`, `CQY`, `SEC`, `INF`, `AIP`,
   `CPR`, `API`, or `STR`.
-- `Type` is `Observation` or `Concern`. `Confirmation` carries a `Yes` / `No` lead with a
+- The `Type` is `Observation` or `Concern`. `Confirmation` carries a `Yes` / `No` lead with a
   title-cased qualifier, never a lowercase `yes` / `no` prefix.
   `Breaking` starts with `None`, `Internal`, or `Public API`.
   `Applicability` starts with `applicable`, `conditional`, `inapplicable`, or `unverified`.
-- `Provenance` starts with `Declared`, `Attested`, `Supplied`, `Indicated`,
+- The `Provenance` starts with `Declared`, `Attested`, `Supplied`, `Indicated`,
   or `Undetermined` - required on `FND-AIP-` blocks, omitted on other pillars.
 - A `Criteria` value never renders `N/A` or a placeholder,
   and each cited criteria entry resolves to a declared row of the report's `**Criteria table**` with
@@ -148,10 +148,10 @@ English renders title case where the vocabulary lists give canonical uppercase n
 
 ## Scorecard And Overall Score
 
-- `**Scorecard Summary**` rows carry numeric `n/m` Score cells - the validator recomputes the mean
+- The `**Scorecard Summary**` rows carry numeric `n/m` Score cells - the validator recomputes the mean
   and compares it to every stated `Overall score` row in `hunt` and `review` reports,
   and they must agree.
-- `Overall score` never appears inside the scorecard table - it lives in the Executive Summary
+- The `Overall score` never appears inside the scorecard table - it lives in the Executive Summary
   key-value table, where its value renders bold.
 - An audit Executive Summary carries `Product Quality` and `Engineering Process` rows in the
   headline score table and states the overall once,
@@ -177,7 +177,7 @@ English renders title case where the vocabulary lists give canonical uppercase n
   never prefixed with the skill name, and no row carries an empty or `Not specified` value.
 - In `hunt` and `review` reports every line stating an overall `x.y/n` score needs the word
   `lowest` within six lines.
-- `N/A` scorecard rows are omitted, never rendered.
+- The `N/A` scorecard rows are omitted, never rendered.
 - A Score cell's `n/m` value leads the cell,
   and an optional `[lo-hi]` uncertainty interval follows it - the validator's scorecard checks read
   the `n/m` value, and a rendered interval must contain the point score, stay within the scale,
@@ -198,7 +198,7 @@ English renders title case where the vocabulary lists give canonical uppercase n
 
 ## Audit Style
 
-`Report Style: Audit` produces the reorganized report - metadata and grouped Contents
+The `Report Style: Audit` produces the reorganized report - metadata and grouped Contents
 first, the summary block and scorecard-led dashboard closing the front, then every
 assessment, register, and closing section in the legacy order - and
 `Report Style: Audit (legacy)` reproduces the pre-redesign metadata-first layout.
@@ -224,17 +224,17 @@ Further Verification, Contradiction Register, Glossary Index).
 - Health Dashboard leads with `### Scorecard Summary` - a `Dimension` x project pivot
   matrix for multi-project reports, `Dimension | Score` for a single project - followed
   by the `**Interpretation limits**` note, `**Risk Map**`, and `**Team & Continuity**`.
-  A multi-project dashboard opens with a `Project | Published score | Readiness |
-  Key qualification` overview table.
-- `## Executive Summary` closes with a `### Immediate Actions` subsection previewing up
+  A multi-project dashboard opens with a `Project | Published
+  score | Readiness | Key qualification` overview table.
+- The `## Executive Summary` closes with a `### Immediate Actions` subsection previewing up
   to five recommendations and linking the complete roadmap.
-- `## Contents` is required after Executive Summary - links grouped under reader-task
+- The `## Contents` is required after Executive Summary - links grouped under reader-task
   bold labels, plus direct links to `### Scorecard Summary` and `### Immediate Actions`.
 - The Technical Findings summary is a compact index - `Finding | Severity | Title | Result`
   plus `Project` and lifecycle columns where they carry data.
-- The Remediation Roadmap overview is compact - `Rec | Priority | Project | Recommendation |
-  Effort` sorted by priority, project, identifier - with every other field in the
-  `### REC-` detail records.
+- The Remediation Roadmap overview is compact -
+  `Rec | Priority | Project | Recommendation | Effort` sorted by priority, project,
+  identifier - with every other field in the `### REC-` detail records.
 
 ### Audit Legacy
 
@@ -257,7 +257,7 @@ Remediation Roadmap, Reference Sources.
 
 ## Hunt Style
 
-`Report Style: Hunt` produces the defect report - a version-specific defect and health register -
+The `Report Style: Hunt` produces the defect report - a version-specific defect and health register -
 and `Report Style: Hunt (legacy)` reproduces the pre-redesign verdict/domain layout.
 
 ### Hunt Defect
@@ -280,7 +280,7 @@ renders last - and `Appendix <letter>:` sections when conditional.
   `Title`, plus `Project` when multi-project, and `###` domain headings sit inside the section.
 - Every `### FND-` block requires `Component`, `Class`, `Severity`, `Status`, `Disposition`,
   `Priority`, `Confidence`, `Impact`, `Evidence`, `Recommendation`, `Verification` fields.
-- `Class` is `Defect`, `Improvement`, `Hypothesis`, or `Observation`.
+- The `Class` is `Defect`, `Improvement`, `Hypothesis`, or `Observation`.
   `Severity` is `Critical`, `High`, `Medium`, `Low`, or `Informational`.
   `Status` is `Open`, `In Progress`, `Resolved`, `Verified`, `Reopened`, or `Rejected`.
   `Disposition` is `Planned`, `Deferred`, `Accepted Risk`, `Won't Fix`, `Out of Scope`, or `None`.
@@ -366,28 +366,28 @@ then rerun the renderer. Do not edit inside the markers.
 Scorecard display names in canonical order and the `audit-model.json`
 dimension key each maps to:
 
-| #  | Scorecard name        | Model id              |
-|----|-----------------------|-----------------------|
-| 1  | Functional Suitability | functional_suitability |
-| 2  | Testability           | testability           |
-| 3  | Design Soundness      | design_soundness      |
-| 4  | Code Quality          | code_quality          |
-| 5  | Code Style            | code_style            |
-| 6  | Stack Alignment       | stack_alignment       |
-| 7  | Dependency Health     | dependency_health     |
-| 8  | Maintainability       | maintainability       |
-| 9  | Structure             | structure             |
-| 10 | Deployability         | deployability         |
-| 11 | Scalability           | scalability           |
-| 12 | Security              | security              |
-| 13 | Compliance            | compliance            |
-| 14 | Observability         | observability         |
-| 15 | Operational Safety    | operational_safety    |
-| 16 | Documentation         | documentation         |
-| 17 | API Compatibility     | api_compatibility     |
-| 18 | Delivery & Continuity | delivery_continuity   |
-| 19 | Originality & Licensing | originality_licensing |
-| 20 | Skill Definition      | skill_definition      |
+| #  | Scorecard name          | Model id               |
+|----|-------------------------|------------------------|
+| 1  | Functional Suitability  | functional_suitability |
+| 2  | Testability             | testability            |
+| 3  | Design Soundness        | design_soundness       |
+| 4  | Code Quality            | code_quality           |
+| 5  | Code Style              | code_style             |
+| 6  | Stack Alignment         | stack_alignment        |
+| 7  | Dependency Health       | dependency_health      |
+| 8  | Maintainability         | maintainability        |
+| 9  | Structure               | structure              |
+| 10 | Deployability           | deployability          |
+| 11 | Scalability             | scalability            |
+| 12 | Security                | security               |
+| 13 | Compliance              | compliance             |
+| 14 | Observability           | observability          |
+| 15 | Operational Safety      | operational_safety     |
+| 16 | Documentation           | documentation          |
+| 17 | API Compatibility       | api_compatibility      |
+| 18 | Delivery & Continuity   | delivery_continuity    |
+| 19 | Originality & Licensing | originality_licensing  |
+| 20 | Skill Definition        | skill_definition       |
 
 Multi-project models prefix each key - `<project>.security`.
 
@@ -403,7 +403,7 @@ Every Health Dashboard section carries: `Risk Map`, `Scorecard Summary`, `Team &
 
 ### Run State
 
-`work/audit-state.json` carries `state_version` 1 and
+The `work/audit-state.json` file carries `state_version` 1 and
 this vocabulary:
 
 - Phases in order: `intake`, `parameter-configuration`, `scope-definition`, `evidence-gathering`, `category-assessment`, `synthesis`, `validation`.

@@ -34,14 +34,14 @@ Two surfaces resolve before emission.
 | `prompt-shape`    | `choice` | Generic (recommended), Configured     | Generic           |
 | `prompt-delivery` | `choice` | Inline blockquote (recommended), File | Inline blockquote |
 
-- `Generic` emits the canonical skeleton verbatim - the prompt stays valid for any software project
+- The `Generic` emits the canonical skeleton verbatim - the prompt stays valid for any software project
   and carries no parameter lines.
-- `Configured` adds a `**Parameters**` clause listing the resolved audit parameters - report style,
+- The `Configured` adds a `**Parameters**` clause listing the resolved audit parameters - report style,
   detail level, evaluation scale, evidence mode, report language,
   and delivery path - resolved with the vocabulary of `process/parameter-configuration.md`,
   so the external report lands comparable to a Lens report on the same subject.
-- `Inline blockquote` delivers the prompt as a quoted block for copy-paste.
-- `File` writes the prompt to a named path - a `work/` scratch path or the target repository's own
+- The `Inline blockquote` delivers the prompt as a quoted block for copy-paste.
+- The `File` writes the prompt to a named path - a `work/` scratch path or the target repository's own
   scratch convention, never a shipped location of this repository.
 
 ## Procedure

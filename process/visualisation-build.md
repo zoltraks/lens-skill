@@ -56,13 +56,13 @@ statements first, unresolved parameters surfacing one question surface under
 the interactive default and resolving to their defaults under the automated
 mode.
 
-| Parameter      | Default                                                                   |
-|----------------|---------------------------------------------------------------------------|
-| **Dataset**    | Resolved per Dataset Requirement - named, workspace `out/`, or fresh run  |
-| **Output**     | `<project>-<version>.html` beside the dataset or in the workspace `out/`  |
-| **Shell**      | The bundled `assets/visualisation-shell.html`                             |
-| **View**       | Resolved per View Resolution - layout, theme, and palette together        |
-| **Shim**       | Not emitted unless the request or the landing contract asks for a twin    |
+| Parameter   | Default                                                                  |
+|-------------|--------------------------------------------------------------------------|
+| **Dataset** | Resolved per Dataset Requirement - named, workspace `out/`, or fresh run |
+| **Output**  | `<project>-<version>.html` beside the dataset or in the workspace `out/` |
+| **Shell**   | The bundled `assets/visualisation-shell.html`                            |
+| **View**    | Resolved per View Resolution - layout, theme, and palette together       |
+| **Shim**    | Not emitted unless the request or the landing contract asks for a twin   |
 
 Notes on the parameters:
 
@@ -88,7 +88,7 @@ Resolve each view parameter in this order:
    forward so a rebuild keeps the established presentation.
 3. **A question** - unresolved parameters surface with the defaults `square`
    layout, `dark` theme, and `blue` palette, offering the viewer's layout and
-   palette families for a non-default pick; under the automated mode the
+   palette families for a non-default pick. Under the automated mode the
    defaults resolve silently.
 
 Proposing alternatives is part of the surface - a request for a visualisation
@@ -125,7 +125,7 @@ Before delivery, confirm mechanically:
 - The output is one file: no `<link>` stylesheet references and no
   `<script src>` tags survive - the anchor is the only external reference the
   shell carried, and the file picker is a DOM element, not a script.
-- `window.HISTORY_DATA` parses and carries the identical dataset -
+- The `window.HISTORY_DATA` parses and carries the identical dataset -
   `scripts/pack-visualisation.py --check` reports the anchor and the resolved
   view before any write.
 - The embedded `view` block equals the resolved intake values.
@@ -151,7 +151,7 @@ orders with no family gaps, scattered colors, a missing `changelog` entry -
 which the interface renders as unfilterable gray buildings and one ungrouped
 filter row.
 
-`scripts/repair-history.py <file> [--out <path>] [--check]` rewrites the
+The `scripts/repair-history.py <file> [--out <path>] [--check]` rewrites the
 `categories` array to the canonical contract in
 `references/history-schema.md`: known ids take their canonical colors and
 family-compacted orders, unknown ids keep their fields inside the family

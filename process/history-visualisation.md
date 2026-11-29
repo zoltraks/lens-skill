@@ -402,7 +402,7 @@ the full version dump.
 For every category with era activity the producer computes:
 
 - `events`, `ins`, `del` - the category's own event count and churn.
-- `churn` and `modules` - the era's insertions and deletions restricted to
+- The `churn` and `modules` - the era's insertions and deletions restricted to
   the file buckets the category cares about, overall and per module:
   `docs` and `test` map to their own buckets, code categories
   (`feature`, `change`, `fix`, `refactor`, `chore`, `release`, `test`)
@@ -436,7 +436,7 @@ Versions are ordered oldest to newest and each carries a `kind`:
 | `developing` | The current unreleased version, boundary open at HEAD  |
 | `planned`    | A future version that has records but no code          |
 
-`gapDays` records quiet days between consecutive versions,
+The `gapDays` records quiet days between consecutive versions,
 `superseded` marks a version number later reused,
 and `eventCounts` precomputes per-category totals for the interface.
 
@@ -476,7 +476,7 @@ which packs the dataset into the bundled viewer shell.
 
 Before delivery, confirm mechanically:
 
-- `history.json` parses and conforms to `references/history-schema.md`.
+- The `history.json` file parses and conforms to `references/history-schema.md`.
 - The shim exists, carries the identical dataset, and lands at the
   consumer's referenced path.
 - Every released version appears once, in order, with stats present.
@@ -484,16 +484,16 @@ Before delivery, confirm mechanically:
 - Every event carries a traceable source - `sha` for commit-sourced
   events, `ref` for document paths - never neither.
 - No record is fabricated: unknown fields are omitted, never invented.
-- `manifest.json` records the covered ref and counts.
-- `notes/` carries both required inventories - the subject's scratch-tree
+- The `manifest.json` file records the covered ref and counts.
+- The `notes/` carries both required inventories - the subject's scratch-tree
   listing and the doc-shaped files the chosen ref cannot see.
-- `view` carries the intake's layout, theme, and palette answers.
-- `categoryDetail` keys resolve to registry categories, its `events`
+- The `view` carries the intake's layout, theme, and palette answers.
+- The `categoryDetail` keys resolve to registry categories, its `events`
   counts match the version's per-type event totals, and its `churn`
   totals never exceed the era `delta`.
 - Date-grouped datasets carry `kind: "era"` on period records and
   `project.grouping` naming the effective strategy.
-- `scripts/validate-history.py` runs clean on the produced dataset.
+- The `scripts/validate-history.py` tool runs clean on the produced dataset.
 - Reproducibility: a second run at the same ref emits a byte-identical
   dataset apart from `project.generated` and `manifest.generated`.
 - Script header comments name the actual target project - a comment left

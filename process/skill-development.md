@@ -67,15 +67,15 @@ is the offered option.
 The specification ask always carries a standby option as the last entry of its offered list,
 before `Cancel` in JSON-exchange menus, and the label follows the working modes the request armed:
 
-- `Improve on the fly` when the request armed `improvement` but not `training` - the answer does
+- The `Improve on the fly` when the request armed `improvement` but not `training` - the answer does
   nothing now and waits for a named operation, and improvements that operation surfaces apply on
   the fly during the work.
-- `Train on the fly` when the request armed `training` but not `improvement` - the answer does
+- The `Train on the fly` when the request armed `training` but not `improvement` - the answer does
   nothing now and waits for a named operation, and adjustments that operation surfaces apply on
   the fly during the work.
-- `Improve and train on the fly` when the request armed both - the answer does nothing now and
+- The `Improve and train on the fly` when the request armed both - the answer does nothing now and
   waits for a named operation, and the armed modes apply on the fly during the work.
-- `Do nothing yet` when neither `improvement` nor `training` is armed - the answer skips the
+- The `Do nothing yet` when neither `improvement` nor `training` is armed - the answer skips the
   question flow and the mode stays on standby.
 
 Either resolution ends the ask without ending the mode - a later described change or named operation

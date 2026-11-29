@@ -62,7 +62,7 @@ Diff extracted constraints against the bundled corpus:
 - Mark the constraint `covered` when a digest already encodes an equivalent check,
   `extend` when the digest covers the stack but lacks the check,
   or `new-stack` when no digest covers the technology.
-- `new-stack` constraints group into a proposed new digest following the Baseline schema of
+- The `new-stack` constraints group into a proposed new digest following the Baseline schema of
   the existing corpus.
 
 Optionally run a web-research pass (fetch permitted sources)

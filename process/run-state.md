@@ -8,9 +8,9 @@
 
 This file defines the run-state record an audit maintains next to the canonical model.
 
-`work/audit-model.json` holds audit data - evidence, criteria, findings, scores.
+The `work/audit-model.json` file holds audit data - evidence, criteria, findings, scores.
 
-`work/audit-state.json` holds run progress - phases, gate resolutions, declared artifacts,
+The `work/audit-state.json` file holds run progress - phases, gate resolutions, declared artifacts,
 and timestamps - so an interrupted audit resumes and a finished one reconciles what it declared
 against what is on disk.
 
@@ -53,7 +53,7 @@ Top-level shape:
 }
 ```
 
-`state_version` is `1` for this schema.
+The `state_version` is `1` for this schema.
 
 Phase names are the canonical workflow vocabulary: `intake`, `parameter-configuration`,
 `scope-definition`, `evidence-gathering`, `category-assessment`, `synthesis`, `validation`,
@@ -87,7 +87,7 @@ The state file has a single writer - the audit's parent agent.
 Delegated scouts under `process/parallel-execution.md` never write it,
 exactly as they never write the model.
 
-`run.started` is set once at creation and never rewritten - it is the same timestamp the
+The `run.started` is set once at creation and never rewritten - it is the same timestamp the
 `Time taken` computation uses, and a resumed or re-done run keeps the original value.
 
 ## Timestamps

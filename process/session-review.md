@@ -73,7 +73,7 @@ Under JSON exchange the gate emits as the `session-review-approval` `choice` par
 
 The gate offers `Apply` (recommended), `Adjust`, and `Cancel`.
 
-`Adjust` accepts a free-text correction to the findings or the proposal and re-presents the report.
+The `Adjust` accepts a free-text correction to the findings or the proposal and re-presents the report.
 
 Under autonomous mode the gate resolves to `Apply` without asking and the resolution is recorded in
 the decisions list, per Modes above.

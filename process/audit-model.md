@@ -124,7 +124,7 @@ Top-level shape:
 }
 ```
 
-`model_version` is `2` for this schema.
+The `model_version` is `2` for this schema.
 
 Criteria `dimension` values are the canonical ids in `process/readiness-scoring.md` (scoring policy
 3) - snake_case keys like `security` and `delivery_continuity`,
@@ -140,11 +140,11 @@ Score-channel criteria carry `catalogue_id` naming their entry in the fixed cata
 `references/criteria-catalogue.json` - in a single-project model `id` equals `catalogue_id` - and a
 resolved criteria entry's `level` comes from that entry's declared anchors.
 
-`scope.scoring_policy` records which policy produced the scores,
+The `scope.scoring_policy` records which policy produced the scores,
 so a model written under policy 2 is not a policy-3 model - it fails the check until regenerated
 under the fixed catalogue, and `scores.overall` is removed rather than migrated.
 
-`NOT_APPLICABLE` criteria carry `na_basis` (`deployment-model`, `census-none`,
+The `NOT_APPLICABLE` criteria carry `na_basis` (`deployment-model`, `census-none`,
 or `history-out-of-scope`), and `PARTIAL` / `FAIL` criteria carry either an open finding or a
 recorded `shortfall` with evidence per the deduction-traceability rule in
 `process/readiness-scoring.md`.
@@ -175,12 +175,12 @@ Scope-model determinations are contracted so two auditors reach the same partiti
   carries internal modules.
 - A directory that only aggregates sub-projects is not itself a project.
   It becomes one only when it ships first-party code at its own root outside the member trees.
-- `automation_census` is mechanical: `none` when no build, CI, packaging,
+- The `automation_census` is mechanical: `none` when no build, CI, packaging,
   or deployment automation files exist under the project root,
   `signals` when in-tree automation exists,
   `external` when automation is declared but lives outside the tree.
   Member crates inherit the workspace root's census when they ship no automation of their own.
-- `product_profile.natures` follows the delivered artifact kind - a member crate inherits the
+- The `product_profile.natures` follows the delivered artifact kind - a member crate inherits the
   workspace's natures unless it is independently published as a reusable package,
   in which case `library` applies to that crate alone.
 - A criteria entry resolves `UNKNOWN` only when the evidence its `sufficiency` names cannot be
@@ -232,7 +232,7 @@ The report-generator stage renders only what the model holds:
 Before generation, `scripts/check-model.py <work/audit-model.json>` verifies the
 artifact mechanically.
 
-`scripts/check-model.py --fix <work/audit-model.json>` recomputes the mechanically derived records
+The `scripts/check-model.py --fix <work/audit-model.json>` recomputes the mechanically derived records
 in place - criteria mastery from declared levels,
 mechanical criteria from the requirements coverage, `scope.requirements_baseline`,
 `scores.dimensions` records with caps and intervals,

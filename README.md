@@ -826,7 +826,7 @@ and Agent Skills document requirements into a single reference.
 
 Lens conforms to the [Agent Skills specification](https://agentskills.io/specification).
 
-`SKILL.md` declares `name`, `description`, `license`, `compatibility`, `metadata`,
+The `SKILL.md` file declares `name`, `description`, `license`, `compatibility`, `metadata`,
 and `allowed-tools` in YAML frontmatter, and the repository follows the conventional `scripts/`,
 `references/` layout with progressive disclosure.
 
@@ -837,7 +837,7 @@ python scripts/validate-skill.py .
 python scripts/check-references.py .
 ```
 
-`assessment/skill-definition.md` encodes the same conformance rules for auditing other skills,
+The `assessment/skill-definition.md` file encodes the same conformance rules for auditing other skills,
 and `references/agent-configuration.md` extends the coverage to `AGENTS.md`, rules directories,
 plugin manifests, subagent definitions, instruction files, and MCP configuration.
 

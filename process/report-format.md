@@ -177,7 +177,7 @@ and do not leave a blank line as the first or last line inside a fenced block.
 
 Do not add a Contents or table-of-contents section.
 
-`docs/STYLE.md` requires one in documents over 300 lines,
+The `docs/STYLE.md` file requires one in documents over 300 lines,
 but the report navigates by its fixed section order and the Health Dashboard,
 so the omission is deliberate.
 
@@ -287,7 +287,7 @@ and rebuild each separator as the column width plus two hyphens.
 
 Handle both `\n` and `\r\n` input and preserve the file's original line-ending style.
 
-`scripts/format-table.py` in the skill repository is the canonical implementation.
+The `scripts/format-table.py` tool in the skill repository is the canonical implementation.
 
 Copy it into the audited repository under a `.tmp.` name, for example `format-table.tmp.py`,
 instead of writing a new formatter by hand.
@@ -356,7 +356,7 @@ including project-qualified forms such as `FND-SEC-001` - the bare identifier al
 `FND`, `RSK`, `REC`, and `TDR` identifiers link to their `### <ID>` block heading anchor,
 for example `[FND-SEC-001](#fnd-sec-001-hardcoded-jwt-signing-key)`.
 
-`EVD` and `PAR` identifiers are defined as table rows, not headings,
+The `EVD` and `PAR` identifiers are defined as table rows, not headings,
 so they link to the anchor of the section holding the register table,
 for example `[EVD-004](#evidence-list)` or `[PAR-10](#validation-protocol)`.
 
@@ -439,7 +439,7 @@ re-audit or fresh audit, for example `AUDIT-2.0.md`, and the previous file is ne
 A bare `<stem>.md` previous report is renamed to `<stem>-<revision>.md` before the new report is
 written, per `synthesis/report-comparison.md`.
 
-`Custom report file` asks the user to specify the location and filename before writing.
+The `Custom report file` asks the user to specify the location and filename before writing.
 
 For a single-dimension request that produces only a short subsection,
 returning the result inline is acceptable without asking, unless the user asked for a file.
@@ -450,7 +450,7 @@ The report adapts to the detail level chosen during Parameter Configuration.
 
 The default detail level is `Detailed`.
 
-`Standard` and `Brief` remain available when the user selects them during configuration or
+The `Standard` and `Brief` remain available when the user selects them during configuration or
 explicitly requests them.
 
 **Standard**
@@ -634,7 +634,7 @@ The Specification Files table below maps each section to its specification file.
 Sections marked *(conditional)* are included only when their criteria in the Conditional
 Sections table are met.
 
-`audit (legacy)` reports keep the former metadata-first order defined in
+The `audit (legacy)` reports keep the former metadata-first order defined in
 `process/report-format/audit-legacy.md`.
 
 For a **single-project** audit:
@@ -738,7 +738,7 @@ Each report section is specified in a file under `process/report-format/`.
 |                               | Versioning                                               |
 | `code-style.md`               | Code Style                                               |
 | `findings-registers.md`       | Strengths, Technical Findings, Technical Debt            |
-|                               | Register, Risk Register, Remediation Roadmap,    |
+|                               | Register, Risk Register, Remediation Roadmap,            |
 |                               | Recommendation Classification                            |
 | `report-closing.md`           | Scope Exclusions, Known Limitations, Verification        |
 |                               | Handoff, Executed Evidence, Follow-up Plan,              |
@@ -792,10 +792,10 @@ every item is mechanical and takes seconds to verify.
 | Location         | Report path matches the output directory recorded during intake                                                                              |
 | Ending           | Reference Sources is the last section, no closing line after it                                                                              |
 
-`scripts/format-table.py` in the skill repository is the canonical formatting script,
+The `scripts/format-table.py` tool in the skill repository is the canonical formatting script,
 copy it into the audited repository's `work/` directory before use.
 
-`scripts/lint-prose.py` runs the prose rules (semicolons, typographic dashes, arrows,
+The `scripts/lint-prose.py` tool runs the prose rules (semicolons, typographic dashes, arrows,
 heading spacing, split-sentence and doubled-end-mark defects, `..` identifier ranges,
 sentences joined inside one paragraph, table rows butting onto surrounding text,
 and unbalanced `**` markers) on draft parts before assembly, copy it the same way.
@@ -803,14 +803,14 @@ and unbalanced `**` markers) on draft parts before assembly, copy it the same wa
 Pass `--no-sentence-breaks` only when linting a report whose flowing layout the content
 detection fails to see.
 
-`scripts/validate-report.py` runs the scriptable items in this checklist plus finding-block field,
+The `scripts/validate-report.py` tool runs the scriptable items in this checklist plus finding-block field,
 register cross-reference, and PAR-row checks, copy and run it the same way.
 
-`scripts/finalize-report.py` orchestrates the full sequence - glossary linking,
+The `scripts/finalize-report.py` tool orchestrates the full sequence - glossary linking,
 register-reference linking, table formatting,
 then report validation - against sibling `.tmp.` copies in one call,
 or against the skill repository directly with `--skill-root <path>` or `LENS_SKILL_ROOT`.
 
-`scripts/new-report.py --style audit|hunt|review` emits a validated skeleton carrying these
+The `scripts/new-report.py --style audit|hunt|review` emits a validated skeleton carrying these
 sections, table headers, and field-labeled template blocks,
 so the structure is correct before any content is written.

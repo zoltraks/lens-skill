@@ -128,7 +128,7 @@ reporter writes.
   another type's report, never `work/` model or state files.
 - Runs the type's full generation path - scaffold, part assembly, mechanical passes,
   validation, delivery - and returns its status, output path, and any model gap it hit.
-- A model gap returns to the parent, which updates `work/audit-model.json`; the reporter
+- A model gap returns to the parent, which updates `work/audit-model.json`. The reporter
   re-renders the affected sections and never patches the model itself.
 
 The parent collects every reporter's result and records the delegation mix in each report's
