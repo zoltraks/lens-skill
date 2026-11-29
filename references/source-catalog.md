@@ -2,7 +2,7 @@
 
 ## Purpose
 
-> **Scope:** Registry of the authoritative external sources Lens relies on, each mapped to the local corpus file that consolidates it **Key items:** canonical addresses, publishers, consuming reference files, consolidation status
+> **Scope:** Registry of the authoritative external sources Lens relies on, each mapped to the local corpus file that consolidates it **Key items:** canonical addresses, publishers, consuming reference files, consolidation status, applicability metadata
 
 This catalog is the single registry mapping each live source to its bundled static digest.
 
@@ -12,16 +12,30 @@ Each corpus file records its own snapshot date.
 
 This catalog tracks the consolidation state of the mapping rather than the snapshot content.
 
+The registry is positive knowledge, not a closed allow-list.
+
+A source absent from the catalog may still be consulted live.
+
+Catalog absence means Lens carries no reviewed applicability knowledge for it, never that the source is forbidden.
+
+Applicability metadata stays with this owner rather than becoming a parallel citation system.
+
+The consuming corpus file carries the broad stack applicability in its scope and its snapshot date as the review date.
+
+When a source row is narrower than its consuming corpus, add a note directly beneath that corpus table in the form `- Applicability: <source row title> | <stack or version constraint> | reviewed <YYYY-MM-DD>`.
+
+A row without such a note carries the corpus file's broad applicability, never universal applicability.
+
 Statuses: `pending` (registered, not yet consolidated), `distilled` (consolidated into the named file), `paywalled` (public summary only), `restricted` (license limits reproduction to identifiers and names), `alternate` (fallback address for the row above).
 
 ## Contents
 
 | Section                            | Line | What it covers                                   |
 |------------------------------------|------|--------------------------------------------------|
-| Sources                            | 26   | Source registry grouped by consuming corpus file |
-| Session-Derived Files              | 588  | Corpus files built from session knowledge        |
-| Unresolved And Alternate Addresses | 604  | Fetch failures and working alternates            |
-| Maintenance                        | 623  | Row-addition and canonicalization rules          |
+| Sources                            | 40   | Source registry grouped by consuming corpus file |
+| Session-Derived Files              | 606  | Corpus files built from session knowledge        |
+| Unresolved And Alternate Addresses | 622  | Fetch failures and working alternates            |
+| Maintenance                        | 641  | Row-addition and canonicalization rules          |
 
 ## Sources
 
@@ -58,6 +72,10 @@ Statuses: `pending` (registered, not yet consolidated), `distilled` (consolidate
 | Fastify server reference          | Fastify project            | https://fastify.dev/docs/latest/Reference/Server/                               | distilled |
 | Fastify repository                | Fastify project            | https://github.com/fastify/fastify                                              | alternate |
 | Node.js security cheat sheet      | OWASP                      | https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html | distilled |
+
+- Applicability: Express 5 API | Express 5.x behavior only, with the migration guide covering upgrades from Express 4 | reviewed 2026-10-27
+- Applicability: npm package.json reference | npm CLI v11 documentation, not earlier npm behavior | reviewed 2026-10-27
+- Applicability: Node release data | Node.js runtime-support floor across release lines at the snapshot date | reviewed 2026-10-27
 
 ### references/stacks/typescript.md
 
@@ -623,5 +641,9 @@ The working alternates below carry the distilled content where a replacement exi
 ## Maintenance
 
 Add a row whenever a corpus file cites a new source, and update the status when the source is consolidated or re-fetched.
+
+When the source is version-sensitive or narrower than the consuming corpus, add or refresh its `Applicability` note in the same edit.
+
+A review that finds no narrower constraint refreshes the corpus snapshot date instead of inventing row metadata.
 
 Keep one row per canonical address: versioned or locale variants of the same document share a row under the canonical URL.

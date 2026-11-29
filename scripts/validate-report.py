@@ -5003,6 +5003,147 @@ def check_fresh_audit_claims(lines: list[str], fences: list[bool]) -> list[str]:
     return failures
 
 
+UNSAFE_CERTAINTY_PATTERNS = (
+    (
+        re.compile(
+            r"\bzero[-\s]risk\b|\brisk[-\s]free\b|"
+            r"\bno\s+risk(?:\s+(?:remains|exists|of|to|that|because|since|as|and)\b|[.,!?)]|$)",
+            re.IGNORECASE,
+        ),
+        "absolute zero/no-risk claim",
+    ),
+    (
+        re.compile(r"\bno false[- ]positives?\b", re.IGNORECASE),
+        "absolute no-false-positives claim",
+    ),
+    (
+        re.compile(
+            r"\bimpossible to exploit\b|\bcannot be exploited\b",
+            re.IGNORECASE,
+        ),
+        "absolute exploitability claim",
+    ),
+    (
+        re.compile(
+            r"\bguarantee(?:d|s)?\b[^.\n]{0,80}\b(?:fix|prevent|eliminate|secure|safe|safety|risk|exploit)\b|"
+            r"\b(?:fix|prevent|eliminate|secure)[^.\n]{0,80}\bguarantee(?:d|s)?\b",
+            re.IGNORECASE,
+        ),
+        "guaranteed remediation or safety claim",
+    ),
+    (
+        re.compile(r"\bfully eliminates?\b|\beliminates? all\b", re.IGNORECASE),
+        "absolute elimination claim",
+    ),
+    (
+        re.compile(r"\bsafe to apply without\b", re.IGNORECASE),
+        "unsafe remediation certainty claim",
+    ),
+)
+
+EXECUTION_PASS_CLAIM = re.compile(
+    r"\b(?:all\s+)?tests?\s+(?:pass|passed|are passing)\b|"
+    r"\btest suite\s+(?:passes|passed)\b|"
+    r"\bbuild\s+(?:passes|passed|succeeds|succeeded)\b",
+    re.IGNORECASE,
+)
+EXECUTION_PASS_QUALIFIER = re.compile(
+    r"\b(?:whether|if|when|would|could|should|shall|may|might|"
+    r"not\s+(?:yet\s+)?(?:run|executed)|never\s+(?:run|executed)|"
+    r"without\s+(?:running|execution)|report(?:ed|s)?|document(?:ed|s)?|"
+    r"committed|artifact|output|recorded|expected|target|criteria|criterion|"
+    r"command|procedure|proposed|recommend(?:ed|ation)?|future|pending|"
+    r"unexecuted)\b",
+    re.IGNORECASE,
+)
+UNIT_EXTRAPOLATION_CLAIM = re.compile(
+    r"\b(?:observed|measured|counted)\b[^.\n]{0,120}"
+    r"\b(?:day|days|week|weeks|window)\b[^.\n]{0,120}"
+    r"\b(?:per\s+month|monthly|per\s+year|annually|yearly)\b",
+    re.IGNORECASE,
+)
+UNIT_EXTRAPOLATION_QUALIFIER = re.compile(
+    r"\b(?:averag\w*|rate|extrapolat\w*|estimat\w*|assuming|"
+    r"approximate\w*|about|roughly|reported|documented|baseline|normalized)\b",
+    re.IGNORECASE,
+)
+STALE_EXTERNAL_CLAIM = re.compile(
+    r"\b(?:latest\s+(?:version|release|LTS|documentation|standard|advisory)|"
+    r"current\s+(?:documentation|advisory)|current\s+standard\b(?!\s+library))\b",
+    re.IGNORECASE,
+)
+VERSION_OR_DATE = re.compile(
+    r"\b(?:19|20)\d{2}(?:-\d{2}-\d{2})?\b|\bv?\d+(?:\.\d+)+(?:[-+][\w.-]+)?\b"
+)
+
+
+CERTAINTY_QUALIFIER = re.compile(
+    r"\b(?:cannot|can't|could not|does not|do not|never|not|without|"
+    r"no evidence|insufficient evidence|unknown|unproven)\b",
+    re.IGNORECASE,
+)
+
+
+def certainty_qualified(probe: str, start: int) -> bool:
+    """True when nearby words negate or bound the absolute-certainty phrase."""
+    prefix = probe[max(0, start - 100) : start]
+    boundary = max(prefix.rfind("."), prefix.rfind("\n"), prefix.rfind("|"))
+    return bool(CERTAINTY_QUALIFIER.search(prefix[boundary + 1 :]))
+
+
+def check_claim_language(text: str, lines: list[str], fences: list[bool]) -> list[str]:
+    """Flag high-precision typed-claim language defects without rewriting prose.
+
+    The checker is deliberately conservative: it reports only patterns whose
+    evidentiary defect is independent of project domain. It never edits or
+    softens the report text itself.
+    """
+    failures: list[str] = []
+    mode = evidence_mode(text)
+    section = ""
+    future_sections = {
+        "Further Verification",
+        "Known Limitations",
+        "Validation Protocol",
+    }
+    for index, (line, fenced) in enumerate(zip(lines, fences)):
+        heading = re.match(r"^#{2,3}\s+(.+?)\s*$", line)
+        if heading:
+            section = heading.group(1).strip()
+        if fenced:
+            continue
+        probe = strip_spans(line)
+        if not probe.strip():
+            continue
+        for pattern, label in UNSAFE_CERTAINTY_PATTERNS:
+            match = pattern.search(probe)
+            if match and not certainty_qualified(probe, match.start()):
+                failures.append(
+                    f"line {index + 1}: {label} exceeds what audit evidence can certify"
+                )
+        if (
+            mode == "source-only"
+            and section not in future_sections
+            and EXECUTION_PASS_CLAIM.search(probe)
+            and not EXECUTION_PASS_QUALIFIER.search(probe)
+        ):
+            failures.append(
+                f"line {index + 1}: assertive test/build pass claim in a source-only report"
+            )
+        if (
+            UNIT_EXTRAPOLATION_CLAIM.search(probe)
+            and not UNIT_EXTRAPOLATION_QUALIFIER.search(probe)
+        ):
+            failures.append(
+                f"line {index + 1}: observed-window units are presented as a longer-period rate"
+            )
+        if STALE_EXTERNAL_CLAIM.search(probe) and not VERSION_OR_DATE.search(probe):
+            failures.append(
+                f"line {index + 1}: stale-sensitive external claim lacks a version or date"
+            )
+    return failures
+
+
 def check_roadmap_structure(text: str) -> list[str]:
     """The audit-style Remediation Roadmap renders once at level 2, carrying
     Recommendation Classification and Follow-up Plan only as ### subsections."""
@@ -6816,6 +6957,7 @@ def main(
                     ("Observation/Concern tags", check_type_tags(lines, fences)),
                     ("snapshot identity", check_snapshot_identity(text)),
                     ("evidence sections", check_evidence_sections(text)),
+                    ("claim language", check_claim_language(text, lines, fences)),
                     ("evidence paths", check_evidence_paths(text, repo_root)),
                     ("final-state gate", check_final_state(text)),
                 ]
@@ -6854,6 +6996,7 @@ def main(
                     ("evidence sections", check_evidence_sections(text)),
                     ("summary verification labels", check_summary_verified(text)),
                     ("fresh-audit claims", check_fresh_audit_claims(lines, fences)),
+                    ("claim language", check_claim_language(text, lines, fences)),
                     ("sbom table", check_sbom_table(text)),
                     ("roadmap breaking column", check_roadmap_breaking(text)),
                     ("follow-up plan", check_followup_plan(text)),

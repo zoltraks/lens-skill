@@ -38,15 +38,17 @@ For `--style review-legacy`, an `evidence-mode` of `executed-readonly` or `execu
 
 `validate-report.py --dump-contract` prints the mechanically enforced contract - required sections, field lists, token sets, hunt- and review-specific rules - as JSON generated from the live constants, for agents that want the contract without reading the documentation corpus.
 `--model <audit-model.json>` adds the report-versus-model cross-check (scorecard cells, overall scores, register blocks, evidence citations, criteria outcomes), and `--state <audit-state.json>` validates the run-state artifact's shape, phase vocabulary, gates, and declared artifacts.
+The validator's `claim language` check flags high-precision typed-claim defects - unsupported certainty, source-only pass claims, unlabelled long-period extrapolation, unsafe remediation promises, and undated currency claims - and reports them without rewriting prose.
 
 `render-contract.py` regenerates the marked enumeration block in `process/report-contract.md` from that dump, and `--check` fails when the checked-in block has drifted from the live constants.
 
 `extract-requirements.py <doc.md> ... [--json]` inventories requirement ids from spec documents - first table cell, heading start, or list item - with obligation hints, for the model's `requirements[]` registry.
 It never decides obligations - the auditor freezes the list.
 
-`render-tables.py <audit-model.json> --part scorecard|headline|criteria|requirements|findings|risks|roadmap|evidence|registers|all` renders the report's number-bearing tables mechanically from the canonical model, so scores and rows are never retyped by hand.
+`render-tables.py <audit-model.json> --part scorecard|headline|criteria|requirements|findings|risks|roadmap|evidence|coverage|registers|all` renders the report's number-bearing tables mechanically from the canonical model, so scores and rows are never retyped by hand.
+The `coverage` part renders the `coverage.items[]` rollup and no-change, unresolved, and skipped item detail when the trust register is populated.
 `findings`, `risks`, `roadmap`, and `evidence` render the register tables.
-`registers` emits all four - `all` emits every part.
+`registers` emits all four - `all` emits every part, omitting empty optional coverage.
 `--project NAME` selects a project inside a multi-project model.
 For a `combined` multi-project report the shared tables carry a leading `Project` column per `process/report-format/multi-project.md` - `render-tables.py` emits the per-project fragments (`--project`) and whole-model tables, and the combined assembly composes those rows under the contract's column rules.
 `--splice REPORT.md` replaces the first table after the part's section marker inside the report in place, carrying `<title>` cells from the report's own `###` block headings - supported for `scorecard`, `criteria`, `requirements`, `findings`, `risks`, `roadmap`, and `evidence`.
@@ -206,7 +208,7 @@ It reads source files as data and never executes the subject, and two runs on th
 
 `check-model.py --fix` recomputes the mechanically derived records in place - criteria mastery, mechanical criteria, the requirements baseline, dimension scores with caps, and the `product` / `process` / `single` or `per_project` headline - then runs the check, so the model is authored by declaring outcomes rather than by hand-computing score records.
 
-`check-model.py` verifies a `work/audit-model.json` before report generation - referential integrity across records, criteria-outcome validity, and recomputation of each dimension's score, interval bounds, coverage, and eligibility per `process/readiness-scoring.md`.
+`check-model.py` verifies a `work/audit-model.json` before report generation - referential integrity across records, criteria-outcome validity, optional `coverage.items[]` trust-register shape and references, and recomputation of each dimension's score, interval bounds, coverage, and eligibility per `process/readiness-scoring.md`.
 
 It reads the model as data and treats a failed check as a reason not to generate from it.
 

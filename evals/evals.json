@@ -2747,6 +2747,42 @@
     "never edits the prior artifact",
     "copies assets/history-pipeline/ into the workspace and sets from_version to the anchor instead of writing extractors from scratch"
    ]
+  },
+  {
+   "id": 240,
+   "prompt": "Validate a generated source-only audit report that says the build passes, calls a remediation zero risk, and converts a two-week observation directly into a monthly rate.",
+   "expected_output": "The validation treats these as typed claim defects, repairs or narrows the report text with a recorded correction, and never silently rewrites or softens the prose.",
+   "files": [],
+   "expectations": [
+    "The validator's claim language check flags the assertive source-only build pass, zero-risk remediation certainty, and unlabelled longer-period rate.",
+    "Future verification pass criteria do not count as executed-pass claims.",
+    "A correction is recorded in the Validation Protocol or model record, while a validator false positive would be handled as a validator defect rather than edited around.",
+    "Observability or telemetry is not invented as a prerequisite for a source-only audit."
+   ]
+  },
+  {
+   "id": 241,
+   "prompt": "Audit this service where the defect census produces more candidates than the evidence budget can examine. Show which probes and checks were investigated and which were skipped.",
+   "expected_output": "The model carries one compact coverage register for candidates, probes, and checks, and the report renders investigated, no-change, needs-evidence, and not-investigated coverage without hiding unexamined candidates.",
+   "files": [],
+   "expectations": [
+    "Each coverage item carries kind, inclusion_reason, a bounded investigation question, disposition, resolution or skipped_reason, evidence references, and finding reference when one exists.",
+    "Unexamined, duplicate, out-of-scope, inapplicable, or unrunnable items are not-investigated with exact reasons rather than silently dropped.",
+    "Investigated and no-change items cite evidence rows, and references pass scripts/check-model.py.",
+    "The report rollup renders mechanically with render-tables.py --part coverage, reconciles exactly to coverage.items[], and does not replace frozen-denominator reconciliation."
+   ]
+  },
+  {
+   "id": 242,
+   "prompt": "Use external documentation for a version-sensitive framework question. One useful source is absent from the Lens source catalog, and another cataloged source applies only to a newer framework version.",
+   "expected_output": "The source catalog is treated as positive knowledge rather than a closed allow-list: the absent source may be consulted with dated claims, while cataloged applicability and review metadata bound version-sensitive use.",
+   "files": [],
+   "expectations": [
+    "The agent does not reject a source merely because it is absent from references/source-catalog.md.",
+    "Version-sensitive claims carry framework versions, snapshot or access dates, and applicability bounds.",
+    "Catalog maintenance records narrower applicability as an Applicability note beside the owning corpus table, using the corpus snapshot date as the review date.",
+    "No parallel citation registry is created outside references/source-catalog.md and its consuming corpus files."
+   ]
   }
  ]
 }

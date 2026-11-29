@@ -7,7 +7,7 @@ one project of a multi-project model with `--project`.
 
 Usage:
     python3 scripts/render-tables.py <audit-model.json> \
-        --part scorecard|headline|criteria|requirements|all \
+        --part scorecard|headline|criteria|requirements|coverage|all \
         [--project NAME] [--lang en|pl] [--output FILE]
 
 Exit code 0 means the render ran, 2 means usage or read errors.
@@ -426,6 +426,54 @@ def render_evidence(model: dict, project: str | None) -> str:
     return render_table(["Evidence", "Source", "Result"], [row[:3] for row in rows])
 
 
+COVERAGE_BUCKETS = (
+    ("investigated", "Investigated"),
+    ("no-change", "No change"),
+    ("needs-evidence", "Needs evidence"),
+    ("not-investigated", "Not investigated in this run"),
+)
+
+
+def render_coverage(model: dict, project: str | None) -> str:
+    """Coverage rollup plus no-change/unresolved/skip detail from coverage.items[]."""
+    items = model.get("coverage", {}).get("items", []) or []
+    counts = {key: 0 for key, _ in COVERAGE_BUCKETS}
+    for item in items:
+        if isinstance(item, dict) and item.get("disposition") in counts:
+            counts[item["disposition"]] += 1
+    summary = render_table(
+        ["Coverage", "Count"],
+        [[label, str(counts[key])] for key, label in COVERAGE_BUCKETS],
+    )
+    detail_items = [
+        item for item in items
+        if isinstance(item, dict)
+        and item.get("disposition") in ("no-change", "needs-evidence", "not-investigated")
+    ]
+    if not detail_items:
+        return summary
+    labels = dict(COVERAGE_BUCKETS)
+    rows = []
+    for item in detail_items:
+        reason = (
+            item.get("skipped_reason")
+            if item.get("disposition") == "not-investigated"
+            else item.get("resolution")
+        )
+        rows.append(
+            [
+                str(item.get("id", "")),
+                str(item.get("kind", "")),
+                labels[item["disposition"]],
+                str(item.get("question", "")),
+                str(reason or ""),
+            ]
+        )
+    return summary + "\n\n" + render_table(
+        ["Item", "Kind", "Coverage", "Question", "Reason"], rows
+    )
+
+
 def render_followup(model: dict, project: str | None) -> str:
     """Follow-up Plan table: one row per P1/P2 finding, uniform columns drop."""
     rows = []
@@ -530,8 +578,8 @@ def main(argv: list[str]) -> int:
         required=True,
         choices=(
             "scorecard", "headline", "criteria", "requirements",
-            "findings", "risks", "roadmap", "evidence", "followup", "registers",
-            "all",
+            "findings", "risks", "roadmap", "evidence", "followup", "coverage",
+            "registers", "all",
         ),
         help="which table(s) to render",
     )
@@ -604,6 +652,7 @@ def main(argv: list[str]) -> int:
         "roadmap": lambda: render_roadmap(model, args.project),
         "evidence": lambda: render_evidence(model, args.project),
         "followup": lambda: render_followup(model, args.project),
+        "coverage": lambda: render_coverage(model, args.project),
     }
     if args.splice:
         if args.part not in SPLICE_MARKERS:
@@ -633,7 +682,10 @@ def main(argv: list[str]) -> int:
         return 0
 
     if args.part == "all":
-        selected = list(parts.values())
+        keys = list(parts)
+        if not model.get("coverage", {}).get("items"):
+            keys.remove("coverage")
+        selected = [parts[key] for key in keys]
     elif args.part == "registers":
         selected = register_parts
     else:

@@ -12,12 +12,16 @@ Follow it after Synthesis.
 
 | Section                      | Line | What it covers               |
 |------------------------------|------|------------------------------|
-| Validation                   | 18   | Validation                   |
-| Evidence And Decision Checks | 223  | Evidence And Decision Checks |
+| Validation                   | 20   | Validation                   |
+| Typed Claim Verification     | 227  | Typed Claim Verification     |
+| Evidence And Decision Checks | 266  | Evidence And Decision Checks |
+| Double Verification          | 282  | Double Verification          |
 
 ## Validation
 
 `scripts/validate-report.py` detects the report style and applies that style's contract.
+
+Its `claim language` check mechanically mirrors the high-precision language rules in Typed Claim Verification below.
 
 Run `scripts/check-model.py work/audit-model.json` first - a model that fails is never generated from - then run `validate-report.py` with `--model work/audit-model.json` and `--state work/audit-state.json` so scorecard cells, overall scores, register blocks, evidence citations, criteria outcomes, and the run-state vocabulary reconcile with the records they render from.
 Combined multi-project reports attribute scorecard rows through their leading `Project` column, so the model cross-check covers that layout as well as per-project `##` blocks.
@@ -219,6 +223,47 @@ A context window nearing exhaustion never truncates or simplifies the audit proc
 On a re-audit, state in the same completion message that the baseline file is unchanged from the intake record.
 
 When no reliable start timestamp exists - for example when revising a report whose audit predates this rule - omit the row instead of inventing a duration.
+
+## Typed Claim Verification
+
+Typed claim verification classifies mechanically checkable report claims before publication.
+
+It is evidence-mode neutral: source-only inputs are repository text, committed artifacts, and the model, while executed evidence only widens the input set.
+
+The contract never makes observability, telemetry, or execution a prerequisite for an audit.
+
+| Claim type                                | Mechanical verification contract                                                                                                                                                                                 |
+|-------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| File existence or absence                 | Cited paths resolve inside scope. `--repo-root` checks finding `path:line` citations. Absence claims name their search or trace and denominator. Broader absence extraction is deferred                          |
+| Counts                                    | Counts re-derive from frozen denominators and counting rules. Register/model counts cross-check. Free-prose count extraction is deferred. A line number never acts as a pattern count                            |
+| Code snippets                             | A quoted snippet occurs in the cited file and scope. Extraction is deferred because report fields do not type snippets and prose extraction is ambiguous                                                         |
+| Arithmetic                                | Scores, means, totals, and intervals recompute from the records they summarize. Model, scorecard, headline, and register checks already recompute mechanically                                                   |
+| Cross-register contradiction              | Registers cannot describe different states, counts, targets, or outcomes for one object. Model, state, and report consistency checks compare them mechanically                                                   |
+| Unsupported certainty                     | Evidence never supports zero-risk, guaranteed, impossible-to-exploit, or total-elimination certainty. `claim language` flags high-precision absolute phrases                                                     |
+| Overgeneralized scoped pass               | A `Pass` stays bound to its exact command, suite, scope, and evidence kind. `claim language` flags assertive build/test pass claims in `source-only` reports. Wider extraction is deferred                       |
+| Unit extrapolation                        | An observed window becomes a monthly or yearly rate only with a labeled derivation. `claim language` flags explicit window-bound unqualified long-period rates                                                   |
+| Unsafe remediation                        | A recommendation never promises guaranteed safety, zero risk, or applicability without verification. `claim language` flags high-precision certainty phrases                                                     |
+| Stale or version-sensitive external claim | A currency or version claim carries its version, snapshot date, or applicability bound. `claim language` flags undated high-precision currency phrases. Deeper applicability uses `references/source-catalog.md` |
+
+A typed claim has four validation dispositions: `verified` when the mechanical re-derivation matches, `failed` when it contradicts the evidence, `unsupported` when the claim lacks the evidence or fields its type requires, and `unverifiable` when no applicable checker exists.
+
+A material `failed` or `unsupported` claim is repaired before publication.
+
+A material `unverifiable` claim is narrowed, evidenced, or disclosed as a limitation rather than published with certainty.
+
+The validator never rewrites, softens, or paraphrases report prose.
+
+A deterministic failure is a report defect until the checker itself is proved wrong.
+
+When the report text is corrected, the correction stays visible in the Validation Protocol or the model record it renders from.
+
+The correction record names the claim class, disposition, and replacement basis without repeating an offending absolute claim as live report prose.
+
+When the checker is wrong, the incident is a validator defect: record the input and false-positive pattern, repair the checker and add a regression test, and never edit around the rule or suppress it silently.
+
+This distinction separates recorded corrections from validator defects.
+
+Full prose-to-claim extraction is deferred because Lens report fields do not yet type counts, snippets, absence searches, or scoped-pass claims, and regex extraction from free prose would produce low-recall or false-positive machinery rather than trustworthy verification.
 
 ## Evidence And Decision Checks
 

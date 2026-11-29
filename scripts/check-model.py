@@ -40,6 +40,11 @@ RESOLVED = {"PASS", "FAIL", "PARTIAL"}
 COVERAGE_LABELS = {
     "COMPLETE_FOR_DECLARED_SCOPE", "PARTIAL", "NOT_ASSESSED", "NOT_APPLICABLE",
 }
+COVERAGE_ITEM_KINDS = {"candidate", "probe", "check"}
+COVERAGE_ITEM_PREFIX = {"candidate": "CND", "probe": "PRB", "check": "CHK"}
+COVERAGE_ITEM_DISPOSITIONS = {
+    "investigated", "no-change", "needs-evidence", "not-investigated",
+}
 TOP_LEVEL = [
     "model_version", "scope", "inventory", "criteria", "requirements", "evidence",
     "findings", "risks", "recommendations", "readiness", "scores", "coverage",
@@ -1014,6 +1019,77 @@ def check_model(model: dict, catalogue: dict | None = None) -> list[str]:
     for label in model.get("coverage", {}).get("labels", {}).values():
         if label not in COVERAGE_LABELS:
             failures.append(f"coverage label {label!r} is not a declared label")
+
+    items = model.get("coverage", {}).get("items", [])
+    if items is None:
+        items = []
+    if not isinstance(items, list):
+        failures.append("coverage.items must be a list when present")
+        items = []
+    item_ids: set[str] = set()
+    for item in items:
+        if not isinstance(item, dict):
+            failures.append("coverage.items entries must be objects")
+            continue
+        iid = item.get("id", "<no id>")
+        kind = item.get("kind")
+        if kind not in COVERAGE_ITEM_KINDS:
+            failures.append(f"{iid}: coverage item kind {kind!r} is not declared")
+            prefix = None
+        else:
+            prefix = COVERAGE_ITEM_PREFIX[kind]
+        if not isinstance(iid, str) or not iid.strip():
+            failures.append("coverage item has no non-empty id")
+        elif iid in item_ids:
+            failures.append(f"{iid}: duplicate coverage item id")
+        elif prefix and not re.fullmatch(rf"{re.escape(prefix)}-[0-9]+", iid):
+            failures.append(f"{iid}: coverage item id does not carry the {prefix}- prefix")
+        if isinstance(iid, str):
+            item_ids.add(iid)
+        for key in ("inclusion_reason", "question"):
+            if not isinstance(item.get(key), str) or not item.get(key).strip():
+                failures.append(f"{iid}: coverage item requires a non-empty {key}")
+        for key in ("resolution", "skipped_reason", "evidence", "finding"):
+            if key not in item:
+                failures.append(f"{iid}: coverage item lacks the {key} field")
+        disposition = item.get("disposition")
+        if disposition not in COVERAGE_ITEM_DISPOSITIONS:
+            failures.append(
+                f"{iid}: coverage item disposition {disposition!r} is not declared"
+            )
+        skipped = item.get("skipped_reason")
+        if disposition == "not-investigated":
+            if not isinstance(skipped, str) or not skipped.strip():
+                failures.append(
+                    f"{iid}: not-investigated coverage item requires a skipped_reason"
+                )
+        elif skipped not in (None, ""):
+            failures.append(
+                f"{iid}: skipped_reason is reserved for not-investigated coverage items"
+            )
+        resolution = item.get("resolution")
+        if disposition in ("no-change", "needs-evidence") and not (
+            isinstance(resolution, str) and resolution.strip()
+        ):
+            failures.append(
+                f"{iid}: {disposition} coverage item requires a resolution"
+            )
+        item_evidence = item.get("evidence", [])
+        if item_evidence is None:
+            item_evidence = []
+        if not isinstance(item_evidence, list):
+            failures.append(f"{iid}: coverage item evidence must be a list")
+            item_evidence = []
+        if disposition in ("investigated", "no-change") and not item_evidence:
+            failures.append(
+                f"{iid}: {disposition} coverage item requires at least one evidence row"
+            )
+        for eid in item_evidence:
+            if eid not in evd_ids:
+                failures.append(f"{iid}: coverage item cites unknown evidence {eid!r}")
+        finding = item.get("finding")
+        if finding not in (None, "") and finding not in fnd_ids:
+            failures.append(f"{iid}: coverage item cites unknown finding {finding!r}")
 
     dimensions: dict[str, list[dict]] = {}
     for c in criteria:

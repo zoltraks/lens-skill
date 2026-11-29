@@ -112,7 +112,13 @@ Top-level shape:
              "ceiling": {"limit": 6, "reasons": ["readiness:NOT READY"]},
              "band": "Average"}
  },
- "coverage": {"families": {}, "labels": {}},
+ "coverage": {"families": {}, "labels": {}, "items": [
+  {"id": "CND-001", "kind": "candidate",
+   "inclusion_reason": "mechanical defect-census pattern in scope",
+   "question": "Does the guard reject a missing tenant identifier?",
+   "disposition": "investigated", "resolution": "confirmed as FND-SEC-001",
+   "skipped_reason": null, "evidence": ["EVD-001"], "finding": "FND-SEC-001"}
+ ]},
  "exclusions": ["..."]
 }
 ```
@@ -133,6 +139,12 @@ The `NOT_APPLICABLE` criteria carry `na_basis` (`deployment-model`, `census-none
 
 Criteria-to-evidence linkage runs through `evidence[].claims` - each evidence record names the criteria ids its result supports, and a criteria entry is scored-relevant only when at least one resolved criteria entry carries `INSPECTED`, `STATICALLY_DERIVED`, `EXECUTED`, or `MEASURED` evidence per the eligibility gate in `process/readiness-scoring.md`.
 A dimension that fails the gate omits its `score` and `eligible` fields entirely rather than recording a zero.
+
+`coverage.items[]` may carry the compact candidate, probe, and check trust register specified in `process/audit-workflow/evidence-gathering.md`.
+
+When present, `scripts/check-model.py` validates its kind and disposition vocabulary, skip reasons, evidence requirements, and evidence/finding references.
+
+The register is optional, so it extends the schema without changing `model_version`.
 
 Each scored dimension's `interval` records the substitution bounds:
 `lo` recomputes mastery with every unresolved applicable criteria entry treated as `FAIL`, `hi` treats them as `PASS`, and a degenerate interval (`lo` equals `hi`) is omitted.

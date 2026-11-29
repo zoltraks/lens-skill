@@ -553,6 +553,61 @@ class TestValidateReport(unittest.TestCase):
         ):
             self.assertFalse(self.validator.prose_line(line, False))
 
+    def run_claim_language(self, body):
+        lines = body.split("\n")
+        return self.validator.check_claim_language(
+            body, lines, self.validator.split_code(lines)
+        )
+
+    def test_claim_language_flags_absolute_remediation_claims(self):
+        failures = self.run_claim_language(
+            "The patch is zero risk and guarantees no exploit."
+        )
+        joined = "\n".join(failures)
+        self.assertIn("absolute zero/no-risk claim", joined)
+        self.assertIn("guaranteed remediation or safety claim", joined)
+
+    def test_claim_language_allows_negated_certainty_limitations(self):
+        body = "Static inspection cannot prove zero risk and does not guarantee safety."
+        self.assertEqual(self.run_claim_language(body), [])
+        artifact_gap = "No risk assessment artifact was supplied."
+        self.assertEqual(self.run_claim_language(artifact_gap), [])
+
+    def test_claim_language_flags_unsupported_source_only_pass_claims(self):
+        failures = self.run_claim_language("The build passes.\n\nAll tests pass.")
+        joined = "\n".join(failures)
+        self.assertIn("assertive test/build pass claim", joined)
+        qualified = self.run_claim_language(
+            "Committed CI output records that the build passes."
+        )
+        self.assertEqual(qualified, [])
+
+    def test_claim_language_skips_future_pass_criteria(self):
+        body = "## Further Verification\n\nPass when the build passes and tests pass."
+        self.assertEqual(self.run_claim_language(body), [])
+
+    def test_claim_language_flags_unlabelled_unit_extrapolation(self):
+        failures = self.run_claim_language(
+            "Observed traffic in two weeks reaches 500 requests per month."
+        )
+        self.assertTrue(any("longer-period rate" in f for f in failures))
+        qualified = self.run_claim_language(
+            "Observed traffic in two weeks averages 500 requests per month."
+        )
+        self.assertEqual(qualified, [])
+
+    def test_claim_language_flags_undated_external_currency_claims(self):
+        failures = self.run_claim_language(
+            "The latest version of the standard applies."
+        )
+        self.assertTrue(any("stale-sensitive external claim" in f for f in failures))
+        dated = self.run_claim_language(
+            "The latest version is 2.1, reviewed 2024-01-01."
+        )
+        self.assertEqual(dated, [])
+        stdlib = self.run_claim_language("The current standard library is inspected.")
+        self.assertEqual(stdlib, [])
+
 
 class TestNewReport(unittest.TestCase):
     def setUp(self):
@@ -1329,6 +1384,76 @@ class TestCheckModel(unittest.TestCase):
 
     def test_valid_model_passes(self):
         self.assertEqual(self.check(self._valid_model()), [])
+
+    def _coverage_item(self, **extra):
+        item = {
+            "id": "CND-001",
+            "kind": "candidate",
+            "inclusion_reason": "mechanical defect-census pattern in scope",
+            "question": "Does the guard reject a missing tenant identifier?",
+            "disposition": "investigated",
+            "resolution": "confirmed as FND-SEC-001",
+            "skipped_reason": None,
+            "evidence": ["EVD-001"],
+            "finding": "FND-SEC-001",
+        }
+        item.update(extra)
+        return item
+
+    def test_valid_coverage_items_pass(self):
+        model = self._valid_model()
+        model["coverage"]["items"] = [
+            self._coverage_item(),
+            self._coverage_item(
+                id="PRB-001", kind="probe", disposition="no-change",
+                resolution="clean probe - no adverse finding", finding=None),
+            self._coverage_item(
+                id="CHK-001", kind="check", disposition="not-investigated",
+                resolution=None, skipped_reason="evidence budget closed",
+                evidence=[], finding=None),
+        ]
+        self.assertEqual(self.check(model), [])
+
+    def test_not_investigated_coverage_item_requires_skipped_reason(self):
+        model = self._valid_model()
+        model["coverage"]["items"] = [
+            self._coverage_item(disposition="not-investigated", skipped_reason=None)
+        ]
+        joined = "\n".join(self.check(model))
+        self.assertIn("not-investigated coverage item requires a skipped_reason", joined)
+
+    def test_no_change_coverage_item_requires_resolution(self):
+        model = self._valid_model()
+        model["coverage"]["items"] = [
+            self._coverage_item(disposition="no-change", resolution=None)
+        ]
+        joined = "\n".join(self.check(model))
+        self.assertIn("no-change coverage item requires a resolution", joined)
+
+    def test_investigated_coverage_item_requires_existing_evidence(self):
+        model = self._valid_model()
+        model["coverage"]["items"] = [
+            self._coverage_item(evidence=["EVD-999"])
+        ]
+        joined = "\n".join(self.check(model))
+        self.assertIn("coverage item cites unknown evidence 'EVD-999'", joined)
+        model["coverage"]["items"] = [self._coverage_item(evidence=[])]
+        joined = "\n".join(self.check(model))
+        self.assertIn("investigated coverage item requires at least one evidence row", joined)
+
+    def test_coverage_item_vocabulary_is_checked(self):
+        model = self._valid_model()
+        incomplete = self._coverage_item(id="CHK-003", kind="check")
+        del incomplete["skipped_reason"]
+        model["coverage"]["items"] = [
+            self._coverage_item(id="XND-001", kind="candidate"),
+            self._coverage_item(id="CHK-002", kind="instrument"),
+            incomplete,
+        ]
+        joined = "\n".join(self.check(model))
+        self.assertIn("coverage item id does not carry the CND- prefix", joined)
+        self.assertIn("coverage item kind 'instrument' is not declared", joined)
+        self.assertIn("coverage item lacks the skipped_reason field", joined)
 
     def test_broken_model_reports_each_failure(self):
         model = self._valid_model()
@@ -3547,6 +3672,44 @@ class TestRenderTables(unittest.TestCase):
         self.assertIn("| Type", text)
         self.assertIn("Concern", text)
 
+    def test_coverage_rollup_counts_and_reason_detail(self):
+        model = {
+            "coverage": {
+                "items": [
+                    {"id": "CND-001", "kind": "candidate",
+                     "disposition": "investigated", "question": "q1"},
+                    {"id": "PRB-001", "kind": "probe",
+                     "disposition": "no-change", "question": "q2",
+                     "resolution": "rejected after reading"},
+                    {"id": "CHK-001", "kind": "check",
+                     "disposition": "needs-evidence", "question": "q3",
+                     "resolution": "missing committed test output"},
+                    {"id": "CHK-002", "kind": "check",
+                     "disposition": "not-investigated", "question": "q4",
+                     "skipped_reason": "evidence budget closed"},
+                ]
+            }
+        }
+        text = self.renderer.render_coverage(model, None)
+        self.assertIn("| Investigated", text)
+        self.assertIn("| No change", text)
+        self.assertIn("| Needs evidence", text)
+        self.assertIn("| Not investigated in this run", text)
+        self.assertIn("Missing committed test output", text)
+        self.assertIn("Evidence budget closed", text)
+        self.assertIn("Rejected after reading", text)
+        self.assertIn("PRB-001", text)
+        self.assertIn("CHK-001", text)
+        self.assertNotIn("q1 |", text)
+
+    def test_coverage_without_open_items_renders_summary_only(self):
+        model = {"coverage": {"items": [
+            {"id": "CND-001", "kind": "candidate", "disposition": "investigated"}
+        ]}}
+        text = self.renderer.render_coverage(model, None)
+        self.assertIn("| Investigated", text)
+        self.assertNotIn("| Item", text)
+
     def test_headline_rows(self):
         text = self.renderer.render_headline(self._model(), None)
         lines = text.splitlines()
@@ -3611,6 +3774,19 @@ class TestRenderTables(unittest.TestCase):
             rc = self.renderer.main(
                 [str(model_path), "--part", "all", "--project", "ghost"])
             self.assertEqual(rc, 2)
+            model["coverage"] = {"items": [
+                {"id": "CND-001", "kind": "candidate",
+                 "inclusion_reason": "census", "question": "q",
+                 "disposition": "investigated", "resolution": "confirmed",
+                 "skipped_reason": None, "evidence": ["EVD-001"],
+                 "finding": None}
+            ]}
+            model_path.write_text(json.dumps(model), encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = self.renderer.main([str(model_path), "--part", "coverage"])
+            self.assertEqual(rc, 0)
+            self.assertIn("Not investigated in this run", out.getvalue())
 
 
 class TestCompareModels(unittest.TestCase):

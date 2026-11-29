@@ -9,7 +9,7 @@
 | Section              | Line | What it covers                             |
 |----------------------|------|--------------------------------------------|
 | Auditing Methodology | 14   | Method, standards, criteria matrix, ledger |
-| Scoring Rubrics      | 237  | Score bands, grouping, ISO crosswalk       |
+| Scoring Rubrics      | 245  | Score bands, grouping, ISO crosswalk       |
 
 ## Auditing Methodology
 
@@ -129,6 +129,14 @@ A `Sampled` or `Listed` row on an area an activated probe or applicable check to
 Group rows by module or directory so the table stays compact.
 
 It is a coverage disclosure, not a per-file list.
+
+**Candidate and check coverage**
+
+When the model carries `coverage.items[]`, render `scripts/render-tables.py --part coverage` here or in Known Limitations when the coverage story is primarily a limitation.
+
+The rendered buckets are exactly `Investigated`, `No change`, `Needs evidence`, and `Not investigated in this run`, followed by the no-change, unresolved, and skipped item detail the renderer emits.
+
+This table discloses trust coverage only - it never duplicates the read-depth table, the candidate ledger prose, or the frozen-denominator reconciliation.
 
 **Evidence List**
 

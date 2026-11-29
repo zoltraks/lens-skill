@@ -14,22 +14,23 @@ On completion, proceed to `process/audit-workflow/category-assessment.md`.
 
 | Section                                           | Line | What it covers                                    |
 |---------------------------------------------------|------|---------------------------------------------------|
-| Evidence Gathering                                | 34   | Evidence Gathering                                |
-| Organization Model                                | 42   | Organization Model                                |
-| Cross-boundary Traces                             | 48   | Cross-boundary Traces                             |
-| Per-entry-point Operation Matrix                  | 62   | Per-entry-point Operation Matrix                  |
-| Advertised-capability Reality Check               | 71   | Advertised-capability Reality Check               |
-| Toolchain Compatibility Check                     | 78   | Toolchain Compatibility Check                     |
-| Correctness Defect Census                         | 84   | Correctness Defect Census                         |
-| Lifecycle And Defaults Sweep                      | 90   | Lifecycle And Defaults Sweep                      |
-| Collected Evidence Coverage                       | 142  | Collected Evidence Coverage                       |
-| Read-depth Floor                                  | 155  | Read-depth Floor                                  |
-| Check-execution Reconciliation                    | 163  | Check-execution Reconciliation                    |
-| Shared Evidence Capture (`work/audit-model.json`) | 175  | Shared Evidence Capture (`work/audit-model.json`) |
-| Verification Plan                                 | 194  | Verification Plan                                 |
-| No Execution                                      | 232  | No Execution                                      |
-| Evidence Ledger                                   | 250  | Evidence Ledger                                   |
-| Claim And Evidence Traceability                   | 281  | Claim And Evidence Traceability                   |
+| Evidence Gathering                                | 35   | Evidence Gathering                                |
+| Organization Model                                | 43   | Organization Model                                |
+| Cross-boundary Traces                             | 49   | Cross-boundary Traces                             |
+| Per-entry-point Operation Matrix                  | 63   | Per-entry-point Operation Matrix                  |
+| Advertised-capability Reality Check               | 72   | Advertised-capability Reality Check               |
+| Toolchain Compatibility Check                     | 79   | Toolchain Compatibility Check                     |
+| Correctness Defect Census                         | 85   | Correctness Defect Census                         |
+| Lifecycle And Defaults Sweep                      | 95   | Lifecycle And Defaults Sweep                      |
+| Collected Evidence Coverage                       | 147  | Collected Evidence Coverage                       |
+| Read-depth Floor                                  | 160  | Read-depth Floor                                  |
+| Check-execution Reconciliation                    | 168  | Check-execution Reconciliation                    |
+| Candidate And Check Coverage                      | 180  | Candidate And Check Coverage                      |
+| Shared Evidence Capture (`work/audit-model.json`) | 217  | Shared Evidence Capture (`work/audit-model.json`) |
+| Verification Plan                                 | 236  | Verification Plan                                 |
+| No Execution                                      | 274  | No Execution                                      |
+| Evidence Ledger                                   | 292  | Evidence Ledger                                   |
+| Claim And Evidence Traceability                   | 323  | Claim And Evidence Traceability                   |
 
 ## Evidence Gathering
 
@@ -86,6 +87,10 @@ Record the comparison as evidence even when everything is compatible.
 On a code-bearing subject, run the defect-pattern and shipped-surface completeness censuses from `assessment/correctness-review.md` against the in-scope source.
 
 Candidates are confirmed by reading before they become findings, and the census patterns and denominators are recorded beside the figures.
+
+The census separates mechanical enumeration from judgment: deterministic searches, counts, and schema checks produce the candidate list, while judgment confirms or rejects the candidates. A mechanical gate that cannot run, or that the audit deliberately skips, is recorded with its reason rather than silently omitted.
+
+When trust coverage is tracked, the census carries its candidate disposition ledger in the `coverage.items[]` register described below: confirmed, rejected, duplicate, out-of-scope, and unexamined because the evidence budget closed. Rejected and duplicate candidates keep a one-line reason so the report does not confuse silence with absence, and unexamined candidates become a limitation rather than a hidden gap. When candidates exceed the evidence budget, selection follows severity, criticality, and blast radius rather than convenience.
 
 ## Lifecycle And Defaults Sweep
 
@@ -165,12 +170,49 @@ Every non-full-read area named in the read-depth table carries a recorded justif
 Before leaving Evidence Gathering, reconcile three frozen denominators:
 every probe activated by the domain profile, every applicable check named in the loaded assessment files, and every criteria entry's declared `method`.
 
-Each must produce at least one `evidence[]` row, or a recorded `NOT ASSESSED` or `inapplicable` entry in `audit-model.json` with its reason.
+Each must produce at least one `evidence[]` row, or a recorded `NOT ASSESSED` or `inapplicable` entry in `audit-model.json` with its reason. When `coverage.items[]` is populated, a skipped probe or check carries that same reason once as a `not-investigated` item; the register is the compact ledger view, not an additional denominator.
 
 An unreconciled denominator - a probe or check that produced neither evidence nor a recorded skip - is unfinished work, and the consistency gate in `process/report-parity.md` fails on it.
 
 A check that ran and found nothing adverse is still evidence:
 record the clean row so the reader can tell "checked" from "not looked at".
+
+## Candidate And Check Coverage
+
+`coverage.items[]` is the single trust register for census candidates, activated probes, and denominator checks.
+
+It is the same ledger as the correctness-defect census and the three frozen denominators, not a parallel inventory.
+
+| Field              | Rule                                                                              |
+|--------------------|-----------------------------------------------------------------------------------|
+| `id`               | Stable `CND-`, `PRB-`, or `CHK-` identifier matching `kind`                       |
+| `kind`             | `candidate`, `probe`, or `check`                                                  |
+| `inclusion_reason` | Why the item entered the frozen denominator or candidate list                     |
+| `question`         | The single bounded investigation question                                         |
+| `disposition`      | `investigated`, `no-change`, `needs-evidence`, or `not-investigated`              |
+| `resolution`       | One-line outcome, required for `no-change` and `needs-evidence`                   |
+| `skipped_reason`   | Exact skip reason for `not-investigated`, otherwise null                          |
+| `evidence`         | Evidence IDs backing the examination, required for `investigated` and `no-change` |
+| `finding`          | Resulting finding ID when one exists, otherwise null                              |
+
+The `question` bounds the investigation.
+
+A malformed or vague candidate is never compensated for with a wider search.
+
+It stays `needs-evidence` or `not-investigated` with the defect or skip reason recorded.
+
+| Disposition        | Meaning                                                                                                              |
+|--------------------|----------------------------------------------------------------------------------------------------------------------|
+| `investigated`     | The question resolved enough to produce evidence, including confirmed candidates                                     |
+| `no-change`        | Inspection rejected the candidate or completed cleanly without an adverse finding                                    |
+| `needs-evidence`   | Examination began but the available evidence cannot resolve the question                                             |
+| `not-investigated` | The item was not independently investigated, including duplicate, out-of-scope, inapplicable, or budget-closed items |
+
+When `coverage.items[]` is populated, `scripts/render-tables.py --part coverage` renders the compact rollup in Auditing Methodology or Known Limitations under `Investigated`, `No change`, `Needs evidence`, and `Not investigated in this run`.
+
+The rollup counts every item, carries no-change, unresolved, and skipped items with their questions and reasons, and reconciles exactly to `coverage.items[]`.
+
+It is a rendering of the ledger, never a replacement for the frozen-denominator reconciliation.
 
 ## Shared Evidence Capture (`work/audit-model.json`)
 
