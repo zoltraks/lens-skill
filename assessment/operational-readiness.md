@@ -2,16 +2,13 @@
 
 ## Purpose
 
-> **Scope:** Runbooks, on-call, capacity, backups,
-> incident response **Key items:** day-two operations, recovery procedures,
-> ownership, capacity planning
+> **Scope:** Runbooks, on-call, capacity, backups, incident response **Key items:** day-two operations, recovery procedures, ownership, capacity planning
 
 This file guides assessment of whether the system can be run and supported in production.
 
 Apply `principles/evaluation-rules.md` throughout.
 
-Observability signals are assessed in `assessment/observability-review.md`,
-here the focus is the operational practices that consume them.
+Observability signals are assessed in `assessment/observability-review.md`, here the focus is the operational practices that consume them.
 
 ## What To Evaluate
 
@@ -34,19 +31,15 @@ here the focus is the operational practices that consume them.
 
 ## Recovery And Ownership Evidence
 
-Distinguish authoritative data from disposable indexes,
-and inspect whether supposedly rebuildable stores include unique usage, audit, or business records.
+Distinguish authoritative data from disposable indexes, and inspect whether supposedly rebuildable stores include unique usage, audit, or business records.
 
-Record required RPO (acceptable data loss) and RTO (acceptable recovery time), their approval basis,
-and documented restore results with data volume and environment.
+Record required RPO (acceptable data loss) and RTO (acceptable recovery time), their approval basis, and documented restore results with data volume and environment.
 
 A backup schedule is not evidence of a successful restore.
 
-Do not infer committed-data loss merely because shutdown bypasses destructors or a WAL has not been
-checkpointed, verify the storage engine's durability settings and recovery behavior.
+Do not infer committed-data loss merely because shutdown bypasses destructors or a WAL has not been checkpointed, verify the storage engine's durability settings and recovery behavior.
 
-For destructive file operations, inspect containment, overwrite safeguards, interruption behavior,
-and recovery paths even in a local utility.
+For destructive file operations, inspect containment, overwrite safeguards, interruption behavior, and recovery paths even in a local utility.
 
 Relate these hazards to Safety where applicable without equating all operational gaps to hazards.
 
@@ -56,8 +49,7 @@ Unknown ownership is a readiness evidence gap, not permission to invent a person
 
 ## Technical Due Diligence
 
-When acquisition, investment, or supplier review is in scope,
-cover these business-facing concerns through existing categories.
+When acquisition, investment, or supplier review is in scope, cover these business-facing concerns through existing categories.
 
 | Concern             | Evidence                      | Governing Assessment  |
 |---------------------|-------------------------------|-----------------------|
@@ -74,8 +66,7 @@ Record unavailable business evidence as `UNKNOWN` even when source inspection is
 
 Separate current measured spend, modeled future spend, and one-time remediation costs.
 
-For a model, record workload, region, pricing date, currency, utilization, redundancy, storage,
-egress, backup, telemetry, support, and licensing assumptions.
+For a model, record workload, region, pricing date, currency, utilization, redundancy, storage, egress, backup, telemetry, support, and licensing assumptions.
 
 Use supplied bills or current provider pricing only for the deployment being modeled.
 
@@ -87,10 +78,8 @@ Missing deployment scale or prices means `INSUFFICIENT INFORMATION`, not a fabri
 
 ## Status Criteria
 
-- `PASS`: Runbooks, defined ownership, capacity planning, tested backups,
-  and an incident process are present, with evidence.
-- `PARTIAL`: Some operational practices exist but key procedures are undocumented,
-  untested, or unowned.
+- `PASS`: Runbooks, defined ownership, capacity planning, tested backups, and an incident process are present, with evidence.
+- `PARTIAL`: Some operational practices exist but key procedures are undocumented, untested, or unowned.
 - `FAIL`: No operational practices where production operation is clearly intended, with evidence.
 - `UNKNOWN`: Operational artifacts were not provided.
 

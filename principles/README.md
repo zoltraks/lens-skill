@@ -10,6 +10,5 @@ Open this index when a phase needs a `principles/` file the routed procedure doe
 
 ## Files
 
-- **`principles/evaluation-rules.md`** - Evidence-only reasoning, no assumptions, neutrality,
-  status markers, absent-capability assessment.
+- **`principles/evaluation-rules.md`** - Evidence-only reasoning, no assumptions, neutrality, status markers, absent-capability assessment.
 - **`principles/output-style.md`** - Tone, fixed vocabularies, consistency, determinism.

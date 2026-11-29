@@ -2,17 +2,13 @@
 
 ## Purpose
 
-> **Scope:** The mandatory core checklist applied to every audit report and the consistency gate
-> that runs before a report is marked final **Key items:** core checklist, capability set,
-> consistency gate, applicability justifications, cross-report discovery
+> **Scope:** The mandatory core checklist applied to every audit report and the consistency gate that runs before a report is marked final **Key items:** core checklist, capability set, consistency gate, applicability justifications, cross-report discovery
 
-This file defines what a complete audit report must contain regardless of subject,
-language, or detail level.
+This file defines what a complete audit report must contain regardless of subject, language, or detail level.
 
 The checklist and gate bind `audit`, `hunt`, and full-scope `review` reports.
 
-A structure-variant review report per `process/report-format/structure-review.md` is validated by
-its own contract instead, and no report style serves as a parity baseline for another.
+A structure-variant review report per `process/report-format/structure-review.md` is validated by its own contract instead, and no report style serves as a parity baseline for another.
 
 Check the list explicitly before finalizing any report.
 
@@ -61,26 +57,18 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 PAR-5 may report `Not collected` when Git history is unavailable, silence is not acceptable.
 
 PAR-18 reports `N/A` under `Report Style: hunt`, `hunt (legacy)`, or `review`.
-Those styles carry no Recommendation Classification subsection - disposition lives in the
-Remediation Plan, Remediation Phases, or the Improvement Plan,
-per `process/report-format/hunt-style.md`, `process/report-format/hunt-legacy.md`,
-and `process/report-format/review-legacy.md`.
+Those styles carry no Recommendation Classification subsection - disposition lives in the Remediation Plan, Remediation Phases, or the Improvement Plan, per `process/report-format/hunt-style.md`, `process/report-format/hunt-legacy.md`, and `process/report-format/review-legacy.md`.
 
 PAR-20 reports `N/A` under `Report Style: hunt` in either variant.
 The structure assessment is not part of the hunt evidence base.
 
-PAR-21 through PAR-27 report `N/A` under `Report Style: hunt` in either variant, or when the
-subject carries no source code.
+PAR-21 through PAR-27 report `N/A` under `Report Style: hunt` in either variant, or when the subject carries no source code.
 
-A checklist row is `Applied` only when the requirement is met as written - a partially met item
-records its actual state with a justification rather than redefining the
-requirement to earn `Applied`.
+A checklist row is `Applied` only when the requirement is met as written - a partially met item records its actual state with a justification rather than redefining the requirement to earn `Applied`.
 
-PAR-9 re-derivation means re-selecting references from the current stack lookup
-for the detected stack.
+PAR-9 re-derivation means re-selecting references from the current stack lookup for the detected stack.
 
-Identical output to a prior report is expected when the stack is unchanged,
-the requirement forbids inheriting the list without re-deriving it.
+Identical output to a prior report is expected when the stack is unchanged, the requirement forbids inheriting the list without re-deriving it.
 
 ## Capability Set
 
@@ -88,10 +76,7 @@ A report's capability set is the union of:
 
 - Checklist items applied.
 - Baseline and conditional sections present.
-- Required per-section elements (coverage matrix, criteria table, severity clarification,
-  ISO crosswalk, Team & Continuity line, component inventory, license classification,
-  delivery-practice proxies, score formula, score floor, confidence, Observation/Concern tags,
-  and readiness state).
+- Required per-section elements (coverage matrix, criteria table, severity clarification, ISO crosswalk, Team & Continuity line, component inventory, license classification, delivery-practice proxies, score formula, score floor, confidence, Observation/Concern tags, and readiness state).
 
 The Validation Protocol renders this set so a future report can diff it mechanically.
 
@@ -103,27 +88,19 @@ Run this gate before marking a report final.
 2. Diff it against the Mandatory Core Checklist:
    every item is `Applied` or `N/A` with an applicability justification.
 3. Diff it against the most recent audit report found for ANY subject during intake discovery.
-   Extract that report's capability set from its Validation Protocol when present,
-   otherwise from its section headings.
-4. Apply any capability present in that report but absent here,
-   or record an explicit inapplicability justification (for example, "API Compatibility pillar:
+   Extract that report's capability set from its Validation Protocol when present, otherwise from its section headings.
+4. Apply any capability present in that report but absent here, or record an explicit inapplicability justification (for example, "API Compatibility pillar:
    `N/A`, subject is a service, not a library").
    Inheriting an omission from the subject's own prior revision is never a justification.
 5. When no other report is accessible, record `none found` and gate on the checklist alone.
-6. Run the semantic consistency checks for identifiers, criteria references, scores, risk placement,
-   evidence references, conditional-section justifications, translation tokens,
-   and project-qualified shared references. On a confirmed re-audit,
-   also verify that the baseline file still matches the checksum recorded at intake,
-   and stop publication on a mismatch.
-7. Record the outcome in the Validation Protocol - the report is complete when every gate
-   result is named there.
+6. Run the semantic consistency checks for identifiers, criteria references, scores, risk placement, evidence references, conditional-section justifications, translation tokens, and project-qualified shared references. On a confirmed re-audit, also verify that the baseline file still matches the checksum recorded at intake, and stop publication on a mismatch.
+7. Record the outcome in the Validation Protocol - the report is complete when every gate result is named there.
 
 A report may be complete and useful while a gate result stays open in its Validation Protocol.
 
 Do not weaken the report to make the gate pass.
 
-When the most recent baseline predates the current skill version,
-the Validation Protocol names which sections were added for parity versus which compare as content.
+When the most recent baseline predates the current skill version, the Validation Protocol names which sections were added for parity versus which compare as content.
 
 Added structural sections are capability differences, not product changes.
 
@@ -140,15 +117,11 @@ Omitted conditional sections also appear in Scope Exclusions.
 ## Discovery Scope
 
 The cross-report diff searches the same locations as previous-report discovery:
-`audit/` and `report/` directories - including a `report/` directory's purpose-named `audit/` or
-`review/` subdirectory matching the report style - and bare roots under `docs/`, `document/`,
-and `doc/`, the repository root, and the document structure when governed by another skill.
+`audit/` and `report/` directories - including a `report/` directory's purpose-named `audit/` or `review/` subdirectory matching the report style - and bare roots under `docs/`, `document/`, and `doc/`, the repository root, and the document structure when governed by another skill.
 
-"Most recent" is the audit report with the highest revision number and latest report date among
-files matching the audit naming pattern.
+"Most recent" is the audit report with the highest revision number and latest report date among files matching the audit naming pattern.
 
-Structure-variant review reports and legacy `REVIEW` -family files never enter this diff - their
-contracts carry none of the shared capability set.
+Structure-variant review reports and legacy `REVIEW` -family files never enter this diff - their contracts carry none of the shared capability set.
 
 A report the user supplies also counts.
 
@@ -159,8 +132,7 @@ Record that bound in the Validation Protocol when discovery finds nothing.
 ## Rules
 
 - *Run the checklist on every report, including Brief reports.*
-- *A capability in a newer report on a different subject must be applied here or justified as
-  inapplicable - never silently dropped.*
+- *A capability in a newer report on a different subject must be applied here or justified as inapplicable - never silently dropped.*
 - *A failed gate stays named in the Validation Protocol.*
 - *The Validation Protocol is part of the report - its absence fails the gate itself.*
 - *A shared multi-project reference must use a stable project-qualified identifier.*

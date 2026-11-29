@@ -2,16 +2,13 @@
 
 ## Purpose
 
-> **Scope:** Response contract for requests that ask what the skill can do - the complete
-> operations list or one slice of it
+> **Scope:** Response contract for requests that ask what the skill can do - the complete operations list or one slice of it
 
 > **Key items:** catalog triggers, partial questions, canonical operations table, inline delivery
 
-This file defines the answer produced when the request asks what operations the skill
-performs or assists with.
+This file defines the answer produced when the request asks what operations the skill performs or assists with.
 
-Follow it when the request says "list all operations", "show all capabilities",
-"what operations can this skill perform", "list everything this skill can do", or an equivalent.
+Follow it when the request says "list all operations", "show all capabilities", "what operations can this skill perform", "list everything this skill can do", or an equivalent.
 
 ## When This Applies
 
@@ -21,15 +18,13 @@ A partial question - "can lens audit dependencies" - is not a catalog request.
 
 Answer it per Partial Questions below instead of reproducing the table.
 
-The catalog is a query surface, not an audit - no intake classification, parameter resolution,
-or subject discovery runs.
+The catalog is a query surface, not an audit - no intake classification, parameter resolution, or subject discovery runs.
 
 When it follows an activation or another task, the check is not repeated.
 
 ## The Catalog
 
-Answer with the operations table below, reproduced inline and re-aligned to source width when the
-request's language changes the cell text.
+Answer with the operations table below, reproduced inline and re-aligned to source width when the request's language changes the cell text.
 
 | Operation             | Family      | What it covers                                                                  |
 |-----------------------|-------------|---------------------------------------------------------------------------------|
@@ -64,36 +59,29 @@ request's language changes the cell text.
 
 Deliver the catalog inline.
 
-Write the response in the language of the request - family and operation names render in that
-language while the `Family` column keeps its canonical grouping.
+Write the response in the language of the request - family and operation names render in that language while the `Family` column keeps its canonical grouping.
 
 Close with one line inviting a task request.
 
 ## Partial Questions
 
-A partial capability question asks about one slice of the skill rather than the complete
-operation list - "can lens audit dependencies", "what report types does lens produce".
+A partial capability question asks about one slice of the skill rather than the complete operation list - "can lens audit dependencies", "what report types does lens produce".
 
 Answer it from the loaded router and this file with no further rule-file loads.
 
 Open with a one- or two-sentence summary.
 
-When the answer enumerates a fixed set - report styles, detail levels,
-or operation families - render it as a compact table, one row per item,
-aligned by source width.
+When the answer enumerates a fixed set - report styles, detail levels, or operation families - render it as a compact table, one row per item, aligned by source width.
 
-A shared parameter that applies to every item, such as a detail-level or language list,
-follows the table in one line rather than repeating inside cells.
+A shared parameter that applies to every item, such as a detail-level or language list, follows the table in one line rather than repeating inside cells.
 
-Keep the answer brief - no audit framing, no section walkthrough,
-and no prose restatement of the table.
+Keep the answer brief - no audit framing, no section walkthrough, and no prose restatement of the table.
 
 Write the answer in the language of the request.
 
 ## What Does Not Apply
 
-- No intake classification, parameter resolution,
-  or subject discovery runs - the request named a query.
+- No intake classification, parameter resolution, or subject discovery runs - the request named a query.
 - No rule files beyond the router and this file load.
   The catalog table is canonical and is not rebuilt by rescanning the repository.
 - No file is written and no target is surveyed.

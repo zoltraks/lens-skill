@@ -8,17 +8,13 @@
 
 This file defines the operation that writes an audit-request prompt for an external agent.
 
-Follow it when the request says "generate an audit prompt", "write an audit request",
-"prompt an external agent to audit this", "produce a delegation prompt",
-"create an agent prompt for an audit", or an equivalent that asks for the request itself
-rather than the audit.
+Follow it when the request says "generate an audit prompt", "write an audit request", "prompt an external agent to audit this", "produce a delegation prompt", "create an agent prompt for an audit", or an equivalent that asks for the request itself rather than the audit.
 
 Read the sections the task needs - grep the `## ` headings for the section map.
 
 ## When This Applies
 
-The request asks for a prompt that commissions an audit by another agent - the deliverable is the
-prompt text, not a report.
+The request asks for a prompt that commissions an audit by another agent - the deliverable is the prompt text, not a report.
 
 The generated prompt targets an agent that does not carry this skill.
 It describes the audit's nature and quality bar without relying on any file in this repository.
@@ -34,25 +30,17 @@ Two surfaces resolve before emission.
 | `prompt-shape`    | `choice` | Generic (recommended), Configured     | Generic           |
 | `prompt-delivery` | `choice` | Inline blockquote (recommended), File | Inline blockquote |
 
-- The `Generic` emits the canonical skeleton verbatim - the prompt stays valid for any software project
-  and carries no parameter lines.
-- The `Configured` adds a `**Parameters**` clause listing the resolved audit parameters - report style,
-  detail level, evaluation scale, evidence mode, report language,
-  and delivery path - resolved with the vocabulary of `process/parameter-configuration.md`,
-  so the external report lands comparable to a Lens report on the same subject.
+- The `Generic` emits the canonical skeleton verbatim - the prompt stays valid for any software project and carries no parameter lines.
+- The `Configured` adds a `**Parameters**` clause listing the resolved audit parameters - report style, detail level, evaluation scale, evidence mode, report language, and delivery path - resolved with the vocabulary of `process/parameter-configuration.md`, so the external report lands comparable to a Lens report on the same subject.
 - The `Inline blockquote` delivers the prompt as a quoted block for copy-paste.
-- The `File` writes the prompt to a named path - a `work/` scratch path or the target repository's own
-  scratch convention, never a shipped location of this repository.
+- The `File` writes the prompt to a named path - a `work/` scratch path or the target repository's own scratch convention, never a shipped location of this repository.
 
 ## Procedure
 
-1. Resolve the prompt target - the repository or subject the external agent will audit,
-   defaulting to the working repository.
-2. Resolve `prompt-shape` and `prompt-delivery`,
-   asking once through the host's question mechanism when the request does not name them.
+1. Resolve the prompt target - the repository or subject the external agent will audit, defaulting to the working repository.
+2. Resolve `prompt-shape` and `prompt-delivery`, asking once through the host's question mechanism when the request does not name them.
 3. Emit the canonical skeleton below, filling the parameters clause for the configured shape.
-4. Deliver per `prompt-delivery` and stop - no intake classification, subject discovery,
-   or audit phase runs.
+4. Deliver per `prompt-delivery` and stop - no intake classification, subject discovery, or audit phase runs.
 
 ## The Canonical Prompt
 
@@ -135,23 +123,15 @@ For the configured shape, insert the clause directly after the opening paragraph
 
 ## Guardrails
 
-- The generic shape never names a real project, path, stack,
-  or identifier - session examples generalize the same way `docs/MAINTENANCE.md`
-  anonymizes shipped examples.
-- The prompt never instructs the external agent to commit, push, deploy,
-  or modify the subject's source.
-- Command execution is offered conditionally - "if permitted" - so the same prompt stays valid under
-  source-only policies.
-- The prompt asks for self-validation mechanics by nature, never naming this skill's validators,
-  register identifiers, or contract vocabulary.
+- The generic shape never names a real project, path, stack, or identifier - session examples generalize the same way `docs/MAINTENANCE.md` anonymizes shipped examples.
+- The prompt never instructs the external agent to commit, push, deploy, or modify the subject's source.
+- Command execution is offered conditionally - "if permitted" - so the same prompt stays valid under source-only policies.
+- The prompt asks for self-validation mechanics by nature, never naming this skill's validators, register identifiers, or contract vocabulary.
 - The emitted prompt must be self-contained - an agent reading only the prompt can perform the work.
 
 ## What Does Not Apply
 
-- No intake classification, subject discovery,
-  or audit phase runs - the request named a generation task.
+- No intake classification, subject discovery, or audit phase runs - the request named a generation task.
 - No scan of the target runs - the prompt describes a procedure the target's reader executes.
-- No parameter document emits while no surface is pending - under verbose the two surfaces emit per
-  `process/json-exchange.md`.
-- An emitted file is a working artifact - keep it under the target's scratch convention,
-  never inside this skill's shipped tree.
+- No parameter document emits while no surface is pending - under verbose the two surfaces emit per `process/json-exchange.md`.
+- An emitted file is a working artifact - keep it under the target's scratch convention, never inside this skill's shipped tree.

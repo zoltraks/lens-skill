@@ -7,9 +7,10 @@ description: >-
 license: MIT
 compatibility: >-
   Requires access to source files and the ability to write Markdown reports.
-  Python 3.10+ is used for bundled tools. External sources and upstream checks require network access.
+  Python 3.10+ is used for bundled tools. External sources and upstream checks require network
+  access.
 metadata:
-  version: "3.1.9"
+  version: "3.2.0"
   author: Filip Golewski
 ---
 
@@ -17,8 +18,7 @@ metadata:
 
 > **Type:** Root router and taxonomy
 
-> **Purpose:** Route software audit requests to the relevant procedure and require
-> evidence for findings.
+> **Purpose:** Route software audit requests to the relevant procedure and require evidence for findings.
 
 ## Task Entry
 
@@ -60,15 +60,11 @@ Use the host's question mechanism when available and ask directly if the host ha
 
 For an audit, use the workflow's intake and parameter phase before assessing the subject.
 Honor supplied parameters and the documented defaults bypass.
-Read [report contract](process/report-contract.md) and [navigation](process/navigation-rules.md)
-before planning a report, then open the selected style and section rules from
-[report format](process/report-format.md).
+Read [report contract](process/report-contract.md) and [navigation](process/navigation-rules.md) before planning a report, then open the selected style and section rules from [report format](process/report-format.md).
 
 ## Resource Map
 
-Each listed directory carries a `README.md` index naming its files with their load triggers -
-open the index when a phase needs a file the routed procedure does not name,
-never bulk-read a directory.
+Each listed directory carries a `README.md` index naming its files with their load triggers - open the index when a phase needs a file the routed procedure does not name, never bulk-read a directory.
 
 | Directory       | Role                         | Load                                                                                                               |
 |-----------------|------------------------------|--------------------------------------------------------------------------------------------------------------------|
@@ -84,10 +80,7 @@ never bulk-read a directory.
 
 Timing is armed by default on every operation - `no timing` opts out for that request.
 
-Scripts are report-production tooling, not analysis of the audited project - run them from the skill
-tree via `finalize-report.py --skill-root <path>`,
-or copy them into the audited repository's `work/` directory under a `.tmp.` name and remove
-the copies when done.
+Scripts are report-production tooling, not analysis of the audited project - run them from the skill tree via `finalize-report.py --skill-root <path>`, or copy them into the audited repository's `work/` directory under a `.tmp.` name and remove the copies when done.
 
 ## Evaluation Prompts
 
@@ -107,34 +100,9 @@ These files govern the skill repository itself rather than audit production:
 
 ## Evidence And Decision Contract
 
-Use the verification plan and evidence ledger in `process/audit-workflow/evidence-gathering.md` for
-every audit and every review - the audit never builds, tests, or executes the project,
-while under the `executed-readonly` evidence mode it may additionally run commissioned non-mutating
-analyzers, and under `executed-commands` commissioned non-mutating commands run per
-`references/topics/execution-isolation.md` and are recorded in the Executed Evidence.
-
-All evidence comes from inspected repository contents: source, configuration, build scripts,
-documentation, and committed artifacts.
-
-Record documented but unrun checks and their effect on confidence rather than treating a source-only
-review as verified production readiness, keeping evidence basis, confidence, category status,
-vulnerability severity, and business risk distinct.
-
-For security findings, use the CWE/CVSS and control-verification guidance in
-`assessment/security-review.md` - for full audits of executable projects,
-load `assessment/testing-review.md` and `assessment/dependency-review.md` for stack-aware
-verification, SBOM, and license review, and for technical due diligence,
-also load `assessment/operational-readiness.md`, `assessment/documentation-review.md`,
-`assessment/compliance-review.md`, and `synthesis/remediation-roadmap.md` for continuity, cost,
-data lifecycle, and roadmap evidence.
-
-Use `synthesis/project-scorecard.md` for the ISO/IEC 25010:2023 crosswalk without changing Lens
-scores into purported ISO ratings, treat unknown authorship as unknown using
-`assessment/generated-code.md` rather than style heuristics,
-and validate summaries against evidence while running the regression scenarios in
-`process/audit-workflow/regression-scenarios.md` when maintaining the skill.
+The evidence and decision contract lives in [evidence contract](process/evidence-contract.md).
+Load it before audit, review, scorecard, or report-planning work.
 
 ## Navigation Rules
 
-The file-selection, section-placement, and report-construction rules live in
-`process/navigation-rules.md` - apply them to every report.
+The file-selection, section-placement, and report-construction rules live in `process/navigation-rules.md` - apply them to every report.

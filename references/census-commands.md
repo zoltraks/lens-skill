@@ -2,13 +2,11 @@
 
 ## Purpose
 
-> **Scope:**Canonical counting methods for recurring audit censuses**Key items:** git history,
-> author concentration, conditional directives, catch clauses, test inventory, tracked artifacts
+> **Scope:**Canonical counting methods for recurring audit censuses**Key items:** git history, author concentration, conditional directives, catch clauses, test inventory, tracked artifacts
 
 This file defines the standard measurement for each recurring census an audit reports.
 
-Apply the method named here and record the counting rule beside the figure in the evidence ledger,
-so a re-audit can reproduce the number instead of re-inventing the method.
+Apply the method named here and record the counting rule beside the figure in the evidence ledger, so a re-audit can reproduce the number instead of re-inventing the method.
 
 A census figure without its counting rule is not comparable across reports.
 
@@ -16,12 +14,9 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 ## Recording Rule
 
-For every census number in a report, the ledger note names the command or pattern
-and the denominator.
+For every census number in a report, the ledger note names the command or pattern and the denominator.
 
-When the previous report used a different method,
-restate the figure under the canonical method and record the change as an evidence correction per
-`synthesis/report-comparison.md`.
+When the previous report used a different method, restate the figure under the canonical method and record the change as an evidence correction per `synthesis/report-comparison.md`.
 
 ## Snapshot Identity
 
@@ -34,8 +29,7 @@ restate the figure under the canonical method and record the change as an eviden
 
 These values feed Document Information.
 
-Every claim in the report binds to this snapshot,
-and a re-audit on a different snapshot is a different tree until proven otherwise.
+Every claim in the report binds to this snapshot, and a re-audit on a different snapshot is a different tree until proven otherwise.
 
 ## Git History
 
@@ -57,8 +51,7 @@ Author concentration uses the non-merge denominator.
 
 State which count a figure uses wherever it appears, the total includes merges.
 
-The subject-quality, commit-size, divergence,
-and merge-noise censuses feed the History Hygiene block in `references/delivery-practice.md`.
+The subject-quality, commit-size, divergence, and merge-noise censuses feed the History Hygiene block in `references/delivery-practice.md`.
 
 ## Conditional Directives
 
@@ -86,8 +79,7 @@ Keep these distinct counts separate.
 
 An "empty catch" means a whitespace-only body.
 
-Comment-only bodies are counted separately and checked for a documented justification such as an
-intentional-swallow note or a refactoring record.
+Comment-only bodies are counted separately and checked for a documented justification such as an intentional-swallow note or a refactoring record.
 
 A keyword count is not a clause count, never substitute one for the other.
 
@@ -105,24 +97,19 @@ Distinguish attributed test classes from all source files, they are different co
 
 Count declarations, not keyword mentions.
 
-A keyword such as `interface`, `class`, or `public` appears in comments, strings,
-and member names besides declarations.
+A keyword such as `interface`, `class`, or `public` appears in comments, strings, and member names besides declarations.
 
 Use a declaration-shaped pattern or an explicit enumeration of declaring lines.
 
 ## Marker Census
 
-Marker scans (`TODO`, `FIXME`, `HACK`, `XXX` and equivalents) match word-boundary
-patterns, never bare substrings - `HACK` inside `shack` or `TODO` inside `todoist`
-is a false hit.
+Marker scans (`TODO`, `FIXME`, `HACK`, `XXX` and equivalents) match word-boundary patterns, never bare substrings - `HACK` inside `shack` or `TODO` inside `todoist` is a false hit.
 
-Record the exact pattern beside the count,
-and record the recount when an initial loose scan is corrected.
+Record the exact pattern beside the count, and record the recount when an initial loose scan is corrected.
 
 ## Identifier Shape Census
 
-The code-style census classifies every declaration in a partition by casing shape,
-per `assessment/code-style.md`.
+The code-style census classifies every declaration in a partition by casing shape, per `assessment/code-style.md`.
 
 | Step            | Method                                                                                                                                             |
 |-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -146,8 +133,7 @@ A repeated run on the same snapshot produces identical counts.
 | Tracked binary  | `git ls-files` filtered by extension or binary check                   |
 | Ignored content | `.gitignore` patterns plus `git check-ignore`, not filesystem presence |
 
-A directory present on disk is not committed content until `git ls-files` or
-`git check-ignore` says otherwise.
+A directory present on disk is not committed content until `git ls-files` or `git check-ignore` says otherwise.
 
 ## Source Probes
 
@@ -178,36 +164,26 @@ Each is a search pattern or file enumeration, never an executed build or test.
 
 Count what the probe counts and record the pattern beside the figure.
 
-The secret-shape scan sweeps the whole tracked tree regardless of which projects the inclusion gate
-selected - exposure in an excluded example, test,
-or docs directory is still a finding in the audited tree.
+The secret-shape scan sweeps the whole tracked tree regardless of which projects the inclusion gate selected - exposure in an excluded example, test, or docs directory is still a finding in the audited tree.
 
-A probe result is a candidate set - each candidate is confirmed by reading the file before
-it becomes a finding.
+A probe result is a candidate set - each candidate is confirmed by reading the file before it becomes a finding.
 
 ## Attribution Census
 
 The attribution census counts agent-attributed commits, not agent-written code.
 
-Scan author names, author emails, and trailer lines against the signature table in
-`references/methodology/ai-provenance.md`, count matches per tool,
-and report each count beside the non-merge total.
+Scan author names, author emails, and trailer lines against the signature table in `references/methodology/ai-provenance.md`, count matches per tool, and report each count beside the non-merge total.
 
-Merge commits carrying a bot author identity are counted separately - a bot-authored merge is an
-attributed integration, not an attributed change.
+Merge commits carrying a bot author identity are counted separately - a bot-authored merge is an attributed integration, not an attributed change.
 
 Author and committer identities outrank trailers when the two disagree.
 
-Squash merges and history rewrites erase trailers, and attribution is opt-out,
-so the census is a floor: report attributed counts, never a "percentage human" remainder.
+Squash merges and history rewrites erase trailers, and attribution is opt-out, so the census is a floor: report attributed counts, never a "percentage human" remainder.
 
-The figure feeds the provenance assessment in `assessment/generated-code.md` and excludes automation
-identities (`github-actions[bot]`, `dependabot[bot]`, release bots)
-that mark machine-driven changes rather than generative authorship.
+The figure feeds the provenance assessment in `assessment/generated-code.md` and excludes automation identities (`github-actions[bot]`, `dependabot[bot]`, release bots) that mark machine-driven changes rather than generative authorship.
 
 ## Anchor Precision
 
 Anchor every observation to a file and line range.
 
-When no single line carries the defect, describe the mechanism and give the nearest anchor,
-an honest range beats a fabricated line.
+When no single line carries the defect, describe the mechanism and give the nearest anchor, an honest range beats a fabricated line.

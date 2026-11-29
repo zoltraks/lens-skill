@@ -2,32 +2,26 @@
 
 ## Purpose
 
-> **Scope:** Registry of the authoritative external sources Lens relies on,
-> each mapped to the local corpus file that consolidates it **Key items:** canonical addresses,
-> publishers, consuming reference files, consolidation status
+> **Scope:** Registry of the authoritative external sources Lens relies on, each mapped to the local corpus file that consolidates it **Key items:** canonical addresses, publishers, consuming reference files, consolidation status
 
 This catalog is the single registry mapping each live source to its bundled static digest.
 
-When an audit cannot fetch a source, the catalog points at the corpus file that already consolidated
-it, so every reference resolves statically offline.
+When an audit cannot fetch a source, the catalog points at the corpus file that already consolidated it, so every reference resolves statically offline.
 
 Each corpus file records its own snapshot date.
 
 This catalog tracks the consolidation state of the mapping rather than the snapshot content.
 
-Statuses: `pending` (registered, not yet consolidated),
-`distilled` (consolidated into the named file), `paywalled` (public summary only),
-`restricted` (license limits reproduction to identifiers and names),
-`alternate` (fallback address for the row above).
+Statuses: `pending` (registered, not yet consolidated), `distilled` (consolidated into the named file), `paywalled` (public summary only), `restricted` (license limits reproduction to identifiers and names), `alternate` (fallback address for the row above).
 
 ## Contents
 
 | Section                            | Line | What it covers                                   |
 |------------------------------------|------|--------------------------------------------------|
-| Sources                            | 32   | Source registry grouped by consuming corpus file |
-| Session-Derived Files              | 594  | Corpus files built from session knowledge        |
-| Unresolved And Alternate Addresses | 610  | Fetch failures and working alternates            |
-| Maintenance                        | 629  | Row-addition and canonicalization rules          |
+| Sources                            | 26   | Source registry grouped by consuming corpus file |
+| Session-Derived Files              | 588  | Corpus files built from session knowledge        |
+| Unresolved And Alternate Addresses | 604  | Fetch failures and working alternates            |
+| Maintenance                        | 623  | Row-addition and canonicalization rules          |
 
 ## Sources
 
@@ -628,8 +622,6 @@ The working alternates below carry the distilled content where a replacement exi
 
 ## Maintenance
 
-Add a row whenever a corpus file cites a new source,
-and update the status when the source is consolidated or re-fetched.
+Add a row whenever a corpus file cites a new source, and update the status when the source is consolidated or re-fetched.
 
-Keep one row per canonical address: versioned or locale variants of the same document share a row
-under the canonical URL.
+Keep one row per canonical address: versioned or locale variants of the same document share a row under the canonical URL.

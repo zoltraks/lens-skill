@@ -2,9 +2,7 @@
 
 ## Purpose
 
-> **Scope:** Emit and consume machine-readable parameter documents in place of, or alongside,
-> the question surfaces in `process/audit-workflow/` **Key items:** emission trigger,
-> diagnostic output, emitted document, parameter catalog, returned document, authority
+> **Scope:** Emit and consume machine-readable parameter documents in place of, or alongside, the question surfaces in `process/audit-workflow/` **Key items:** emission trigger, diagnostic output, emitted document, parameter catalog, returned document, authority
 
 This file defines how Lens exposes its intake questions as JSON and how it consumes JSON answers.
 
@@ -12,9 +10,7 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 ## When to Emit
 
-When the request asks for the questions, settings, or parameters "in JSON", "as JSON",
-or another machine-readable format, emit a parameter document instead of the question
-menus and checkbox lists.
+When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document instead of the question menus and checkbox lists.
 
 Repository discovery and the blocking-gate conditions still run first:
 the document contains only the questions that are actually pending in this session.
@@ -23,78 +19,54 @@ Emit the document where the request directs - inline in the response by default.
 
 ## Diagnostic Output
 
-When the request names a debugging mode, a diagnostic mode,
-or asks for detailed or verbose information,
-emit the parameter document for information purposes only.
+When the request names a debugging mode, a diagnostic mode, or asks for detailed or verbose information, emit the parameter document for information purposes only.
 
-The timing, context-usage, and informational modes never trigger this emission - they arm only
-`process/operation-timing.md`.
+The timing, context-usage, and informational modes never trigger this emission - they arm only `process/operation-timing.md`.
 
-The emission order is fixed: the JSON document first,
-then a text description of the pending decisions, then the question menus.
+The emission order is fixed: the JSON document first, then a text description of the pending decisions, then the question menus.
 
-The question menus still run - every pending surface is presented through the host's own question
-mechanism, or appended to the reply with its recommendation per `process/decision-modes.md` where
-prose delivery applies.
+The question menus still run - every pending surface is presented through the host's own question mechanism, or appended to the reply with its recommendation per `process/decision-modes.md` where prose delivery applies.
 The emitted document does not replace the question flow.
 
 Answers may still arrive as menu selections, natural-language responses, or a returned document.
 
-The same emission applies when diagnostics are implied: a malformed returned document,
-an unresolved parameter conflict, or an intake validation failure may accompany the parameter
-document and a text note, while the menus proceed.
+The same emission applies when diagnostics are implied: a malformed returned document, an unresolved parameter conflict, or an intake validation failure may accompany the parameter document and a text note, while the menus proceed.
 
 ## Emitted Document
 
-The document carries a `description`, context fields (`target`, `task`, `date`, `time`),
-and an `intake` array.
+The document carries a `description`, context fields (`target`, `task`, `date`, `time`), and an `intake` array.
 
 - `target` - the audited subject or directory name.
 - `task` - `audit`, `hunt`, or `review`, per the report style resolved at intake.
 - `date` - the current day in `YYYY-MM-DD` format.
-- `time` - the local time in `hh:mm:ss` followed by the timezone offset,
-  for example `13:45:21 GMT+2`.
+- `time` - the local time in `hh:mm:ss` followed by the timezone offset, for example `13:45:21 GMT+2`.
 
-A key without a value is omitted - never emitted as an empty string, `null`, or a placeholder
-such as an unread clock, so an unclassified `task` or an unavailable `time` drops out.
+A key without a value is omitted - never emitted as an empty string, `null`, or a placeholder such as an unread clock, so an unclassified `task` or an unavailable `time` drops out.
 
 The one exception is `answer`, the reply placeholder described below.
 
-Each parameter object keeps a fixed key order: `id`, `question`, `answer`, `description`,
-optional `when`, `type`, `menu`, `open`,
-`default` - the `default` key is always the last key of the object.
+Each parameter object keeps a fixed key order: `id`, `question`, `answer`, `description`, optional `when`, `type`, `menu`, `open`, `default` - the `default` key is always the last key of the object.
 
 - `id` - a stable kebab-case identifier for the parameter.
 - `question` - the literal question wording presented to the answering side.
-- `answer` - the reply placeholder, always present and empty right after `question` - an empty
-  string, or an empty array for `selection` - so the whole document can return with it filled.
+- `answer` - the reply placeholder, always present and empty right after `question` - an empty string, or an empty array for `selection` - so the whole document can return with it filled.
   The answering side may strip the returned document down to `id` and `answer` pairs.
 - `description` - what the parameter controls and the discovery evidence behind its default.
-- `type` - `choice` for a single-option answer, `selection` when multiple options may be chosen,
-  or `text` for free input.
-- `menu` - required for `choice` and `selection` types and omitted for `text`, letter-keyed (`A`,
-  `B`, `C`, ...), and the recommended option label carries "(recommended)".
-  `Cancel - abort the operation` is the last entry of every `choice` and `selection` menu,
-  and `Cancel` is never the `default`.
+- `type` - `choice` for a single-option answer, `selection` when multiple options may be chosen, or `text` for free input.
+- `menu` - required for `choice` and `selection` types and omitted for `text`, letter-keyed (`A`, `B`, `C`, ...), and the recommended option label carries "(recommended)".
+  `Cancel - abort the operation` is the last entry of every `choice` and `selection` menu, and `Cancel` is never the `default`.
 - `open` - whether the answer is open to free text beyond the listed options.
-- `default` - the option letter or suggested text applied when the answer stays empty - for
-  `selection`, the array of letters that are pre-checked.
+- `default` - the option letter or suggested text applied when the answer stays empty - for `selection`, the array of letters that are pre-checked.
 
-Routine prompts' trailing `Use default: <value>` and `Use defaults for all remaining questions`
-options do not become `menu` entries - the `default` key and the returned document's "use defaults"
-semantics cover them.
+Routine prompts' trailing `Use default: <value>` and `Use defaults for all remaining questions` options do not become `menu` entries - the `default` key and the returned document's "use defaults" semantics cover them.
 
 The same menu rules apply to the emitted document and to interactive questions asked without JSON:
 
-- A question lists at most four entries, ending with a cancel-class entry - `Cancel` or a
-  member-owned label such as `Pause`, `Skip`, or `Stop`.
-  A cancel-class answer means no answer - the operation pauses for the next user prompt,
-  and a later `repeat` re-asks the last question and continues.
-- Five or more candidates page the question - a non-final page ends with a `Next` continuation
-  entry, the final page carries the cancel entry, and a page asks only after `Next` was selected.
+- A question lists at most four entries, ending with a cancel-class entry - `Cancel` or a member-owned label such as `Pause`, `Skip`, or `Stop`.
+  A cancel-class answer means no answer - the operation pauses for the next user prompt, and a later `repeat` re-asks the last question and continues.
+- Five or more candidates page the question - a non-final page ends with a `Next` continuation entry, the final page carries the cancel entry, and a page asks only after `Next` was selected.
   The emitted document still carries the full menu - paging is a prompt-side mechanism only.
-- A `Proceed` entry may replace the cancel entry where skipping is meaningful - it accepts every
-  recommendation and answers the current and all remaining questions at once.
+- A `Proceed` entry may replace the cancel entry where skipping is meaningful - it accepts every recommendation and answers the current and all remaining questions at once.
 
 ```json
 {
@@ -180,8 +152,7 @@ Every pending question surface emits with a stable kebab-case `id`:
 | `session-review-approval` | `choice`    | Approve the session-review findings report before applying changes - `process/session-review.md`, not `audit-workflow.md`                                                                                                         |
 | `change-specification`    | `choice`    | Development-mode specification ask per `process/skill-development.md` - `Develop new feature` offered, standby option last before `Cancel` (`Improve on the fly` under `improvement`, `Do nothing yet` otherwise)                 |
 
-Thin-input clarifications emit as `text` or `choice` parameters as they arise,
-with `open: true` when free input is appropriate.
+Thin-input clarifications emit as `text` or `choice` parameters as they arise, with `open: true` when free input is appropriate.
 
 ## Returned Document
 
@@ -189,16 +160,13 @@ A returned JSON document answers the pending surfaces by `id`, in either of two 
 
 The first form is the emitted document itself with `answer` fields filled.
 
-The second form keeps a `response` key - either an array of entry objects or a condensed object
-keyed by parameter `id`.
+The second form keeps a `response` key - either an array of entry objects or a condensed object keyed by parameter `id`.
 
-Each array entry requires only `id` and `answer` - an option letter for `choice`,
-an array of letters for `selection`, or free text for `text`.
+Each array entry requires only `id` and `answer` - an option letter for `choice`, an array of letters for `selection`, or free text for `text`.
 
 Other keys may be echoed or omitted.
 
-Interoperating tools may emit a catalog form of the parameter document - the full parameter surface
-with a `pending` marker and a prefilled `answer` per entry rather than pending questions only.
+Interoperating tools may emit a catalog form of the parameter document - the full parameter surface with a `pending` marker and a prefilled `answer` per entry rather than pending questions only.
 
 A returned document carrying those keys is tolerated, not malformed.
 
@@ -206,23 +174,18 @@ Lens itself keeps emitting pending questions with empty `answer` fields only.
 
 In the condensed form, each key is a parameter `id` and each value is its `answer`.
 
-An empty or missing `answer` - including an `id` absent from the condensed object - applies the
-parameter's `default`.
+An empty or missing `answer` - including an `id` absent from the condensed object - applies the parameter's `default`.
 
 Entries or keys with an unknown `id` are ignored.
 
 Answering "use defaults" applies every `default` value.
 
-A returned document is accepted whenever it appears - on any question surface,
-on its own or embedded inside a natural-language reply.
+A returned document is accepted whenever it appears - on any question surface, on its own or embedded inside a natural-language reply.
 
 Answers are applied from the `response` value.
-Natural language surrounding the document is treated as supplementary context,
-not as part of the answers.
+Natural language surrounding the document is treated as supplementary context, not as part of the answers.
 
-A `selection` answer that mixes a no-answer entry (`None` or the cancel entry)
-with content entries warns and re-asks rather than resolving the mix,
-and an empty `selection` answer never advances the surface.
+A `selection` answer that mixes a no-answer entry (`None` or the cancel entry) with content entries warns and re-asks rather than resolving the mix, and an empty `selection` answer never advances the surface.
 
 ```json
 {
@@ -257,12 +220,9 @@ The same answers in the condensed form:
 
 ## Autonomous Surfaces
 
-A procedure that defines an autonomous mode - such as the session review's autonomous flag in
-`process/session-review.md` - resolves each of its pending surfaces to the recommended
-option without waiting.
+A procedure that defines an autonomous mode - such as the session review's autonomous flag in `process/session-review.md` - resolves each of its pending surfaces to the recommended option without waiting.
 
-The document emits with the resolved value in `answer` instead of the empty string,
-and the resolution is reported in the reply like an answered question.
+The document emits with the resolved value in `answer` instead of the empty string, and the resolution is reported in the reply like an answered question.
 
 A verbose flag additionally reports the full `menu` and the rationale behind each resolved default.
 
@@ -270,17 +230,13 @@ A verbose flag additionally reports the full `menu` and the rationale behind eac
 
 The JSON format is a presentation format, not an authority change.
 
-Every gate still follows `process/audit-workflow/`: blocking gates still wait for an answer,
-and returned documents answer the same questions the menus would have asked.
+Every gate still follows `process/audit-workflow/`: blocking gates still wait for an answer, and returned documents answer the same questions the menus would have asked.
 
-An orchestrating agent may emit and consume these documents without human interaction,
-and every automated decision is still recorded as answered through the exchange.
+An orchestrating agent may emit and consume these documents without human interaction, and every automated decision is still recorded as answered through the exchange.
 
-Under an automated run per `process/audit-workflow/audit-intake.md` the pending surfaces are not
-emitted or asked at all - each resolves to its discovered or `default` answer directly.
+Under an automated run per `process/audit-workflow/audit-intake.md` the pending surfaces are not emitted or asked at all - each resolves to its discovered or `default` answer directly.
 
 ## What Does Not Apply
 
 - No parameter document emits while no question surface is pending.
-- The catalog is not a parameter surface - `process/operation-catalog.md` answers inline
-  and never emits JSON.
+- The catalog is not a parameter surface - `process/operation-catalog.md` answers inline and never emits JSON.

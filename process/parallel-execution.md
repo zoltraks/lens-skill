@@ -2,21 +2,15 @@
 
 ## Purpose
 
-> **Scope:** Delegation model for running audit evidence gathering through parallel read-only scout
-> agents when the host environment supports subagents, and for running each report type's
-> generation in a reporting subagent when a session produces multiple report types
+> **Scope:** Delegation model for running audit evidence gathering through parallel read-only scout agents when the host environment supports subagents, and for running each report type's generation in a reporting subagent when a session produces multiple report types
 
-> **Key items:** applicability, scout roles, scout contract, merge discipline, provenance,
-> sequential fallback, reporter contract
+> **Key items:** applicability, scout roles, scout contract, merge discipline, provenance, sequential fallback, reporter contract
 
-This file defines how a full audit's Evidence Gathering phase splits work across parallel read-only
-agents for wall-clock efficiency on large audit surfaces.
+This file defines how a full audit's Evidence Gathering phase splits work across parallel read-only agents for wall-clock efficiency on large audit surfaces.
 
-It also defines how each report type's generation may run in a reporting subagent when a session
-produces multiple report types.
+It also defines how each report type's generation may run in a reporting subagent when a session produces multiple report types.
 
-It applies inside `process/audit-workflow/` - the phase order, canonical model,
-and report contract are unchanged.
+It applies inside `process/audit-workflow/` - the phase order, canonical model, and report contract are unchanged.
 
 Read the sections the task needs - grep the `## ` headings for the section map.
 
@@ -24,8 +18,7 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 Use parallel execution when two conditions hold.
 
-- The audit surface is large - a multi-module repository, more than roughly 150 source files,
-  or a multi-project location.
+- The audit surface is large - a multi-module repository, more than roughly 150 source files, or a multi-project location.
 - The host agent supports delegating bounded tasks to subagents or equivalent parallel workers.
 
 When either condition fails, the audit runs the sequential workflow unchanged.
@@ -54,23 +47,14 @@ Every scout reports structured text the parent can fold into `work/audit-model.j
 
 Every scout prompt carries the same invariants.
 
-- Read-only against the subject - scouts never create, write, modify, or execute anything,
-  including `work/` artifacts and `work/audit-model.json`.
-- The scout returns findings as text in its reply,
-  with `file:line` evidence references for every claim.
-- The brief scopes the search to the audit root and names the generated trees to skip - `target/`,
-  `node_modules/`, build output, vendored dependencies.
-- The brief repeats every active `evidence-exclusions` entry so excluded material is never opened,
-  quoted, or summarized.
-- The brief names the role's output shape - file lists, flows,
-  inventories - so merges stay mechanical.
-- The brief carries the context already resolved upstream - the frozen parameter record (evidence
-  mode, scope record, exclusions), the scout role's expected focus from the phase table,
-  and the canonical model path its output lands in - so a scout never re-derives decisions the
-  parent already locked.
+- Read-only against the subject - scouts never create, write, modify, or execute anything, including `work/` artifacts and `work/audit-model.json`.
+- The scout returns findings as text in its reply, with `file:line` evidence references for every claim.
+- The brief scopes the search to the audit root and names the generated trees to skip - `target/`, `node_modules/`, build output, vendored dependencies.
+- The brief repeats every active `evidence-exclusions` entry so excluded material is never opened, quoted, or summarized.
+- The brief names the role's output shape - file lists, flows, inventories - so merges stay mechanical.
+- The brief carries the context already resolved upstream - the frozen parameter record (evidence mode, scope record, exclusions), the scout role's expected focus from the phase table, and the canonical model path its output lands in - so a scout never re-derives decisions the parent already locked.
 
-A scout that cannot finish reports partial coverage and the gap it hit - the parent covers the gap
-itself rather than treating the area as audited.
+A scout that cannot finish reports partial coverage and the gap it hit - the parent covers the gap itself rather than treating the area as audited.
 
 ## Merge Discipline
 
@@ -80,59 +64,39 @@ Deduplicate file lists across scouts, ranking files mentioned by more than one s
 
 Keep conflicting readings as both readings with their evidence - never silently pick one.
 
-The parent writes scout results into `work/audit-model.json` itself - the canonical model keeps a
-single writer even under delegation.
+The parent writes scout results into `work/audit-model.json` itself - the canonical model keeps a single writer even under delegation.
 
-Each scout report also lands verbatim under `work/` on receipt,
-before the parent folds it - delegated evidence survives context-window summarization intact.
+Each scout report also lands verbatim under `work/` on receipt, before the parent folds it - delegated evidence survives context-window summarization intact.
 
-A contested scout claim is verified against repository state before it enters the model - an absence
-claim resolves through `git ls-files` or a direct read,
-and a claim that a command is unreachable resolves by running it in the parent session.
+A contested scout claim is verified against repository state before it enters the model - an absence claim resolves through `git ls-files` or a direct read, and a claim that a command is unreachable resolves by running it in the parent session.
 
-When two scouts surface the same defect,
-the findings register carries one row with the merged evidence references per
-`process/report-format/findings-registers.md`.
+When two scouts surface the same defect, the findings register carries one row with the merged evidence references per `process/report-format/findings-registers.md`.
 
 ## Provenance
 
-The Auditing Methodology section records that parallel scouts ran - roles used, scout count,
-and any uncovered gap the parent filled directly.
+The Auditing Methodology section records that parallel scouts ran - roles used, scout count, and any uncovered gap the parent filled directly.
 
 A finding never cites "the scout" as evidence - the `file:line` reference is the evidence.
 
 ## Sequential Fallback
 
-Without subagent capability the parent performs every scout role itself in the order the evidence
-demands - the role list becomes a reading checklist, not a skip list.
+Without subagent capability the parent performs every scout role itself in the order the evidence demands - the role list becomes a reading checklist, not a skip list.
 
-A partially delegated run that loses a worker mid-flight continues sequentially for the remaining
-roles and records the mix in Auditing Methodology.
+A partially delegated run that loses a worker mid-flight continues sequentially for the remaining roles and records the mix in Auditing Methodology.
 
 ## Report Generation Delegation
 
-When a session produces more than one report type per `process/audit-workflow.md`, each type's
-Synthesis-through-delivery may run in its own reporting subagent when the host supports
-delegation - one reporter per type, in place of the parent generating every report itself.
+When a session produces more than one report type per `process/audit-workflow.md`, each type's Synthesis-through-delivery may run in its own reporting subagent when the host supports delegation - one reporter per type, in place of the parent generating every report itself.
 
-The parent resolves each type's style, output name, and parameter set up front, then briefs the
-reporter with the frozen `work/audit-model.json` path, the type's style specification, its output
-location and filename, and the session-locked parameter values.
+The parent resolves each type's style, output name, and parameter set up front, then briefs the reporter with the frozen `work/audit-model.json` path, the type's style specification, its output location and filename, and the session-locked parameter values.
 
-The reporter contract mirrors the scout invariants with one deliberate difference - the
-reporter writes.
+The reporter contract mirrors the scout invariants with one deliberate difference - the reporter writes.
 
-- Read-only against the subject and `work/audit-model.json` - the canonical model keeps its
-  single writer, the parent.
-- Writes only its own report file and its `.tmp.` part files in the resolved location - never
-  another type's report, never `work/` model or state files.
-- Runs the type's full generation path - scaffold, part assembly, mechanical passes,
-  validation, delivery - and returns its status, output path, and any model gap it hit.
-- A model gap returns to the parent, which updates `work/audit-model.json`. The reporter
-  re-renders the affected sections and never patches the model itself.
+- Read-only against the subject and `work/audit-model.json` - the canonical model keeps its single writer, the parent.
+- Writes only its own report file and its `.tmp.` part files in the resolved location - never another type's report, never `work/` model or state files.
+- Runs the type's full generation path - scaffold, part assembly, mechanical passes, validation, delivery - and returns its status, output path, and any model gap it hit.
+- A model gap returns to the parent, which updates `work/audit-model.json`. The reporter re-renders the affected sections and never patches the model itself.
 
-The parent collects every reporter's result and records the delegation mix in each report's
-Auditing Methodology section, per the Provenance rules above.
+The parent collects every reporter's result and records the delegation mix in each report's Auditing Methodology section, per the Provenance rules above.
 
-Without delegation capability the parent generates each type sequentially in the resolved
-order - the same phases and contracts, one writer throughout.
+Without delegation capability the parent generates each type sequentially in the resolved order - the same phases and contracts, one writer throughout.

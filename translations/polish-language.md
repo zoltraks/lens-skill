@@ -2,17 +2,11 @@
 
 ## Purpose
 
-> **Scope:** Polish rendering of the audit report and parameter prompts: analysis model,
-> status and severity vocabulary, fixed vocabulary values, terminology dictionary, prompt phrasing,
-> section headings, table headers, style rules, encoding,
-> and diacritics preservation **Key items:** English-first analysis, translation tables,
-> terminology dictionary, prompt phrasing, status and severity mapping, style rules, diacritics
+> **Scope:** Polish rendering of the audit report and parameter prompts: analysis model, status and severity vocabulary, fixed vocabulary values, terminology dictionary, prompt phrasing, section headings, table headers, style rules, encoding, and diacritics preservation **Key items:** English-first analysis, translation tables, terminology dictionary, prompt phrasing, status and severity mapping, style rules, diacritics
 
-This file defines the Polish rendering of the audit report and of the
-parameter-configuration prompts.
+This file defines the Polish rendering of the audit report and of the parameter-configuration prompts.
 
-When the report language is Polish, apply every translation and rule in this file to the
-corresponding English terms.
+When the report language is Polish, apply every translation and rule in this file to the corresponding English terms.
 
 The default report language is English.
 
@@ -22,168 +16,127 @@ This file is loaded only when the report language is Polish.
 
 | Section                                     | Line | What it covers                              |
 |---------------------------------------------|------|---------------------------------------------|
-| Analysis And Rendering                      | 87   | Analysis model and terminology precedence   |
-| Pair Skeleton                               | 116  | English-skeleton pair convention            |
-| Status And Severity Vocabulary              | 178  | Status And Severity Vocabulary guidance     |
-| Fixed Vocabulary Values                     | 347  | Polish renderings of descriptive values     |
-| Terminology                                 | 415  | English to Polish technical dictionary      |
-| Calque And Style Replacements               | 577  | Forbidden calques and their replacements    |
-| Parameter Prompts                           | 724  | Polish phrasing for configuration questions |
-| Style Rules                                 | 786  | Style Rules guidance                        |
-| Translation Pre-Flight Checklist            | 980  | Defect classes to fix before the pipeline   |
-| Diacritics Frequently Misspelled            | 1048 | Diacritics Frequently Misspelled guidance   |
-| Output Filename                             | 1083 | Output Filename guidance                    |
-| Document Information                        | 1121 | Document Information guidance               |
-| Audit Coverage                              | 1195 | Coverage rendering                          |
-| Project Inventory                           | 1237 | Project Inventory guidance                  |
-| Glossary                                    | 1247 | Glossary guidance                           |
-| Technology Stack                            | 1322 | Technology Stack guidance                   |
-| Executive Summary                           | 1339 | Executive Summary guidance                  |
-| Health Dashboard                            | 1365 | Health Dashboard guidance                   |
-| Scorecard                                   | 1380 | Scorecard guidance                          |
-| Scoring Rubrics                             | 1408 | Scoring Rubrics guidance                    |
-| Delivery Practice                           | 1433 | Delivery and continuity rendering           |
-| High-Level Observations                     | 1457 | High-Level Observations guidance            |
-| Auditing Methodology                        | 1464 | Auditing Methodology guidance               |
-| System Context                              | 1493 | System Context guidance                     |
-| Software Bill of Materials                  | 1506 | SBOM section rendering                      |
-| License Compliance                          | 1528 | License and IP section rendering            |
-| Architectural Assessment                    | 1546 | Architectural Assessment guidance           |
-| Architectural Subsections                   | 1553 | Architectural Subsections guidance          |
-| Skill Definition Conformance                | 1569 | Skill Definition Conformance guidance       |
-| Guidance Conformance                        | 1577 | Guidance Conformance guidance               |
-| AI System Assessment                        | 1591 | AI System Assessment guidance               |
-| Standards Conformance                       | 1602 | Standards Conformance guidance              |
-| Requirements Conformance                    | 1623 | Requirements Conformance guidance           |
-| Baseline Conformance                        | 1638 | Baseline Conformance guidance               |
-| Structure Conformance                       | 1652 | Structure Conformance guidance              |
-| Code Style                                  | 1669 | Code Style guidance                         |
-| Reference Sources                           | 1700 | Reference Sources guidance                  |
-| Strengths And What's Working                | 1710 | Strengths And What's Working guidance       |
-| Technical Findings                          | 1716 | Technical Findings guidance                 |
-| Technical Debt Register                     | 1784 | Technical Debt Register guidance            |
-| Risk Register                               | 1800 | Risk Register guidance                      |
-| Solution Comparison                         | 1821 | Solution Comparison guidance                |
-| Remediation Roadmap                         | 1833 | Remediation Roadmap guidance                |
-| Recommendation Classification               | 1856 | Recommendation Classification guidance      |
-| Changes Since Previous Audit                | 1871 | Changes Since Previous Audit guidance       |
-| Scope Exclusions                            | 1905 | Scope Exclusions guidance                   |
-| Limitations And Unknowns                    | 1913 | Limitations And Unknowns guidance           |
-| Follow-up Plan                              | 1930 | Follow-up Plan guidance                     |
-| Further Verification                        | 1945 | Further Verification guidance               |
-| Executed Evidence                           | 1958 | Executed Evidence guidance                  |
-| Hunt Legacy Sections                        | 1971 | Hunt (legacy) Style Sections guidance       |
-| Hunt Defect Sections                        | 2003 | Hunt Defect Sections guidance               |
-| Brief Style Sections                        | 2060 | Brief Style Sections guidance               |
-| Review (legacy) Style Sections              | 2133 | Review (legacy) Style Sections guidance     |
-| Validation Protocol                         | 2175 | Validation Protocol guidance                |
-| Threat Model                                | 2233 | Threat Model guidance                       |
-| API Contract Conformance                    | 2248 | API Contract Conformance guidance           |
-| API Compatibility And Versioning Discipline | 2257 | API Compatibility And Versioning guidance   |
-| Evidence And Decision Terms                 | 2266 | Evidence And Decision Terms guidance        |
-| Skill Definition Conformance Table          | 2327 | Skill Definition Conformance Table guidance |
-| Structure Review                            | 2342 | Structure Review guidance                   |
+| Analysis And Rendering                      | 81   | Analysis model and terminology precedence   |
+| Pair Skeleton                               | 100  | English-skeleton pair convention            |
+| Status And Severity Vocabulary              | 133  | Status And Severity Vocabulary guidance     |
+| Fixed Vocabulary Values                     | 267  | Polish renderings of descriptive values     |
+| Terminology                                 | 326  | English to Polish technical dictionary      |
+| Calque And Style Replacements               | 486  | Forbidden calques and their replacements    |
+| Parameter Prompts                           | 629  | Polish phrasing for configuration questions |
+| Style Rules                                 | 663  | Style Rules guidance                        |
+| Translation Pre-Flight Checklist            | 765  | Defect classes to fix before the pipeline   |
+| Diacritics Frequently Misspelled            | 801  | Diacritics Frequently Misspelled guidance   |
+| Output Filename                             | 836  | Output Filename guidance                    |
+| Document Information                        | 862  | Document Information guidance               |
+| Audit Coverage                              | 925  | Coverage rendering                          |
+| Project Inventory                           | 960  | Project Inventory guidance                  |
+| Glossary                                    | 970  | Glossary guidance                           |
+| Technology Stack                            | 1028 | Technology Stack guidance                   |
+| Executive Summary                           | 1045 | Executive Summary guidance                  |
+| Health Dashboard                            | 1069 | Health Dashboard guidance                   |
+| Scorecard                                   | 1084 | Scorecard guidance                          |
+| Scoring Rubrics                             | 1112 | Scoring Rubrics guidance                    |
+| Delivery Practice                           | 1136 | Delivery and continuity rendering           |
+| High-Level Observations                     | 1159 | High-Level Observations guidance            |
+| Auditing Methodology                        | 1166 | Auditing Methodology guidance               |
+| System Context                              | 1195 | System Context guidance                     |
+| Software Bill of Materials                  | 1208 | SBOM section rendering                      |
+| License Compliance                          | 1230 | License and IP section rendering            |
+| Architectural Assessment                    | 1248 | Architectural Assessment guidance           |
+| Architectural Subsections                   | 1255 | Architectural Subsections guidance          |
+| Skill Definition Conformance                | 1271 | Skill Definition Conformance guidance       |
+| Guidance Conformance                        | 1279 | Guidance Conformance guidance               |
+| AI System Assessment                        | 1293 | AI System Assessment guidance               |
+| Standards Conformance                       | 1304 | Standards Conformance guidance              |
+| Requirements Conformance                    | 1325 | Requirements Conformance guidance           |
+| Baseline Conformance                        | 1338 | Baseline Conformance guidance               |
+| Structure Conformance                       | 1352 | Structure Conformance guidance              |
+| Code Style                                  | 1369 | Code Style guidance                         |
+| Reference Sources                           | 1400 | Reference Sources guidance                  |
+| Strengths And What's Working                | 1410 | Strengths And What's Working guidance       |
+| Technical Findings                          | 1416 | Technical Findings guidance                 |
+| Technical Debt Register                     | 1476 | Technical Debt Register guidance            |
+| Risk Register                               | 1490 | Risk Register guidance                      |
+| Solution Comparison                         | 1511 | Solution Comparison guidance                |
+| Remediation Roadmap                         | 1523 | Remediation Roadmap guidance                |
+| Recommendation Classification               | 1546 | Recommendation Classification guidance      |
+| Changes Since Previous Audit                | 1561 | Changes Since Previous Audit guidance       |
+| Scope Exclusions                            | 1595 | Scope Exclusions guidance                   |
+| Limitations And Unknowns                    | 1603 | Limitations And Unknowns guidance           |
+| Follow-up Plan                              | 1617 | Follow-up Plan guidance                     |
+| Further Verification                        | 1632 | Further Verification guidance               |
+| Executed Evidence                           | 1644 | Executed Evidence guidance                  |
+| Hunt Legacy Sections                        | 1657 | Hunt (legacy) Style Sections guidance       |
+| Hunt Defect Sections                        | 1684 | Hunt Defect Sections guidance               |
+| Brief Style Sections                        | 1730 | Brief Style Sections guidance               |
+| Review (legacy) Style Sections              | 1789 | Review (legacy) Style Sections guidance     |
+| Validation Protocol                         | 1825 | Validation Protocol guidance                |
+| Threat Model                                | 1866 | Threat Model guidance                       |
+| API Contract Conformance                    | 1879 | API Contract Conformance guidance           |
+| API Compatibility And Versioning Discipline | 1888 | API Compatibility And Versioning guidance   |
+| Evidence And Decision Terms                 | 1897 | Evidence And Decision Terms guidance        |
+| Skill Definition Conformance Table          | 1956 | Skill Definition Conformance Table guidance |
+| Structure Review                            | 1971 | Structure Review guidance                   |
 
 ## Analysis And Rendering
 
 Analysis runs in English regardless of the report language.
 
-Evidence notes, finding drafts, partial conclusions,
-and assembled part files are written in English,
-and the report is rendered into Polish in a single pass that applies this file.
+Evidence notes, finding drafts, partial conclusions, and assembled part files are written in English, and the report is rendered into Polish in a single pass that applies this file.
 
-Reasoning in English keeps the analysis anchored to the English rules, rubrics,
-and fixed vocabularies in the rest of the skill,
-and a single render pass applies one terminology convention to the whole document.
+Reasoning in English keeps the analysis anchored to the English rules, rubrics, and fixed vocabularies in the rest of the skill, and a single render pass applies one terminology convention to the whole document.
 
 A Polish-language request produces a file pair by default:
-the canonical English report is written and validated first, then this file renders it into Polish,
-and both files ship in the same operation - `AUDIT-<rewizja>-EN.md` and `AUDIT-<rewizja>-PL.md`,
-per Output Filename and `principles/output-style.md`.
+the canonical English report is written and validated first, then this file renders it into Polish, and both files ship in the same operation - `AUDIT-<rewizja>-EN.md` and `AUDIT-<rewizja>-PL.md`, per Output Filename and `principles/output-style.md`.
 
 Only an explicit "only the Polish report" scope produces the Polish file alone.
 
-When the audited project establishes its own Polish terminology,
-for example a project glossary or Polish design documents,
-prefer those established forms over the defaults in this file and record the choice.
+When the audited project establishes its own Polish terminology, for example a project glossary or Polish design documents, prefer those established forms over the defaults in this file and record the choice.
 
-Direct quotes, code, configuration keys, file paths, identifiers,
-and record IDs are never translated.
+Direct quotes, code, configuration keys, file paths, identifiers, and record IDs are never translated.
 
-Fixed report tokens - statuses, severities,
-and result markers - render in Polish per Status And Severity Vocabulary.
+Fixed report tokens - statuses, severities, and result markers - render in Polish per Status And Severity Vocabulary.
 
 ## Pair Skeleton
 
-A report shipped as a language pair (`<stem>-<revision>-EN.md` plus `<stem>-<revision>-PL.md`)
-renders a fully Polish surface in the translation file: `##` and `###` section headings,
-`- **Label:**` field labels, Document Information row labels, summary-table headers,
-and status and verdict tokens all render per this file's canonical tables - `## Spis treści`,
-`## Słownik pojęć`, `- **Filar:**`, `Styl raportu`, `Zastosowany`, `OK`.
+A report shipped as a language pair (`<stem>-<revision>-EN.md` plus `<stem>-<revision>-PL.md`) renders a fully Polish surface in the translation file: `##` and `###` section headings, `- **Label:**` field labels, Document Information row labels, summary-table headers, and status and verdict tokens all render per this file's canonical tables - `## Spis treści`, `## Słownik pojęć`, `- **Filar:**`, `Styl raportu`, `Zastosowany`, `OK`.
 
 The English skeleton that remains is the declared set only:
-register and evidence identifiers (`FND-SEC-001`, `EVD-022`, `PAR-1`),
-`###` glossary acronym and register subsections (`### FND`, `### SPI`,
-`### SLO (Service Level Objective)`), governed vocabulary declared English in the vocabulary tables,
-and code spans, file paths, commands, and identifiers, which stay verbatim.
+register and evidence identifiers (`FND-SEC-001`, `EVD-022`, `PAR-1`), `###` glossary acronym and register subsections (`### FND`, `### SPI`, `### SLO (Service Level Objective)`), governed vocabulary declared English in the vocabulary tables, and code spans, file paths, commands, and identifiers, which stay verbatim.
 
-`###` register block headings keep the `ID: <translated title> (proj)` shape - the identifier and
-project suffix are English, the title is Polish.
+`###` register block headings keep the `ID: <translated title> (proj)` shape - the identifier and project suffix are English, the title is Polish.
 
-`](#anchor)` link targets follow the translated headings and become Polish slugs -
-`[CWE](#słownik-pojęć)`, `](#metodologia-audytu)`,
-`](#projekt-<name>)` - while targets inside English `###` glossary subsections stay English
-(`](#fnd)`, `](#rsk)`).
+`](#anchor)` link targets follow the translated headings and become Polish slugs - `[CWE](#słownik-pojęć)`, `](#metodologia-audytu)`, `](#projekt-<name>)` - while targets inside English `###` glossary subsections stay English (`](#fnd)`, `](#rsk)`).
 
-Anchor slugs are always lowercase - `#sbom`,
-`#stride` - never a literal uppercase form like `#SBOM`,
-and every internal link keeps its `#` prefix.
+Anchor slugs are always lowercase - `#sbom`, `#stride` - never a literal uppercase form like `#SBOM`, and every internal link keeps its `#` prefix.
 
-Editing a governed heading after links exist recomputes the slug - a renamed heading invalidates
-every link to it, so anchor targets are regenerated alongside the rename.
+Editing a governed heading after links exist recomputes the slug - a renamed heading invalidates every link to it, so anchor targets are regenerated alongside the rename.
 
-Every surface carrying a section name or governed phrase renders the canonical Polish form,
-not only headings - Contents link texts, coverage and inventory row labels, bold pseudo-headings,
-the document title, and section-name references inside prose and table cells.
+Every surface carrying a section name or governed phrase renders the canonical Polish form, not only headings - Contents link texts, coverage and inventory row labels, bold pseudo-headings, the document title, and section-name references inside prose and table cells.
 A `Status` column and a `Werdykt` column carry different governed sets:
-status cells render `OK` / `Częściowy` / `Niezaliczony` / `Nieznany` / `N/D`,
-verdict cells `Zaliczony` / `Częściowo` / `Niezaliczony` - `Pozytywny` and `Częściowy` never appear
-in a `Werdykt` column.
+status cells render `OK` / `Częściowy` / `Niezaliczony` / `Nieznany` / `N/D`, verdict cells `Zaliczony` / `Częściowo` / `Niezaliczony` - `Pozytywny` and `Częściowy` never appear in a `Werdykt` column.
 
-The ``Projekt ` <name> ` `` form renders `## Projekt ` <name> `` in the Polish file and ` ## Project
-`<name>`` in the English file - the governed project label translates like every other section name,
-and Contents entries and project-naming cells follow the same convention.
+The ``Projekt ` <name> ` `` form renders `## Projekt ` <name> `` in the Polish file and ` ## Project `<name>`` in the English file - the governed project label translates like every other section name, and Contents entries and project-naming cells follow the same convention.
 
-The `Projects` / `Projekty` row of the Document Information table is the one exception - it lists
-the bare project names as linked code spans,
-`[` name `](#projekt-name)` or `[` name `](#project-name)`,
-never `[Projekt ` name `]` or `[Project ` name `]`.
+The `Projects` / `Projekty` row of the Document Information table is the one exception - it lists the bare project names as linked code spans, `[` name `](#projekt-name)` or `[` name `](#project-name)`, never `[Projekt ` name `]` or `[Project ` name `]`.
 
-`check-translation.py` accepts sibling-matching English headings and labels via `--en` or an
-auto-detected `-EN` sibling.
+`check-translation.py` accepts sibling-matching English headings and labels via `--en` or an auto-detected `-EN` sibling.
 `lint-polish.py` exempts the same surfaces on a pair file.
 
-`map-translation.py --en` heading and identifier parity is the authoritative structural check for a
-pair - run it before the prose checks.
-Every translated heading, label, and header must appear in this file's tables so the reverse map
-restores the English surface.
+`map-translation.py --en` heading and identifier parity is the authoritative structural check for a pair - run it before the prose checks.
+Every translated heading, label, and header must appear in this file's tables so the reverse map restores the English surface.
 
-Pairs whose English forms collide on one Polish token - `Fail` / `Failed` or `Pass` / `Passed`
-mapping to the same declined token - resolve by column context:
-the governed nouns table assigns `Failed` / `Passed` to `Werdykt` columns and `Fail` / `Pass` to
-`Status` / `Wynik` columns, and the reverse map keeps the first-declared pair.
-`check-translation.py --en` compares each pair file against its English sibling and reports only
-failures the translation introduced. Anomalies identical in both files print as `INHERITED` notes.
+Pairs whose English forms collide on one Polish token - `Fail` / `Failed` or `Pass` / `Passed` mapping to the same declined token - resolve by column context:
+the governed nouns table assigns `Failed` / `Passed` to `Werdykt` columns and `Fail` / `Pass` to `Status` / `Wynik` columns, and the reverse map keeps the first-declared pair.
+`check-translation.py --en` compares each pair file against its English sibling and reports only failures the translation introduced. Anomalies identical in both files print as `INHERITED` notes.
 
 ## Status And Severity Vocabulary
 
 Fixed report tokens render in Polish in the report body.
 
-The English column in the tables below carries the report's rendered forms (`Pass`, `High`,
-`Not run`) - the canonical uppercase tokens stay in the vocabulary definitions.
+The English column in the tables below carries the report's rendered forms (`Pass`, `High`, `Not run`) - the canonical uppercase tokens stay in the vocabulary definitions.
 
-The English forms remain the analysis and validation vocabulary - mechanical checks run on the
-English-mapped working copy.
+The English forms remain the analysis and validation vocabulary - mechanical checks run on the English-mapped working copy.
 
 Tokens that do not decline keep fixed label forms:
 
@@ -204,28 +157,19 @@ Tokens that do not decline keep fixed label forms:
 | `Concern`                  | `Zastrzeżenie`                |
 
 `Observation` and `Concern` are the evidence/finding type tags:
-`Obserwacja` records an independently re-derivable fact,
-`Zastrzeżenie` is a judgment built on observations - never `Wniosek`, which means conclusion.
+`Obserwacja` records an independently re-derivable fact, `Zastrzeżenie` is a judgment built on observations - never `Wniosek`, which means conclusion.
 
 In `- **Field:**` bullet lists they render title-cased `Obserwacja`/`Zastrzeżenie`.
 
-The Due Diligence Coverage column named `Concern` keeps its separate rendering `Obszar ryzyka`,
-the two uses are not the same word's job.
+The Due Diligence Coverage column named `Concern` keeps its separate rendering `Obszar ryzyka`, the two uses are not the same word's job.
 
 Declinable values agree in gender with the noun their column header or `- **Field:**` label names.
 
-The governed nouns are masculine `wynik`, `status`, `charakter odstępstwa`, `wpływ`, `wysiłek`,
-`priorytet`, and `poziom`, feminine `ważność`, `złożoność`, `pewność oceny`, `gotowość`, `zmiana`,
-`weryfikacja`, `klasa`, `ocena`, `zgodność`, and `licencja`, and neuter `prawdopodobieństwo`,
-`wykorzystanie podatności`, `ryzyko rezydualne`, `ryzyko licencyjne`, and `postanowienie`.
+The governed nouns are masculine `wynik`, `status`, `charakter odstępstwa`, `wpływ`, `wysiłek`, `priorytet`, and `poziom`, feminine `ważność`, `złożoność`, `pewność oceny`, `gotowość`, `zmiana`, `weryfikacja`, `klasa`, `ocena`, `zgodność`, and `licencja`, and neuter `prawdopodobieństwo`, `wykorzystanie podatności`, `ryzyko rezydualne`, `ryzyko licencyjne`, and `postanowienie`.
 
-In a two-column key-value table the row label's head noun governs - `Poziom szczegółowości` takes
-`Szczegółowy` and `Gotowość` takes `Niegotowa`.
+In a two-column key-value table the row label's head noun governs - `Poziom szczegółowości` takes `Szczegółowy` and `Gotowość` takes `Niegotowa`.
 
-A header that names no declinable noun - `Bezpośredni/przechodni`, `Podstawa`, `Uwagi`, `Poprzedni`,
-`Bieżący` - defers to the row's subject noun,
-so a transition-table cell describing an `ustalenie` renders the neuter form `Otwarte` / `Nowe` /
-`Zamknięte` and a `Bezpośredni/przechodni` cell for a `zależność` renders `programistyczna`.
+A header that names no declinable noun - `Bezpośredni/przechodni`, `Podstawa`, `Uwagi`, `Poprzedni`, `Bieżący` - defers to the row's subject noun, so a transition-table cell describing an `ustalenie` renders the neuter form `Otwarte` / `Nowe` / `Zamknięte` and a `Bezpośredni/przechodni` cell for a `zależność` renders `programistyczna`.
 
 | English                  | Masculine                 | Feminine                  | Neuter                    |
 |--------------------------|---------------------------|---------------------------|---------------------------|
@@ -280,65 +224,41 @@ so a transition-table cell describing an `ustalenie` renders the neuter form `Ot
 | `Retired`                | Wycofany                  | Wycofana                  | Wycofane                  |
 | `Reopened`               | Ponownie otwarty          | Ponownie otwarta          | Ponownie otwarte          |
 
-Token columns (`Wynik`, `Status`, `Zmiana`, `Weryfikacja`, `Ważność`, `Wpływ`, `Prawdopodobieństwo`,
-`Klasa`, `Ocena`, `Gotowość`, `Pewność oceny`, `Charakter odstępstwa`)
-and token-definition tables use the agreed title-case form - the first letter
-uppercase, the rest lowercase.
+Token columns (`Wynik`, `Status`, `Zmiana`, `Weryfikacja`, `Ważność`, `Wpływ`, `Prawdopodobieństwo`, `Klasa`, `Ocena`, `Gotowość`, `Pewność oceny`, `Charakter odstępstwa`) and token-definition tables use the agreed title-case form - the first letter uppercase, the rest lowercase.
 
-All-caps Polish words never appear in report cells: Polish reads them as shouted abbreviations,
-so `WYSOKA`, `TEORETYCZNE`, or `WNIOSEK` are always wrong.
+All-caps Polish words never appear in report cells: Polish reads them as shouted abbreviations, so `WYSOKA`, `TEORETYCZNE`, or `WNIOSEK` are always wrong.
 
 Only true abbreviations stay uppercase: `OK`, `N/D`.
 
 `scripts/lint-polish.py` flags all-caps Polish token forms as errors.
 
-Every governed token a vocabulary paragraph names also appears as a row in the
-two-column or gendered tables on this page - a prose-only declaration never inverts
-under `map-translation.py`, and the mapped copy fails validation on the unmapped token.
+Every governed token a vocabulary paragraph names also appears as a row in the two-column or gendered tables on this page - a prose-only declaration never inverts under `map-translation.py`, and the mapped copy fails validation on the unmapped token.
 
-A token-column cell is one word - only the indeclinable phrase tokens (`Częściowo`, `Poza zakresem`,
-`Nie dotyczy`, `Niewystarczające informacje`) run longer.
+A token-column cell is one word - only the indeclinable phrase tokens (`Częściowo`, `Poza zakresem`, `Nie dotyczy`, `Niewystarczające informacje`) run longer.
 
-In `- **Field:**` bullet lists, values keep title case consistent with neighboring values,
-for example `Ważność: Wysoka` next to `Status: Otwarty` - never `Niskie` next to `Otwarty`.
+In `- **Field:**` bullet lists, values keep title case consistent with neighboring values, for example `Ważność: Wysoka` next to `Status: Otwarty` - never `Niskie` next to `Otwarty`.
 
-Running prose cites a token as a bold declined lowercase word - `ustalenia o ważności **wysokiej**`,
-`gotowość oceniona jako **niegotowa**`, `wynik **nieokreślony**`.
+Running prose cites a token as a bold declined lowercase word - `ustalenia o ważności **wysokiej**`, `gotowość oceniona jako **niegotowa**`, `wynik **nieokreślony**`.
 
 Narrative table cells use natural sentence case - `sześć ustaleń wysokich`.
 
-A `Wynik` / `Result` column draws its values only from `OK`, `Częściowy`, `Niezaliczony`,
-`Nieznany`, `N/D`, `Brak`, `Nie podano`, `Nieuruchomiony`, `Nieoceniony`, `Niezbadany`,
-`Poza zakresem`, `Zastosowany`, `Zweryfikowany`, `Zadeklarowany`, `Wniosekowany`,
-and the numeric or star forms the selected scale defines.
+A `Wynik` / `Result` column draws its values only from `OK`, `Częściowy`, `Niezaliczony`, `Nieznany`, `N/D`, `Brak`, `Nie podano`, `Nieuruchomiony`, `Nieoceniony`, `Niezbadany`, `Poza zakresem`, `Zastosowany`, `Zweryfikowany`, `Zadeklarowany`, `Wniosekowany`, and the numeric or star forms the selected scale defines.
 
-The `Status` column carries lifecycle states - `Otwarty`, `Zamknięty`, `OK`, `Trwający`,
-`Rozwiązany`, `Zaakceptowany`, `Przeniesiony`, `Monitorowany` - and coverage states `Objęty`,
-`Częściowo`, `Niewykonany`, `Nie dotyczy`.
+The `Status` column carries lifecycle states - `Otwarty`, `Zamknięty`, `OK`, `Trwający`, `Rozwiązany`, `Zaakceptowany`, `Przeniesiony`, `Monitorowany` - and coverage states `Objęty`, `Częściowo`, `Niewykonany`, `Nie dotyczy`.
 
-The `Zmiana` column carries only movement since the previous audit: `Nowa`, `Niezmieniona`,
-`Wznowiona`, `Zamknięta`.
+The `Zmiana` column carries only movement since the previous audit: `Nowa`, `Niezmieniona`, `Wznowiona`, `Zamknięta`.
 
-The `Status` and `Zmiana` columns never share values on the same row beyond the deliberate
-`Zamknięty` / `Zamknięta` overlap.
+The `Status` and `Zmiana` columns never share values on the same row beyond the deliberate `Zamknięty` / `Zamknięta` overlap.
 
-The `Weryfikacja` state column carries `Zweryfikowana`, `Potwierdzona`,
-or `Zadeklarowana` and stays empty for a `Nowa` finding.
+The `Weryfikacja` state column carries `Zweryfikowana`, `Potwierdzona`, or `Zadeklarowana` and stays empty for a `Nowa` finding.
 
-The `Klasa` column carries `Zalecana`, `Opcjonalna`, or `Niezalecana`,
-the `Ocena` column carries `OK`, `Częściowo`, `Niezaliczona`, or `N/D`,
-and the `Gotowość` column and `Gotowość` key-value rows carry `Gotowa`, `Niegotowa`,
-`Oczekująca`, or `Nieoceniona`.
+The `Klasa` column carries `Zalecana`, `Opcjonalna`, or `Niezalecana`, the `Ocena` column carries `OK`, `Częściowo`, `Niezaliczona`, or `N/D`, and the `Gotowość` column and `Gotowość` key-value rows carry `Gotowa`, `Niegotowa`, `Oczekująca`, or `Nieoceniona`.
 
-The `Charakter odstępstwa` bullet values are `Brak udokumentowanego uzasadnienia`,
-`Świadomy - udokumentowana decyzja`, `Nieokreślony`, or `N/D`.
+The `Charakter odstępstwa` bullet values are `Brak udokumentowanego uzasadnienia`, `Świadomy - udokumentowana decyzja`, `Nieokreślony`, or `N/D`.
 
-Reports written before this revision carried neuter fixed forms (`Otwarte`, `Nowe`, `Niezaliczone`)
-and all-caps agreed forms (`WYSOKA`, `NIEZALICZONE`)
-in governed columns - a re-audit reads all of them.
+Reports written before this revision carried neuter fixed forms (`Otwarte`, `Nowe`, `Niezaliczone`) and all-caps agreed forms (`WYSOKA`, `NIEZALICZONE`) in governed columns - a re-audit reads all of them.
 
-Record identifiers (`FND-001`, `EVD-042`, `RSK-010`), priority codes (`P1` - `P4`), `CWE-####`,
-CVSS vectors, commands, and anything inside verbatim evidence stay unchanged.
+Record identifiers (`FND-001`, `EVD-042`, `RSK-010`), priority codes (`P1` - `P4`), `CWE-####`, CVSS vectors, commands, and anything inside verbatim evidence stay unchanged.
 
 When the `1-5` or `1-3` numeric scale is selected, use `Wynik: X/5` or `Wynik: X/3`.
 
@@ -346,10 +266,7 @@ When `5 stars` or `3 stars` is selected, use `Wynik:` followed by the unchanged 
 
 ## Fixed Vocabulary Values
 
-Descriptive values are rendered in Polish and agree in gender with the noun they describe: `wpływ`,
-`wysiłek`, and `priorytet` take `Wysoki` / `Średni` / `Niski`,
-`złożoność` and `ważność` take `Wysoka` / `Średnia` / `Niska`,
-`prawdopodobieństwo` and `ryzyko` take `Wysokie` / `Średnie` / `Niskie`.
+Descriptive values are rendered in Polish and agree in gender with the noun they describe: `wpływ`, `wysiłek`, and `priorytet` take `Wysoki` / `Średni` / `Niski`, `złożoność` and `ważność` take `Wysoka` / `Średnia` / `Niska`, `prawdopodobieństwo` and `ryzyko` take `Wysokie` / `Średnie` / `Niskie`.
 
 | English                          | Polish                                   |
 |----------------------------------|------------------------------------------|
@@ -404,21 +321,13 @@ Descriptive values are rendered in Polish and agree in gender with the noun they
 
 Numeric scales `1-10`, `1-5`, and `1-3` stay unchanged.
 
-Renaming a report-style token or its filename stem ripples through every surface that
-names it: this table, the style-name mentions and stem paragraphs in this file,
-the process documents (`audit-intake`, `parameter-phase`, `report-format`, the
-style's `*-style.md`), `scripts/lint-polish.py`'s caps-token keep-list, and
-`evals/evals.json`. An eval written against the contract a style name used to carry
-is repointed to the legacy style name or rewritten, and the renamed display value
-still needs its row here so the mapped copy reads the English style name.
+Renaming a report-style token or its filename stem ripples through every surface that names it: this table, the style-name mentions and stem paragraphs in this file, the process documents (`audit-intake`, `parameter-phase`, `report-format`, the style's `*-style.md`), `scripts/lint-polish.py`'s caps-token keep-list, and `evals/evals.json`. An eval written against the contract a style name used to carry is repointed to the legacy style name or rewritten, and the renamed display value still needs its row here so the mapped copy reads the English style name.
 
 ## Terminology
 
 The dictionary maps recurring English technical terms to their preferred Polish forms.
 
-Entries with two forms separated by `/` are context-dependent,
-pick the form that fits the sentence rather than always translating the same
-English word identically.
+Entries with two forms separated by `/` are context-dependent, pick the form that fits the sentence rather than always translating the same English word identically.
 
 | English                                | Polish                                                                      |
 |----------------------------------------|-----------------------------------------------------------------------------|
@@ -576,8 +485,7 @@ English word identically.
 
 ## Calque And Style Replacements
 
-This table is machine-readable - `scripts/lint-polish.py` parses it and flags every `Instead of`
-form it finds in Polish report output.
+This table is machine-readable - `scripts/lint-polish.py` parses it and flags every `Instead of` form it finds in Polish report output.
 
 Keep entries as single words or short fixed phrases the checker can match literally.
 
@@ -691,8 +599,7 @@ Keep entries as single words or short fixed phrases the checker can match litera
 
 ### Sanctioned Idioms
 
-This table is machine-readable - `scripts/lint-polish.py` masks every `Allowed phrase` before the
-calque check, so the fixed idioms below do not fire the `pod` stem or other calque rules.
+This table is machine-readable - `scripts/lint-polish.py` masks every `Allowed phrase` before the calque check, so the fixed idioms below do not fire the `pod` stem or other calque rules.
 
 | Allowed phrase    | Covers                                                    |
 |-------------------|-----------------------------------------------------------|
@@ -706,11 +613,9 @@ calque check, so the fixed idioms below do not fire the `pod` stem or other calq
 
 ### Canonical Names Kept Verbatim
 
-This table is machine-readable - `scripts/lint-polish.py` masks every `Canonical name` before the
-calque check, so stems such as `request` do not fire inside these names.
+This table is machine-readable - `scripts/lint-polish.py` masks every `Canonical name` before the calque check, so stems such as `request` do not fire inside these names.
 
-External-taxonomy names not listed here (CWE titles, OWASP names, RFC titles)
-stay wrapped in backticks instead.
+External-taxonomy names not listed here (CWE titles, OWASP names, RFC titles) stay wrapped in backticks instead.
 
 | Canonical name              | Reason                         |
 |-----------------------------|--------------------------------|
@@ -729,56 +634,28 @@ Apply these phrasing rules:
 
 - Report delivery uses `sposób dostarczania raportu` or `dostarczenie raportu`, never `dostawa`.
   Ask `Jak dostarczyć raport?` or `Gdzie zapisać plik raportu?`.
-- The file option without the revision number is `Plik bez numeru rewizji` (for example
-  `docs/report/AUDYT.md`). The English `stem` is never used in a Polish prompt.
-  Under `pair` language output the filenames keep the English stem with language suffixes -
-  `docs/report/AUDIT-1.0-EN.md` and `docs/report/AUDIT-1.0-PL.md`,
-  bare option `docs/report/AUDIT-PL.md` - and `AUDYT` names only a single-language report.
-  For a `Usterki` or `przegląd` report this bare option
-  (`docs/report/USTERKI.md`, `docs/report/PRZEGLĄD.md`) is the default and the revisioned
-  `USTERKI-1.0.md` / `PRZEGLĄD-1.0.md` is the alternative.
+- The file option without the revision number is `Plik bez numeru rewizji` (for example `docs/report/AUDYT.md`). The English `stem` is never used in a Polish prompt.
+  Under `pair` language output the filenames keep the English stem with language suffixes - `docs/report/AUDIT-1.0-EN.md` and `docs/report/AUDIT-1.0-PL.md`, bare option `docs/report/AUDIT-PL.md` - and `AUDYT` names only a single-language report.
+  For a `Usterki` or `przegląd` report this bare option (`docs/report/USTERKI.md`, `docs/report/PRZEGLĄD.md`) is the default and the revisioned `USTERKI-1.0.md` / `PRZEGLĄD-1.0.md` is the alternative.
 - Date-named subdirectory options use `katalogi dzienne` or `ścieżka daty` / `ścieżka dzienna`.
   `Datowy` and `datowa` are not proper Polish words and must not be used.
-- The detail-level question is `Jaki poziom szczegółowości powinien mieć raport?` with options
-  `Szczegółowy` (domyślny), `Standardowy`, and `Skrócony`.
-- The evaluation-scale question is `Jaką skalę ocen zastosować dla karty wyników?` with options
-  `1-10` (domyślna), `1-5`, `1-3`, and `Gwiazdy`. When `Gwiazdy` is selected,
-  ask the follow-up `Ile gwiazd ma mieć skala?` with options `5 gwiazd` (domyślnie) and `3 gwiazdy`.
+- The detail-level question is `Jaki poziom szczegółowości powinien mieć raport?` with options `Szczegółowy` (domyślny), `Standardowy`, and `Skrócony`.
+- The evaluation-scale question is `Jaką skalę ocen zastosować dla karty wyników?` with options `1-10` (domyślna), `1-5`, `1-3`, and `Gwiazdy`. When `Gwiazdy` is selected, ask the follow-up `Ile gwiazd ma mieć skala?` with options `5 gwiazd` (domyślnie) and `3 gwiazdy`.
 - `Inline` is offered as `W treści odpowiedzi` and `Custom report file` as `Własny plik raportu`.
-- The trailing bypass options are `Użyj wartości domyślnej: <wartość>` and
-  `Użyj wartości domyślnych dla wszystkich pozostałych pytań`.
-- The Skill Update Check question is
-  `Dostępna jest aktualizacja umiejętności (<n> nowych zatwierdzeń). Zaktualizować teraz czy pominąć w tej sesji?`
+- The trailing bypass options are `Użyj wartości domyślnej: <wartość>` and `Użyj wartości domyślnych dla wszystkich pozostałych pytań`.
+- The Skill Update Check question is `Dostępna jest aktualizacja umiejętności (<n> nowych zatwierdzeń). Zaktualizować teraz czy pominąć w tej sesji?`
   with options `Zaktualizuj teraz` and `Pomiń w tej sesji`.
-- The `Report style` row in the defaults summary renders `Styl raportu` with values `audyt`,
-  `Usterki`, `skrót`, and `przegląd`.
-- When a previous review report is found,
-  the audit-mode question reads
-  `Znaleziono poprzedni raport przeglądu: <ścieżka> (rewizja <n>, data <d>). Czy wykonać ponowny przegląd względem tego raportu, czy nowy przegląd?`
+- The `Report style` row in the defaults summary renders `Styl raportu` with values `audyt`, `Usterki`, `skrót`, and `przegląd`.
+- When a previous review report is found, the audit-mode question reads `Znaleziono poprzedni raport przeglądu: <ścieżka> (rewizja <n>, data <d>). Czy wykonać ponowny przegląd względem tego raportu, czy nowy przegląd?`
   with the `Ponowny przegląd` and `Nowy przegląd` option forms matching the audit-mode variants.
 - The audit-mode question is `Znaleziono poprzedni raport audytu: <ścieżka> (rewizja <n>, data
   <d>). Czy wykonać ponowny audyt względem tego raportu, czy nowy audyt?` with options
-  `Ponowny audyt - porównaj z <plik>`,
-  `Ponowny audyt ze zmienionymi parametrami - porównaj i zmień parametry`, and
-  `Nowy audyt - zignoruj poprzedni raport`. The baseline-confirmation variant is
-  `Potwierdź, że <ścieżka> to poprawna podstawa ponownego audytu.` with options
-  `Potwierdź - ponowny audyt względem <plik>`, `Ponowny audyt ze zmienionymi parametrami`,
-  and `Nowy audyt`. The changed-parameters follow-up is `Które parametry zmienić?`,
-  and the recovered value on each prompt is marked `(poprzednia, domyślna)`.
-  When a requested re-audit finds no previous report,
-  ask `Nie znaleziono poprzedniego raportu audytu. Wykonać nowy audyt (rewizja 1.0)?` with the
-  option `Wykonaj nowy audyt`. Mark the recommended option with `(zalecane)`.
-- The project-inclusion question is `Które projekty uwzględnić w audycie?`,
-  a multi-select list naming each project by path and kind,
-  with recommended projects checked by default and installed or external directories listed
-  unchecked with the reason `zainstalowane/zewnętrzne`.
+  `Ponowny audyt - porównaj z <plik>`, `Ponowny audyt ze zmienionymi parametrami - porównaj i zmień parametry`, and `Nowy audyt - zignoruj poprzedni raport`. The baseline-confirmation variant is `Potwierdź, że <ścieżka> to poprawna podstawa ponownego audytu.` with options `Potwierdź - ponowny audyt względem <plik>`, `Ponowny audyt ze zmienionymi parametrami`, and `Nowy audyt`. The changed-parameters follow-up is `Które parametry zmienić?`, and the recovered value on each prompt is marked `(poprzednia, domyślna)`.
+  When a requested re-audit finds no previous report, ask `Nie znaleziono poprzedniego raportu audytu. Wykonać nowy audyt (rewizja 1.0)?` with the option `Wykonaj nowy audyt`. Mark the recommended option with `(zalecane)`.
+- The project-inclusion question is `Które projekty uwzględnić w audycie?`, a multi-select list naming each project by path and kind, with recommended projects checked by default and installed or external directories listed unchecked with the reason `zainstalowane/zewnętrzne`.
   An all-unchecked answer asks `Wykluczono wszystkie projekty. Przerwać audyt?`.
-- The skills-scope question is
-  `Ocenić umiejętności jako komponenty projektu czy jako niezależne projekty?` with options
-  `Oceń jako komponenty projektu` (zalecane) and `Oceń każdą umiejętność jako niezależny projekt`.
-- JSON parameter documents per `process/json-exchange.md` keep English keys, parameter `id` s,
-  and `menu` letters untranslated. Only `question` and `description` text and option
-  labels render in Polish.
+- The skills-scope question is `Ocenić umiejętności jako komponenty projektu czy jako niezależne projekty?` with options `Oceń jako komponenty projektu` (zalecane) and `Oceń każdą umiejętność jako niezależny projekt`.
+- JSON parameter documents per `process/json-exchange.md` keep English keys, parameter `id` s, and `menu` letters untranslated. Only `question` and `description` text and option labels render in Polish.
 - The diagnostic-mode context description following the emitted document is `Oczekujące decyzje:
   <lista parametrów>. Dokument JSON powyżej ma charakter informacyjny - pytania zostaną zadane
   jak zwykle.`
@@ -787,205 +664,110 @@ Apply these phrasing rules:
 
 - Do not use "Title Case" in section and chapter names, use sentence case.
 - Use "Przykład zawartości" instead of "Content Example".
-- Use neuter gender for acronyms treated as nouns: "czyste PWA" (not "czysta PWA"),
-  "czyste SPA" (not "czysta SPA").
-- Preserve all Polish diacritics (for example, "ą", "ę", "ć", "ł", "ń", "ó", "ś", "ź", "ż", "Ą",
-  "Ę", "Ć", "Ł", "Ń", "Ó", "Ś", "Ź", "Ż") in every section, heading, table cell, and paragraph.
+- Use neuter gender for acronyms treated as nouns: "czyste PWA" (not "czysta PWA"), "czyste SPA" (not "czysta SPA").
+- Preserve all Polish diacritics (for example, "ą", "ę", "ć", "ł", "ń", "ó", "ś", "ź", "ż", "Ą", "Ę", "Ć", "Ł", "Ń", "Ó", "Ś", "Ź", "Ż") in every section, heading, table cell, and paragraph.
   Do not transliterate or strip diacritics.
 - Write the report in UTF-8 encoding. Do not use ASCII-only fallback for Polish text.
-- Prefer the Polish form from the Terminology table. Established anglicisms such as `endpoint`,
-  `frontend`, `backend`, `CI/CD`, and `lint` may stay untranslated.
+- Prefer the Polish form from the Terminology table. Established anglicisms such as `endpoint`, `frontend`, `backend`, `CI/CD`, and `lint` may stay untranslated.
   Never combine both forms of one term in a single phrase:
   write `środowisko uruchomieniowe` or `runtime`, never `środowisko uruchomieniowe runtime`.
-- `Runtime` compounds translate in full: `środowisko uruchomieniowe definicji` for
-  `definition runtime`, or the standalone `środowisko uruchomieniowe` when the qualifier can be
-  dropped. A bare `Runtime` never modifies a Polish noun, so `Runtime definicji` is wrong.
-- `Package` renders `pakiet`, never `paczka`,
-  and `installation package` renders `pakiet instalacyjny`. Compounds follow the same rule:
-  `anatomia pakietu`, `anatomia pakietu definicji`, or the shorter `anatomia definicji`,
-  never `anatomia paczki definicji`.
-- `Join` renders `łączenie` (`łączenia` in plural), never `joiny`,
-  and `lookup` renders `wyszukiwanie` (`wyszukiwania` in plural), never `lookupy`.
+- `Runtime` compounds translate in full: `środowisko uruchomieniowe definicji` for `definition runtime`, or the standalone `środowisko uruchomieniowe` when the qualifier can be dropped. A bare `Runtime` never modifies a Polish noun, so `Runtime definicji` is wrong.
+- `Package` renders `pakiet`, never `paczka`, and `installation package` renders `pakiet instalacyjny`. Compounds follow the same rule:
+  `anatomia pakietu`, `anatomia pakietu definicji`, or the shorter `anatomia definicji`, never `anatomia paczki definicji`.
+- `Join` renders `łączenie` (`łączenia` in plural), never `joiny`, and `lookup` renders `wyszukiwanie` (`wyszukiwania` in plural), never `lookupy`.
 - `Prefetch` renders `wstępne pobranie` or the shorter `pobranie`.
 - `Visual designer` renders `projektowanie wizualne`, never `designer wizualny`.
 - `Fail-closed` renders `odmowa dostępu` or `zamknięcie w przypadku błędu`, depending on context.
 - Do not translate one English word the same way everywhere.
   Software-engineering terms are context-dependent:
-  `weakness` is `błąd bezpieczeństwa` or `podatność bezpieczeństwa`,
-  `drift` is `rozbieżność` or `dezaktualizacja`, `gate` is `warunek` or `kontrola`,
-  `workflow` is `przepływ pracy` or `proces`,
-  `fallback` is `mechanizm awaryjny` or `obsługa zastępcza`.
-- Avoid literal calques. Use `rozbieżność` or `niezgodność` instead of `rozjazd`,
-  `dezaktualizacja dokumentacji` or `rozbieżność dokumentacji ze stanem systemu` instead of
-  `dryf dokumentacji`, `nieustalona wersja środowiska` (for example
-  `nieustalona wersja środowiska Node.js`) instead of `nieprzypięty toolchain`,
-  `nieskuteczna kontrola lintowania` instead of `martwa brama lint`,
-  `warunki weryfikacyjne` instead of `bramy weryfikacji`,
-  and `weryfikacja i klasyfikacja podatności` instead of `triaż podatności`.
+  `weakness` is `błąd bezpieczeństwa` or `podatność bezpieczeństwa`, `drift` is `rozbieżność` or `dezaktualizacja`, `gate` is `warunek` or `kontrola`, `workflow` is `przepływ pracy` or `proces`, `fallback` is `mechanizm awaryjny` or `obsługa zastępcza`.
+- Avoid literal calques. Use `rozbieżność` or `niezgodność` instead of `rozjazd`, `dezaktualizacja dokumentacji` or `rozbieżność dokumentacji ze stanem systemu` instead of `dryf dokumentacji`, `nieustalona wersja środowiska` (for example `nieustalona wersja środowiska Node.js`) instead of `nieprzypięty toolchain`, `nieskuteczna kontrola lintowania` instead of `martwa brama lint`, `warunki weryfikacyjne` instead of `bramy weryfikacji`, and `weryfikacja i klasyfikacja podatności` instead of `triaż podatności`.
 - Describe `CWE` as `klasyfikacja typowych błędów bezpieczeństwa oprogramowania`.
-  CWE classifies weakness types that can lead to vulnerabilities,
-  CVE identifies concrete vulnerabilities.
+  CWE classifies weakness types that can lead to vulnerabilities, CVE identifies concrete vulnerabilities.
 - Describe `CSP` as `polityka bezpieczeństwa`, not `polityka nagłówkowa`.
 - Describe `CI/CD` as `ciągłe budowanie i wdrażanie`, not `potok budowania i wdrażania`.
 - `ASCII` needs no Polish gloss such as `ograniczony zestaw znaków`.
 - `CRLF`, `CR`, and `LF` are character codes, do not expand or describe them.
 - Use `odpowiednie do przedmiotu` for "applicable to the subject", not `stosowne do przedmiotu`.
 - Within a table column, keep capitalization consistent:
-  when most cells in a column start with an uppercase letter,
-  capitalize the first letter of every value in that column.
-  The rule covers the value column of the `Informacje o dokumencie` table the same way -
-  `Doskonalenie inżynieryjne`, `Wewnętrzne środowisko produkcyjne` - while literal values (versions,
-  dates, paths, revisions, links) stay verbatim.
-- A value cell that carries a fixed-vocabulary token renders the agreed title-case form,
-  and the `Wersja umiejętności` cell carries the bare version (`2.0.2`),
-  never a product-name prefix.
-- When one modifier governs a likelihood-impact pair in prose,
-  name `prawdopodobieństwo` first and join with `oraz`:
+  when most cells in a column start with an uppercase letter, capitalize the first letter of every value in that column.
+  The rule covers the value column of the `Informacje o dokumencie` table the same way - `Doskonalenie inżynieryjne`, `Wewnętrzne środowisko produkcyjne` - while literal values (versions, dates, paths, revisions, links) stay verbatim.
+- A value cell that carries a fixed-vocabulary token renders the agreed title-case form, and the `Wersja umiejętności` cell carries the bare version (`2.0.2`), never a product-name prefix.
+- When one modifier governs a likelihood-impact pair in prose, name `prawdopodobieństwo` first and join with `oraz`:
   `o wysokim prawdopodobieństwie oraz wpływie`.
-- The static-scope sentence reads
-  `Nie uruchamiano aplikacji, testów, budowania ani skanowania podatności.` - `skanowanie` names the
-  unrun activity, `skanery` would name tools.
-- In a multi-project report the project attribution lives in the finding block's
-  `Komponent`/`Obiekty` field and the summary table's `Projekt` column -
-  headings stay bare `### FND-SEC-001 Tytuł` and titles stay bare `Brak pliku LICENSE`,
-  never a `(backend)` parenthetical or a `[backend]` prefix.
-- `- **Field:**` bullet-list values start with an uppercase letter,
-  for example `Podstawa: Kontrola dostępu bez uwierzytelnienia`.
+- The static-scope sentence reads `Nie uruchamiano aplikacji, testów, budowania ani skanowania podatności.` - `skanowanie` names the unrun activity, `skanery` would name tools.
+- In a multi-project report the project attribution lives in the finding block's `Komponent`/`Obiekty` field and the summary table's `Projekt` column - headings stay bare `### FND-SEC-001 Tytuł` and titles stay bare `Brak pliku LICENSE`, never a `(backend)` parenthetical or a `[backend]` prefix.
+- `- **Field:**` bullet-list values start with an uppercase letter, for example `Podstawa: Kontrola dostępu bez uwierzytelnienia`.
   Values that start with a code span or link stay verbatim.
-- A code span holding a governed vocabulary token - a status, severity, confidence, maturity,
-  or verdict word is translated like the unspanned form:
+- A code span holding a governed vocabulary token - a status, severity, confidence, maturity, or verdict word is translated like the unspanned form:
   `Poziom: \` Teoretyczne\ ``, never ` Poziom: \ `Theoretical\``.
-  Code spans preserve only machine tokens - identifiers, paths, commands, flags,
-  and literals quoted from the subject.
-- In the Słownik pojęć, definition cells and the Polish gloss after ` - ` start with an uppercase
-  letter: `Secure Shell - Szyfrowana powłoka`, `znaki końca linii` renders `Znaki końca linii`.
-- Glossary glosses name the thing precisely, without padding: `SSH - Szyfrowana powłoka`,
-  `SMTP - Protokół wysyłania poczty`, `npm - Menedżer pakietów Node`,
-  `SCP - Kopiowanie plików protokołem SSH`, `TLS - Szyfrowana warstwa transportu`,
-  `TTL - Czas życia`, `RSK - Identyfikator w rejestrze ryzyk`.
+  Code spans preserve only machine tokens - identifiers, paths, commands, flags, and literals quoted from the subject.
+- In the Słownik pojęć, definition cells and the Polish gloss after ` - ` start with an uppercase letter: `Secure Shell - Szyfrowana powłoka`, `znaki końca linii` renders `Znaki końca linii`.
+- Glossary glosses name the thing precisely, without padding: `SSH - Szyfrowana powłoka`, `SMTP - Protokół wysyłania poczty`, `npm - Menedżer pakietów Node`, `SCP - Kopiowanie plików protokołem SSH`, `TLS - Szyfrowana warstwa transportu`, `TTL - Czas życia`, `RSK - Identyfikator w rejestrze ryzyk`.
 - Describe `pipeline` as `proces`, `proces CI`, or `proces CI/CD`, never `potok`.
 - Use `bez uwierzytelnienia` instead of `nieuwierzytelniony`:
   `kontrola dostępu bez uwierzytelnienia`, `punkt przyjęcia raportów błędów bez uwierzytelnienia`.
-- `version pinning` renders `zamrożenie wersji`,
-  and `przypięcie` is reserved for host keys (`przypięcie klucza hosta`, `przypięcie known_hosts`).
-- `new endpoint` as a unit of change reads `nowa operacja`,
-  and the standalone anglicism `endpoint` stays.
-- `Inferred` renders `Wnioskowane` in descriptive use and `Wniosekowany` / `Wniosekowana` /
-  `Wniosekowane` in token columns, never `Wywnioskowane`.
-  `Wniosekowany` belongs to `wnioskować` (to infer) - it is unrelated to
-  `Zastrzeżenie`, the `Concern` tag.
-- Keep one register per report. The default register is everyday Polish software-engineering usage
-  (`audyt`, `audytor`, `audytowanie`), not the ISO-standards register that writes `audit` /
-  `auditor`. The ISO spelling is a documented exception only, never mixed in with the default,
-  and never a per-section choice.
-- `pull request`, `merge`, `roadmapa`, `due diligence`, `copyleft`,
-  and `SBOM` (spelled out once as `składniki oprogramowania`)
-  are settled loanwords and stay untranslated. `commit` is not a loanword here.
+- `version pinning` renders `zamrożenie wersji`, and `przypięcie` is reserved for host keys (`przypięcie klucza hosta`, `przypięcie known_hosts`).
+- `new endpoint` as a unit of change reads `nowa operacja`, and the standalone anglicism `endpoint` stays.
+- `Inferred` renders `Wnioskowane` in descriptive use and `Wniosekowany` / `Wniosekowana` / `Wniosekowane` in token columns, never `Wywnioskowane`.
+  `Wniosekowany` belongs to `wnioskować` (to infer) - it is unrelated to `Zastrzeżenie`, the `Concern` tag.
+- Keep one register per report. The default register is everyday Polish software-engineering usage (`audyt`, `audytor`, `audytowanie`), not the ISO-standards register that writes `audit` / `auditor`. The ISO spelling is a documented exception only, never mixed in with the default, and never a per-section choice.
+- `pull request`, `merge`, `roadmapa`, `due diligence`, `copyleft`, and `SBOM` (spelled out once as `składniki oprogramowania`) are settled loanwords and stay untranslated. `commit` is not a loanword here.
   It follows its Terminology entry `zatwierdzenie`.
-- Every English term the skill adds to report headings or scored dimensions gets a Terminology entry
-  before it is used in a Polish report. Polish reports are checked against this file verbatim under
-  PAR-16, ad hoc translation is not allowed.
+- Every English term the skill adds to report headings or scored dimensions gets a Terminology entry before it is used in a Polish report. Polish reports are checked against this file verbatim under PAR-16, ad hoc translation is not allowed.
 - Use `N/D` for `N/A` and `Błąd` for `ERROR`/`Error` in Polish reports.
 - The score-band legend is labeled `Skala oceny`, never `Legenda pasm` or `Skala ocen`.
 - Broad test coverage is `rozbudowany zakres testów`, not `szeroki inwentarz testowy`.
 - Effort estimates use plain units: `godziny`, not `godziny-dzień`.
-- The verb `rozejść się` uses the past-tense forms `rozszedł się`, `rozeszła się`, `rozeszło się`,
-  and `rozeszli` / `rozeszły się`, never `rozeszedł się`,
-  for example `kontrakt rozszedł się z implementacją`.
-- Keep one thought per sentence. Most prose sentences run 15-25 words,
-  and approximately 35 words is the practical upper limit.
+- The verb `rozejść się` uses the past-tense forms `rozszedł się`, `rozeszła się`, `rozeszło się`, and `rozeszli` / `rozeszły się`, never `rozeszedł się`, for example `kontrakt rozszedł się z implementacją`.
+- Keep one thought per sentence. Most prose sentences run 15-25 words, and approximately 35 words is the practical upper limit.
   Split longer sentences instead of chaining clauses.
-- Never join two independent clauses with a bare comma. Use a full stop,
-  a colon when the second clause explains the first, or a conjunction (`więc`,
-  `natomiast`, `ponieważ`).
+- Never join two independent clauses with a bare comma. Use a full stop, a colon when the second clause explains the first, or a conjunction (`więc`, `natomiast`, `ponieważ`).
 - Every prose sentence carries an explicit predicate.
   Nominal fragments belong in table cells and bullet labels, not in running prose.
-- The grammatical subject that performs an action is a person, a tool, or a process. Files,
-  branches, sections, and repositories do not act - describe their state with a passive or nominal
-  construction: `gałąź została rozszerzona` or `rozszerzenie gałęzi`, not `gałąź dodaje`.
-- An adverbial participle (`imiesłów przysłówkowy`)
-  is allowed only when its subject matches the main clause's subject:
+- The grammatical subject that performs an action is a person, a tool, or a process. Files, branches, sections, and repositories do not act - describe their state with a passive or nominal construction: `gałąź została rozszerzona` or `rozszerzenie gałęzi`, not `gałąź dodaje`.
+- An adverbial participle (`imiesłów przysłówkowy`) is allowed only when its subject matches the main clause's subject:
   `przechodząc do` is wrong when the subject of the main clause is a document or a table.
 - Keep enumeration members in the same grammatical form.
   Prefer a bulleted list once an enumeration exceeds four members or carries nested structure.
 - Noun chains stop at three members - expand beyond that into a prepositional phrase.
-- One concept carries one name through the whole report. Precedence order: established Polish term,
-  then a settled English loanword used uninflected and glossed at first use,
-  then a Polish description. Jargon derivatives such as `commitowany` or `onboardowanie` are
-  replaced by the Terminology entry or a description.
-- A term without a settled Polish equivalent takes a first-use gloss with the English word in
-  parentheses - `punkt podstawienia (ang. seam)` - then the bare Polish form.
+- One concept carries one name through the whole report. Precedence order: established Polish term, then a settled English loanword used uninflected and glossed at first use, then a Polish description. Jargon derivatives such as `commitowany` or `onboardowanie` are replaced by the Terminology entry or a description.
+- A term without a settled Polish equivalent takes a first-use gloss with the English word in parentheses - `punkt podstawienia (ang. seam)` - then the bare Polish form.
   The gloss stays out of headings and table titles, which must match verbatim.
-- Technical names keep canonical spelling - `Git`, `SemVer`, `Docker`,
-  `Node.js` - and product names decline normally where grammar requires (`Dockera`). Filenames,
-  commands, and identifiers never decline and take a generic noun instead:
-  `plik \` AGENTS.md\ ``, ` system GitLab
-  `. Abbreviations expand at first use and enter the Słownik pojęć: ` MR `, ` SAST
-  `. Do not abbreviate ` wierszy ` as ` w.`.
-- Literal names of software, tools, packages, and special files render in code spans - `Node.js`,
-  `Express`, `package-lock.json`, `nginx`, `LICENSE` - so a literal name stands apart from prose.
-  Match case-sensitively and by context: a package name that collides with a Polish word is wrapped
-  only where it names the artifact, never where the word itself is used - `jest` in a dependency
-  list is the test runner, `jest` in `Token jest zapisywany` is the verb.
+- Technical names keep canonical spelling - `Git`, `SemVer`, `Docker`, `Node.js` - and product names decline normally where grammar requires (`Dockera`). Filenames, commands, and identifiers never decline and take a generic noun instead:
+  `plik \` AGENTS.md\ ``, ` system GitLab `. Abbreviations expand at first use and enter the Słownik pojęć: ` MR `, ` SAST `. Do not abbreviate ` wierszy ` as ` w.`.
+- Literal names of software, tools, packages, and special files render in code spans - `Node.js`, `Express`, `package-lock.json`, `nginx`, `LICENSE` - so a literal name stands apart from prose.
+  Match case-sensitively and by context: a package name that collides with a Polish word is wrapped only where it names the artifact, never where the word itself is used - `jest` in a dependency list is the test runner, `jest` in `Token jest zapisywany` is the verb.
   Glossary acronyms keep their link instead of a code span - `[API](#słownik)`, never `` ` API ` ``.
-- A section or subsection name cited inside a sentence declines to the case the sentence requires -
-  `w sekcji Szczegółowych ustaleń technicznych`, `sekcje oceny architektury` - the nominative
-  heading form pasted into prose reads like a label, not a sentence part.
-- A count or measurement drawn from evidence renders as an exact figure without an approximation
-  hedge - `561 zatwierdzeń`, not `około 561 zatwierdzeń` - and `około` marks only a magnitude the
-  evidence does not pin down.
-- An agreement or decision described as `ustny` renders by its documentation state -
-  `Udokumentowane`, `Nieudokumentowane`, `Brak dokumentacji` - a verbal claim is not evidence and
-  the word stays out of status cells.
-- Verbatim foreign-language quotations are marked as quotations and carry a Polish gloss beside
-  them, and they are never woven into Polish grammar.
+- A section or subsection name cited inside a sentence declines to the case the sentence requires - `w sekcji Szczegółowych ustaleń technicznych`, `sekcje oceny architektury` - the nominative heading form pasted into prose reads like a label, not a sentence part.
+- A count or measurement drawn from evidence renders as an exact figure without an approximation hedge - `561 zatwierdzeń`, not `około 561 zatwierdzeń` - and `około` marks only a magnitude the evidence does not pin down.
+- An agreement or decision described as `ustny` renders by its documentation state - `Udokumentowane`, `Nieudokumentowane`, `Brak dokumentacji` - a verbal claim is not evidence and the word stays out of status cells.
+- Verbatim foreign-language quotations are marked as quotations and carry a Polish gloss beside them, and they are never woven into Polish grammar.
   Own renderings are paraphrased or marked as translations, not presented as quotes.
-- Polish report output uses ASCII punctuation by default: straight quotes `"` and `'`,
-  the spaced hyphen ` - ` for dashes, `...` for an ellipsis, and `->` or a word (`->` spelled out)
-  for arrows. Typographic forms (`"..."`, `-`, `-`, `->`, `...`)
-  appear only when the task or the source document explicitly establishes them - for audit reports
-  they are never introduced on the writer's own initiative.
-- Defined Polish names are used verbatim mid-sentence without extra capitalization: `źródła prawdy`,
-  not `Źródła Prawdy`, in the middle of a sentence.
+- Polish report output uses ASCII punctuation by default: straight quotes `"` and `'`, the spaced hyphen ` - ` for dashes, `...` for an ellipsis, and `->` or a word (`->` spelled out) for arrows. Typographic forms (`"..."`, `-`, `-`, `->`, `...`)
+  appear only when the task or the source document explicitly establishes them - for audit reports they are never introduced on the writer's own initiative.
+- Defined Polish names are used verbatim mid-sentence without extra capitalization: `źródła prawdy`, not `Źródła Prawdy`, in the middle of a sentence.
 - `referencja Git (ref)` at first use, then `ref`.
-- Finding titles in summary tables are copied verbatim from the `### FND-...` headings - never
-  rephrased. The same verbatim-copy rule covers recommendation titles from the `### REC-...`
-  headings and every later repetition of either title: risk registers, roadmaps, follow-up plans,
-  and the Validation Protocol all cite the title exactly as the heading states it.
-- A `Typ systemu` value, `Poziom dojrzałości`, `Cel audytu`,
-  and readiness gates must not contradict one another:
-  a `środowisko produkcyjne` claim alongside an `etap przedprodukcyjny` engagement context is a
-  defect to fix before delivery.
-- Report self-reference uses `Ten raport`, never `Niniejszy raport`,
-  and a code snapshot is `przy zmianie` or `przy zatwierdzeniu` - never `przy migawce`.
-- Severity, status, and readiness adjectives counted in running prose stay lowercase -
-  `siedem ustaleń - jedno średnie, sześć niskich` - while governed cells and `- **Ważność:**`
+- Finding titles in summary tables are copied verbatim from the `### FND-...` headings - never rephrased. The same verbatim-copy rule covers recommendation titles from the `### REC-...`
+  headings and every later repetition of either title: risk registers, roadmaps, follow-up plans, and the Validation Protocol all cite the title exactly as the heading states it.
+- A `Typ systemu` value, `Poziom dojrzałości`, `Cel audytu`, and readiness gates must not contradict one another:
+  a `środowisko produkcyjne` claim alongside an `etap przedprodukcyjny` engagement context is a defect to fix before delivery.
+- Report self-reference uses `Ten raport`, never `Niniejszy raport`, and a code snapshot is `przy zmianie` or `przy zatwierdzeniu` - never `przy migawce`.
+- Severity, status, and readiness adjectives counted in running prose stay lowercase - `siedem ustaleń - jedno średnie, sześć niskich` - while governed cells and `- **Ważność:**`
   field values keep the title-case token forms `Średnia`, `Niska`.
-- An adjective agrees in gender, number, and case with its noun -
-  `podwójni strażnicy`, never `podwójne strażnicy`.
-- A `Zaobserwowano:` line joins the finding description paragraph on a consecutive line -
-  the description and its observation render as one paragraph.
-- The `skrót` verdict opens `Werdykt platformy brzmi **<token>**`
-  and the `Usterki` readiness opens `Gotowość: **<token>**` -
-  a plain word leads, the token carries the bold.
-- The verdict-support profile sentence reads
-  `Produkcyjny profil użycia nie może zostać potwierdzony, dopóki istnieją usterki oraz luki
-  bezpieczeństwa.` - the profile is `profil użycia`, never `profil dozwolonego użycia`,
-  and a security exposure is `luki bezpieczeństwa`.
-- The `Usterki` report speaks of `audyt usterek` in prose -
-  `polowanie` survives only inside the legacy style name `polowanie na usterki (legacy)`.
-- A sentence opens with a word, not a code span or an emphasis marker -
-  `Plik \`server.ts\` nie rejestruje`, `Endpoint \`/render\` wiąże`.
+- An adjective agrees in gender, number, and case with its noun - `podwójni strażnicy`, never `podwójne strażnicy`.
+- A `Zaobserwowano:` line joins the finding description paragraph on a consecutive line - the description and its observation render as one paragraph.
+- The `skrót` verdict opens `Werdykt platformy brzmi **<token>**` and the `Usterki` readiness opens `Gotowość: **<token>**` - a plain word leads, the token carries the bold.
+- The verdict-support profile sentence reads `Produkcyjny profil użycia nie może zostać potwierdzony, dopóki istnieją usterki oraz luki bezpieczeństwa.` - the profile is `profil użycia`, never `profil dozwolonego użycia`, and a security exposure is `luki bezpieczeństwa`.
+- The `Usterki` report speaks of `audyt usterek` in prose - `polowanie` survives only inside the legacy style name `polowanie na usterki (legacy)`.
+- A sentence opens with a word, not a code span or an emphasis marker - `Plik \`server.ts\` nie rejestruje`, `Endpoint \`/render\` wiąże`.
 
 ## Translation Pre-Flight Checklist
 
 Run this checklist after the rendering pass, before the validation pipeline.
 
-The validation pipeline runs in order: `lint-polish.py`, `lint-prose.py`,
-`link-glossary.py --lang pl --check`, `check-translation.py`, `map-translation.py`
-into a scratch copy, `format-table.py` on the mapped copy, then `validate-report.py`.
-Skipping `check-translation.py` drops the Polish-only invariants - verbatim register
-titles, anchor resolution, and contract label sets - that the mapped copy cannot see.
+The validation pipeline runs in order: `lint-polish.py`, `lint-prose.py`, `link-glossary.py --lang pl --check`, `check-translation.py`, `map-translation.py` into a scratch copy, `format-table.py` on the mapped copy, then `validate-report.py`.
+Skipping `check-translation.py` drops the Polish-only invariants - verbatim register titles, anchor resolution, and contract label sets - that the mapped copy cannot see.
 
 Every item encodes a defect class that has been observed failing a shipped report.
 Fixing them here is cheaper than discovering them through validator output.
@@ -995,55 +777,26 @@ Fixing them here is cheaper than discovering them through validator output.
   `""""--''...` are all flagged - use ASCII `"` `-` `'` `...` only.
 - **No literal `per`: ** decline it - `dla każdego`, `na`, `dla`, or rewrite.
   `per` inside a hyphenated compound is still a hit.
-- **Approximations and abbreviations:** `~N` -> `ok. N`,
-  and never `w.` as an abbreviation - write `wierszy` in full.
-- **Verbatim terms:** contract English terms that must not be translated
-  (`pin the measured baseline`, CI/CD stage names, tool identifiers)
-  stay inside code spans - `lint-polish` flags them in plain text.
-- **Block field labels:** `***Label:**` fields inside `### FND-...`, `### RSK-...`, `### REC-...`,
-  `### TDR-...` blocks come from that register's label table only - `Wpływ` on findings,
-  never `Skutek` (which is `Effect` and belongs to risk narrative, not a field label at all).
+- **Approximations and abbreviations:** `~N` -> `ok. N`, and never `w.` as an abbreviation - write `wierszy` in full.
+- **Verbatim terms:** contract English terms that must not be translated (`pin the measured baseline`, CI/CD stage names, tool identifiers) stay inside code spans - `lint-polish` flags them in plain text.
+- **Block field labels:** `***Label:**` fields inside `### FND-...`, `### RSK-...`, `### REC-...`, `### TDR-...` blocks come from that register's label table only - `Wpływ` on findings, never `Skutek` (which is `Effect` and belongs to risk narrative, not a field label at all).
   `check-translation.py` flags any out-of-set label.
-- **Register rows:** register tables translate one row per source row - an
-  evidence ledger never drops `EVD-NNN` rows, and identifier numbering stays
-  contiguous. `check-translation.py` flags counts that disagree with prose.
+- **Register rows:** register tables translate one row per source row - an evidence ledger never drops `EVD-NNN` rows, and identifier numbering stays contiguous. `check-translation.py` flags counts that disagree with prose.
 - **Register titles:** summary-table title cells copy the `### ID:
   <title>` heading text verbatim - including the ` (project)` suffix
   on multi-project reports. Never rephrase a title between the summary and the detail block.
-- **Heading anchors:** after any `###` heading rename, re-derive its GitHub slug (lowercase,
-  diacritics kept, spaces to hyphens) and update every `](#...)` link that targets it -
-  `check-translation.py` flags unresolved anchors.
-- **Glossary-link placement:** keep a lowercase word, ` - `,
-  or punctuation between an `[ACRONYM](#słownik)` link and any capitalized noun - otherwise the
-  English-mapped copy reads as a compound name. Working patterns: `warstwa nad [IDB]`,
-  `[API] - dyscyplina`, `Metryka - [DORA]`, `klucz dla [WAL]`.
-- **Canonical governed phrases:** governed terms come from this contract verbatim -
-  `Punkt odniesienia zgodności`, `Metryka`, `Wywódzenie` - not paraphrased.
+- **Heading anchors:** after any `###` heading rename, re-derive its GitHub slug (lowercase, diacritics kept, spaces to hyphens) and update every `](#...)` link that targets it - `check-translation.py` flags unresolved anchors.
+- **Glossary-link placement:** keep a lowercase word, ` - `, or punctuation between an `[ACRONYM](#słownik)` link and any capitalized noun - otherwise the English-mapped copy reads as a compound name. Working patterns: `warstwa nad [IDB]`, `[API] - dyscyplina`, `Metryka - [DORA]`, `klucz dla [WAL]`.
+- **Canonical governed phrases:** governed terms come from this contract verbatim - `Punkt odniesienia zgodności`, `Metryka`, `Wywódzenie` - not paraphrased.
   `map-translation.py` reports collisions as warnings - every one is a review target.
-- **Block separation:** one blank line separates a table from the next block - a `**label**` or
-  paragraph butting onto the last `|` row renders inside the table or breaks the label.
-- **Balanced bold:** every `**` on a line closes its pair - a stray `** ` after a `**Field:**` label
-  renders as literal asterisks.
-- **Sentence length:** sentences over ~40 words are warn-level,
-  not fail-level - but mass violations usually mean calqued English syntax.
+- **Block separation:** one blank line separates a table from the next block - a `**label**` or paragraph butting onto the last `|` row renders inside the table or breaks the label.
+- **Balanced bold:** every `**` on a line closes its pair - a stray `** ` after a `**Field:**` label renders as literal asterisks.
+- **Sentence length:** sentences over ~40 words are warn-level, not fail-level - but mass violations usually mean calqued English syntax.
   Split before linting rather than after.
-- **Mapped-validation budgets:** the English-mapped copy is validated against the
-  English contract, so Polish renderings must fit its structural budgets, which are
-  stricter than the Polish lint thresholds - block titles stay at or under 80
-  characters after mapping (aim ~75 in Polish, since phrase inversion shifts length),
-  register-block sentences stay at or under 20 words, and every prose line stays at
-  or under 100 characters. Inside `### FND-`, `### RSK-`, `### REC-`, and `### TDR-`
-  blocks each source line must be a complete sentence ending with a period - never
-  soft-wrap a sentence across lines, because the register-prose check reads lines,
-  not paragraphs. A parenthesized reference group stays on one line
-  (`(FND-AAA-001, FND-BBB-002)`), never split at its comma.
+- **Mapped-validation budgets:** the English-mapped copy is validated against the English contract, so Polish renderings must fit its structural budgets, which are stricter than the Polish lint thresholds - block titles stay at or under 80 characters after mapping (aim ~75 in Polish, since phrase inversion shifts length), register-block sentences stay at or under 20 words, and every prose line stays at or under 100 characters. Inside `### FND-`, `### RSK-`, `### REC-`, and `### TDR-` blocks each source line must be a complete sentence ending with a period - never soft-wrap a sentence across lines, because the register-prose check reads lines, not paragraphs. A parenthesized reference group stays on one line (`(FND-AAA-001, FND-BBB-002)`), never split at its comma.
   Tighten or split rather than translating literally.
-- **Whole-word replaces:** bulk replacements match whole-word forms -
-  replacing a verb stem corrupts longer words that contain it
-  (`niesie` inside `odniesienia`). Verify replacements against a diff.
-- **Source-word sweep:** no source-language words survive outside code spans,
-  identifiers, and governed verbatim terms - sweep for English function words
-  (`the`, `of`, `to`, `none`, `blocks`) in titles and prose before linting.
+- **Whole-word replaces:** bulk replacements match whole-word forms - replacing a verb stem corrupts longer words that contain it (`niesie` inside `odniesienia`). Verify replacements against a diff.
+- **Source-word sweep:** no source-language words survive outside code spans, identifiers, and governed verbatim terms - sweep for English function words (`the`, `of`, `to`, `none`, `blocks`) in titles and prose before linting.
 
 ## Diacritics Frequently Misspelled
 
@@ -1082,41 +835,29 @@ Always use the correct form with diacritics:
 
 ## Output Filename
 
-A Polish-language request resolves `Language output` to `pair` unless it explicitly scopes
-to a single language.
+A Polish-language request resolves `Language output` to `pair` unless it explicitly scopes to a single language.
 
 Under `pair` both files share the English stem with a language suffix:
-`AUDIT-1.0-EN.md` for the canonical English report and `AUDIT-1.0-PL.md` for its Polish rendering,
-with `AUDIT-EN.md` / `AUDIT-PL.md` offered as the bare alternative pair.
+`AUDIT-1.0-EN.md` for the canonical English report and `AUDIT-1.0-PL.md` for its Polish rendering, with `AUDIT-EN.md` / `AUDIT-PL.md` offered as the bare alternative pair.
 
 The `AUDYT` stem never appears in a pair.
 
 A single-language Polish report carries the report revision on the Polish stem:
-`AUDYT-1.0.md` for a first audit instead of `AUDIT-1.0.md`,
-with plain `AUDYT.md` offered as an alternative.
+`AUDYT-1.0.md` for a first audit instead of `AUDIT-1.0.md`, with plain `AUDYT.md` offered as an alternative.
 
-When a previous report exists, the default filename carries the new revision - for example
-`AUDIT-1.1-EN.md` / `AUDIT-1.1-PL.md` under `pair`,
-`AUDYT-1.1.md` for a single-language report - and the previous file is never overwritten.
+When a previous report exists, the default filename carries the new revision - for example `AUDIT-1.1-EN.md` / `AUDIT-1.1-PL.md` under `pair`, `AUDYT-1.1.md` for a single-language report - and the previous file is never overwritten.
 
 A `Usterki` report uses the `USTERKI` stem and inverts the default:
-`USTERKI.md` for a first hunt, with `USTERKI-1.0.md` offered as the revisioned alternative,
-and `USTERKI-<revision>.md` once a previous hunt report exists.
+`USTERKI.md` for a first hunt, with `USTERKI-1.0.md` offered as the revisioned alternative, and `USTERKI-<revision>.md` once a previous hunt report exists.
 A `polowanie na usterki (legacy)` report keeps the `POLOWANIE` stem under the same convention.
 
-A `skrót` report uses the `BRIEF` stem with language suffixes under `pair` output -
-`BRIEF-<revision>-EN.md` plus `BRIEF-<revision>-PL.md`, bare option `BRIEF-PL.md`.
-`SKRÓT` names only a single-language report - `SKRÓT.md` for a first brief,
-`SKRÓT-1.0.md` as the revisioned alternative, and `SKRÓT-<revision>.md` once a previous
-brief report exists.
+A `skrót` report uses the `BRIEF` stem with language suffixes under `pair` output - `BRIEF-<revision>-EN.md` plus `BRIEF-<revision>-PL.md`, bare option `BRIEF-PL.md`.
+`SKRÓT` names only a single-language report - `SKRÓT.md` for a first brief, `SKRÓT-1.0.md` as the revisioned alternative, and `SKRÓT-<revision>.md` once a previous brief report exists.
 
 A `przegląd` report uses the `PRZEGLĄD` stem under the same bare-first default:
-`PRZEGLĄD.md` for a first review, `PRZEGLĄD-1.0.md` as the revisioned alternative,
-and `PRZEGLĄD-<revision>.md` once a previous review report exists.
+`PRZEGLĄD.md` for a first review, `PRZEGLĄD-1.0.md` as the revisioned alternative, and `PRZEGLĄD-<revision>.md` once a previous review report exists.
 
-When the previous report is a bare `<podstawa>.md` file in the resolved output directory,
-it is renamed to `<podstawa>-<rewizja>.md` before the new report is written - for example
-`USTERKI.md` becomes `USTERKI-1.0.md` and the new hunt takes `USTERKI-1.1.md`.
+When the previous report is a bare `<podstawa>.md` file in the resolved output directory, it is renamed to `<podstawa>-<rewizja>.md` before the new report is written - for example `USTERKI.md` becomes `USTERKI-1.0.md` and the new hunt takes `USTERKI-1.1.md`.
 
 ## Document Information
 
@@ -1162,35 +903,24 @@ It is omitted when the default sentence-separated layout applies.
 
 The `Descriptive Mode` row is omitted.
 
-The setting is evident from the presence or absence of the `Słownik pojęć` section,
-and a re-audit recovers it that way.
+The setting is evident from the presence or absence of the `Słownik pojęć` section, and a re-audit recovers it that way.
 
-Value cells use the Fixed Vocabulary Values table for `State`, `Detail Level`, `Evaluation Scale`,
-`Audit Purpose`, `Verification Scope`, `Report Style`, and `Evidence Mode`,
-and `Polski` for `Language`.
+Value cells use the Fixed Vocabulary Values table for `State`, `Detail Level`, `Evaluation Scale`, `Audit Purpose`, `Verification Scope`, `Report Style`, and `Evidence Mode`, and `Polski` for `Language`.
 
-Under `pair` language output each file's `Tłumaczenia` / `Translations` row names the sibling file -
-the Polish report lists `AUDIT-<rewizja>-EN.md`, the English report lists `AUDIT-<rewizja>-PL.md`.
+Under `pair` language output each file's `Tłumaczenia` / `Translations` row names the sibling file - the Polish report lists `AUDIT-<rewizja>-EN.md`, the English report lists `AUDIT-<rewizja>-PL.md`.
 
-The row carries the sibling filename only - no language annotation such as
-`(Angielski - kanoniczny)` follows it.
+The row carries the sibling filename only - no language annotation such as `(Angielski - kanoniczny)` follows it.
 
 A single-language report omits the row.
 
-The `Cel audytu` cell carries a purpose value only - `ponowny audyt` is never prefixed into it,
-since `Rewizja raportu`, `Poprzedni raport`,
-and the `Zmiany od poprzedniego audytu` section already carry the re-audit status.
+The `Cel audytu` cell carries a purpose value only - `ponowny audyt` is never prefixed into it, since `Rewizja raportu`, `Poprzedni raport`, and the `Zmiany od poprzedniego audytu` section already carry the re-audit status.
 
-A re-audit `Styl raportu` cell reads `Audyt (ponowny względem <plik-bazowy>)` - `Audyt` is already
-the style value, so `ponowny audyt względem` shortens to `ponowny względem` there.
+A re-audit `Styl raportu` cell reads `Audyt (ponowny względem <plik-bazowy>)` - `Audyt` is already the style value, so `ponowny audyt względem` shortens to `ponowny względem` there.
 Standalone `ponowny audyt` forms keep the noun elsewhere.
 
 The `Czas wykonania` cell carries the audit run's own duration, identical to the English report.
 
-A Polish rendering produced in a later pass keeps that figure,
-and when it records its own generation time instead, the cell annotates the difference,
-for example `hh:mm (czas wygenerowania wersji PL - audyt EN: hh:mm)` - a bare mismatch with the
-English value is a defect.
+A Polish rendering produced in a later pass keeps that figure, and when it records its own generation time instead, the cell annotates the difference, for example `hh:mm (czas wygenerowania wersji PL - audyt EN: hh:mm)` - a bare mismatch with the English value is a defect.
 
 ## Audit Coverage
 
@@ -1213,26 +943,19 @@ English value is a defect.
 | ISO/IEC 27001 Certification          | Certyfikacja ISO/IEC 27001           |
 | SOC 2 Attestation Examination        | Badanie atestacyjne SOC 2            |
 
-The four coverage statuses render per Status And Severity Vocabulary: `Objęty`, `Częściowo`,
-`Niewykonany`, `Nie dotyczy`.
+The four coverage statuses render per Status And Severity Vocabulary: `Objęty`, `Częściowo`, `Niewykonany`, `Nie dotyczy`.
 
 A row classified `Nie dotyczy` is omitted from the table entirely.
 
-SOC 2 is an attestation examination performed by a CPA firm,
-not a certification - keep the two rows separate and never write `certyfikacja SOC 2`.
+SOC 2 is an attestation examination performed by a CPA firm, not a certification - keep the two rows separate and never write `certyfikacja SOC 2`.
 
-The table records which audit types the report does and does not answer,
-and it never claims an assurance level the audit does not define.
+The table records which audit types the report does and does not answer, and it never claims an assurance level the audit does not define.
 
-An `Audyt zarządzania AI` row omitted as `Nie dotyczy` never suppresses AI-provenance findings in
-the `Pochodzenie AI` pillar - the row answers whether governance of an AI system was assessed,
-the pillar answers how the source was authored.
+An `Audyt zarządzania AI` row omitted as `Nie dotyczy` never suppresses AI-provenance findings in the `Pochodzenie AI` pillar - the row answers whether governance of an AI system was assessed, the pillar answers how the source was authored.
 
-A `Uzasadnienie` cell names covered artifacts directly with their linked terms -
-`model zagrożeń, [CWE](#słownik)` - not nominalized wrappers like `mapowania CWE`.
+A `Uzasadnienie` cell names covered artifacts directly with their linked terms - `model zagrożeń, [CWE](#słownik)` - not nominalized wrappers like `mapowania CWE`.
 
-A `Niewykonane` rationale stays minimal - `Odrębny rodzaj zlecenia` - the matching
-`Wyłączenia raportu` bullet carries the caveat, not the cell.
+A `Niewykonane` rationale stays minimal - `Odrębny rodzaj zlecenia` - the matching `Wyłączenia raportu` bullet carries the caveat, not the cell.
 
 ## Project Inventory
 
@@ -1258,43 +981,30 @@ A `Niewykonane` rationale stays minimal - `Odrębny rodzaj zlecenia` - the match
 
 Each term cell stays in its original form.
 
-A term cell is a markdown link only when the term carries a longer `###` description below the index
-table, pointing to that description's anchor.
+A term cell is a markdown link only when the term carries a longer `###` description below the index table, pointing to that description's anchor.
 
-Acronym occurrences in the report body link to the description,
-or to the index table at `#słownik` when there is none.
+Acronym occurrences in the report body link to the description, or to the index table at `#słownik` when there is none.
 
-Register-identifier links resolve against the Polish file's own headings: a cited `FND`, `RSK`,
-`REC`, or `TDR` identifier links to its `### <ID>:` block heading rendered with the Polish title,
-and `EVD` / `PAR` identifiers link to their Polish register-section anchors - for example
-`#rejestr-dowodów-audytowych` and `#protokół-walidacji` - never to the English anchors.
+Register-identifier links resolve against the Polish file's own headings: a cited `FND`, `RSK`, `REC`, or `TDR` identifier links to its `### <ID>:` block heading rendered with the Polish title, and `EVD` / `PAR` identifiers link to their Polish register-section anchors - for example `#rejestr-dowodów-audytowych` and `#protokół-walidacji` - never to the English anchors.
 
 The identifier text itself is never translated.
 
-Acronyms inside capitalized compound names are not linked,
-for example `AI` in `AI Provenance` or `UI` in `Material UI`,
-and adjacent acronym pairs such as `NIST RMF` count as one compound.
+Acronyms inside capitalized compound names are not linked, for example `AI` in `AI Provenance` or `UI` in `Material UI`, and adjacent acronym pairs such as `NIST RMF` count as one compound.
 
 Definitions and descriptions are written in Polish.
 
 The Słownik pojęć mirrors the English glossary term for term - nothing added, nothing dropped.
 
-A term the English glossary does not carry, for example `MR`,
-is written as plain text in the body and never takes a `#słownik` link - adding a row to satisfy an
-invented link breaks parity in both directions.
+A term the English glossary does not carry, for example `MR`, is written as plain text in the body and never takes a `#słownik` link - adding a row to satisfy an invented link breaks parity in both directions.
 
-Identifier descriptions in `###` subsections prefer short, direct phrasing,
-for example `Identyfikatory obowiązują tylko w tym raporcie i w kolejnych wersjach mogą być inne.`
+Identifier descriptions in `###` subsections prefer short, direct phrasing, for example `Identyfikatory obowiązują tylko w tym raporcie i w kolejnych wersjach mogą być inne.`
 and `Identyfikator zalecenia w działaniach naprawczych`.
 
-A register-identifier definition writes the name and its role as a comma apposition -
-`Lista dowodów, prefiks identyfikatorów dowodów` - not with a spaced hyphen.
+A register-identifier definition writes the name and its role as a comma apposition - `Lista dowodów, prefiks identyfikatorów dowodów` - not with a spaced hyphen.
 
-Every acronym used anywhere in the report gets a Słownik pojęć entry when the term is one the
-Słownik pojęć defines - acronyms outside its set stay plain text per the mirror rule above.
+Every acronym used anywhere in the report gets a Słownik pojęć entry when the term is one the Słownik pojęć defines - acronyms outside its set stay plain text per the mirror rule above.
 
-The entry names the class of the thing precisely - an organization, a standard, a specification,
-a framework, a metric set, a file format - not just the expansion:
+The entry names the class of the thing precisely - an organization, a standard, a specification, a framework, a metric set, a file format - not just the expansion:
 
 - `OWASP` is an organization and its project names - `Fundacja OWASP` - never `standard OWASP`.
 - `REST` is an architectural style - `styl architektoniczny` - not a contract or a protocol.
@@ -1310,14 +1020,10 @@ a framework, a metric set, a file format - not just the expansion:
 - `NFR` is `wymaganie niefunkcjonalne`.
 - `OSS` is `oprogramowanie o otwartym kodzie źródłowym`.
 - `RMF` is `ramy zarządzania ryzykiem NIST`.
-- `CVE` is `identyfikator konkretnej podatności` - distinguished from `CWE`,
-  which classifies weakness types.
+- `CVE` is `identyfikator konkretnej podatności` - distinguished from `CWE`, which classifies weakness types.
 - `XSS` is `wstrzykiwanie skryptów` - script injection into rendered markup.
-- `ISO` is the organization `Międzynarodowa Organizacja Normalizacyjna` and `IEC` is
-  `Międzynarodowa Komisja Elektrotechniczna` - separate entries,
-  joint standards carry both marks as `ISO/IEC`.
-- `TDD` collides with `test-driven development` - spell out `due diligence techniczne` in full and
-  never abbreviate it `TDD` in a Polish report.
+- `ISO` is the organization `Międzynarodowa Organizacja Normalizacyjna` and `IEC` is `Międzynarodowa Komisja Elektrotechniczna` - separate entries, joint standards carry both marks as `ISO/IEC`.
+- `TDD` collides with `test-driven development` - spell out `due diligence techniczne` in full and never abbreviate it `TDD` in a Polish report.
 
 ## Technology Stack
 
@@ -1348,9 +1054,7 @@ a framework, a metric set, a file format - not just the expansion:
 | Source basis      | Źródło danych           |
 | Maturity level    | Poziom dojrzałości      |
 
-The label is `Źródło danych` - `Podstawa źródłowa` is never a governed label here,
-and `Poziom dojrzałości` carries the governed value `Etap przedprodukcyjny`,
-never the bare adjective `Przedprodukcyjny`.
+The label is `Źródło danych` - `Podstawa źródłowa` is never a governed label here, and `Poziom dojrzałości` carries the governed value `Etap przedprodukcyjny`, never the bare adjective `Przedprodukcyjny`.
 
 | English                        | Polish                      |
 |--------------------------------|-----------------------------|
@@ -1421,8 +1125,7 @@ never the bare adjective `Przedprodukcyjny`.
 | Score Range | Zakres wyników |
 | Definition  | Definicja      |
 
-The one-line legend preceding a scorecard is labeled `Skala oceny` and names every band
-of the selected scale:
+The one-line legend preceding a scorecard is labeled `Skala oceny` and names every band of the selected scale:
 
 - `1-10`: `Skala oceny: 1-3 Słaba · 4-6 Średnia · 7-8 Dobra · 9-10 Doskonała`
 - `1-5`: `Skala oceny: 1 Zła · 2 Słaba · 3 Średnia · 4 Dobra · 5 Doskonała`
@@ -1451,8 +1154,7 @@ of the selected scale:
 | `LOW`                           | `Niskie`                                |
 | Support / cost obligations      | Zobowiązania wsparcia i kosztów         |
 
-Metric cells keep machine-readable `NOT SPECIFIED` rendering as `Nieokreślony`,
-matching the fixed-vocabulary treatment of missing organizational data.
+Metric cells keep machine-readable `NOT SPECIFIED` rendering as `Nieokreślony`, matching the fixed-vocabulary treatment of missing organizational data.
 
 ## High-Level Observations
 
@@ -1631,9 +1333,7 @@ Where the decisions list stands as a main section, `Decyzje architektoniczne` is
 | Status                   | Status                 |
 | Evidence                 | Dowód                  |
 
-The section appears when the subject ships a document that declares product requirements or
-acceptance criteria, and each requirement row renders `OK`, `Częściowy`, `Niezaliczony`,
-or `Nieznany` in its `Status` cell.
+The section appears when the subject ships a document that declares product requirements or acceptance criteria, and each requirement row renders `OK`, `Częściowy`, `Niezaliczony`, or `Nieznany` in its `Status` cell.
 
 ## Baseline Conformance
 
@@ -1747,26 +1447,18 @@ or `Nieznany` in its `Status` cell.
 | Evidence           | Dowód                    |
 | Provenance         | Pochodzenie              |
 
-The `Weryfikacja` field leads with `Tak` or `Nie` and a title-cased qualifier,
-for example `- **Weryfikacja:** Tak - zaobserwowane w źródłach`.
+The `Weryfikacja` field leads with `Tak` or `Nie` and a title-cased qualifier, for example `- **Weryfikacja:** Tak - zaobserwowane w źródłach`.
 Omit the field when verification was never attempted.
 
-The `Potwierdzenie` field is required on every finding under `executed-readonly` and
-`executed-commands` and omitted under `source-only` - it leads with `Tak` or `Nie` and a qualifier.
+The `Potwierdzenie` field is required on every finding under `executed-readonly` and `executed-commands` and omitted under `source-only` - it leads with `Tak` or `Nie` and a qualifier.
 
-The `Łamanie` field takes `Brak`, `wewnętrzne`, or `publiczne API`,
-and the `Dotyczy` field takes `dotyczy`, `warunkowe`, `nie dotyczy`, or `niezweryfikowane`.
+The `Łamanie` field takes `Brak`, `wewnętrzne`, or `publiczne API`, and the `Dotyczy` field takes `dotyczy`, `warunkowe`, `nie dotyczy`, or `niezweryfikowane`.
 
-`Pewność oceny` and `Wykorzystanie podatności` carry the same title-case token values as every other
-field (`Wysoka`, `Teoretyczne`), and `Ważność`, `Status`, `Zmiana`, `Typ`,
-and `Charakter odstępstwa` take title-case phrases (`Wysoka`, `Otwarty`, `Nowa`,
-`Obserwacja`, `Nieokreślony`).
+`Pewność oceny` and `Wykorzystanie podatności` carry the same title-case token values as every other field (`Wysoka`, `Teoretyczne`), and `Ważność`, `Status`, `Zmiana`, `Typ`, and `Charakter odstępstwa` take title-case phrases (`Wysoka`, `Otwarty`, `Nowa`, `Obserwacja`, `Nieokreślony`).
 
-The `Podstawa pochodzenia` field appears only on `FND-AIP-` blocks and takes `Zadeklarowana`,
-`Zaświadczona`, `Dostarczona`, `Wskazana`, or `Nieokreślona`.
+The `Podstawa pochodzenia` field appears only on `FND-AIP-` blocks and takes `Zadeklarowana`, `Zaświadczona`, `Dostarczona`, `Wskazana`, or `Nieokreślona`.
 
-The exploitability narrative labels translate as `Warunek wstępny:`, `Ścieżka:`, `Wpływ:`,
-and `Niepewność:` - they are part of the narrative prose, not fixed tokens.
+The exploitability narrative labels translate as `Warunek wstępny:`, `Ścieżka:`, `Wpływ:`, and `Niepewność:` - they are part of the narrative prose, not fixed tokens.
 
 ### Pillar Names
 
@@ -1793,9 +1485,7 @@ and `Niepewność:` - they are part of the narrative prose, not fixed tokens.
 | Delay    | Zwłoka    |
 | Status   | Status    |
 
-The `Źródło` cell carries an `FND-XXX` link or the literal token `Bezpośrednia obserwacja` for a
-`Direct observation` source - `Obserwacja bezpośrednia` is the reversed-order
-calque and never renders.
+The `Źródło` cell carries an `FND-XXX` link or the literal token `Bezpośrednia obserwacja` for a `Direct observation` source - `Obserwacja bezpośrednia` is the reversed-order calque and never renders.
 
 ## Risk Register
 
@@ -1922,10 +1612,7 @@ Wartość `Undetermined` w polu `Charakter odstępstwa` przyjmuje formę `Nieokr
 | Reason            | Powód                |
 | Resolution        | Rozwiązanie          |
 
-A `Rejestr sprzeczności` block inside this section or a standalone section in the
-`Usterki` and `sprawdzenie` styles renders its columns as `Temat`, `Ten audyt`,
-`Stwierdzenie zewnętrzne`, `Wskazania dowodów`, and `Status`, with status values `Potwierdzone`,
-`Obalone`, `Nieodtwarzalne`, or `Oczekujące`.
+A `Rejestr sprzeczności` block inside this section or a standalone section in the `Usterki` and `sprawdzenie` styles renders its columns as `Temat`, `Ten audyt`, `Stwierdzenie zewnętrzne`, `Wskazania dowodów`, and `Status`, with status values `Potwierdzone`, `Obalone`, `Nieodtwarzalne`, or `Oczekujące`.
 
 ## Follow-up Plan
 
@@ -1952,8 +1639,7 @@ A `Rejestr sprzeczności` block inside this section or a standalone section in t
 | Command              | Polecenie          |
 | Expected evidence    | Oczekiwany dowód   |
 
-The handoff lists runtime checks the operator can run to convert `Uruchomienie: nie` findings
-into executed evidence.
+The handoff lists runtime checks the operator can run to convert `Uruchomienie: nie` findings into executed evidence.
 
 ## Executed Evidence
 
@@ -1970,8 +1656,7 @@ The log records every bounded execution a `wykonanie tylko do odczytu` report pe
 
 ## Hunt Legacy Sections
 
-The `hunt (legacy)` variant keeps the pre-redesign verdict/domain layout -
-these mappings govern its sections.
+The `hunt (legacy)` variant keeps the pre-redesign verdict/domain layout - these mappings govern its sections.
 
 | English                  | Polish               |
 |--------------------------|----------------------|
@@ -1990,15 +1675,11 @@ these mappings govern its sections.
 | Phase                    | Faza                 |
 | Window                   | Okno                 |
 
-The `Werdykt` paragraph takes `Gotowy`, `Warunkowo gotowy`, or `Niegotowy`,
-and a hard readiness gate renders `Spełniona`, `Niespełniona`, or `Nieoceniona`.
+The `Werdykt` paragraph takes `Gotowy`, `Warunkowo gotowy`, or `Niegotowy`, and a hard readiness gate renders `Spełniona`, `Niespełniona`, or `Nieoceniona`.
 
-The fixed domains render `Poprawność`, `Bezpieczeństwo`, `Niezawodność`, `Wydajność`, `Zależności`,
-`Wdrożenie`, `Testowalność`, `Dokumentacja`, `Utrzymywalność`, and `Pochodzenie`,
-with ratings `Czerwona`, `Bursztynowa`, `Zielona`, or `Nieoceniona` agreeing with `ocena`.
+The fixed domains render `Poprawność`, `Bezpieczeństwo`, `Niezawodność`, `Wydajność`, `Zależności`, `Wdrożenie`, `Testowalność`, `Dokumentacja`, `Utrzymywalność`, and `Pochodzenie`, with ratings `Czerwona`, `Bursztynowa`, `Zielona`, or `Nieoceniona` agreeing with `ocena`.
 
-A `polowanie na usterki (legacy)` report replaces the scorecard and recommendation classification
-with domain verdicts and remediation phases, and `Kontekst systemu` carries the project discovery.
+A `polowanie na usterki (legacy)` report replaces the scorecard and recommendation classification with domain verdicts and remediation phases, and `Kontekst systemu` carries the project discovery.
 
 ## Hunt Defect Sections
 
@@ -2038,24 +1719,13 @@ The default `hunt` report - the defect and health register - renders these secti
 | Consumer site                 | Miejsce konsumenta        |
 | Representation match          | Zgodność reprezentacji    |
 
-The `Gotowość` line takes `Gotowe`, `Zagrożone`, `Zablokowane`, or `Nieocenione` -
-feminine agreement with `gotowość`.
+The `Gotowość` line takes `Gotowe`, `Zagrożone`, `Zablokowane`, or `Nieocenione` - feminine agreement with `gotowość`.
 
-A finding `Klasa` renders `Usterka`, `Usprawnienie`, `Hipoteza`, or `Obserwacja`,
-`Ważność` adds `Informacyjna` to the shared set,
-`Status` renders `Otwarty`, `W toku`, `Rozwiązany`, `Zweryfikowany`, `Ponownie otwarty`,
-or `Odrzucony` - masculine agreement with `status`,
-`Postanowienie` renders `Zaplanowane`, `Odroczone`, `Zaakceptowane ryzyko`, `Bez naprawy`,
-`Poza zakresem`, or `Brak` - neuter agreement with `postanowienie`,
-and `Zmiana` renders `Nowa`, `Nadal otwarta`, `Rozwiązana`, `Ponownie otwarta`, `Odroczona`,
-`Zaakceptowana`, `Przeklasyfikowana`, or `Wycofana`.
+A finding `Klasa` renders `Usterka`, `Usprawnienie`, `Hipoteza`, or `Obserwacja`, `Ważność` adds `Informacyjna` to the shared set, `Status` renders `Otwarty`, `W toku`, `Rozwiązany`, `Zweryfikowany`, `Ponownie otwarty`, or `Odrzucony` - masculine agreement with `status`, `Postanowienie` renders `Zaplanowane`, `Odroczone`, `Zaakceptowane ryzyko`, `Bez naprawy`, `Poza zakresem`, or `Brak` - neuter agreement with `postanowienie`, and `Zmiana` renders `Nowa`, `Nadal otwarta`, `Rozwiązana`, `Ponownie otwarta`, `Odroczona`, `Zaakceptowana`, `Przeklasyfikowana`, or `Wycofana`.
 
-The `### FND-` block fields render `Komponent`, `Klasa`, `Ważność`, `Status`, `Postanowienie`,
-`Priorytet`, `Pewność oceny`, `Wpływ`, `Dowód`, `Zalecenie`, `Weryfikacja`, and the decision
-fields `Powód`, `Właściciel`, `Decyzja`, `Termin przeglądu`, `Warunki`.
+The `### FND-` block fields render `Komponent`, `Klasa`, `Ważność`, `Status`, `Postanowienie`, `Priorytet`, `Pewność oceny`, `Wpływ`, `Dowód`, `Zalecenie`, `Weryfikacja`, and the decision fields `Powód`, `Właściciel`, `Decyzja`, `Termin przeglądu`, `Warunki`.
 
-A `Usterki` report of this variant carries no `Werdykt`, `Oceny domen`,
-`Rejestr ryzyk`, `Fazy naprawcze`, or `Protokół walidacji` section.
+A `Usterki` report of this variant carries no `Werdykt`, `Oceny domen`, `Rejestr ryzyk`, `Fazy naprawcze`, or `Protokół walidacji` section.
 
 ## Brief Style Sections
 
@@ -2104,31 +1774,17 @@ The `skrót` report renders these sections.
 
 The `Werdykt` line takes `Gotowy`, `Warunkowo gotowy`, `Niegotowy`, or `Nieoceniony`.
 
-A `Kryterium` names a concrete requirement the release must meet and a `Próg` names a
-threshold whose crossing enables progress - the gates table uses `Kryterium | Wynik | Podstawa`
-headers, gate profile names such as `Laboratory`, `Controlled Sharing`, or `Production` stay
-verbatim, and the `Wynik` cell keeps the verbatim `Met`, `Met (provisional)`, `Not met`,
-or `Not assessable` contract vocabulary.
+A `Kryterium` names a concrete requirement the release must meet and a `Próg` names a threshold whose crossing enables progress - the gates table uses `Kryterium | Wynik | Podstawa` headers, gate profile names such as `Laboratory`, `Controlled Sharing`, or `Production` stay verbatim, and the `Wynik` cell keeps the verbatim `Met`, `Met (provisional)`, `Not met`, or `Not assessable` contract vocabulary.
 
-The `Status` field renders `Otwarty`, `Zaplanowany`, `W toku`, `Znany`, `Badany`, `Naprawiony`,
-or `Nie usterka` - masculine agreement with `status` -
-and `Potwierdzenie` takes `Wyk`, `Źr`, or `Hip`.
+The `Status` field renders `Otwarty`, `Zaplanowany`, `W toku`, `Znany`, `Badany`, `Naprawiony`, or `Nie usterka` - masculine agreement with `status` - and `Potwierdzenie` takes `Wyk`, `Źr`, or `Hip`.
 
-`Zmiana` renders `Nowa`, `Nadal otwarta`, `Rozwiązana`, `Ponownie otwarta`, `Odroczona`,
-`Zaakceptowana`, `Przeklasyfikowana`, or `Wycofana`.
+`Zmiana` renders `Nowa`, `Nadal otwarta`, `Rozwiązana`, `Ponownie otwarta`, `Odroczona`, `Zaakceptowana`, `Przeklasyfikowana`, or `Wycofana`.
 
-A `skrót` report carries no `Werdykt` section, `Rejestr wykonania`, `Plan poprawy`,
-`Rejestr retestów`, or `Protokół walidacji` section - the brief contract omits them.
+A `skrót` report carries no `Werdykt` section, `Rejestr wykonania`, `Plan poprawy`, `Rejestr retestów`, or `Protokół walidacji` section - the brief contract omits them.
 
-The `Stan bieżący` domain-signal sentence renders the fixed domain names and the rating
-colors with the `Oceny domen` vocabulary - `Poprawność`, `Bezpieczeństwo`, `Niezawodność`,
-`Wydajność`, `Zależności`, `Wdrożenie`, `Testowalność`, `Dokumentacja`, `Utrzymywalność`,
-`Pochodzenie` with `Czerwona`, `Bursztynowa`, `Zielona`, `Nieoceniona` agreeing with `ocena`
-(`wskazują bursztynową` elides `ocenę`).
+The `Stan bieżący` domain-signal sentence renders the fixed domain names and the rating colors with the `Oceny domen` vocabulary - `Poprawność`, `Bezpieczeństwo`, `Niezawodność`, `Wydajność`, `Zależności`, `Wdrożenie`, `Testowalność`, `Dokumentacja`, `Utrzymywalność`, `Pochodzenie` with `Czerwona`, `Bursztynowa`, `Zielona`, `Nieoceniona` agreeing with `ocena` (`wskazują bursztynową` elides `ocenę`).
 
-The optional trailing `Słownik` keeps the same linking rule as `Słownik pojęć` - each
-term's first occurrence links `#słownik`, and table header cells count as occurrences,
-so a `Kryterium` column header renders `[Kryterium](#słownik)`.
+The optional trailing `Słownik` keeps the same linking rule as `Słownik pojęć` - each term's first occurrence links `#słownik`, and table header cells count as occurrences, so a `Kryterium` column header renders `[Kryterium](#słownik)`.
 
 ## Review (legacy) Style Sections
 
@@ -2150,25 +1806,19 @@ so a `Kryterium` column header renders `[Kryterium](#słownik)`.
 | Contradiction Register     | Rejestr sprzeczności        |
 | Appendix                   | Załącznik                   |
 
-A `przegląd` report replaces the scorecard and recommendation classification with the execution
-register and improvement plan.
+A `przegląd` report replaces the scorecard and recommendation classification with the execution register and improvement plan.
 
-Its `Werdykt` paragraph takes the same `Gotowy`, `Warunkowo gotowy`,
-or `Niegotowy` values as `polowanie na usterki (legacy)`.
+Its `Werdykt` paragraph takes the same `Gotowy`, `Warunkowo gotowy`, or `Niegotowy` values as `polowanie na usterki (legacy)`.
 
 An optional appendix heading renders `Załącznik <litera>: <tytuł>`.
 
-The `Rejestr wykonania` `Wynik` column carries `OK`, `Niezaliczony`, `Błąd`, `Zablokowany`,
-`Pominięty`, `Nieuruchomiony`, or `N/D` - the masculine forms agree with `wynik`.
+The `Rejestr wykonania` `Wynik` column carries `OK`, `Niezaliczony`, `Błąd`, `Zablokowany`, `Pominięty`, `Nieuruchomiony`, or `N/D` - the masculine forms agree with `wynik`.
 
-The `Dyspozycja` column carries `Zaplanowana`, `Odroczona`, `Zaakceptowana - brak działania`,
-or `Nierozstrzygnięta`.
+The `Dyspozycja` column carries `Zaplanowana`, `Odroczona`, `Zaakceptowana - brak działania`, or `Nierozstrzygnięta`.
 
-A `Poziom dowodu` field takes `Źródło`, `Model`, `Aplikacja`, `Wdrożenie`, or `Nieznany`,
-and a permitted-use profile renders `laboratoryjny`, `kontrolowane udostępnienie`, or `produkcyjny`.
+A `Poziom dowodu` field takes `Źródło`, `Model`, `Aplikacja`, `Wdrożenie`, or `Nieznany`, and a permitted-use profile renders `laboratoryjny`, `kontrolowane udostępnienie`, or `produkcyjny`.
 
-The summary `Wynik` column header never renders `Rezultat` - `Rezultat` maps `Outcome` in criteria
-and conformance tables, not the findings-summary `Result` header.
+The summary `Wynik` column header never renders `Rezultat` - `Rezultat` maps `Outcome` in criteria and conformance tables, not the findings-summary `Result` header.
 
 A `Podstawa pochodzenia` field takes `Wskazana`, never `Wskazane` - the governed forms are feminine.
 
@@ -2193,42 +1843,25 @@ A `Podstawa pochodzenia` field takes `Wskazana`, never `Wskazane` - the governed
 
 The `Protokół walidacji` carries rows `PAR-1` through `PAR-20` in fixed order.
 
-`PAR-18` renders `N/D` under `Styl raportu: Usterki` or `przegląd` - neither style
-carries a `Klasyfikacja zaleceń` section, and `PAR-20` renders `N/D` under `Usterki`,
-which never runs the structure assessment.
+`PAR-18` renders `N/D` under `Styl raportu: Usterki` or `przegląd` - neither style carries a `Klasyfikacja zaleceń` section, and `PAR-20` renders `N/D` under `Usterki`, which never runs the structure assessment.
 
-A Polish report mirrors the English Validation Protocol row for row - the same checks in the same
-order, no rows added or dropped, and check names and justifications rendered in Polish.
+A Polish report mirrors the English Validation Protocol row for row - the same checks in the same order, no rows added or dropped, and check names and justifications rendered in Polish.
 
-Rows that record a language-dependent check are re-evaluated for the report language,
-not mirrored verbatim: `PAR-16` renders `Zastosowany` with evidence such as
-`Język raportu to polski. Zastosowano kontrakt językowy` - never a literal `N/A`.
+Rows that record a language-dependent check are re-evaluated for the report language, not mirrored verbatim: `PAR-16` renders `Zastosowany` with evidence such as `Język raportu to polski. Zastosowano kontrakt językowy` - never a literal `N/A`.
 
-Tool names in evidence text stay as the English record names them (`lint-prose.py`,
-`validate-report.py`, `format-table.py`).
+Tool names in evidence text stay as the English record names them (`lint-prose.py`, `validate-report.py`, `format-table.py`).
 
 Polish-language quality checks run as pre-delivery gates and never earn report rows.
 
 The tool map is explicit about which file each gate applies to:
 
 - a spell-check pass over the rendered Polish text,
-- `scripts/lint-polish.py` reporting zero errors - run it with
-  `--rules <path to translations/polish-language.md>` whenever the script executes as a `.tmp.` copy
-  outside the skill repository, or the calque tables never load,
-- `scripts/check-translation.py` reporting zero errors - it covers summary-table title agreement
-  against `### FND-...` / `### REC-...` headings,
-  reconciliation of register counts in prose against the tables,
-  and the sentence-length review against Style Rules,
-- `scripts/map-translation.py` with `--rules` producing the English-mapped copy,
-  then `scripts/validate-report.py` reporting zero issues on that copy - the validator never runs on
-  a translated report directly and exits with guidance instead,
-- `scripts/format-table.py` runs on the English source - on the translation run it with `--check`
-  first, and when the source carries a table geometry quirk,
-  mirror it and note the intentional deviation in the parity evidence row.
+- `scripts/lint-polish.py` reporting zero errors - run it with `--rules <path to translations/polish-language.md>` whenever the script executes as a `.tmp.` copy outside the skill repository, or the calque tables never load,
+- `scripts/check-translation.py` reporting zero errors - it covers summary-table title agreement against `### FND-...` / `### REC-...` headings, reconciliation of register counts in prose against the tables, and the sentence-length review against Style Rules,
+- `scripts/map-translation.py` with `--rules` producing the English-mapped copy, then `scripts/validate-report.py` reporting zero issues on that copy - the validator never runs on a translated report directly and exits with guidance instead,
+- `scripts/format-table.py` runs on the English source - on the translation run it with `--check` first, and when the source carries a table geometry quirk, mirror it and note the intentional deviation in the parity evidence row.
 
-Where a row records translation parity, its evidence states
-`tokeny maszynowe przetłumaczone, parytet strukturalny zachowany` - never a claim of preserved
-English tokens, which the Polish token vocabulary contradicts.
+Where a row records translation parity, its evidence states `tokeny maszynowe przetłumaczone, parytet strukturalny zachowany` - never a claim of preserved English tokens, which the Polish token vocabulary contradicts.
 
 ## Threat Model
 
@@ -2241,9 +1874,7 @@ English tokens, which the Polish token vocabulary contradicts.
 | Control            | Środek ograniczający |
 | Finding            | Ustalenie            |
 
-Bold lead-in labels that name each threat in narrative paragraphs (for example `**Token forgery**`
-or `**Session context bleed**`) are translated like table cells - `**Podszycie tokenu**` - keeping
-the bold markup and sentence-case Polish.
+Bold lead-in labels that name each threat in narrative paragraphs (for example `**Token forgery**` or `**Session context bleed**`) are translated like table cells - `**Podszycie tokenu**` - keeping the bold markup and sentence-case Polish.
 
 ## API Contract Conformance
 
@@ -2265,8 +1896,7 @@ the bold markup and sentence-case Polish.
 
 ## Evidence And Decision Terms
 
-Translate prose labels below, while preserving machine tokens such as `EVD-001`, CWE IDs,
-CVSS vectors, tool commands, and execution-state codes.
+Translate prose labels below, while preserving machine tokens such as `EVD-001`, CWE IDs, CVSS vectors, tool commands, and execution-state codes.
 
 | English                      | Polish                            |
 |------------------------------|-----------------------------------|
@@ -2319,8 +1949,7 @@ CVSS vectors, tool commands, and execution-state codes.
 | IP Rights                    | Prawa własności intelektualnej    |
 | Data Obligations             | Obowiązki dotyczące danych        |
 
-Result markers produced by the audit render in Polish: `Nieuruchomiony`, `Nieoceniony`,
-`Niezbadany`, `Nieokreślony`, `Poza zakresem`, `Niewystarczające informacje`, and `N/D`.
+Result markers produced by the audit render in Polish: `Nieuruchomiony`, `Nieoceniony`, `Niezbadany`, `Nieokreślony`, `Poza zakresem`, `Niewystarczające informacje`, and `N/D`.
 
 Record identifiers, CWE IDs, CVSS vectors, tool commands, and code stay unchanged.
 
@@ -2341,8 +1970,7 @@ Record identifiers, CWE IDs, CVSS vectors, tool commands, and code stay unchange
 
 ## Structure Review
 
-The structure review content defined in `process/report-format/structure-review.md` renders in
-Polish with the mappings below.
+The structure review content defined in `process/report-format/structure-review.md` renders in Polish with the mappings below.
 
 | English                     | Polish                        |
 |-----------------------------|-------------------------------|
@@ -2377,19 +2005,14 @@ Polish with the mappings below.
 | Rationale                   | Uzasadnienie                  |
 | Addresses                   | Odnosi się do                 |
 
-Verdict cells in the `Werdykt` column render `Zaliczony`, `Częściowo`,
-or `Niezaliczony` for `Passed`, `Partially`, and `Failed`,
-and `FND-STR-` identifiers stay unchanged.
+Verdict cells in the `Werdykt` column render `Zaliczony`, `Częściowo`, or `Niezaliczony` for `Passed`, `Partially`, and `Failed`, and `FND-STR-` identifiers stay unchanged.
 
-A `skrót` request scoped to a change set - a commit range, pull or merge request,
-or branch diff - produces a standard `skrót` report scoped to that change set,
-with the range recorded in the `Zakres przeglądu` row of `Informacje o dokumencie`.
+A `skrót` request scoped to a change set - a commit range, pull or merge request, or branch diff - produces a standard `skrót` report scoped to that change set, with the range recorded in the `Zakres przeglądu` row of `Informacje o dokumencie`.
 
 ## Contents Group Labels
 
 The grouped `Spis treści` labels render per this table.
-They apply to the reorganized `Audyt` layout's seven groups and the `Usterki`
-contents groups.
+They apply to the reorganized `Audyt` layout's seven groups and the `Usterki` contents groups.
 
 | English                      | Polish                 |
 |------------------------------|------------------------|
@@ -2403,20 +2026,12 @@ contents groups.
 | Findings and plan            | Ustalenia i plan       |
 | Evidence and reference       | Dowody i źródła        |
 
-`Dowody i źródła` is the compact label - the expanded form
-`Dowody i materiały źródłowe` stays acceptable where a longer label reads better.
+`Dowody i źródła` is the compact label - the expanded form `Dowody i materiały źródłowe` stays acceptable where a longer label reads better.
 
 ## Re-Translation After Restyle
 
-When the English sibling report is restyled or reordered,
-rebuild the translated file by reordering its existing `##` blocks to the new order
-and translating only the added or changed sections -
-moved prose keeps its shipped translation, never retranslate it from scratch.
+When the English sibling report is restyled or reordered, rebuild the translated file by reordering its existing `##` blocks to the new order and translating only the added or changed sections - moved prose keeps its shipped translation, never retranslate it from scratch.
 Run the mapped-copy gate (`map-translation.py` + `validate-report.py`) after the rebuild.
 
-When the same Polish phrase maps different English contract phrases in different tables,
-the mapper keeps the first-seen pair and the mapped copy may flag the other use -
-for example `Zależności` inverting to `Dependencies` inside the scorecard,
-where `Dependency Health` is the governed dimension.
-Resolve by giving the non-governed term a qualified Polish label in its contract table,
-or record the artifact in the validation report when both glosses are legitimate.
+When the same Polish phrase maps different English contract phrases in different tables, the mapper keeps the first-seen pair and the mapped copy may flag the other use - for example `Zależności` inverting to `Dependencies` inside the scorecard, where `Dependency Health` is the governed dimension.
+Resolve by giving the non-governed term a qualified Polish label in its contract table, or record the artifact in the validation report when both glosses are legitimate.

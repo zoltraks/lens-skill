@@ -16,13 +16,11 @@ Load these during intake, assessment, and report writing when the stack or findi
 - **`references/cwe-analyzer.md`** - CWE-to-analyzer-rule cross-reference per ecosystem.
 - **`references/dependency-manifests.md`** - Text-only manifest readers, source-derived inventory.
 - **`references/census-commands.md`** - Reproducible census and counting methods.
-- **`references/check-surface.md`** - Declared check-surface census, commission proposal,
-  scope-bounded claims, verification passes.
+- **`references/check-surface.md`** - Declared check-surface census, commission proposal, scope-bounded claims, verification passes.
 - **`references/audit-taxonomy.md`** - Audit types, coverage statuses, methodology corpus.
 - **`references/evidence-schema.md`** - Evidence kinds, outcome states, sufficiency, coverage.
 - **`references/criteria-catalogue.md`** - Criteria records, families, applicability freeze.
-- **`references/criteria-catalogue.json`** - Fixed scoring-policy-3 criteria catalogue (levels,
-  dimension order/tiers, criteria weights, severity anchors).
+- **`references/criteria-catalogue.json`** - Fixed scoring-policy-3 criteria catalogue (levels, dimension order/tiers, criteria weights, severity anchors).
 - **`references/organization-model.md`** - Area map and responsibility inventory method.
 - **`references/naming-and-layout.md`** - Naming matrices, code-division rules, 11-stack fixtures
   - load only the matrix matching the detected stack.
@@ -36,6 +34,5 @@ Load these during intake, assessment, and report writing when the stack or findi
 - **`references/exploitability-narrative.md`** - Attack-path narrative format and tiers.
 - **`references/agent-skills.md`** - Agent Skills spec corpus and live-check baseline.
 - **`references/agent-configuration.md`** - AGENTS.md, rules, plugin, MCP, guidance-set baselines.
-- **`references/source-catalog.md`** - Authoritative external-source registry and corpus index -
-  grep the catalog row needed rather than loading it whole.
+- **`references/source-catalog.md`** - Authoritative external-source registry and corpus index - grep the catalog row needed rather than loading it whole.
 - **`references/stacks/`** / **`methodology/`** / **`topics/`** - digests, see `source-catalog.md`.
