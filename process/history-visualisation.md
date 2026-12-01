@@ -18,19 +18,19 @@ It is not an audit and produces no report.
 |---------------------|------|----------------------------------------------------|
 | Activation Contract | 35   | When the operation runs and what it never does     |
 | Intake              | 43   | Parameters resolved before gathering               |
-| Ref Selection       | 83   | Fullest reachable history of the target branch     |
-| Era Discovery       | 94   | How commits group into eras - version or date mode |
-| Workspace Layout    | 108  | Workspace tree and its README contract             |
-| Scout Delegation    | 132  | Read-only scouts for the evidence surface          |
-| Gathering           | 139  | Source families and their collection order         |
-| Extraction Pipeline | 160  | Staged scripts, dating, enrichment, merge          |
-| Data Model          | 246  | Version kinds and their provenance                 |
-| Bundled Shim        | 261  | The file:// twin of history.json                   |
-| Prototype           | 272  | The commissioned interface contract                |
-| Verification        | 280  | Mechanical checks before delivery                  |
-| Incremental Reuse   | 300  | Ref-sha comparison and resume state                |
-| Continuation        | 307  | Reuse a prior visualisation, re-gather the tail    |
-| Boundaries          | 323  | Source-only limits of the operation                |
+| Ref Selection       | 89   | Fullest reachable history of the target branch     |
+| Era Discovery       | 100  | How commits group into eras - version or date mode |
+| Workspace Layout    | 114  | Workspace tree and its README contract             |
+| Scout Delegation    | 138  | Read-only scouts for the evidence surface          |
+| Gathering           | 145  | Source families and their collection order         |
+| Extraction Pipeline | 166  | Staged scripts, dating, enrichment, merge          |
+| Data Model          | 281  | Version kinds and their provenance                 |
+| Bundled Shim        | 298  | The file:// twin of history.json                   |
+| Prototype           | 309  | The commissioned interface contract                |
+| Verification        | 317  | Mechanical checks before delivery                  |
+| Incremental Reuse   | 337  | Ref-sha comparison and resume state                |
+| Continuation        | 344  | Reuse a prior visualisation, re-gather the tail    |
+| Boundaries          | 360  | Source-only limits of the operation                |
 
 ## Activation Contract
 
@@ -57,6 +57,7 @@ An answer of "defaults" or silence accepts the table as shown.
 | **Workspace**    | `work/history/` inside the target, or its own `work`/`temporary` convention |
 | **Ref**          | The upstream tip when it strictly contains `HEAD`, else `HEAD`              |
 | **Grouping**     | `version`; falls back to `month` when no boundary exists                    |
+| **Milestones**   | Evidence-assessed `moderate` inference                                      |
 | **Depth**        | Full: commits, boundaries, dependencies, docs, metrics, aspects             |
 | **Landing**      | The consumer's `src/` when a viewer exists, else the workspace `out/`       |
 | **Dataset role** | Replace the consumer's default `history.json`                               |
@@ -75,7 +76,12 @@ Notes on the parameters:
 - **Grouping** selects the era strategy: `version` for manifest, tag, and changelog boundaries, or a date strategy - `month`, `quarter`, `year`, or `gap` (an activity split wherever consecutive commits sit at least 30 quiet days apart) - used directly or as the automatic fallback when boundary discovery finds nothing.
 - **View \*** parameters feed the dataset's `view` block - the producer's `VIEW` constant takes the chosen values, and the viewer applies them only when no user preference exists.
   Resolve them like every parameter but with one extra evidence step before the question surface: an explicit request statement wins, then a previously generated visualisation HTML, an existing `history.json` or `history.js` for the same subject, or a project-documentation scheme already records the presentation - only when none of those answers does the surface offer the defaults alongside the other layouts, themes, and palettes rather than defaulting silently.
-- **Configuration** - the intake answers land in `gathering/config.json` inside the workspace: `repo`, `target_dir`, `ref`, `grouping`, `view`, and `project` (`name`, `description`).
+- **Milestones** resolves the inference mode before gathering.
+  The preparation pass inspects the project's tags, release records, review records, milestone-named documents, and completion-record conventions, then presents three proposals with the most promising first: normally `moderate` (recommended), `broad`, and `off`, reordered when evidence favors another mode.
+  Interactive runs ask through the host question mechanism.
+  Automated runs accept the first recommended proposal.
+  `moderate` emits only direct or corroborated checkpoints, `broad` additionally infers objective checkpoints from explicit completion language, and `off` disables milestone synthesis while preserving explicit milestone records.
+- **Configuration** - the intake answers land in `gathering/config.json` inside the workspace: `repo`, `target_dir`, `ref`, `grouping`, `view`, `project` (`name`, `description`), and `milestone_inference`.
   Every script resolves its subject, landing, and mode from this file - a reusable script never hardcodes a repository path or consumer directory, and its header comment names the actual target.
 - **Prototype** - whether the request also commissions a visualisation prototype - resolves from the request text and, when a parameter question fires, is confirmed on the same surface.
   The dataset is always the primary deliverable.
@@ -147,7 +153,7 @@ Collect source families in this order.
    Manifests are discovered by walking the tree at the chosen ref and parsed per format - lockfiles are excluded (resolved versions are not declarations), each manifest's own `version` field is a version signal, not a dependency, `FROM image:tag` lines in Dockerfiles and `image:` lines in CI and compose manifests (`.gitlab-ci.yml`, `azure-pipelines.yml`, `docker-compose*.yml`) feed the `build` channel, and `${VAR}/` prefixes normalize to the image name.
    Boundary commits emit them too - dependency changes on the commit that bumps the version still belong to the era that contains it.
 2. **Version boundaries** - the commit at which each version began and ended:
-   version-manifest bumps (package files, build descriptors), tags, and changelog headings.
+   version-manifest bumps (package files, build descriptors), tags, and release-log headings.
    Versions found only in documentation, without a manifest bump, still enter the dataset as boundary-free records.
 3. **Development records** - every documentation tree that records decisions, lessons, issues, bugs, changes, plans, refactorings, assessments, proposals, reviews, audits, hunts, reports, prompts, tests, standards, templates, preparations, and discards, plus any comparable record family the tree carries, including archived trees.
    Each record keeps its path and date so it stays traceable.
@@ -162,11 +168,11 @@ Collect source families in this order.
 Run the pipeline as staged scripts under `gathering/scripts/` with intermediate output under `gathering/out/`.
 Start from the reference pipeline in `assets/history-pipeline/` - copy its scripts into the workspace, set `gathering/config.json`, and adapt only what the configuration cannot express - rather than writing the stages from scratch:
 
-| Stage        | Script shape       | Output                                                                                            |
-|--------------|--------------------|---------------------------------------------------------------------------------------------------|
-| Git extract  | `extract_git.py`   | commits, version boundaries, dependency changes, per-boundary stats, per-bucket churn, ref record |
-| Docs extract | `extract_docs.py`  | categorized + enriched development records                                                        |
-| Merge        | `build_history.py` | `history.json`, the bundled shim, `manifest.json`                                                 |
+| Stage        | Script shape       | Output                                                                                                            |
+|--------------|--------------------|-------------------------------------------------------------------------------------------------------------------|
+| Git extract  | `extract_git.py`   | commits, version boundaries, dependency changes, tag milestones, per-boundary stats, per-bucket churn, ref record |
+| Docs extract | `extract_docs.py`  | categorized + enriched development records                                                                        |
+| Merge        | `build_history.py` | `history.json`, the bundled shim, `manifest.json`                                                                 |
 
 Per-version statistics are captured at the version's own boundary commit - line counts, file counts by category, dependency counts, commit count, and insertions/deletions - never measured at HEAD for a past version.
 
@@ -206,11 +212,40 @@ Doc extraction pulls structured fields out of record content when the family sup
 Verdict extraction accepts only a bounded outcome vocabulary - pass, fail, verdict words - never arbitrary heading text.
 Fields are emitted only when found - never invented.
 
+### Milestone Detection
+
+A milestone is a significant point or checkpoint, not a version era and not every task, commit, or version boundary.
+
+The detector separates candidates from promoted milestones.
+
+A bare manifest or version-anchor bump is only a candidate and remains an ordinary commit event until independent evidence promotes it.
+
+Direct or corroborated evidence emits a `milestone` event:
+
+- release evidence - a versioned or release tag, or changelog release evidence on a closed release era.
+- explicit declaration - a milestone-named document or an explicitly named milestone/alpha/beta/release-candidate tag.
+- review evidence - a review record with a positive bounded verdict, emitted as a medium-confidence review checkpoint alongside the original review event.
+- objective evidence - only under `milestone_inference: "broad"`, a completion record by family, or explicit completion language on a feature, change, plan, decision, concept, or spec record, emitted as a medium-confidence objective checkpoint alongside the original record.
+
+The milestone object records `kind`, `state`, `confidence`, `basis`, and optional `version` per `references/history-schema.md`.
+
+Explicit milestone records default to `planned` unless their own title or summary states completion, since declaring a milestone is not evidence that the checkpoint was reached.
+
+A tag or changelog checkpoint is `reached` because the evidence marks the checkpoint itself.
+
+The mode is evidence-sensitive rather than project-specific: when uncertain, compare all three intake choices against the observed record conventions and choose the most promising evidence-safe mode instead of forcing one universal rule.
+
+### Log Extraction
+
+The generalized `log_items` field is the era's provenance-tagged change log. Extraction mines every visible release-history document (`CHANGELOG`, `CHANGES`, `HISTORY`, `NEWS`, `RELEASE`, `RELEASES`, `release-notes`, or versioned files under release-note directories) for versioned bullets, then the merge adds independent commit-log entries, completion-record entries, and tag entries. Each item carries its `source` plus `sha` or `ref` traceability. Commit and completion entries are evidence even when a project has no curated changelog; curated entries never suppress the independent commit log.
+
+New datasets emit `log_items`; `changelog_items` remains a legacy input/output shape for older artifacts.
+
 ### Merge
 
 Doc record categories are normalized to the dataset's category registry at merge time, so `refactoring` records land on the `refactor` category and every event type has a known id.
 
-The registry's `order` values place categories in their filter families - tens inside a family, a jump of 20 or more before the next family (releases/code first, then process, quality, documentation) - and a `changelog` entry joins the registry whenever the tree produced changelog items, since the interface draws changelog satellites from that entry.
+The registry's `order` values place categories in their filter families - tens inside a family, a jump of 20 or more before the next family (releases/code first, then milestones, process, quality, documentation) - and a `log` entry joins the registry whenever the tree produced log items, since the interface draws log satellites from that entry. Legacy `changelog_items` keeps the legacy `changelog` registry requirement for older datasets.
 Colors and family seats seed from the canonical registry table in `references/history-schema.md`, and `scripts/repair-history.py` applies the same contract mechanically when an existing dataset drifts from it.
 
 When the run replaces an existing consumer dataset, the merge carries the consumer's current `categories` registry forward unchanged - ids, labels, colors, and orders are consumer-owned state once landed, and a regeneration appends only genuinely new categories, never reverting a consumer's re-skinning.
@@ -237,7 +272,7 @@ For every category with era activity the producer computes:
   `docs` and `test` map to their own buckets, code categories (`feature`, `change`, `fix`, `refactor`, `chore`, `release`, `test`) map to `src` and `test`, and record-driven categories (plans, specs, audits, and similar) carry no bucket slice.
   A documentation building shows documentation churn, never unrelated code.
 - `loc` - the boundary-measured LOC of the relevant buckets.
-- `facts` - category-specific structured detail: dependency actions with names and versions, test cases/files/ratio, report scores, verdicts, findings and subject versions, record counts with archived totals, spec requirement counts.
+- `facts` - category-specific structured detail: dependency actions with names and versions, test cases/files/ratio, report scores, verdicts, findings and subject versions, milestone kinds/states/record counts, record counts with archived totals, spec requirement counts.
   `facts` is the extension point - new keys land additively without a schema change.
 - `summary` - one generated sentence per category, produced from the gathered evidence by deterministic templates (counts, churn, module hotspots, names) - summaries describe what was gathered and never invent detail.
 
@@ -255,6 +290,8 @@ Versions are ordered oldest to newest and each carries a `kind`:
 | `planned`    | A future version that has records but no code          |
 
 The `gapDays` records quiet days between consecutive versions, `superseded` marks a version number later reused, and `eventCounts` precomputes per-category totals for the interface.
+
+Milestone events are point-in-time checkpoints inside those version or era records, never replacements for the version boundary itself.
 
 The canonical field contract lives in `references/history-schema.md`.
 

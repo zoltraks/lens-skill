@@ -210,6 +210,34 @@ def dependency_events(history: list[dict]) -> list[dict]:
     return events
 
 
+def milestone_tags(history: list[dict]) -> list[dict]:
+    """Release and explicitly named milestone tags already reached in the commit stream."""
+    by_sha = {c["sha"]: c for c in history}
+    events = []
+    for tag in git("tag", "--list", "--merged", REF).split():
+        try:
+            sha = git("rev-parse", f"{tag}^{{commit}}").strip()
+        except Exception:
+            continue
+        commit = by_sha.get(sha)
+        if not commit:
+            continue
+        lower = tag.lower()
+        explicit = "milestone" in lower or re.search(r"(?:^|[-_.])m\d+(?:\.\d+)*$", lower) or \
+            re.search(r"(?:^|[-_.])(?:rc|alpha|beta)\d*(?:\.\d+)*$", lower)
+        version = re.search(r"(\d+\.\d+\.\d+)", tag)
+        if not explicit and not version:
+            continue
+        detail = {"kind": "declared" if explicit else "release", "state": "reached",
+                  "confidence": "high", "basis": ["tag"]}
+        if version:
+            detail["version"] = version.group(1)
+        label = "Milestone" if explicit else "Release"
+        events.append({"type": "milestone", "title": f"{label} {tag}", "date": commit["date"],
+                       "sha": sha, "milestone": detail})
+    return events
+
+
 def boundary_stats(sha: str, blobs: Blobs) -> dict:
     files = tree(sha)
     blobs.measure([b for p, b in files if counts_loc(p)])
@@ -319,6 +347,7 @@ def main() -> None:
     write("eras.json", era_list)
     write("churn.json", churn)
     write("dependencies.json", dependency_events(history))
+    write("milestones.json", milestone_tags(history))
     write("ref.json", {"ref": REF, "sha": head, "local_head": git("rev-parse", "HEAD").strip(),
                        "commits": len(history), "grouping": "version"})
     print(f"commits={len(history)} eras={len(era_list)} last={era_list[-1]['version']}")

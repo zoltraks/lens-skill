@@ -225,6 +225,7 @@ html.kiosk-pending #btn-full { animation: kiosk-pulse 1.1s ease-in-out infinite;
   gap: 14px;
   align-items: stretch;
   z-index: 15;
+  pointer-events: none;
   transition: opacity 0.25s ease, visibility 0.25s;
 }
 
@@ -237,6 +238,7 @@ html.kiosk-pending #btn-full { animation: kiosk-pulse 1.1s ease-in-out infinite;
   padding: 8px 10px;
   backdrop-filter: blur(6px);
   z-index: 15;
+  pointer-events: auto;
 }
 
 .fx-head {
@@ -273,6 +275,7 @@ html.kiosk-pending #btn-full { animation: kiosk-pulse 1.1s ease-in-out infinite;
   padding: 8px 10px 10px;
   backdrop-filter: blur(6px);
   z-index: 15;
+  pointer-events: auto;
 }
 
 .rng-grid {
@@ -1360,7 +1363,7 @@ var UI = (function () {
   /* ---------- filters ---------- */
 
   /* chips list only categories the loaded history actually contains: an
-   * event of that type, a nonzero eventCounts satellite, or changelog items */
+   * event of that type, a nonzero eventCounts satellite, or log/changelog items */
   function presentCats() {
     var have = {};
     (hist.versions || []).forEach(function (v) {
@@ -1371,6 +1374,7 @@ var UI = (function () {
       (v.events || []).forEach(function (e) {
         if (e.type) have[e.type] = true;
       });
+      if ((v.log_items || []).length) have.log = true;
       if ((v.changelog_items || []).length) have.changelog = true;
     });
     return have;
@@ -2023,8 +2027,8 @@ var UI = (function () {
     var f = cd.facts || {};
     var h = "";
     if (cd.summary) h += "<div class='v-summary'>" + mdBlock(cd.summary) + "</div>";
-    var rows = statRow("Events", fmt(cd.events),
-      "Events in this category during this era");
+    var rows = cd.events != null ? statRow("Events", fmt(cd.events),
+      "Events in this category during this era") : "";
     if (cd.churn) {
       rows += "<div class='stat'><span data-hint=\"Lines inserted and deleted in " +
         "this category's relevant files across the era\">Churn</span><b>" +
@@ -2041,7 +2045,7 @@ var UI = (function () {
     if (f.archived != null) rows += statRow("Archived", fmt(f.archived),
       "Records that live under an archive tree");
     if (f.items != null) rows += statRow("Items", fmt(f.items),
-      "Changelog items for this era");
+      "Log items for this era");
     if (f.cases != null) rows += statRow("Cases", fmt(f.cases),
       "Test cases counted in test files");
     if (f.files != null) rows += statRow("Test Files", fmt(f.files),
@@ -2065,6 +2069,12 @@ var UI = (function () {
       "Report verdicts in this era");
     if (f.subjects) rows += statRow("Subjects", f.subjects.join(", "),
       "Versions the records assess or propose");
+    if (f.sources) rows += statRow("Log Sources", f.sources.join(", "),
+      "Evidence families represented in this era's change log");
+    if (f.kinds) rows += statRow("Milestone Kinds", f.kinds.join(", "),
+      "Checkpoint kinds represented in this era");
+    if (f.states) rows += statRow("Milestone States", f.states.join(", "),
+      "Reached and planned checkpoint states in this era");
     h += "<div class='stats-grid'>" + rows + "</div>";
     if (f.names) {
       Object.keys(f.names).forEach(function (a) {
@@ -2125,14 +2135,26 @@ var UI = (function () {
     var ev = (rec.events || []).filter(function (e) {
       return !catFilter || e.type === catFilter;
     });
-    if (rec.changelog_items && rec.changelog_items.length && (!catFilter || catFilter === "changelog")) {
-      var ccl = catInfo("changelog").color;
+    var logItems = rec.log_items || [];
+    var legacyChangelog = !logItems.length && rec.changelog_items ? rec.changelog_items : [];
+    var shownLog = logItems.length ? logItems : legacyChangelog;
+    var logCat = logItems.length ? "log" : "changelog";
+    if (shownLog.length && (!catFilter || catFilter === logCat)) {
+      var lci = catInfo(logCat);
+      var ccl = lci.color;
       h += "<div class='ev-group'><div class='ev-cat'><span class='dot' style='background:" +
            ccl + "'></span><span class='ev-t' style='color:color-mix(in srgb," + ccl +
-           " 42%,var(--text))'>Changelog</span></div>";
-      rec.changelog_items.forEach(function (it) {
+           " 42%,var(--text))'>" + esc(titleCase(lci.label)) + " <i>" + shownLog.length + "</i></span></div>";
+      shownLog.forEach(function (it) {
         h += "<div class='ev'><b>" + md(it.subject) + "</b>" +
-             (it.text ? " — " + md(it.text) : "") + "</div>";
+             (it.text ? " — " + md(it.text) : "");
+        var meta = [];
+        if (it.source) meta.push(esc(it.source));
+        if (it.date) meta.push(esc(String(it.date).slice(0, 10)));
+        if (it.ref) meta.push(esc(it.ref));
+        else if (it.sha) meta.push(esc(String(it.sha).slice(0, 8)));
+        if (meta.length) h += " <span class='ev-meta'>" + meta.join(" · ") + "</span>";
+        h += "</div>";
       });
       h += "</div>";
     }
@@ -2164,6 +2186,9 @@ var UI = (function () {
         if (e.requirements) meta.push(esc(e.requirements + " req"));
         if (e.revision) meta.push(esc("rev " + e.revision));
         if (e.subject_version) meta.push(esc("on " + e.subject_version));
+        if (e.milestone) meta.push(esc(e.milestone.kind + " · " + e.milestone.state +
+           (e.milestone.confidence ? " · " + e.milestone.confidence : "") +
+           (e.milestone.version ? " · " + e.milestone.version : "")));
         if (e.dep) meta.push(esc(e.dep.manifest +
            (e.dep.kind && e.dep.kind !== "prod" ? " " + e.dep.kind : "")));
         if (e.ref) meta.push(esc(e.ref + (e.archived ? " (archived)" : "")));
@@ -2173,7 +2198,7 @@ var UI = (function () {
       });
       h += "</div>";
     });
-    if (!ev.length && !(rec.changelog_items || []).length) {
+    if (!ev.length && !shownLog.length) {
       h += "<div class='v-empty'>No Recorded Events" + (catFilter ? " in This Category" : "") + "</div>";
     }
     return h;
@@ -2812,8 +2837,10 @@ var City = (function () {
 
       // satellites: one per category present, ordered
       var counts = Object.assign({}, rec.eventCounts || {});
+      var logCount = (rec.log_items || []).length;
+      if (logCount && !counts.log) counts.log = logCount;
       var ccl = (rec.changelog_items || []).length;
-      if (ccl && !counts.changelog) counts.changelog = ccl;
+      if (!logCount && ccl && !counts.changelog) counts.changelog = ccl;
       var list = Object.keys(counts).filter(function (k) {
         return k !== "release" && counts[k] > 0;
       }).sort(function (a, b) { return catOrder(cats, a) - catOrder(cats, b); });
@@ -3108,6 +3135,7 @@ var Metropolis = (function () {
     "event:refactor": [[-4, -4, 2.5, 8, 8], [-1.5, 1.5, 5.5, 2.5, 6]],
     "event:change": [[-4, -3.7, 3.1, 3.1, 5], [-0.5, -0.5, 3, 3, 9], [2.8, 2.8, 2, 2, 13]],
     "event:changelog": [[-3.5, -3.7, 7, 7.4, 8]],
+    "event:log": [[-3.5, -3.7, 7, 7.4, 8]],
     "event:plan": [[-4, -4, 2.4, 2.4, 7], [1.6, -4, 2.4, 2.4, 7], [-4, 1.6, 2.4, 2.4, 7], [1.6, 1.6, 2.4, 2.4, 7]]
   };
   var otherBlocks = [
@@ -3128,6 +3156,7 @@ var Metropolis = (function () {
     if (counts[category] != null) return counts[category];
     var events = (version.events || []).filter(function (event) { return event.type === category; });
     if (events.length) return events.length;
+    if (category === "log") return (version.log_items || []).length;
     if (category === "changelog") return (version.changelog_items || []).length;
     return ((version.metrics || {}).commitMix || {})[category] || 0;
   }
@@ -4106,7 +4135,7 @@ var Data = (function () {
     var sideW = insp && insp.classList.contains("open") ? insp.offsetWidth + 10 : 0;
     var topR = 52, botR = 78;
     var filters = document.getElementById("filters");
-    var leftW = (city.metro || city.islands || city.metropolis) && innerWidth - sideW > 650 && filters.offsetWidth
+    var leftW = innerWidth - sideW > 650 && filters.offsetWidth
       ? filters.getBoundingClientRect().right + 8 : 6;
     var availW = Math.max(160, innerWidth - sideW - leftW - 6);
     var availH = Math.max(240, innerHeight - topR - botR);
@@ -5322,7 +5351,18 @@ var Data = (function () {
         if (e.ref && e.ref.toLowerCase().indexOf(q) >= 0) hits[i] = true;
         if (e.verdict && e.verdict.toLowerCase().indexOf(q) >= 0) hits[i] = true;
         if (e.subject_version && e.subject_version.indexOf(q) >= 0) hits[i] = true;
+        if (e.milestone && JSON.stringify(e.milestone).toLowerCase().indexOf(q) >= 0) hits[i] = true;
         if (e.dep && e.dep.name && e.dep.name.toLowerCase().indexOf(q) >= 0) hits[i] = true;
+      });
+      (v.log_items || []).forEach(function (it) {
+        if (it.subject && it.subject.toLowerCase().indexOf(q) >= 0) hits[i] = true;
+        if (it.text && it.text.toLowerCase().indexOf(q) >= 0) hits[i] = true;
+        if (it.source && it.source.toLowerCase().indexOf(q) >= 0) hits[i] = true;
+        if (it.ref && it.ref.toLowerCase().indexOf(q) >= 0) hits[i] = true;
+      });
+      (v.changelog_items || []).forEach(function (it) {
+        if (it.subject && it.subject.toLowerCase().indexOf(q) >= 0) hits[i] = true;
+        if (it.text && it.text.toLowerCase().indexOf(q) >= 0) hits[i] = true;
       });
       if (v.summary && v.summary.toLowerCase().indexOf(q) >= 0) hits[i] = true;
     });

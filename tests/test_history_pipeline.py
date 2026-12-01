@@ -54,8 +54,17 @@ def make_repo(root: Path) -> Path:
            "chore(release): move the version to the root and bump to 1.2.0",
            "2025-02-01T10:00:00")
     commit(repo, {"server/src/app.ts": "export const a = 3;\n",
-                  "docs/plan/1.2.0/plan-b.md": "# Plan B\n\nNext steps.\n"},
+                  "docs/plan/1.2.0/plan-b.md": "# Plan B\n\nThe rollout completed.\n",
+                  "docs/implementation/1.2.0/implementation-plan-b.md":
+                      "# Implementation Plan B\n\nOutcome landed.\n",
+                  "docs/milestones/first-freeze.md": "# Milestone API Freeze Complete\n\n"
+                                                   "## Summary\n\nThe objective is complete.\n",
+                  "docs/review/review-a.md": "# Review A\n\n**Verdict:** Pass\n\n"
+                                           "| Subject Version | 1.2.0 |\n",
+                  "LOG.md": "# Changes\n\n## Version 1.2.0\n\n"
+                                  "- **Next value**: rollout completed.\n"},
            "feat: next value", "2025-02-05T10:00:00")
+    git(repo, "tag", "v1.2.0")
     return repo
 
 
@@ -67,10 +76,12 @@ def run_pipeline(root: Path, repo: Path, name: str, **config) -> dict:
         shutil.copy(PIPELINE / script, scripts / script)
     (workspace / "gathering" / "config.json").write_text(
         json.dumps({"repo": str(repo), "ref": "HEAD", "prior": "gathering/out/none.json",
-                    "categories": [{"id": c, "label": c, "color": "#94a3b8", "order": n * 10}
+                    "categories": [{"id": c, "label": c, "color": "#94a3b8",
+                                    "order": 140 if c == "implementation" else n * 10}
                                    for n, c in enumerate(["release", "feature", "fix", "chore",
                                                           "change", "merge", "dependency",
-                                                          "plan", "docs", "test"])],
+                                                          "plan", "docs", "test",
+                                                          "implementation"])],
                     **config}), encoding="utf-8")
     for stage in STAGES:
         result = subprocess.run([sys.executable, stage], cwd=scripts, capture_output=True,
@@ -92,10 +103,58 @@ class HistoryPipelineTests(unittest.TestCase):
             change = next(e for e in data["versions"][0]["events"]
                           if e.get("ref") == "docs/change/1.0.0/change-a.md")
             self.assertEqual(change["type"], "fix")
+            milestones = [e for v in data["versions"] for e in v["events"]
+                          if e["type"] == "milestone"]
+            self.assertTrue(any(e["title"] == "Release v1.2.0" and
+                                e["milestone"]["basis"] == ["tag"] for e in milestones))
+            self.assertTrue(any(e["title"] == "Milestone API Freeze Complete" and
+                                e["milestone"]["state"] == "reached" for e in milestones))
+            self.assertTrue(any(e["title"] == "Review milestone: Review A" and
+                                e["milestone"]["kind"] == "review" for e in milestones))
+            self.assertFalse(any(e["title"].startswith("Objective milestone:") for e in milestones))
+            entry = next(c for c in data["categories"] if c["id"] == "milestone")
+            self.assertEqual((entry["color"], entry["order"]), ("#fab005", 100))
+            detail = data["versions"][-1]["categoryDetail"]["milestone"]
+            self.assertEqual(detail["events"], len([e for e in data["versions"][-1]["events"]
+                                                    if e["type"] == "milestone"]))
+            self.assertIn("release", detail["facts"]["kinds"])
+            log_items = data["versions"][-1]["log_items"]
+            sources = {item["source"] for item in log_items}
+            self.assertIn("changelog", sources)
+            self.assertIn("commit", sources)
+            self.assertIn("implementation", sources)
+            self.assertTrue(all(item.get("sha") or item.get("ref") for item in log_items))
+            self.assertNotIn("changelog_items", data["versions"][-1])
+            log_detail = data["versions"][-1]["categoryDetail"]["log"]
+            self.assertEqual(log_detail["facts"]["items"], len(log_items))
+            self.assertIn("commit", log_detail["facts"]["sources"])
+            self.assertNotIn("events", log_detail)
             validate = subprocess.run([sys.executable, str(SCRIPTS / "validate-history.py"),
                                        str(root / "full" / "out" / "history.json")],
                                       capture_output=True, text=True)
             self.assertEqual(validate.returncode, 0, validate.stdout + validate.stderr)
+
+    def test_broad_inference_promotes_completion_records(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            data = run_pipeline(root, make_repo(root), "broad", milestone_inference="broad")
+            milestones = [e for v in data["versions"] for e in v["events"]
+                          if e["type"] == "milestone"]
+            objective = next(e for e in milestones if e["title"] == "Objective milestone: Plan B")
+            self.assertEqual(objective["milestone"]["kind"], "objective")
+            self.assertEqual(objective["milestone"]["confidence"], "medium")
+            implementation = next(e for e in milestones
+                                  if e["title"] == "Objective milestone: Implementation Plan B")
+            self.assertEqual(implementation["milestone"]["kind"], "objective")
+            self.assertEqual(implementation["milestone"]["state"], "reached")
+
+    def test_off_inference_preserves_only_explicit_milestones(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            data = run_pipeline(root, make_repo(root), "off", milestone_inference="off")
+            milestones = [e for v in data["versions"] for e in v["events"]
+                          if e["type"] == "milestone"]
+            self.assertEqual([e["title"] for e in milestones], ["Milestone API Freeze Complete"])
 
     def test_from_version_output_splices_onto_the_prior_dataset(self):
         with tempfile.TemporaryDirectory() as scratch:

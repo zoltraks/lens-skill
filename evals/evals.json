@@ -2783,6 +2783,30 @@
     "Catalog maintenance records narrower applicability as an Applicability note beside the owning corpus table, using the corpus snapshot date as the review date.",
     "No parallel citation registry is created outside references/source-catalog.md and its consuming corpus files."
    ]
+  },
+  {
+   "id": 243,
+   "prompt": "Create a project-history dataset for a repository with release tags, changelog closes, explicit milestone documents, mixed review verdicts, completion language in ordinary change records, and one bare version-manifest bump. Run the history intake first in interactive mode.",
+   "expected_output": "The intake assesses milestone evidence and offers moderate, broad, and off with the most promising mode first; automated mode accepts that leading recommendation. The dataset emits only evidence-backed milestone events with typed milestone detail, while bare version bumps remain ordinary commit events.",
+   "files": [],
+   "expectations": [
+    "Milestone events use the canonical milestone category and carry kind, state, confidence, basis, and optional version detail traceable to sha or ref evidence.",
+    "Release tags and changelog-backed closed releases are reached release milestones, explicit milestone documents are preserved, and positive review checkpoints are medium-confidence review milestones.",
+    "Broad objective inference is opt-in and never treats a bare version-boundary commit as sufficient milestone evidence.",
+    "scripts/validate-history.py rejects milestone events without valid milestone detail and rejects milestone detail on non-milestone event types."
+   ]
+  },
+  {
+   "id": 244,
+   "prompt": "Create a project-history dataset for a repository whose release notes live in a changelog file and whose versions also have commit and completion-record evidence. Explain what belongs in the change-log category.",
+   "expected_output": "The dataset emits generalized provenance-tagged log_items under the Log category rather than a changelog-only list: curated release-history entries, commit-log entries, completion-record entries, and tag entries when present, each traceable by ref or sha.",
+   "files": [],
+   "expectations": [
+    "New datasets use log_items while legacy changelog_items remain valid input for older artifacts.",
+    "Release-history extraction mines changelog/history/news/release-note documents and preserves wrapped bullet text.",
+    "Merge adds commit and implementation entries without treating commit evidence as curated release evidence for milestone promotion.",
+    "The viewer renders the Log category with source provenance and the validator requires a registered log category plus valid item sources."
+   ]
   }
  ]
 }

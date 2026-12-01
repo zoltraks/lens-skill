@@ -157,6 +157,10 @@ def merge(prior: dict, update: dict) -> tuple[dict, dict]:
     categories = list(prior["categories"])
     known = {c["id"] for c in categories}
     used = {e["type"] for v in merged_fresh for e in v.get("events", [])}
+    if any(v.get("log_items") for v in merged_fresh):
+        used.add("log")
+    if any(v.get("changelog_items") for v in merged_fresh):
+        used.add("changelog")
     for category in update["categories"]:
         if category["id"] not in known and category["id"] in used:
             categories.append(category)
@@ -207,8 +211,8 @@ def main() -> int:
         print(text)
         return 0
     data, provenance = merge(prior, load_dataset(Path(args.update)))
-    Path(args.out).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n",
-                              encoding="utf-8", newline="\n")
+    with Path(args.out).open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     if args.provenance:
         Path(args.provenance).write_text(json.dumps(provenance, indent=2) + "\n",
                                          encoding="utf-8")

@@ -66,6 +66,51 @@ class TestValidateHistory(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("eventCounts key 'ghost' not in registry", result.stdout)
 
+
+    def test_milestone_event_requires_valid_detail(self):
+        data = _dataset()
+        data["categories"].append({"id": "milestone", "label": "Milestones", "color": "#fab005",
+                                   "order": 100})
+        event = {"type": "milestone", "title": "Release 1.0.0", "date": "2026-01-01",
+                 "sha": "abc123",
+                 "milestone": {"kind": "release", "state": "reached", "confidence": "high",
+                               "basis": ["tag"], "version": "1.0.0"}}
+        data["versions"][0]["events"].append(event)
+        data["versions"][0]["eventCounts"] = {"fix": 1, "milestone": 1}
+        result = self._run(data)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+        del event["milestone"]["basis"]
+        result = self._run(data)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("bad milestone basis", result.stdout)
+
+    def test_log_items_require_log_registry_and_valid_sources(self):
+        data = _dataset()
+        data["categories"].append({"id": "log", "label": "Log", "color": "#69db7c", "order": 360})
+        data["versions"][0]["log_items"] = [
+            {"subject": "Initial implementation", "source": "implementation",
+             "ref": "docs/implementation/1.0.0/implementation-initial.md"}]
+        result = self._run(data)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        broken = json.loads(json.dumps(data))
+        broken["versions"][0]["log_items"][0]["source"] = "guess"
+        result = self._run(broken)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("bad source", result.stdout)
+        broken = json.loads(json.dumps(data))
+        broken["categories"] = [c for c in broken["categories"] if c["id"] != "log"]
+        result = self._run(broken)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("'log' is not in the registry", result.stdout)
+
+    def test_milestone_detail_is_type_scoped(self):
+        data = _dataset()
+        data["versions"][0]["events"][0]["milestone"] = {"kind": "release"}
+        result = self._run(data)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("milestone detail on non-milestone event type", result.stdout)
+
     def test_duplicate_order_fails(self):
         data = _dataset()
         data["categories"][1]["order"] = -10

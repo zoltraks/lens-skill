@@ -222,7 +222,7 @@ The `tests/` directory at the repository root holds focused `unittest` contract 
 
 ### History-Visualisation Tools
 
-`validate-history.py` mechanically checks a produced `history.json` dataset against `references/history-schema.md`: schema and project fields, category registry integrity (unique ids and orders), event traceability (`sha` or `ref`), kind-specific stats/metrics presence, `eventCounts` consistency and key registration, `changelog` registration alongside `changelog_items`, `categoryDetail` key registration and internal consistency, date-grouping `era` rules, and the no-`null` contract.
+`validate-history.py` mechanically checks a produced `history.json` dataset against `references/history-schema.md`: schema and project fields, category registry integrity (unique ids and orders), event traceability (`sha` or `ref`), kind-specific stats/metrics presence, milestone detail shape and vocabulary, `eventCounts` consistency and key registration, `changelog` registration alongside `changelog_items`, `categoryDetail` key registration and internal consistency, date-grouping `era` rules, and the no-`null` contract.
 
 Copy it into the history workspace under a `.tmp.` name per the report-production copy contract, and run it against `gathering/out/history.json` as part of the operation's verification gate.
 

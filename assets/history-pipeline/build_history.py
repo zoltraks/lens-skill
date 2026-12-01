@@ -17,6 +17,11 @@ from common import CONFIG, NOTES, OUT, REPO, WORKSPACE, read, vkey, write
 CODE_CATS = {"feature", "change", "fix", "refactor", "chore", "release"}
 REPORT_CATS = {"audit", "hunt", "review", "assessment", "proposal", "report", "comparison"}
 GOD_FILE = 800
+POSITIVE_VERDICTS = {"production-ready", "ready", "pass", "approved", "approve", "green"}
+COMPLETE_WORDS = ("complete", "completed", "achieved", "reached", "shipped", "released",
+                  "accepted", "passed", "approved")
+CANONICAL_CATEGORIES = {"milestone": ("Milestones", "#fab005", 100),
+                         "log": ("Log", "#69db7c", 350)}
 
 
 def iso_day(value: str) -> datetime:
@@ -30,7 +35,115 @@ def clean_record(r: dict) -> dict:
                 "subject_version"):
         if r.get(key):
             event[key] = r[key]
+    if r["type"] == "milestone":
+        evidence = f"{r['title']} {r.get('summary', '')}".lower()
+        state = "reached" if any(word in evidence for word in COMPLETE_WORDS) else "planned"
+        detail = {"kind": "declared", "state": state, "confidence": "high",
+                  "basis": ["document"]}
+        if r.get("subject_version"):
+            detail["version"] = r["subject_version"]
+        event["milestone"] = detail
     return event
+
+
+def review_milestones(events: list[dict]) -> list[dict]:
+    """Positive review checkpoints are corroborated progress-review milestones."""
+    if CONFIG.get("milestone_inference", "moderate") == "off":
+        return []
+    out = []
+    for event in events:
+        verdict = str(event.get("verdict", "")).lower()
+        if event.get("type") != "review" or verdict not in POSITIVE_VERDICTS or not event.get("ref"):
+            continue
+        detail = {"kind": "review", "state": "reached", "confidence": "medium",
+                  "basis": ["review", "document"]}
+        if event.get("subject_version"):
+            detail["version"] = event["subject_version"]
+        copy = {"type": "milestone", "title": f"Review milestone: {event['title']}",
+                "date": event["date"], "ref": event["ref"], "milestone": detail}
+        if event.get("archived"):
+            copy["archived"] = True
+        out.append(copy)
+    return out
+
+
+def release_milestone(version: str, commit: dict) -> dict:
+    return {"type": "milestone", "title": f"Release {version}", "date": commit["date"],
+            "sha": commit["sha"],
+            "milestone": {"kind": "release", "state": "reached", "confidence": "high",
+                          "version": version, "basis": ["changelog"]}}
+
+
+def objective_milestones(events: list[dict]) -> list[dict]:
+    """Broad inference: completion language on a project objective record."""
+    if CONFIG.get("milestone_inference", "moderate") != "broad":
+        return []
+    out = []
+    kinds = {"feature", "change", "plan", "decision", "concept", "spec", "implementation"}
+    for event in events:
+        evidence = f"{event.get('title', '')} {event.get('summary', '')}".lower()
+        completion_record = event.get("type") == "implementation"
+        if event.get("type") not in kinds or not event.get("ref") or \
+                not (completion_record or any(word in evidence for word in COMPLETE_WORDS)):
+            continue
+        detail = {"kind": "objective", "state": "reached", "confidence": "medium",
+                  "basis": ["completion", "document"]}
+        if event.get("subject_version"):
+            detail["version"] = event["subject_version"]
+        copy = {"type": "milestone", "title": f"Objective milestone: {event['title']}",
+                "date": event["date"], "ref": event["ref"], "milestone": detail}
+        if event.get("archived"):
+            copy["archived"] = True
+        out.append(copy)
+    return out
+
+
+def implementation_log_items(events: list[dict]) -> list[dict]:
+    """Completion records are documented change-log evidence under their own provenance."""
+    out = []
+    for event in events:
+        if event.get("type") != "implementation" or not event.get("ref"):
+            continue
+        item = {"subject": event["title"], "source": "implementation",
+                "ref": event["ref"], "date": event["date"]}
+        if event.get("summary"):
+            item["text"] = event["summary"]
+        out.append(item)
+    return out
+
+
+def commit_log_items(events: list[dict]) -> list[dict]:
+    """The commit stream is always a provenance-tagged source of change-log entries."""
+    return [{"subject": event["title"], "source": "commit", "sha": event["sha"],
+             "date": event["date"]}
+            for event in events if event.get("sha")]
+
+
+def tag_log_items(events: list[dict]) -> list[dict]:
+    """Release tags already extracted as milestone evidence also annotate the change log."""
+    out = []
+    for event in events:
+        detail = event.get("milestone") or {}
+        if "tag" not in detail.get("basis", []):
+            continue
+        out.append({"subject": event["title"], "source": "tag", "sha": event.get("sha"),
+                    "date": event.get("date")})
+    return out
+
+
+def era_log_items(curated: list[dict], docs_events: list[dict], commit_events: list[dict],
+                  tagged_milestones: list[dict]) -> list[dict]:
+    """One provenance-tagged change log: curated release notes plus independent local evidence."""
+    release_entries = []
+    for item in curated:
+        entry = dict(item)
+        entry.setdefault("source", "changelog")
+        release_entries.append(entry)
+    other = implementation_log_items(docs_events) + commit_log_items(commit_events) + \
+        tag_log_items(tagged_milestones)
+    other.sort(key=lambda item: (item.get("date") or "", item.get("source") or "",
+                                 item.get("sha") or "", item.get("ref") or ""))
+    return release_entries + other
 
 
 def prior_settings() -> dict:
@@ -119,7 +232,7 @@ def category_detail(order, events, era, churn, stats, items):
     mods = stats["modules"]
     for cat in order:
         own = [e for e in events if e["type"] == cat]
-        block = {"events": len(own)}
+        block = {} if cat in ("log", "changelog") else {"events": len(own)}
         ins = sum(e.get("ins", 0) for e in own)
         dele = sum(e.get("del", 0) for e in own)
         if ins:
@@ -161,18 +274,25 @@ def category_detail(order, events, era, churn, stats, items):
             found = sum(e.get("findings", 0) for e in own)
             if found:
                 facts["findings"] = found
-        elif cat == "changelog" and items:
+        elif cat == "milestone" and own:
+            facts = {"records": len(own),
+                     "kinds": sorted({e["milestone"]["kind"] for e in own if e.get("milestone")}),
+                     "states": sorted({e["milestone"]["state"] for e in own if e.get("milestone")})}
+        elif cat in ("log", "changelog") and items:
             facts = {"items": len(items)}
+            sources = sorted({i.get("source") for i in items if i.get("source")})
+            if sources:
+                facts["sources"] = sources
         elif own and any("ref" in e for e in own):
             facts = {"records": sum(1 for e in own if "ref" in e)}
         if facts:
             block["facts"] = facts
-        if not own and "churn" not in block and not (cat == "changelog" and items):
+        if not own and "churn" not in block and not (cat in ("log", "changelog") and items):
             continue
         parts = []
-        if own or cat == "changelog":
+        if own or cat in ("log", "changelog"):
             parts.append(f"{len(own)} events" if cat in CODE_CATS or cat == "dependency"
-                         else f"{len(own)} records" if own else f"{len(items)} changelog items")
+                         else f"{len(own)} records" if own else f"{len(items)} log items")
         if "churn" in block:
             top = ", ".join(list(block["modules"])[:3])
             parts.append(f"+{block['churn']['ins']}/-{block['churn']['del']} across {top}")
@@ -186,7 +306,23 @@ def category_detail(order, events, era, churn, stats, items):
 def main() -> None:
     commits, events_git = read("commits.json"), read("commit-events.json")
     eras, churn, deps = read("eras.json"), read("churn.json"), read("dependencies.json")
-    records, changelog, ref = read("records.json"), read("changelog.json"), read("ref.json")
+    records, ref = read("records.json"), read("ref.json")
+    try:
+        release_log = read("log.json")
+    except FileNotFoundError:
+        release_log = {version: [dict(item, source=item.get("source", "changelog"))
+                                 for item in items]
+                       for version, items in read("changelog.json").items()}
+    try:
+        tagged_milestones = read("milestones.json")
+    except FileNotFoundError:
+        tagged_milestones = []
+    inference = CONFIG.get("milestone_inference", "moderate")
+    if inference not in {"moderate", "broad", "off"}:
+        raise SystemExit(f"unknown milestone_inference {inference!r} - use moderate, broad, or off")
+    if inference == "off":
+        tagged_milestones = [m for m in tagged_milestones
+                             if m["milestone"]["kind"] == "declared"]
     prior = prior_settings()
     categories = prior.get("categories") or CONFIG.get("categories", [])
     known = {c["id"] for c in categories}
@@ -199,11 +335,24 @@ def main() -> None:
     for d in deps:
         if d["sha"] in sha_era:
             dep_by_era[sha_era[d["sha"]]].append(d)
+    milestone_by_era = defaultdict(list)
+    for milestone in tagged_milestones:
+        if milestone["sha"] in sha_era:
+            milestone_by_era[sha_era[milestone["sha"]]].append(milestone)
     versions, previous_modules, previous_end = [], set(), None
     for n, era in enumerate(eras):
         span = commits[era["first"]:era["last"] + 1]
-        evs = events_git[era["first"]:era["last"] + 1] + dep_by_era[n] + \
-            [clean_record(r) for r in assigned.get(n, [])]
+        docs_events = [clean_record(r) for r in assigned.get(n, [])]
+        evs = events_git[era["first"]:era["last"] + 1] + dep_by_era[n] + docs_events + \
+            milestone_by_era[n] + review_milestones(docs_events) + \
+            objective_milestones(docs_events)
+        curated_items = release_log.get(era["version"], [])
+        commit_events = events_git[era["first"]:era["last"] + 1]
+        items = era_log_items(curated_items, docs_events, commit_events, milestone_by_era[n])
+        tagged_versions = {e["milestone"].get("version") for e in milestone_by_era[n]}
+        released = inference != "off" and curated_items and era["kind"] == "release"
+        if released and era["version"] not in tagged_versions:
+            evs.append(release_milestone(era["version"], span[-1]))
         evs.sort(key=lambda e: (e["date"][:19], e.get("sha", ""), e.get("ref", "")))
         stats = era["stats"]
         total, per_module = churn_for(era, churn)
@@ -224,7 +373,6 @@ def main() -> None:
         previous_modules = set(stats["modules"])
         fixes = mix.get("fix", 0)
         findings = sum(e.get("findings", 0) for e in evs if "ref" in e)
-        items = changelog.get(era["version"], [])
         record = {
             "version": era["version"], "kind": era["kind"],
             "range": {"from": span[0]["sha"], "to": span[-1]["sha"]},
@@ -250,11 +398,16 @@ def main() -> None:
         record["summary"] = (f"{len(span)} commits over {record['metrics']['days']} days, "
                              f"+{total[0]}/-{total[1]} lines; most active: {top}.")
         if items:
-            record["changelog_items"] = items
+            record["log_items"] = items
         record["eventCounts"] = dict(counts)
         record["gapDays"] = max(0, (start - previous_end).days) if previous_end else 0
         previous_end = end
         order = [c["id"] for c in sorted(categories, key=lambda c: c["order"])]
+        detail_cats = {e["type"] for e in evs}
+        if items:
+            detail_cats.add("log")
+        order += sorted(detail_cats - set(order),
+                        key=lambda cat: CANONICAL_CATEGORIES.get(cat, (cat, "", 1000))[2])
         detail = category_detail(order, evs, era, churn, stats, items)
         if detail:
             record["categoryDetail"] = detail
@@ -264,12 +417,21 @@ def main() -> None:
         versions.append({"version": version, "kind": "planned", "events": evs,
                          "eventCounts": dict(Counter(e["type"] for e in evs)), "gapDays": 0,
                          "planned": True})
-    missing = sorted({e["type"] for v in versions for e in v["events"]} - known)
+    missing_kinds = {e["type"] for v in versions for e in v["events"]}
+    if any(v.get("log_items") for v in versions):
+        missing_kinds.add("log")
+    if any(v.get("changelog_items") for v in versions):
+        missing_kinds.add("changelog")
+    missing = sorted(missing_kinds - known)
     next_order = max((c["order"] for c in categories), default=0) + 10
+    used_orders = {c["order"] for c in categories}
     for cat in missing:
-        categories.append({"id": cat, "label": cat.title(), "color": "#94a3b8",
-                           "order": next_order})
-        next_order += 10
+        label, color, order = CANONICAL_CATEGORIES.get(cat, (cat.title(), "#94a3b8", next_order))
+        while order in used_orders:
+            order += 10
+        categories.append({"id": cat, "label": label, "color": color, "order": order})
+        used_orders.add(order)
+        next_order = max(next_order, order + 10)
     project = {k: prior["project"][k] for k in ("name", "description", "repository")
                if k in prior.get("project", {})}
     project.update(CONFIG.get("project", {}))
@@ -285,9 +447,10 @@ def main() -> None:
     target = WORKSPACE / "out"
     target.mkdir(exist_ok=True)
     text = json.dumps(dataset, ensure_ascii=False, indent=1)
-    (target / "history.json").write_text(text + "\n", encoding="utf-8", newline="\n")
-    (target / "history.js").write_text(f"window.HISTORY_DATA = {text};\n", encoding="utf-8",
-                                       newline="\n")
+    with (target / "history.json").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text + "\n")
+    with (target / "history.js").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"window.HISTORY_DATA = {text};\n")
     NOTES.mkdir(exist_ok=True)
     (NOTES / "unassigned.json").write_text(json.dumps(unassigned, indent=1), encoding="utf-8")
     write("manifest.json", {"generated": project["generated"], "ref": ref["ref"],

@@ -14,8 +14,8 @@ Follow it after Synthesis.
 |------------------------------|------|------------------------------|
 | Validation                   | 20   | Validation                   |
 | Typed Claim Verification     | 227  | Typed Claim Verification     |
-| Evidence And Decision Checks | 266  | Evidence And Decision Checks |
-| Double Verification          | 282  | Double Verification          |
+| Evidence And Decision Checks | 268  | Evidence And Decision Checks |
+| Double Verification          | 284  | Double Verification          |
 
 ## Validation
 

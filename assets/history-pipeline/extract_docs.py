@@ -33,11 +33,13 @@ DIR_FAMILY = FAMILIES.get("dirs", {
     "standard": "standard", "standards": "standard", "template": "template",
     "templates": "template", "concept": "concept", "concepts": "concept", "discard": "discard",
     "review": "review", "reviews": "review", "audit": "audit", "audits": "audit",
-    "change": "change", "changes": "change", "plan": "plan", "plans": "plan",
+    "change": "change", "changes": "change", "implementation": "implementation",
+    "implementations": "implementation", "plan": "plan", "plans": "plan",
     "comparison": "comparison", "refactoring": "assessment", "decision": "decision",
     "decisions": "decision", "spec": "spec", "specs": "spec", "report": "report",
     "reports": "report", "proposal": "proposal", "proposals": "proposal", "lesson": "lesson",
-    "lessons": "lesson", "prompt": "prompt", "prompts": "prompt"})
+    "lessons": "lesson", "prompt": "prompt", "prompts": "prompt",
+    "milestone": "milestone", "milestones": "milestone"})
 
 
 def family(path: str) -> str | None:
@@ -55,6 +57,8 @@ def family(path: str) -> str | None:
         return None
     if base == "template":
         return "template"
+    if "milestone" in name:
+        return "milestone"
     if base == "assessment":
         return "proposal" if "proposal" in name else "assessment"
     if base == "audit":
@@ -136,28 +140,76 @@ def report_fields(text: str, path: str) -> dict:
     return out
 
 
-def changelog_items() -> dict[str, list[dict]]:
-    try:
-        text = git("show", f"{REF}:CHANGELOG.md")
-    except Exception:
-        return {}
+LOG_EXTENSIONS = {".md", ".markdown", ".txt", ".rst", ""}
+LOG_STEMS = {"log", "changelog", "changes", "history", "news", "release", "releases", "release-notes"}
+
+
+def release_log_path(path: str) -> bool:
+    """Whether a path is a release-history document worth mining for versioned log entries."""
+    lower = path.lower()
+    name = lower.rsplit("/", 1)[-1].replace("_", "-")
+    stem, dot, ext = name.rpartition(".")
+    if dot:
+        ext = "." + ext
+    else:
+        stem, ext = name, ""
+    if ext not in LOG_EXTENSIONS:
+        return False
+    if stem in LOG_STEMS:
+        return True
+    return ("/releases/" in lower or "/release-notes/" in lower) and ext in {".md", ".markdown", ".rst"}
+
+
+def parse_release_log(text: str, path: str) -> dict[str, list[dict]]:
+    """Versioned bullet entries from one release-history document, including wrapped lines."""
     items: dict[str, list[dict]] = {}
     current = None
+    current_item = None
     for line in text.splitlines():
-        head = re.match(r"^##\s+(?:Version\s+|\[)?v?(\d+\.\d+\.\d+)", line)
+        head = re.match(r"^#{1,3}\s+(?:Version\s+|Release\s+|\[)?v?(\d+\.\d+\.\d+)", line)
         if head:
             current = head.group(1)
             items.setdefault(current, [])
+            current_item = None
             continue
         bullet = re.match(r"^- \*\*(.+?)\*\*\s*[-:]\s*(.+)$", line)
         plain = re.match(r"^- (.+)$", line)
         if current and bullet:
-            items[current].append({"subject": bullet.group(1).strip(),
-                                   "text": "- " + bullet.group(2).strip()})
+            current_item = {"subject": bullet.group(1).strip(), "text": bullet.group(2).strip(),
+                            "source": "changelog", "ref": path}
+            items[current].append(current_item)
         elif current and plain:
             text = plain.group(1).strip()
-            items[current].append({"subject": text.split(" - ")[0][:80], "text": "- " + text})
+            subject = text.split(" - ")[0][:80]
+            current_item = {"subject": subject, "text": text,
+                            "source": "changelog", "ref": path}
+            items[current].append(current_item)
+        elif current_item is not None and line.startswith((" ", "\t")) and line.strip():
+            continuation = line.strip()
+            current_item["text"] = (current_item.get("text", "") + " " + continuation).strip()
+        elif line.strip() and not line.startswith((" ", "\t")):
+            current_item = None
     return items
+
+
+def release_log_items(files: list[str]) -> dict[str, list[dict]]:
+    """Mine every release-history document visible at the ref and merge entries by version."""
+    merged: dict[str, list[dict]] = {}
+    for path in files:
+        if not release_log_path(path):
+            continue
+        try:
+            text = git("show", f"{REF}:{path}")
+        except Exception:
+            continue
+        for version, entries in parse_release_log(text, path).items():
+            merged.setdefault(version, []).extend(entries)
+    return merged
+
+
+def changelog_items(files: list[str]) -> dict[str, list[dict]]:
+    """Legacy intermediate alias for callers of the original extractor."""
+    return release_log_items(files)
 
 
 def main() -> None:
@@ -192,14 +244,15 @@ def main() -> None:
         if kind in REPORT_FAMILIES | {"report"}:
             record.update(report_fields(text, path))
         if kind in REPORT_FAMILIES | {"change", "plan", "decision", "refactor", "spec", "concept",
-                                      "feature", "fix", "chore"} or record["type"] in (
+                                      "feature", "fix", "chore", "milestone"} or record["type"] in (
                 "feature", "fix", "refactor", "chore"):
             found = summary_of(text)
             if found:
                 record["summary"] = found
         records.append(record)
     write("records.json", records)
-    write("changelog.json", changelog_items())
+    write("log.json", release_log_items(files))
+    write("changelog.json", changelog_items(files))
     NOTES.mkdir(parents=True, exist_ok=True)
     untracked = git("status", "--porcelain", "--untracked-files=all", "--", "docs").splitlines()
     scratch = sorted(p.name for p in (REPO / "work").iterdir()) if (REPO / "work").is_dir() else []
@@ -207,7 +260,7 @@ def main() -> None:
         "unclassified_docs": skipped, "uncommitted_docs": untracked, "scratch_trees": scratch},
         indent=1), encoding="utf-8")
     print(f"records={len(records)} skipped={len(skipped)} changelog_versions="
-          f"{len(changelog_items())}")
+          f"{len(release_log_items(files))}")
 
 
 if __name__ == "__main__":

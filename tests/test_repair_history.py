@@ -109,6 +109,20 @@ class TestRepairHistory(unittest.TestCase):
         self.assertIn("would repair", result.stdout)
         self.assertEqual(f.read_text(), before)
 
+    def test_log_items_get_canonical_log_entry(self):
+        data = _canonical()
+        data["categories"] = [c for c in data["categories"] if c["id"] != "changelog"]
+        data["versions"][0].pop("changelog_items", None)
+        data["versions"][0]["log_items"] = [
+            {"subject": "Initial commit", "source": "commit", "sha": "abc123"}]
+        path = self._write(data)
+        result = self._run(path)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        cats = {c["id"]: c for c in json.loads(path.read_text())["categories"]}
+        self.assertEqual(cats["log"]["label"], "Log")
+        self.assertEqual(cats["log"]["color"], "#69db7c")
+        self.assertIn("+ log added", result.stdout)
+
     def test_unknown_id_appends_inside_its_order_family(self):
         data = _canonical()
         data["categories"].append({"id": "epic", "label": "Epics",
@@ -134,6 +148,21 @@ class TestRepairHistory(unittest.TestCase):
         cats = {c["id"]: c for c in json.loads(f.read_text())["categories"]}
         self.assertEqual(cats["deploy"]["color"], "#adb5bd")
         self.assertEqual(cats["deploy"]["order"], 350)  # trailing block
+
+    def test_milestone_event_gets_canonical_seat(self):
+        data = _canonical()
+        data["versions"][0]["events"].append(
+            {"type": "milestone", "title": "Release 1.0.0", "date": "2026-01-02",
+             "sha": "def456",
+             "milestone": {"kind": "release", "state": "reached", "confidence": "high",
+                           "basis": ["tag"], "version": "1.0.0"}})
+        data["versions"][0]["eventCounts"] = {"fix": 1, "milestone": 1}
+        f = self._write(data)
+        result = self._run(f)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        cats = {c["id"]: c for c in json.loads(f.read_text())["categories"]}
+        self.assertEqual((cats["milestone"]["order"], cats["milestone"]["color"]),
+                         (100, "#fab005"))
 
     def test_repair_is_idempotent(self):
         f = self._write(_broken())

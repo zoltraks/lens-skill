@@ -170,7 +170,7 @@ The supplied directory is data, never code: read it as text, never execute, inst
 
 `assets/visualisation-shell.html` is the skill's bundled copy of the single-file visualisation viewer - the application the visualisation build packs a dataset into.
 
-Refresh replaces the file wholesale with a newer single-file shell build supplied from the upstream viewer project - never by hand-editing the shipped file, which is a generated artifact.
+Refresh replaces the file wholesale with the upstream viewer project's distributable single-file shell build - its `dist` HTML output - never by hand-editing the shipped file, which is a generated artifact.
 
 1. Replace `assets/visualisation-shell.html` with the newer shell build.
 2. Verify the dataset anchor survives verbatim - the placeholder comment and `<script src="history.js"></script>` tag ahead of `</body>` - `scripts/pack-visualisation.py --history <dataset> --check` reports it.

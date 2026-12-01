@@ -40,36 +40,40 @@ FAMILIES = [
     ("releases", -10, ["release"]),
     ("code", 10, ["change", "feature", "fix", "refactor", "contract",
                   "merge", "chore", "test", "dependency"]),
+    ("milestones", 100, ["milestone"]),
     ("process", 120, ["plan", "concept", "spec", "proposal", "preparation",
                       "decision", "prompt", "lesson", "discard"]),
     ("quality", 240, ["review", "audit", "hunt", "assessment", "report",
                       "comparison"]),
-    ("docs", 340, ["docs", "changelog", "reference", "standard",
+    ("docs", 340, ["docs", "changelog", "log", "reference", "standard",
                    "template"]),
 ]
 COLORS = {
     "release": "#c0c8d4", "change": "#339af0", "feature": "#14b8a6",
     "fix": "#e64980", "refactor": "#5c7cfa", "contract": "#66d9e8",
     "merge": "#94a3b8", "chore": "#364fc7", "test": "#1098ad",
-    "dependency": "#74c0fc", "plan": "#6741d9", "concept": "#845ef7",
+    "dependency": "#74c0fc", "milestone": "#fab005", "plan": "#6741d9",
+    "concept": "#845ef7",
     "spec": "#5f3dc4", "proposal": "#b197fc", "preparation": "#9775fa",
     "decision": "#e599f7", "prompt": "#da77f2", "lesson": "#f783ac",
     "discard": "#9d8ec7", "review": "#f06595", "audit": "#d9480f",
     "hunt": "#fd7e14", "assessment": "#ffa94d", "report": "#ffd8a8",
     "comparison": "#748ffc", "docs": "#40c057", "changelog": "#69db7c",
+    "log": "#69db7c",
     "reference": "#8ce99a", "standard": "#2b8a3e", "template": "#d3f9d8",
 }
 LABELS = {
     "release": "Releases", "change": "Changes", "feature": "Features",
     "fix": "Fixes", "refactor": "Refactoring", "contract": "Contracts",
     "merge": "Merges", "chore": "Chores", "test": "Tests",
-    "dependency": "Dependencies", "plan": "Plans", "concept": "Concepts",
+    "dependency": "Dependencies", "milestone": "Milestones", "plan": "Plans",
+    "concept": "Concepts",
     "spec": "Specs", "proposal": "Proposals", "preparation": "Preparations",
     "decision": "Decisions", "prompt": "Prompts", "lesson": "Lessons",
     "discard": "Discards", "review": "Reviews", "audit": "Audits",
     "hunt": "Hunts", "assessment": "Assessments", "report": "Reports",
     "comparison": "Comparisons", "docs": "Documentation",
-    "changelog": "Changelog", "reference": "References",
+    "changelog": "Changelog", "log": "Log", "reference": "References",
     "standard": "Standards", "template": "Templates",
 }
 FAMILY_OF = {cid for _, _, members in FAMILIES for cid in members}
@@ -89,6 +93,8 @@ def rendered_kinds(h):
             kinds.add(k)
         if v.get("changelog_items"):
             kinds.add("changelog")
+        if v.get("log_items"):
+            kinds.add("log")
     return kinds
 
 

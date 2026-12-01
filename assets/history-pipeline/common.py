@@ -63,8 +63,8 @@ def counts_loc(path: str) -> bool:
 
 def write(name: str, data) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=False) + "\n",
-                            encoding="utf-8", newline="\n")
+    with (OUT / name).open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=False) + "\n")
 
 
 def read(name: str):

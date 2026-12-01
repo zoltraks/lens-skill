@@ -17,6 +17,11 @@ DATE_GROUPINGS = {"month", "quarter", "year", "gap"}
 GROUPINGS = {"version"} | DATE_GROUPINGS
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 VIEW_KEYS = {"layout", "theme", "palette"}
+MILESTONE_KINDS = {"release", "review", "objective", "declared"}
+MILESTONE_STATES = {"reached", "planned"}
+MILESTONE_CONFIDENCE = {"high", "medium"}
+MILESTONE_BASIS = {"tag", "changelog", "document", "review", "completion"}
+LOG_SOURCES = {"changelog", "commit", "implementation", "tag"}
 
 
 def find_nulls(o, path):
@@ -123,7 +128,36 @@ def check(h, err):
                            str(e.get("title", ""))[:60])
             if "date" not in e:
                 err.append(where + ": event without date")
+            if t == "milestone":
+                detail = e.get("milestone")
+                if not isinstance(detail, dict):
+                    err.append(where + ": milestone event without milestone detail")
+                else:
+                    if detail.get("kind") not in MILESTONE_KINDS:
+                        err.append(where + ": bad milestone kind %r" % detail.get("kind"))
+                    if detail.get("state") not in MILESTONE_STATES:
+                        err.append(where + ": bad milestone state %r" % detail.get("state"))
+                    if detail.get("confidence") not in MILESTONE_CONFIDENCE:
+                        err.append(where + ": bad milestone confidence %r" %
+                                   detail.get("confidence"))
+                    basis = detail.get("basis")
+                    if not isinstance(basis, list) or not basis or \
+                            any(b not in MILESTONE_BASIS for b in basis):
+                        err.append(where + ": bad milestone basis %r" % basis)
+            elif "milestone" in e:
+                err.append(where + ": milestone detail on non-milestone event type %r" % t)
             counts[t] = counts.get(t, 0) + 1
+        for li, item in enumerate(v.get("log_items") or []):
+            lw = where + ": log_items[%d]" % li
+            if not isinstance(item, dict):
+                err.append(lw + " not an object")
+                continue
+            if not item.get("subject"):
+                err.append(lw + " missing subject")
+            if item.get("source") not in LOG_SOURCES:
+                err.append(lw + " bad source %r" % item.get("source"))
+            if not item.get("sha") and not item.get("ref"):
+                err.append(lw + " without sha or ref")
         ec = v.get("eventCounts")
         if ec is not None and ec != counts:
             err.append(where + ": eventCounts %s != actual %s" % (ec, counts))
@@ -159,6 +193,10 @@ def check(h, err):
             and "changelog" not in ids:
         err.append("changelog_items present but 'changelog' is not in the registry"
                    " - the interface draws changelog satellites from that entry")
+    if any((v.get("log_items") or []) for v in vers if isinstance(v, dict)) \
+            and "log" not in ids:
+        err.append("log_items present but 'log' is not in the registry"
+                   " - the interface draws log satellites from that entry")
 
     err += ["null value at " + p for p in find_nulls(h, "$")]
 

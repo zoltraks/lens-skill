@@ -630,8 +630,8 @@ lens-skill/
 │   ├── history-pipeline/                  # Reference dataset pipeline copied into history workspaces
 │   │   ├── README.md                      # Stages, configuration, continuation, adaptation
 │   │   ├── common.py                      # Shared configuration, buckets, modules, commit classifier
-│   │   ├── extract_git.py                 # Commits, version eras, boundary stats, dependency events
-│   │   ├── extract_docs.py                # Development records, report fields, changelog items
+│   │   ├── extract_git.py                 # Commits, version eras, boundary stats, dependency and tag-milestone events
+│   │   ├── extract_docs.py                # Development and milestone records, report fields, changelog items
 │   │   └── build_history.py               # Merge into history.json, the shim, and the manifest
 │   └── visualisation-shell.html           # Bundled single-file visualisation viewer shell (no dataset)
 ├── scripts/
