@@ -3,14 +3,15 @@ name: lens-skill
 description: >-
   Audit software and produce evidence-based engineering reviews, findings, risk registers,
   or remediation roadmaps. Use for code quality, security, dependencies, readiness, standards,
-  or project structure. Defaults to source inspection.
+  or project structure. Transfer audit, evidence, verification, scoring, or reporting knowledge
+  from bounded sources into the skill. Defaults to source inspection.
 license: MIT
 compatibility: >-
   Requires access to source files and the ability to write Markdown reports.
   Python 3.10+ is used for bundled tools. External sources and upstream checks require network
   access.
 metadata:
-  version: "3.2.2"
+  version: "3.2.3"
   author: Filip Golewski
 ---
 
@@ -52,6 +53,7 @@ Use the host's question mechanism when available and ask directly if the host ha
 | Explain a subject or its observed engineering properties inline      | [Audit intake](process/audit-workflow/audit-intake.md), descriptive route                          |
 | Reformat an existing audit report                                    | [Report reformat](process/report-reformat.md)                                                      |
 | Compare or benchmark external audit reports                          | [Report benchmark](process/report-benchmark.md)                                                    |
+| Transfer or adopt knowledge from a named source                      | [Knowledge transfer](process/knowledge-transfer.md)                                                |
 | Prepare an audit prompt for another agent                            | [Audit request](process/audit-request.md)                                                          |
 | Produce a project history dataset                                    | [History visualisation](process/history-visualisation.md)                                          |
 | Update a prior history visualisation from its last version           | [History visualisation](process/history-visualisation.md), Continuation section                    |

@@ -53,6 +53,7 @@ Answer with the operations table below, reproduced inline and re-aligned to sour
 | skill maintenance     | Maintain    | changes to this skill repository                                                |
 | session review        | Maintain    | session lessons harvested into the rule corpus                                  |
 | report benchmark      | Maintain    | external-report comparison feeding skill improvement                            |
+| knowledge transfer    | Maintain    | bounded external-source extraction, verification, and adoption into owned files |
 | stack feed            | Maintain    | external standards-source intake extending the corpus                           |
 
 ## Response

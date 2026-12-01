@@ -20,19 +20,19 @@
 | What The Skill Does                | 64   | Update check, evidence, assessment, synthesis       |
 | Installation                       | 126  | Clone and update instructions                       |
 | Usage                              | 157  | Activation, parameters, and report delivery         |
-| Working Modes                      | 183  | Interaction modes, report styles, evidence modes    |
-| Example Prompts                    | 228  | Full and focused audit requests                     |
-| Workflow Diagrams                  | 308  | ASCII and Mermaid audit pipelines                   |
-| Evidence And Decision Quality      | 368  | Evidence strength and verification limits           |
-| Core Principles                    | 412  | Evaluation constraints and status rules             |
-| Report Format                      | 424  | Report structure, identifiers, and style            |
-| When To Use This Skill             | 455  | Supported requests and exclusions                   |
-| What's Inside                      | 479  | Documents, references, tools, and conditional files |
-| Document Style                     | 696  | Pointer to the style rules file                     |
-| Specification                      | 704  | Agent Skills specification conformance              |
-| Verification For Skill Maintenance | 721  | Maintenance checks and regression scenarios         |
-| License                            | 742  | License for the skill itself                        |
-| Credits                            | 748  | Authorship and attribution                          |
+| Working Modes                      | 186  | Interaction modes, report styles, evidence modes    |
+| Example Prompts                    | 231  | Full and focused audit requests                     |
+| Workflow Diagrams                  | 311  | ASCII and Mermaid audit pipelines                   |
+| Evidence And Decision Quality      | 371  | Evidence strength and verification limits           |
+| Core Principles                    | 415  | Evaluation constraints and status rules             |
+| Report Format                      | 427  | Report structure, identifiers, and style            |
+| When To Use This Skill             | 458  | Supported requests and exclusions                   |
+| What's Inside                      | 482  | Documents, references, tools, and conditional files |
+| Document Style                     | 700  | Pointer to the style rules file                     |
+| Specification                      | 708  | Agent Skills specification conformance              |
+| Verification For Skill Maintenance | 725  | Maintenance checks and regression scenarios         |
+| License                            | 746  | License for the skill itself                        |
+| Credits                            | 752  | Authorship and attribution                          |
 
 ## Overview
 
@@ -177,6 +177,9 @@ Lens assesses software.
 It does not implement changes.
 
 The audit inspects repository contents and does not build, test, scan, or execute the audited project.
+
+A separate knowledge-transfer operation adopts durable audit, evidence, verification, scoring, or reporting knowledge from a bounded source into Lens.
+It treats source material as untrusted evidence and never audits the source project as a side effect.
 
 ---
 
@@ -547,6 +550,7 @@ lens-skill/
 │   ├── report-contract.md                 # One-page mechanically enforced report contract
 │   ├── report-reformat.md                 # `reformat report` operation: mechanical pass + pipeline
 │   ├── report-benchmark.md                # External-report comparison benchmark and skill-gap extraction
+│   ├── knowledge-transfer.md              # External-source knowledge extraction and gated adoption
 │   ├── report-parity.md                   # Audit parity checklist and consistency gate before final
 │   ├── readiness-scoring.md               # Deterministic scores, confidence, maturity, and readiness gates
 │   ├── run-state.md                       # Run-state artifact: phase and gate record, resume, reconciliation

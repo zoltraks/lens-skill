@@ -256,7 +256,7 @@ Treat a frontmatter field that violates a spec constraint as a conformance findi
 
 ## Astra Member Subjects
 
-When the subject carries the astra markers - `AGENTS.md` plus `scripts/check-update.py` beside the `SKILL.md` frontmatter - evaluate conformance against the astra member baseline in `references/agent-skills.md`: required files present, the five shared `process/` procedures plus `decision-modes.md`, and the update-check contract.
+When the subject carries the astra markers - `AGENTS.md` plus `scripts/check-update.py` beside the `SKILL.md` frontmatter - evaluate conformance against the astra member baseline in `references/agent-skills.md`: required files present, the twelve shared `process/` procedures, and the update-check contract.
 
 Member-owned variance reports as conformant when recorded - the member's own documents first, the owning collection's member contract when one resolves.
 

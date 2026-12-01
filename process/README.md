@@ -14,6 +14,7 @@ Open this index when a phase needs a `process/` file the routed procedure does n
 - **`process/audit-workflow/`** - Phase files mapped in the workflow index.
 - **`process/report-reformat.md`** - The `reformat report` operation: mechanical pass, tool pipeline, and manual tail for bringing existing reports to the current contract.
 - **`process/report-benchmark.md`** - External-report comparison: verification, gap attribution, adjustment plan feeding skill improvement.
+- **`process/knowledge-transfer.md`** - External-source knowledge extraction, verification, reconciliation, and gated adoption into owning files.
 - **`process/audit-model.md`** - Evidence-to-finding pipeline and the canonical audit model.
 - **`process/evidence-contract.md`** - Evidence, execution, confidence, and decision rules for audit and review operations.
 - **`process/audit-request.md`** - External-agent audit-request prompt generation.
