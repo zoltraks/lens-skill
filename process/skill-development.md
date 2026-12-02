@@ -16,9 +16,11 @@ A bare `work on lens-skill` names no operation and stays the plain standby of `A
 
 ## Procedure
 
-1. Run the update check per `process/skill-update.md` - development mode is a named trigger - then use the resulting checkout.
-2. Report readiness - repository state, version, and any uncommitted in-flight work the tree carries.
-3. Proceed with a supplied change or wait for the specification.
+1. Sample the host clock before any other step and keep the start time for the closing timing line.
+2. Run the update check per `process/skill-update.md` - development mode is a named trigger - then use the resulting checkout.
+3. Report readiness - repository state, version, and any uncommitted in-flight work the tree carries.
+   Close the report with the context report of `process/context-usage.md` - the context line and the context summary table - then a separate paragraph `Development startup operation took <m:ss>`, measured from the step 1 sample.
+4. Proceed with a supplied change or wait for the specification.
 
 ## The Specification
 
@@ -39,6 +41,8 @@ A development request may also name `training` - "work on lens-skill development
 The flag arms training mode for the described work:
 adjustments the operations surface are applied on the fly to this repository's files through the member's own maintenance path, so the skill performs better, quicker, and with less context - the flag alone never routes to the session-history gather.
 
+On the fly means in place: the adjustment lands in the skill's own instruction documents - entry file, procedure, rule, or script - at the moment the need surfaces, in the same change set as the work, never deferred to a later review.
+
 ## Option Surfaces
 
 When the mode offers options - on entry or at a later gate - "Develop new feature" is the offered option.
@@ -46,7 +50,7 @@ When the mode offers options - on entry or at a later gate - "Develop new featur
 The specification ask always carries a standby option as the last entry of its offered list, before `Cancel` in JSON-exchange menus, and the label follows the working modes the request armed:
 
 - The `Improve on the fly` when the request armed `improvement` but not `training` - the answer does nothing now and waits for a named operation, and improvements that operation surfaces apply on the fly during the work.
-- The `Train on the fly` when the request armed `training` but not `improvement` - the answer does nothing now and waits for a named operation, and adjustments that operation surfaces apply on the fly during the work.
+- The `Train on the fly` when the request armed `training` but not `improvement` - the answer does nothing now and waits for a named operation, and adjustments that operation surfaces apply in place, in the skill's own instruction documents, as each need surfaces.
 - The `Improve and train on the fly` when the request armed both - the answer does nothing now and waits for a named operation, and the armed modes apply on the fly during the work.
 - The `Do nothing yet` when neither `improvement` nor `training` is armed - the answer skips the question flow and the mode stays on standby.
 
@@ -60,4 +64,6 @@ An explicit upstream check outside the mode triggers remains a separately named 
 - Session review stays a separate operation - development mode delivers a described change, while "improve lens-skill" gathers lessons.
 - An `improvement` flag on the request arms the working mode above - it never triggers the session-review gather on its own.
 - A `training` flag on the request arms the working mode above - it never triggers the session-review gather on its own.
-- Timing follows `process/operation-timing.md` - the start-up check is the operation the readiness report's closing line times.
+- Development startup loads `process/operation-timing.md` for the timing line and `process/context-usage.md` for the context report - the start-up check is the operation the readiness report's closing line times.
+- Every later development response samples the clock when it starts and closes with the context report and its own `<description> operation took <m:ss>` paragraph, including a response that ends on a pending question.
+  A development response that never sampled its start reports that the timing was not measured, never an estimate.

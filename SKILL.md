@@ -11,7 +11,7 @@ compatibility: >-
   Python 3.10+ is used for bundled tools. External sources and upstream checks require network
   access.
 metadata:
-  version: "3.2.4"
+  version: "3.2.5"
   author: Filip Golewski
 ---
 
@@ -23,18 +23,21 @@ metadata:
 
 ## Task Entry
 
-| Request                        | First step                                                                                                        |
-|--------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| Bare activation                | Follow [activation](process/skill-activation.md) and wait for a task.                                             |
-| List capabilities              | Read the [operations catalog](process/operation-catalog.md).                                                      |
-| Perform a task                 | Choose the operation under [Operations](#operations).                                                             |
-| Develop this skill             | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md).                  |
-| Improvement mode               | Apply lessons from the work through this skill's maintenance rules.                                               |
-| Training mode                  | Apply on-the-fly adjustments through this skill's maintenance rules.                                              |
-| Review a session               | Follow [session review](process/session-review.md).                                                               |
-| Timing or context usage        | Follow [timing](process/operation-timing.md) only.                                                                |
-| Verbose or diagnostic          | Follow [timing](process/operation-timing.md) and [JSON exchange](process/json-exchange.md) for pending questions. |
-| Working mode or update request | Run the [update check](process/skill-update.md) once per session.                                                 |
+| Request                        | First step                                                                                                                                                    |
+|--------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Bare activation                | Follow [activation](process/skill-activation.md) and wait for a task.                                                                                         |
+| List capabilities              | Read the [operations catalog](process/operation-catalog.md).                                                                                                  |
+| Perform a task                 | Choose the operation under [Operations](#operations).                                                                                                         |
+| Develop this skill             | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md).                                                              |
+| Improvement mode               | Apply lessons from the work through this skill's maintenance rules.                                                                                           |
+| Training mode                  | Apply on-the-fly adjustments in place - in this skill's own instruction documents, when the need surfaces, in the same change set.                            |
+| Review a session               | Follow [session review](process/session-review.md).                                                                                                           |
+| Timing                         | Follow [timing](process/operation-timing.md) only.                                                                                                            |
+| Context usage                  | Follow [context usage](process/context-usage.md) only.                                                                                                        |
+| Verbose                        | Follow [context usage](process/context-usage.md) and [timing](process/operation-timing.md).                                                                   |
+| Diagnostic or debugging        | Follow [context usage](process/context-usage.md), [timing](process/operation-timing.md), and [JSON exchange](process/json-exchange.md) for pending questions. |
+| JSON mode or questions in JSON | Follow [JSON exchange](process/json-exchange.md) for pending questions.                                                                                       |
+| Working mode or update request | Run the [update check](process/skill-update.md) once per session.                                                                                             |
 
 Resolve the operation and target first.
 Read the selected procedure and its required resources as each phase begins.
@@ -81,6 +84,8 @@ Each listed directory carries a `README.md` index naming its files with their lo
 | `tests/`        | Tool contract tests          | Skill maintenance only                                                                                             |
 
 Timing is armed by default on every operation - `no timing` opts out for that request.
+
+The `context usage`, `verbose`, and `diagnostic` modes and development mode print their context report per [context usage](process/context-usage.md).
 
 Scripts are report-production tooling, not analysis of the audited project - run them from the skill tree via `finalize-report.py --skill-root <path>`, or copy them into the audited repository's `work/` directory under a `.tmp.` name and remove the copies when done.
 

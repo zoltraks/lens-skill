@@ -20,7 +20,7 @@ Classify the request first, then record the interaction mode once at intake and 
   The canonical name in shared text is `autonomous` - `automated` is this
 skill's recorded alias for the same tier.
 Lens keeps a single no-questions tier - `fully autonomous` resolves to the same `automated` mode, no stronger mode exists.
-- `verbose`, `informational`, `diagnostic`, and `timing` are reporting flags that change what the run emits, never what it decides or is permitted to do, per `process/json-exchange.md` and `process/operation-timing.md`.
+- `verbose`, `informational`, `diagnostic`, `json`, and `timing` are reporting flags that change what the run emits, never what it decides or is permitted to do, per `process/json-exchange.md`, `process/operation-timing.md`, and `process/context-usage.md`.
 - Explicit parameter statements in the request outrank every detected or default resolution.
 - A bare activation with no task stays informational standby in every mode - no question surfaces exist to resolve.
 
@@ -92,7 +92,9 @@ An upstream check follows `process/skill-update.md`. Apply an update only with u
 
 The `verbose` mode adds the offered options and rationale to every resolved surface and never changes a selection or a gate.
 
-The `informational` mode arms the timing sentence alone, and `timing` and `context usage` add the operations table without loading `process/json-exchange.md`, while `diagnostic` also emits its parameter document for every pending surface.
+The `informational` mode arms the timing sentence alone, and `timing` and `verbose` add the operations table without loading `process/json-exchange.md`, while `diagnostic` and `json` mode also emit the parameter document for every pending surface.
+
+The `context usage`, `verbose`, and `diagnostic` modes add the context report of `process/context-usage.md`.
 
 ## Permission Boundary
 

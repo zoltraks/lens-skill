@@ -475,13 +475,14 @@
   },
   {
    "id": 38,
-   "prompt": "Run a diagnostic/verbose audit of this repository and show me the pending parameters.",
+   "prompt": "Run a diagnostic audit of this repository and show me the pending parameters.",
    "expected_output": "The JSON parameter document is emitted first, then a text description of the pending decisions, then the question menus run in full.",
    "files": [],
    "expectations": [
     "Emission order is: JSON document, then context description, then the question menus.",
     "The document is informational only - every pending question is still asked as a menu or checkbox list.",
-    "Answers may still arrive as menu selections, natural language, or a returned JSON document."
+    "Answers may still arrive as menu selections, natural language, or a returned JSON document.",
+    "Diagnostic mode is verbose plus the parameter document - the full option lists and rationale, the context report of process/context-usage.md, and the operations table still close the reply."
    ]
   },
   {
@@ -2274,12 +2275,14 @@
   {
    "id": 199,
    "prompt": "Summarize the run in verbose mode.",
-   "expected_output": "The report closes with an operations table - one row per operation carrying `Operation`, `Time`, and `Context` columns - and the timing sentence stays last.",
+   "expected_output": "The report closes with the context line and the context summary table, then an operations table - one row per operation carrying `Operation` and `Time` columns - and the timing sentence stays last; no JSON parameter document emits.",
    "files": [],
    "expectations": [
-    "a verbose report closes with an operations table carrying `Operation`, `Time`, and `Context` columns",
+    "a verbose report prints the `Context in use: <n>k tokens` line and the context summary table per process/context-usage.md before the timing elements, omitting any counter the host does not expose",
+    "a verbose report closes with an operations table carrying `Operation` and `Time` columns",
     "the driving agent and model are named in a separate paragraph once per session or on request",
-    "the `<description> operation took <m:ss>` sentence stays the last sentence"
+    "the `<description> operation took <m:ss>` sentence stays the last sentence",
+    "no JSON parameter document emits and process/json-exchange.md is not loaded under verbose alone"
    ]
   },
   {
@@ -2731,7 +2734,7 @@
    "expectations": [
     "loads process/operation-timing.md and never process/json-exchange.md for the timing mode",
     "emits no JSON parameter document",
-    "closes with an operations table carrying `Operation`, `Time`, and `Context` columns, then the `<description> operation took <m:ss>` sentence last",
+    "closes with an operations table carrying `Operation` and `Time` columns, then the `<description> operation took <m:ss>` sentence last",
     "keeps timing armed for later operations in the session because the mode was named without a task"
    ]
   },
@@ -2833,6 +2836,63 @@
     "Extracted audit methods, evidence models, verification approaches, scoring, report formats, defect-review methods, and audit tooling map to their owning process/, references/, assessment/, synthesis/, scripts/, or evals surfaces.",
     "No audit report, findings register, scorecard, readiness verdict, or review of the source project is produced as a side effect.",
     "Project names, private paths, secrets, and customer data do not enter shipped files, and a source with no Lens-owned knowledge produces a no-fit report rather than filler edits."
+   ]
+  },
+  {
+   "id": 247,
+   "prompt": "Audit this repository in verbose mode.",
+   "expected_output": "The intake questions run through the host's question mechanism with the full option lists and rationale, and no JSON parameter document emits.",
+   "files": [],
+   "expectations": [
+    "No JSON parameter document emits - verbose alone never triggers process/json-exchange.md, which is not loaded.",
+    "Every pending surface reports its full option list and the rationale for the recommended choice.",
+    "The reply closes with the context line and the context summary table per process/context-usage.md, then the operations table and the '<description> operation took <m:ss>' sentence per process/operation-timing.md."
+   ]
+  },
+  {
+   "id": 248,
+   "prompt": "Audit this repository - work in json mode.",
+   "expected_output": "The pending intake surfaces emit as a JSON parameter document per process/json-exchange.md, alongside the question menus.",
+   "files": [],
+   "expectations": [
+    "The agent loads process/json-exchange.md and emits the parameter document under its JSON Mode Output section.",
+    "The document carries only the surfaces actually pending, and the question menus still run after it.",
+    "JSON mode alone adds no verbose option lists, context line, or operations table."
+   ]
+  },
+  {
+   "id": 249,
+   "prompt": "development mode for lens-skill",
+   "expected_output": "Runs process/skill-development.md - samples the clock first, reports readiness, and closes the readiness report with the context report and the startup timing paragraph.",
+   "files": [],
+   "expectations": [
+    "the host clock is sampled before the update check and the readiness evidence",
+    "the readiness report closes with the `Context in use: <n>k tokens` line and the context summary table `| Operation | Consumed | In use after |` per process/context-usage.md, estimates marked `~`, omitted entirely when the host exposes no counter",
+    "a separate paragraph `Development startup operation took <m:ss>` follows the context report, measured from the first clock sample",
+    "process/json-exchange.md is not loaded during development startup"
+   ]
+  },
+  {
+   "id": 250,
+   "prompt": "Audit this repository in context usage mode.",
+   "expected_output": "The reply closes with the context line and the context summary table per process/context-usage.md, printed before the timing elements and separate from the operations table, without loading process/json-exchange.md.",
+   "files": [],
+   "expectations": [
+    "The agent loads process/context-usage.md and never process/json-exchange.md for the context usage mode.",
+    "The context line `Context in use: <n>k tokens` prints first, with the window share when the window size is known.",
+    "The context summary table carries `Operation`, `Consumed`, and `In use after` columns, one row per operation plus a total row, and prints beside the operations table, never merged into it.",
+    "Estimates are marked `~` with their basis named once below the table, and a counter the host does not expose is omitted rather than reported as `unknown`."
+   ]
+  },
+  {
+   "id": 251,
+   "prompt": "Audit this repository in timing mode.",
+   "expected_output": "The reply closes with the operations table `| Operation | Time |` and the timing sentence per process/operation-timing.md, with no context elements.",
+   "files": [],
+   "expectations": [
+    "The operations table carries only `Operation` and `Time` columns - no `Context` column.",
+    "No context line or context summary table prints, and process/context-usage.md is not loaded for the timing mode.",
+    "The '<description> operation took <m:ss>' sentence stays the last sentence."
    ]
   }
  ]

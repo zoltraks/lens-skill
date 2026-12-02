@@ -133,5 +133,5 @@ For the configured shape, insert the clause directly after the opening paragraph
 
 - No intake classification, subject discovery, or audit phase runs - the request named a generation task.
 - No scan of the target runs - the prompt describes a procedure the target's reader executes.
-- No parameter document emits while no surface is pending - under verbose the two surfaces emit per `process/json-exchange.md`.
+- No parameter document emits while no surface is pending - under `json` or `diagnostic` mode the two surfaces emit per `process/json-exchange.md`.
 - An emitted file is a working artifact - keep it under the target's scratch convention, never inside this skill's shipped tree.

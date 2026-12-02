@@ -2,7 +2,7 @@
 
 ## Purpose
 
-> **Scope:** Emit and consume machine-readable parameter documents in place of, or alongside, the question surfaces in `process/audit-workflow/` **Key items:** emission trigger, diagnostic output, emitted document, parameter catalog, returned document, authority
+> **Scope:** Emit and consume machine-readable parameter documents in place of, or alongside, the question surfaces in `process/audit-workflow/` **Key items:** emission trigger, JSON mode output, emitted document, parameter catalog, returned document, authority
 
 This file defines how Lens exposes its intake questions as JSON and how it consumes JSON answers.
 
@@ -17,11 +17,15 @@ the document contains only the questions that are actually pending in this sessi
 
 Emit the document where the request directs - inline in the response by default.
 
-## Diagnostic Output
+## JSON Mode Output
 
-When the request names a debugging mode, a diagnostic mode, or asks for detailed or verbose information, emit the parameter document for information purposes only.
+When the request names `json` mode - "json", "JSON mode", "work in json mode", or an equivalent - or `diagnostic` mode, also `debugging`, emit the parameter document alongside the question menus.
 
-The timing, context-usage, and informational modes never trigger this emission - they arm only `process/operation-timing.md`.
+Diagnostic mode is `verbose` plus this document.
+
+JSON mode, diagnostic mode, and an explicit request for the questions in JSON are the only triggers of the document.
+
+The `verbose`, `timing`, `context usage`, and `informational` modes never trigger this emission - they arm only their own reporting surfaces in `process/operation-timing.md` and `process/context-usage.md`.
 
 The emission order is fixed: the JSON document first, then a text description of the pending decisions, then the question menus.
 
@@ -30,7 +34,7 @@ The emitted document does not replace the question flow.
 
 Answers may still arrive as menu selections, natural-language responses, or a returned document.
 
-The same emission applies when diagnostics are implied: a malformed returned document, an unresolved parameter conflict, or an intake validation failure may accompany the parameter document and a text note, while the menus proceed.
+While the exchange is in use - an armed mode, an explicit JSON request, or a returned document - a malformed returned document, an unresolved parameter conflict, or an intake validation failure re-emits the parameter document with the failure named in a text note, while the menus proceed.
 
 ## Emitted Document
 

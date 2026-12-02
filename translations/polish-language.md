@@ -656,7 +656,7 @@ Apply these phrasing rules:
   An all-unchecked answer asks `Wykluczono wszystkie projekty. Przerwać audyt?`.
 - The skills-scope question is `Ocenić umiejętności jako komponenty projektu czy jako niezależne projekty?` with options `Oceń jako komponenty projektu` (zalecane) and `Oceń każdą umiejętność jako niezależny projekt`.
 - JSON parameter documents per `process/json-exchange.md` keep English keys, parameter `id` s, and `menu` letters untranslated. Only `question` and `description` text and option labels render in Polish.
-- The diagnostic-mode context description following the emitted document is `Oczekujące decyzje:
+- The JSON-mode and diagnostic-mode context description following the emitted document is `Oczekujące decyzje:
   <lista parametrów>. Dokument JSON powyżej ma charakter informacyjny - pytania zostaną zadane
   jak zwykle.`
 

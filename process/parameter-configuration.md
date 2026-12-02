@@ -46,8 +46,9 @@ On `Configure options` the agent asks the unresolved core parameter questions in
 
 On `Specify operation` the gate resolves through the `operation-selection` surface in `process/audit-workflow/parameter-phase.md` - a full-audit default, the operations catalog, or a custom operation description.
 
-Each prompt marks the default and ends with `Use default: <value>` and `Use defaults for all remaining questions` - when the request asks for parameters in JSON or another machine-readable format, or names a diagnostic, timing, or verbose mode, apply `process/json-exchange.md` to every pending question surface.
+Each prompt marks the default and ends with `Use default: <value>` and `Use defaults for all remaining questions` - when the request asks for parameters in JSON or another machine-readable format, or names `json` or `diagnostic` mode, apply `process/json-exchange.md` to every pending question surface.
 A diagnostic, timing, verbose, or informational mode applies `process/operation-timing.md` to the operation's closing report.
+A context usage, verbose, or diagnostic mode applies `process/context-usage.md` before it.
 Non-English reports load the matching `translations/` file and apply every translation, style, and encoding rule.
 
 ## Rerunning An Audit

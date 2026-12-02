@@ -141,7 +141,7 @@ A fresh audit rewrites all three artifacts from this run: stale `work/lens-param
 
 ## Parameter Prompts
 
-When the request asks for machine-readable parameters or names a diagnostic or verbose mode, all pending question surfaces emit per `process/json-exchange.md` instead of, or ahead of, the menus below.
+When the request asks for machine-readable parameters or names `json` or `diagnostic` mode, all pending question surfaces emit per `process/json-exchange.md` instead of, or ahead of, the menus below - `verbose` alone never emits them.
 
 Present each prompt as a single question with clear options.
 

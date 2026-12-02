@@ -263,6 +263,10 @@ Follow `VERSIONING.md` for increments: every shipped change set bumps the patch 
 
 ## File Encoding
 
-Preserve the encoding and line-ending style of each existing file that is edited.
+Preserve the encoding of each existing file that is edited, and create new files in UTF-8 without a BOM.
 
-Create new files in UTF-8 without a BOM and use LF line endings.
+Line endings stay as found: an edit keeps the file's existing line-ending sequence, a new file takes the sequence its neighboring files use in the working tree, and no tool converts line endings without an explicit request.
+
+Scripts read and write with `newline=""` so the sequence passes through untouched, and a file-writing tool that saves its own sequence is followed by a restore.
+
+`git ls-files --eol` verifies tracked files and a byte count verifies untracked ones before checks run - a shell `grep -c` for carriage returns can report false zeros.

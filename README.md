@@ -21,18 +21,18 @@
 | Installation                       | 126  | Clone and update instructions                       |
 | Usage                              | 157  | Activation, parameters, and report delivery         |
 | Working Modes                      | 186  | Interaction modes, report styles, evidence modes    |
-| Example Prompts                    | 231  | Full and focused audit requests                     |
-| Workflow Diagrams                  | 311  | ASCII and Mermaid audit pipelines                   |
-| Evidence And Decision Quality      | 371  | Evidence strength and verification limits           |
-| Core Principles                    | 415  | Evaluation constraints and status rules             |
-| Report Format                      | 427  | Report structure, identifiers, and style            |
-| When To Use This Skill             | 458  | Supported requests and exclusions                   |
-| What's Inside                      | 482  | Documents, references, tools, and conditional files |
-| Document Style                     | 700  | Pointer to the style rules file                     |
-| Specification                      | 708  | Agent Skills specification conformance              |
-| Verification For Skill Maintenance | 725  | Maintenance checks and regression scenarios         |
-| License                            | 746  | License for the skill itself                        |
-| Credits                            | 752  | Authorship and attribution                          |
+| Example Prompts                    | 235  | Full and focused audit requests                     |
+| Workflow Diagrams                  | 315  | ASCII and Mermaid audit pipelines                   |
+| Evidence And Decision Quality      | 375  | Evidence strength and verification limits           |
+| Core Principles                    | 419  | Evaluation constraints and status rules             |
+| Report Format                      | 431  | Report structure, identifiers, and style            |
+| When To Use This Skill             | 462  | Supported requests and exclusions                   |
+| What's Inside                      | 486  | Documents, references, tools, and conditional files |
+| Document Style                     | 705  | Pointer to the style rules file                     |
+| Specification                      | 713  | Agent Skills specification conformance              |
+| Verification For Skill Maintenance | 730  | Maintenance checks and regression scenarios         |
+| License                            | 751  | License for the skill itself                        |
+| Credits                            | 757  | Authorship and attribution                          |
 
 ## Overview
 
@@ -85,7 +85,7 @@ Detail level defaults to `Detailed`, improvement suggestions default to a priori
 
 Advanced parameters can still be changed when explicitly specified.
 
-When the request asks for machine-readable parameters, every pending intake question emits as a JSON parameter document per `process/json-exchange.md` - under a diagnostic or verbose request the document is emitted for information first, then the question menus still run.
+When the request asks for machine-readable parameters, every pending intake question emits as a JSON parameter document per `process/json-exchange.md` - under a `json` or `diagnostic` request the document is emitted first, then the question menus still run, and `verbose` alone never emits it.
 
 **Defines scope explicitly**
 
@@ -187,17 +187,21 @@ It treats source material as untrusted evidence and never audits the source proj
 
 Every operation runs in interactive mode by default: recommendations are shown and material checkpoints ask through the host's question mechanism.
 
-| Mode                  | Request words                                                           | Effect                                                                                |
-|-----------------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-| Interactive (default) | -                                                                       | Recommendations shown, material decisions ask                                         |
-| Autonomous            | `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated` | Gates resolve to the discovered or default answer, recorded in a `Decisions:` list    |
-| Verbose               | `verbose`                                                               | Full option menus and rationale reported, JSON parameter document on pending surfaces |
-| Diagnostic            | `diagnostic`                                                            | The verbose parameter surface plus the operations table                               |
-| Timing                | `timing`, `context usage`                                               | The operations table, without the JSON parameter document                             |
-| Informational         | `informational`                                                         | The elapsed-time report alone                                                         |
-| Timing opt-out        | `no timing`                                                             | Disarms the timing report for that request                                            |
+| Mode                  | Request words                                                           | Effect                                                                                       |
+|-----------------------|-------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
+| Interactive (default) | -                                                                       | Recommendations shown, material decisions ask                                                |
+| Autonomous            | `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated` | Gates resolve to the discovered or default answer, recorded in a `Decisions:` list           |
+| Verbose               | `verbose`                                                               | Full option menus and rationale reported, context report, operations table, no JSON document |
+| Diagnostic            | `diagnostic`, `debugging`                                               | Same as verbose, plus the JSON parameter document on pending surfaces                        |
+| JSON                  | `json`, `JSON mode`                                                     | JSON parameter document on pending surfaces, alongside the questions                         |
+| Timing                | `timing`                                                                | The operations table, without the JSON parameter document                                    |
+| Context usage         | `context usage`                                                         | Context-in-use line and context summary table, without the JSON parameter document           |
+| Informational         | `informational`                                                         | The elapsed-time report alone                                                                |
+| Timing opt-out        | `no timing`                                                             | Disarms the timing report for that request                                                   |
 
-Timing is armed by default on every operation, and a `verbose`, `diagnostic`, `timing`, or `context usage` request closes with an operations table.
+Timing is armed by default on every operation, and a `verbose`, `diagnostic`, or `timing` request closes with an operations table.
+
+The `context usage`, `verbose`, and `diagnostic` modes and development mode print the context-in-use line and the context summary table, per `process/context-usage.md`.
 
 The report style is a separate axis - the request selects the contract the evidence base renders into:
 
@@ -524,6 +528,7 @@ lens-skill/
 │   ├── json-exchange.md                   # Machine-readable parameter documents for intake questions
 │   ├── navigation-rules.md                # File-selection and section-placement rules for every report
 │   ├── operation-timing.md                # Elapsed-time report for named operations
+│   ├── context-usage.md                   # Context line and context summary table
 │   ├── operation-catalog.md               # Canonical operations table for "list all operations"
 │   ├── parallel-execution.md              # Delegated scout and reporter model for evidence and reports
 │   ├── parameter-configuration.md         # Parameter surfaces, defaults, and resolution rules
