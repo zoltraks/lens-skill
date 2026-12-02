@@ -206,6 +206,20 @@ The `scripts/check-model.py --fix <work/audit-model.json>` recomputes the mechan
 A model that fails these checks is not generated from.
 The failures are resolved in the records first, per the Derivation Rule.
 
+## Authoring Traps
+
+Modeling rules the checks enforce indirectly, surfaced early:
+
+- Evidence `claims` lists criterion identifiers only - requirement identifiers belong on `requirement.evidence`.
+- A criterion `level` must be one of the anchors the catalogue declares for that criterion.
+- An open finding's `criteria` names a criterion the report's criteria table can list - `PASS` and `NOT_APPLICABLE` rows never render, so a finding that cites them has no visible deduction to attach to.
+- Findings and severities are set before criterion records are locked: an open finding bounds its criterion's mastery (CRITICAL 0, HIGH 0.25, MEDIUM 0.5, LOW 0.75), and a bound below a coverage-derived level deadlocks until a severity or outcome is revisited.
+- Deferred requirement scope cannot become a recommendation, since every recommendation cites a finding - record deferral in the requirement's `notes` or `evidence` instead.
+- Model strings inherit report prose rules: `..` ranges are banned, register sentences cap at twenty words, and sentence splitting anchors on capitals, so a lowercase word after a period merges into the previous sentence.
+- `PARTIAL` and `FAIL` criteria carry an open finding or a `shortfall` record, and a shortfall needs an evidence row that `claims` the criterion.
+- Executed evidence locators use `command` and `cwd`, inspected evidence uses `path` and `lines` - an empty locator segment never renders.
+- An executed evidence `result` leads with its verdict (`PASS` or `FAIL`), so the generated Result column classifies correctly.
+
 ## Counter-Evidence Review
 
 After the deterministic validation pass, run a separate counter-evidence review before finalizing.

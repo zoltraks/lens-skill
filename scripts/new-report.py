@@ -1312,7 +1312,15 @@ def _pillar(fnd_id: str) -> str:
 
 def _clean(text: str) -> str:
     """Sanitize model text for report prose - no semicolons, no trailing space."""
-    return re.sub(r"\s{2,}", " ", str(text).replace(";", ",")).strip()
+    return re.sub(r"\s{2,}", " ", str(text).replace(";", ",").replace("|", "/")).strip()
+
+
+def _truncate(text: str, limit: int) -> str:
+    """Truncate model text on a word boundary within `limit` characters."""
+    cleaned = _clean(text)
+    if len(cleaned) <= limit:
+        return cleaned
+    return cleaned[:limit].rsplit(" ", 1)[0]
 
 
 def _sentence(text: str) -> str:
@@ -1400,7 +1408,7 @@ def populate_audit(body: str, model: dict) -> str:
     subject = model.get("scope", {}).get("subject", "<subject>")
     if findings:
         summary_rows = "".join(
-            f"| {f['id']} | {_pillar(f['id'])} | {f['severity'].title()} | {_clean(f.get('observation',''))[:60]} |"
+            f"| {f['id']} | {_pillar(f['id'])} | {f['severity'].title()} | {_truncate(f.get('observation',''), 60)} |"
             f" {_clean(f.get('claim_class','')) or '<result>'} | Open | New | "
             f"{'Confirmed' if any(e.get('kind')=='EXECUTED' for e in model.get('evidence',[]) if e.get('id') in f.get('evidence',[])) else ('Verified' if f.get('confidence')=='HIGH' else '')} |\n"
             for f in findings
@@ -1426,7 +1434,7 @@ def populate_audit(body: str, model: dict) -> str:
                 verification += "- **Confirmation:** No - not exercised by commissioned evidence\n"
             absence = f"- **Absence:** {f['absence']}\n" if f.get("absence") else ""
             blocks += (
-                f"### {f['id']} {_clean(f.get('observation',''))[:70]}\n\n"
+                f"### {f['id']} {_truncate(f.get('observation',''), 70)}\n\n"
                 f"{_sentence(f.get('observation',''))}\n\n"
                 f"- **Pillar:** {_pillar(f['id'])}\n"
                 f"- **Severity:** {f['severity'].title()}\n"
@@ -1452,7 +1460,7 @@ def populate_audit(body: str, model: dict) -> str:
         blocks = ""
         for r in risks:
             blocks += (
-                f"### {r['id']} {_clean(r.get('impact',''))[:60]}\n\n"
+                f"### {r['id']} {_truncate(r.get('impact',''), 60)}\n\n"
                 f"{_sentence(r.get('impact',''))}\n\n"
                 f"- **Severity:** {r.get('severity','').title()}\n"
                 f"- **Likelihood:** {_clean(r.get('likelihood',''))}\n"
@@ -1474,7 +1482,7 @@ def populate_audit(body: str, model: dict) -> str:
         blocks = ""
         for r in recs:
             blocks += (
-                f"### {r['id']} {_clean(r.get('postcondition',''))[:60]}\n\n"
+                f"### {r['id']} {_truncate(r.get('postcondition',''), 60)}\n\n"
                 f"{_sentence(r.get('postcondition',''))}\n\n"
                 f"- **Priority:** {r.get('priority','P3')}\n"
                 f"- **Finding:** {r.get('finding','')}\n"
@@ -1500,7 +1508,7 @@ def populate_audit(body: str, model: dict) -> str:
             roadmap_rows, body, count=1,
         )
         class_rows = "".join(
-            f"| {r['id']} | {_clean(r.get('postcondition',''))[:50]} |"
+            f"| {r['id']} | {_truncate(r.get('postcondition',''), 50)} |"
             f" {'Optional' if r.get('priority') == 'P4' else 'Recommended'} | {r.get('finding','')} |\n"
             for r in recs
         )
@@ -1518,17 +1526,26 @@ def populate_audit(body: str, model: dict) -> str:
         )
     evidence = model.get("evidence", [])
     if evidence:
+        def _evd_ref(e: dict) -> str:
+            loc = e.get("locator") or {}
+            ref = loc.get("path") or loc.get("command")
+            return f" - `{_clean(ref)}`" if ref else ""
         ledger_rows = "".join(
-            f"| {e['id']} | {_clean(e.get('method',''))} - `{e.get('locator',{}).get('path','')}` |"
-            f" {_clean(e.get('result',''))[:120]} | {e.get('type','Observation')} | <artifact> |\n"
+            f"| {e['id']} | {_clean(e.get('method',''))}{_evd_ref(e)} |"
+            f" {_truncate(e.get('result',''), 120)} | {e.get('type','Observation')} | <artifact> |\n"
             for e in evidence
         )
         ledger = "## Evidence List\n\n| Evidence | Source | Result | Type | Artifact |\n|---|---|---|---|---|\n" + ledger_rows + "\n"
         body = body.replace("## Remediation Roadmap", ledger + "\n## Remediation Roadmap", 1)
     executed = [e for e in evidence if e.get("kind") == "EXECUTED"]
+    def _verdict(e: dict) -> str:
+        head = str(e.get("result", "")).upper()[:30]
+        if "FAIL" in head or "ERROR" in head:
+            return "Fail"
+        return "Pass" if "PASS" in head else "N/A"
     executed_rows = "".join(
-        f"| {_clean(e.get('method',''))[:40]} | `{_clean(e.get('locator',{}).get('path',''))}` |"
-        f" {'Pass' if 'PASS' in str(e.get('result','')).upper()[:10] else 'Fail'} | {_clean(e.get('result',''))[:140]} |\n"
+        f"| {_truncate(e.get('method',''), 40)} | `{_clean((e.get('locator') or {}).get('command') or (e.get('locator') or {}).get('path',''))}` |"
+        f" {_verdict(e)} | {_truncate(e.get('result',''), 140)} |\n"
         for e in executed
     )
     if executed:

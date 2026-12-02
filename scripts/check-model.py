@@ -997,14 +997,11 @@ def check_model(model: dict, catalogue: dict | None = None) -> list[str]:
                         "criteria entry"
                     )
                 elif outcome == "NOT_APPLICABLE":
-                    if not (
-                        f.get("absence")
-                        and c.get("na_basis") in ("census-none", "history-out-of-scope")
-                    ):
-                        failures.append(
-                            f"{fid}: open {f.get('claim_class')} cites inapplicable "
-                            f"criteria {cid} without the absence exemption"
-                        )
+                    failures.append(
+                        f"{fid}: open {f.get('claim_class')} cites inapplicable "
+                        f"criteria {cid} - the criteria table lists no "
+                        "NOT_APPLICABLE row a finding can point at"
+                    )
 
     for r in risks:
         rid = r.get("id", "<no id>")

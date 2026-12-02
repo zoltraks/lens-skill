@@ -177,6 +177,7 @@ When the audit edits an existing report file instead of composing parts, for exa
 - After every scripted edit, re-run `scripts/format-table.py` and then `scripts/validate-report.py`.
   The validator prints at most ten problems per check, so iterate until it reports zero rather than assuming the first fix pass cleared everything - bounded by the three-iteration fix loop defined in `process/audit-workflow/report-validation.md`.
 - Preserve the report's existing line-ending style when a script writes the file.
+- Match patterns carry the file's line-ending style - a CRLF file makes LF-shaped multi-line patterns silently miss, so detect the ending before composing a pattern or match single lines at a time.
 - Run `scripts/validate-report.py` once against an early partial assembly, for example after the first composed parts are concatenated, so systematic style violations surface before they replicate across the full report.
 
 ## Counter-evidence Review

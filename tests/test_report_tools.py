@@ -1545,7 +1545,8 @@ class TestCheckModel(unittest.TestCase):
                               absence="No documented rationale"))
             return model
 
-        self.assertEqual(self.check(model_with("none"), catalogue), [])
+        joined = "\n".join(self.check(model_with("none"), catalogue))
+        self.assertIn("cites inapplicable criteria DEP-CI", joined)
         joined = "\n".join(self.check(model_with("signals"), catalogue))
         self.assertIn("census-none basis requires automation census none", joined)
 

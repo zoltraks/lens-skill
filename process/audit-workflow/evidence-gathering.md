@@ -118,6 +118,8 @@ Do not inspect files that are excluded by `.gitignore` patterns when they hold g
 
 If a `.gitignore` file is present, use it to filter the file list before analysis.
 
+The exclusion covers generated and vendored content, not operator evidence - run records, live-session configurations, and scratch artifacts under ignored workspace directories stay inspectable, and they often carry the real wiring that tracked examples only fixture.
+
 If no `.gitignore` is present, record the fact, but raise a finding only if relevant exclusions are required or a concrete exposure is evidenced.
 
 The exclusion targets generated and vendored content, not project-owned configuration that the project keeps untracked.

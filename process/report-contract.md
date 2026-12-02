@@ -41,6 +41,7 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 - Every table's separator widths match its header cell widths and all pipes align vertically - run `scripts/format-table.py` rather than aligning by hand.
   Column widths count the full `[text](target)` markup - brackets, text, and target together.
 - Every register identifier (`EVD`, `FND`, `RSK`, `REC`, `TDR`, `PAR`) cited outside its defining location links to its definition - `### <ID>:` heading anchors for block registers, the register's section anchor for `EVD` / `PAR` rows - and every such link resolves to a real heading anchor, and `scripts/link-references.py` applies the pass.
+- The `### <ID>:` headings of register blocks stay plain - wrapping a heading's text in a link destroys the anchor its citations resolve to, so links point at a heading and never wrap it.
 - No trailing whitespace, and the closing line `End of audit report` is never written.
 - Document Information carries `Report Style`, `Evidence Mode`, and a `Subject Revision` snapshot anchor.
 - A report under `Evidence Mode: source-only` carries a `Further Verification` - under `executed-readonly` or `executed-commands` an `Executed Evidence` replaces it, and an executed `review` -style report additionally carries an Artifact Manifest.

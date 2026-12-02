@@ -305,6 +305,22 @@ OUTCOME_DISPLAY = {
     "NOT_APPLICABLE": "N/A",
 }
 
+PILLAR_LABELS = {
+    "ARC": "Architecture & Design", "CQY": "Code Quality",
+    "SEC": "Security & Compliance", "INF": "Delivery & Operations",
+    "AIP": "AI Provenance", "CPR": "Licensing & Provenance",
+    "API": "API Compatibility", "STR": "Structure",
+}
+
+
+def _pillar(finding: dict) -> str | None:
+    """Pillar label from the finding's field or its `FND-<code>-NNN` prefix."""
+    pillar = finding.get("pillar")
+    if pillar:
+        return str(pillar)
+    parts = str(finding.get("id", "")).split("-")
+    return PILLAR_LABELS.get(parts[1]) if len(parts) > 2 else None
+
 
 def _title(entry: dict, fallback: str = "<title>") -> str:
     """Block title for a register row; placeholder when the model carries none."""
@@ -322,14 +338,15 @@ def render_findings(model: dict, project: str | None) -> str:
     prefix = f"{project}::" if project else ""
     rows = []
     for f in model.get("findings", []):
-        if f.get("pillar") is None:
+        pillar = _pillar(f)
+        if pillar is None:
             continue
         severity = str(f.get("severity", "")).title()
         outcome = crit_outcome.get(f.get("criteria"), "")
         rows.append(
             [
                 prefix + str(f.get("id", "")),
-                str(f.get("pillar", "")),
+                pillar,
                 severity,
                 _title(f),
                 OUTCOME_WORD.get(outcome, "<result>"),
