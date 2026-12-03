@@ -18,17 +18,17 @@ On completion, proceed to `process/audit-workflow/parameter-phase.md`.
 | Intake                                    | 33   | Intake                                    |
 | Deliverable Classification                | 43   | Deliverable Classification                |
 | Automated Run                             | 94   | Automated Run                             |
-| Report Parity Discovery                   | 116  | Report Parity Discovery                   |
-| Output Location Discovery                 | 124  | Output Location Discovery                 |
-| Development Standards Discovery           | 145  | Development Standards Discovery           |
-| Nested Repository And Working-tree Census | 165  | Nested Repository And Working-tree Census |
-| Snapshot Identity                         | 194  | Snapshot Identity                         |
-| External Report Discovery                 | 205  | External Report Discovery                 |
-| Agent-facing Artifact Discovery           | 212  | Agent-facing Artifact Discovery           |
-| Project Identification                    | 240  | Project Identification                    |
-| Automation Signal Census                  | 296  | Automation Signal Census                  |
-| Stack And Subject Classification          | 309  | Stack And Subject Classification          |
-| Audit Mode And Previous Reports           | 338  | Audit Mode And Previous Reports           |
+| Report Parity Discovery                   | 117  | Report Parity Discovery                   |
+| Output Location Discovery                 | 125  | Output Location Discovery                 |
+| Development Standards Discovery           | 146  | Development Standards Discovery           |
+| Nested Repository And Working-tree Census | 166  | Nested Repository And Working-tree Census |
+| Snapshot Identity                         | 195  | Snapshot Identity                         |
+| External Report Discovery                 | 206  | External Report Discovery                 |
+| Agent-facing Artifact Discovery           | 213  | Agent-facing Artifact Discovery           |
+| Project Identification                    | 241  | Project Identification                    |
+| Automation Signal Census                  | 297  | Automation Signal Census                  |
+| Stack And Subject Classification          | 310  | Stack And Subject Classification          |
+| Audit Mode And Previous Reports           | 339  | Audit Mode And Previous Reports           |
 
 ## Intake
 
@@ -93,7 +93,8 @@ See the timing rule under `process/audit-workflow/parameter-phase.md`.
 
 ## Automated Run
 
-When the request asks for an automated, autonomous, unattended, or non-interactive run - wording such as "audit automatically", "automated mode", "do the audit automatically", "unattended", or "without asking" - record the run as `automated` before any gate below.
+When the request asks for an automated, autonomous, or unattended run, record the run as `automated` before any gate below.
+For an explicit `non-interactive` run, present pending decisions and wait without opening a host prompt per `process/decision-modes.md`.
 
 An automated run asks no questions: every blocking gate and routine prompt resolves to its discovered or default answer, and the report writes to the resolved location without a confirmation prompt.
 

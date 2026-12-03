@@ -18,7 +18,7 @@ Open this index when a phase needs a `process/` file the routed procedure does n
 - **`process/audit-model.md`** - Evidence-to-finding pipeline and the canonical audit model.
 - **`process/evidence-contract.md`** - Evidence, execution, confidence, and decision rules for audit and review operations.
 - **`process/audit-request.md`** - External-agent audit-request prompt generation.
-- **`process/decision-modes.md`** - Interaction-mode matrix: interactive and automated resolution.
+- **`process/decision-modes.md`** - Interactive, non-interactive, and autonomous decision modes.
 - **`process/audit-calibration.md`** - Paired-run reproducibility procedure and tolerances.
 - **`process/report-format.md`** - Report format index: rules, parameters, spec-file map.
 - **`process/report-contract.md`** - One-page mechanically enforced report contract.
@@ -26,7 +26,12 @@ Open this index when a phase needs a `process/` file the routed procedure does n
   The selected hunt, review, or structure-review style supplies its own requirements.
 - **`process/json-exchange.md`** - JSON parameter documents for intake question surfaces.
 - **`process/operation-timing.md`** - Default timing report and the timing, informational, verbose, and diagnostic closing modes.
-- **`process/context-usage.md`** - Context line and context summary table for the context usage, verbose, diagnostic, and development modes.
+- **`process/context-usage.md`** - Evidence-gated context line and context summary table for the context usage, verbose, diagnostic, and development modes.
+- **`process/agent-common.md`** - Executing-agent profile selection.
+- **`process/agent-portable.md`** - Portable fallback executing-agent behavior.
+- **`process/agent-codex.md`** - Codex executing-agent mechanics.
+- **`process/agent-claude.md`** - Claude Code executing-agent mechanics.
+- **`process/agent-devin.md`** - Devin executing-agent mechanics.
 - **`process/parameter-configuration.md`** - Parameter surfaces, defaults, and resolution rules.
 - **`process/parallel-execution.md`** - Delegated scout and reporter model for evidence gathering and per-type report generation.
 - **`process/skill-housekeeping.md`** - Self-repository upkeep: registration, coverage, workspace, validation.

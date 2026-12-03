@@ -11,7 +11,7 @@ compatibility: >-
   Python 3.10+ is used for bundled tools. External sources and upstream checks require network
   access.
 metadata:
-  version: "3.2.5"
+  version: "3.2.6"
   author: Filip Golewski
 ---
 
@@ -46,7 +46,7 @@ Use the target repository's instructions for its artifacts.
 
 Run a procedure's documented commands and check the results.
 Read script source when reviewing, modifying, or diagnosing the script.
-Use the host's question mechanism when available and ask directly if the host has none.
+Resolve and present pending questions under [decision modes](process/decision-modes.md).
 
 ## Operations
 
@@ -83,9 +83,9 @@ Each listed directory carries a `README.md` index naming its files with their lo
 | `scripts/`      | Report-production tooling    | `scripts/README.md` for tool classes, usage, and validation order                                                  |
 | `tests/`        | Tool contract tests          | Skill maintenance only                                                                                             |
 
-Timing is armed by default on every operation - `no timing` opts out for that request.
+Timing is armed by default on every operation - close the response with a separate paragraph carrying `<description> operation took <m:ss>`. Naming `no timing` or an equivalent opt-out disarms it for that request only.
 
-The `context usage`, `verbose`, and `diagnostic` modes and development mode print their context report per [context usage](process/context-usage.md).
+The `context usage`, `verbose`, and `diagnostic` modes and development mode evaluate evidence and print qualifying context elements per [context usage](process/context-usage.md).
 
 Scripts are report-production tooling, not analysis of the audited project - run them from the skill tree via `finalize-report.py --skill-root <path>`, or copy them into the audited repository's `work/` directory under a `.tmp.` name and remove the copies when done.
 

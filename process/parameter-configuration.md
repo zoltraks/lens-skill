@@ -32,7 +32,9 @@ The annotation is informational only - it adds no question surface, and automate
 
 The agent MUST ask this question, MUST NOT skip it, and MUST wait for the user response before starting the audit - core configuration covers unresolved delivery, report-shape, and evidence-mode choices, while the remaining advanced parameters apply the defaults unless explicitly requested.
 
-An automated, unattended, or non-interactive request suppresses every question surface per `process/audit-workflow/audit-intake.md` and `process/decision-modes.md` - gates resolve to discovered or default answers, the report writes without asking, and explicit parameter statements still win.
+An automated or unattended request resolves intake gates to discovered or default answers and writes the report without asking per `process/audit-workflow/audit-intake.md`.
+In a non-interactive request, present the configuration decision and wait for the user's reply per `process/decision-modes.md`.
+Explicit parameter statements still take precedence.
 
 Output location resolves under the audited root: `audit/` > `report/` > bare root across `docs/`, `document/`, `doc/` > repository root - a `report/` base descends into its style-matching `audit/` or `review/` subdirectory, a dedicated `review/` or `reviews/` directory wins for a review report, and a recorded version or date subdirectory pattern is reused.
 
@@ -40,7 +42,7 @@ The output filename carries the report revision:
 `AUDIT-1.0.md` for a first audit or the language-specific revisioned name such as `AUDYT-1.0.md`.
 The bare filename is the audit-style alternative, while a first hunt or review takes the bare `HUNT.md` / `REVIEW.md` stem with `HUNT-1.0.md` / `REVIEW-1.0.md` revisioned, a previous report gives the incremented revision - the last decimal component increments and carries on nine, so `1.0` becomes `1.1`, `1.9` becomes `2.0`, and `9.9` becomes `10.0` - and is never overwritten, a bare `<stem>.md` is renamed to its revisioned name first, and the agent confirms with the user before writing unless the run is automated.
 
-If the user accepts defaults or says "bypass", the agent proceeds immediately.
+If the user accepts defaults or says "bypass", apply the remaining routine configuration defaults. Required approvals remain pending.
 
 On `Configure options` the agent asks the unresolved core parameter questions in `process/audit-workflow/parameter-phase.md`.
 

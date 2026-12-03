@@ -59,11 +59,11 @@ def render(contract: dict) -> str:
         "",
         "Scorecard display names in canonical order and the `audit-model.json` dimension key each maps to:",
         "",
-        "| #  | Scorecard name        | Model id              |",
-        "|----|-----------------------|-----------------------|",
+        "| #  | Scorecard name          | Model id               |",
+        "|----|-------------------------|------------------------|",
     ]
     for index, (name, ident) in enumerate(zip(dimensions, ids), 1):
-        lines.append(f"| {index:<2} | {name:<21} | {ident:<21} |")
+        lines.append(f"| {index:<2} | {name:<23} | {ident:<22} |")
     lines += [
         "",
         "Multi-project models prefix each key - `<project>.security`.",

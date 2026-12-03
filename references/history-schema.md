@@ -71,7 +71,7 @@ The canonical registry fixes each shared id's color and family seat; a dataset's
 | milestones   | 100          | `milestone` `#fab005`                                                                                                                                                                     |
 | process      | 120          | `plan` `#6741d9`, `concept` `#845ef7`, `spec` `#5f3dc4`, `proposal` `#b197fc`, `preparation` `#9775fa`, `decision` `#e599f7`, `prompt` `#da77f2`, `lesson` `#f783ac`, `discard` `#9d8ec7` |
 | quality      | 240          | `review` `#f06595`, `audit` `#d9480f`, `hunt` `#fd7e14`, `assessment` `#ffa94d`, `report` `#ffd8a8`, `comparison` `#748ffc`                                                               |
-| docs         | 340          | `docs` `#40c057`, `changelog` `#69db7c`, `log` `#69db7c`, `reference` `#8ce99a`, `standard` `#2b8a3e`, `template` `#d3f9d8`                                                                                |
+| docs         | 340          | `docs` `#40c057`, `changelog` `#69db7c`, `log` `#69db7c`, `reference` `#8ce99a`, `standard` `#2b8a3e`, `template` `#d3f9d8`                                                               |
 
 An id outside this vocabulary keeps a dataset-chosen order inside the family it belongs to and a family-coherent color.
 
@@ -93,24 +93,24 @@ A consumer applies `view` only when the user has no stored preference - persiste
 
 ## Version Record
 
-| Field             | Type           | Contents                                                |
-|-------------------|----------------|---------------------------------------------------------|
-| `version`         | string         | Era label - a semantic version or a date-period label   |
-| `kind`            | enum           | `release` `changelog` `developing` `planned` `era`      |
-| `range`           | object, opt.   | `{"from": sha, "to": sha}` commit boundaries            |
-| `dates`           | object, opt.   | `{"from": ISO, "to": ISO}` activity span                |
-| `stats`           | object, opt.   | Measured at the boundary commit, see Stats              |
-| `metrics`         | object, opt.   | Process-assessment measures, see Metrics                |
-| `commit_span`     | int[], opt.    | `[first, last]` commit indices into the commit list     |
-| `events`          | object[]       | Development events inside the era, see Events           |
-| `summary`         | string, opt.   | Prose rollup of the era's work                          |
+| Field             | Type           | Contents                                                     |
+|-------------------|----------------|--------------------------------------------------------------|
+| `version`         | string         | Era label - a semantic version or a date-period label        |
+| `kind`            | enum           | `release` `changelog` `developing` `planned` `era`           |
+| `range`           | object, opt.   | `{"from": sha, "to": sha}` commit boundaries                 |
+| `dates`           | object, opt.   | `{"from": ISO, "to": ISO}` activity span                     |
+| `stats`           | object, opt.   | Measured at the boundary commit, see Stats                   |
+| `metrics`         | object, opt.   | Process-assessment measures, see Metrics                     |
+| `commit_span`     | int[], opt.    | `[first, last]` commit indices into the commit list          |
+| `events`          | object[]       | Development events inside the era, see Events                |
+| `summary`         | string, opt.   | Prose rollup of the era's work                               |
 | `changelog_items` | object[], opt. | Legacy `{"subject", "text"}` entries found in changelog docs |
-| `log_items`      | object[], opt. | Provenance-tagged change-log entries, see Log Items      |
-| `eventCounts`     | object         | `{category-id: count}` totals for interface rendering   |
-| `gapDays`         | int            | Quiet days between this version and the previous        |
-| `superseded`      | bool, optional | True when a later record reuses the same version number |
-| `categoryDetail`  | object, opt.   | Per-category era evidence, see Category Detail          |
-| `planned`         | bool, optional | True on `planned` records                               |
+| `log_items`       | object[], opt. | Provenance-tagged change-log entries, see Log Items          |
+| `eventCounts`     | object         | `{category-id: count}` totals for interface rendering        |
+| `gapDays`         | int            | Quiet days between this version and the previous             |
+| `superseded`      | bool, optional | True when a later record reuses the same version number      |
+| `categoryDetail`  | object, opt.   | Per-category era evidence, see Category Detail               |
+| `planned`         | bool, optional | True on `planned` records                                    |
 
 Kinds differ by provenance: `release` has a manifest or tag boundary, `changelog` exists only in documents, `developing` is open at HEAD, `era` is a date-grouped activity period produced when the project has no version boundaries or a date strategy was asked for, and `planned` has records but no code.
 
@@ -264,14 +264,14 @@ An event with neither is a fabrication and fails verification.
 
 `log_items` is the generalized change log for an era. It supersedes the legacy changelog-only field without removing support for older datasets.
 
-| Field     | Type           | Contents |
-|-----------|----------------|----------|
-| `subject` | string         | Short change title or bullet subject |
-| `text`    | string, opt.   | Longer entry text or record summary |
-| `source`  | string         | `changelog`, `commit`, `implementation`, or `tag` |
-| `ref`     | string, opt.   | Documentation source path |
-| `sha`     | string, opt.   | Commit or tag target hash |
-| `date`    | string, opt.   | Evidence date |
+| Field     | Type         | Contents                                          |
+|-----------|--------------|---------------------------------------------------|
+| `subject` | string       | Short change title or bullet subject              |
+| `text`    | string, opt. | Longer entry text or record summary               |
+| `source`  | string       | `changelog`, `commit`, `implementation`, or `tag` |
+| `ref`     | string, opt. | Documentation source path                         |
+| `sha`     | string, opt. | Commit or tag target hash                         |
+| `date`    | string, opt. | Evidence date                                     |
 
 Curated release-history documents supply `changelog` entries. Commit extraction supplies one `commit` entry per commit in the era. Completion records supply `implementation` entries. Release tags supply `tag` entries. Entries are additive evidence, not deduplicated into a false single narrative: a consumer can filter or group them by `source`, while every entry remains traceable through `ref` or `sha`.
 

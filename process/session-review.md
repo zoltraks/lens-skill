@@ -14,13 +14,15 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 ## Modes
 
-Two optional flags named in the request modify how the review's question surfaces behave - "improve lens-skill from this session, autonomously".
+The review uses the decision modes in `process/decision-modes.md` and supports the `verbose` reporting flag.
 
-- **Autonomous** - `autonomous`, `automatic`, `unattended`, or `non-interactive`.
+- **Interactive (default)** - Ask pending questions through the host's question mechanism when available.
+- **Non-interactive** - Present pending decisions in prose or JSON and await an explicit reply without opening a host prompt.
+- **Autonomous** - `autonomous`, `automatic`, or `unattended`.
   Every gate in this procedure resolves to its recommended option without waiting, and the completion report carries a `Decisions:` list naming each resolved surface and the option taken.
 - **Verbose** - `verbose`. Every surface additionally reports the full option list and the rationale for the recommended choice, whether the surface was asked or auto-resolved.
 
-The flags may stack.
+The reporting flag can accompany any decision mode.
 Autonomous plus verbose resolves every gate and reports all options.
 
 Autonomous mode resolves only this procedure's own gates: it never commits, and a session that yields no findings still reports and stops rather than inventing changes.
@@ -52,7 +54,7 @@ findings describe the lesson with skill-owned examples, never with names or path
 
 Report the findings and the proposed changes per rule file.
 
-Ask for approval before editing.
+Present the approval in the current decision mode and wait for an explicit answer before editing in interactive or non-interactive mode.
 Under JSON exchange the gate emits as the `session-review-approval` `choice` parameter per `process/json-exchange.md`.
 
 The gate offers `Apply` (recommended), `Adjust`, and `Cancel`.

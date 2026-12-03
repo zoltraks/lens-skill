@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "check_references": {
+    "excluded_paths": [
+      "process/report-format/conditional-conformance.md",
+      "references/agent-skills.md"
+    ]
+  }
+}

@@ -151,7 +151,7 @@ Every routine prompt carries three kinds of choices:
 
 1. The concrete options, with the default marked `(default)`.
 2. A fixed trailing option `Use default: <value>` that accepts the default for this question and continues to the next prompt.
-3. A fixed trailing option `Use defaults for all remaining questions` that accepts every remaining default and proceeds directly to Scope Definition.
+3. A fixed trailing option `Use defaults for all remaining questions` that accepts remaining routine defaults and proceeds to Scope Definition when no required approval remains.
 
 Routine prompts are limited to delivery and output file, report style, detail level, evaluation scale, and evidence mode.
 
@@ -450,4 +450,4 @@ Apply another option only when the user explicitly specifies it.
 
 Every routine prompt ends with the named option `Use defaults for all remaining questions`.
 
-Selecting it, or responding with "bypass", "skip", "defaults", or equivalent at any prompt, immediately accepts all remaining defaults and proceeds to Scope Definition (`process/audit-workflow/scope-definition.md`).
+Selecting it, or responding with "bypass", "skip", "defaults", or equivalent at a routine prompt, accepts remaining routine defaults and proceeds to Scope Definition (`process/audit-workflow/scope-definition.md`) when no required approval remains.

@@ -2,13 +2,15 @@
 
 ## Purpose
 
-> **Scope:** The interaction-mode contract for every Lens operation - how question surfaces, gates, and gated actions resolve in each mode **Key items:** mode selection, the automated run, resolution precedence, reporting flags, permission boundary
+> **Scope:** The interaction-mode contract for every Lens operation.
+
+> **Key items:** mode selection, gate semantics, resolution precedence, reporting flags, permission boundary.
 
 This file is the authoritative definition of the interaction modes named in `SKILL.md` and `process/audit-workflow/`.
 
 Every procedure resolves its question surfaces through this matrix.
 
-The session review keeps the shared two-flag review contract of `process/session-review.md` - the `autonomous` and `verbose` semantics there and here are the same.
+The session review applies these decision modes and the shared `verbose` reporting flag per `process/session-review.md`.
 
 Read the sections the task needs - grep the `## ` headings for the section map.
 
@@ -16,10 +18,11 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 Classify the request first, then record the interaction mode once at intake and carry it through the run, including a re-audit.
 
-- `automated`, `autonomous`, `unattended`, `non-interactive`, `fully autonomous`, or "without asking" wording records the run as `automated` before any gate resolves.
-  The canonical name in shared text is `autonomous` - `automated` is this
-skill's recorded alias for the same tier.
-Lens keeps a single no-questions tier - `fully autonomous` resolves to the same `automated` mode, no stronger mode exists.
+- Interactive mode is the default.
+- An explicit `non-interactive` request presents pending questions in prose or requested JSON and waits for a reply.
+- `automated`, `autonomous`, `automatic`, `unattended`, `fully autonomous`, or "without asking" wording records the run as `automated` before any gate resolves.
+  `Autonomous` is the canonical shared name for the tier Lens records as `automated`.
+  `Fully autonomous` resolves to the same tier.
 - `verbose`, `informational`, `diagnostic`, `json`, and `timing` are reporting flags that change what the run emits, never what it decides or is permitted to do, per `process/json-exchange.md`, `process/operation-timing.md`, and `process/context-usage.md`.
 - Explicit parameter statements in the request outrank every detected or default resolution.
 - A bare activation with no task stays informational standby in every mode - no question surfaces exist to resolve.
@@ -29,6 +32,7 @@ Lens keeps a single no-questions tier - `fully autonomous` resolves to the same 
 | Mode                  | Blocking gates and routine prompts                         | Missing inputs                       | Separately gated actions            |
 |-----------------------|------------------------------------------------------------|--------------------------------------|-------------------------------------|
 | Interactive (default) | Ask at every gate per `process/audit-workflow/`.           | Ask before dependent work.           | Seek the required permission.       |
+| Non-interactive       | Present decisions in prose or JSON and await a reply.      | Present and await the missing input. | Await explicit permission.          |
 | Automated             | Resolve to the discovered or default answer, no questions. | Record `UNKNOWN` or `NOT SPECIFIED`. | Seek permission or skip and report. |
 
 A gate is a point where the run cannot proceed without an answer - audit mode, project inclusion, parameter acceptance, report delivery - not every routine sub-step.
@@ -47,16 +51,17 @@ Every pending surface is presented - before a gate fires, the agent confirms no 
 
 Each decision is its own question with its own option set - flattening several decisions' options into one list lets an answer select conflicting options or none at all.
 
-An interactive question is delivered through the host's own question mechanism - a dedicated ask or question tool - whenever the host provides one.
-A reply that ends by waiting on a choice carries a pending surface, and naming options in prose is not asking them.
-A question appends to the tail of the reply in prose where the host offers no question mechanism, and may append under `verbose` where the explanation the mode adds belongs with the question.
-Every appended question names its recommendation.
-A question appended under `verbose` also states what the question decides and the consequences each answer carries.
+In interactive mode, ask pending questions through the host's question mechanism, including when JSON or verbose output already lists the options.
+Ask directly if the host cannot deliver a prompt.
+In non-interactive mode, present each pending decision and its choices in prose or JSON and wait for a reply without opening a host prompt.
+Include the recommendation in prose and give each option's rationale and consequences under `verbose`.
+Reissue the pending decision in the current mode when the user asks to see it again.
 
 An interactive question lists at most four entries and ends with a cancel-class entry - `Cancel`, `Pause`, `Skip`, `None`, `Break`, or `Stop` - which means no answer and pauses the operation for the next user prompt.
 Five or more candidates page the question: non-final pages end with `Next`, the final page carries the cancel entry, and a page asks only after `Next` was selected.
-A `Proceed` entry may replace the cancel entry, accepting every recommendation and answering the current and remaining questions at once.
-A canceled questionnaire resumes on `repeat` - the last question is re-asked and the task continues.
+A `Proceed` entry may replace the cancel entry and accept routine recommendations.
+In either mode that awaits replies, `Proceed`, "use defaults", and blank or omitted answers leave required approvals pending until the user expressly answers the gate.
+On `repeat`, present the last question in the current mode and wait for its answer.
 A `selection` answer mixing a no-answer entry with content entries warns and re-asks.
 
 Anti-patterns:
@@ -94,7 +99,7 @@ The `verbose` mode adds the offered options and rationale to every resolved surf
 
 The `informational` mode arms the timing sentence alone, and `timing` and `verbose` add the operations table without loading `process/json-exchange.md`, while `diagnostic` and `json` mode also emit the parameter document for every pending surface.
 
-The `context usage`, `verbose`, and `diagnostic` modes add the context report of `process/context-usage.md`.
+The `context usage`, `verbose`, and `diagnostic` modes arm the evidence-gated context report of `process/context-usage.md`. Numeric context elements print only when that file's evidence contract is satisfied.
 
 ## Permission Boundary
 

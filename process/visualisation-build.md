@@ -33,7 +33,7 @@ Every dataset packed here conforms to `references/history-schema.md` and carries
 
 ## Intake
 
-Each parameter resolves per `process/decision-modes.md`, explicit request statements first, unresolved parameters surfacing one question surface under the interactive default and resolving to their defaults under the automated mode.
+Each parameter resolves per `process/decision-modes.md`. Apply explicit request statements first and present unresolved decisions in the current mode.
 
 | Parameter   | Default                                                                  |
 |-------------|--------------------------------------------------------------------------|

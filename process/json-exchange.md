@@ -10,7 +10,7 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 ## When to Emit
 
-When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document instead of the question menus and checkbox lists.
+When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document for the pending decisions.
 
 Repository discovery and the blocking-gate conditions still run first:
 the document contains only the questions that are actually pending in this session.
@@ -27,14 +27,15 @@ JSON mode, diagnostic mode, and an explicit request for the questions in JSON ar
 
 The `verbose`, `timing`, `context usage`, and `informational` modes never trigger this emission - they arm only their own reporting surfaces in `process/operation-timing.md` and `process/context-usage.md`.
 
-The emission order is fixed: the JSON document first, then a text description of the pending decisions, then the question menus.
+Emit the JSON document first, then describe the pending decisions and deliver them in the current decision mode.
 
-The question menus still run - every pending surface is presented through the host's own question mechanism, or appended to the reply with its recommendation per `process/decision-modes.md` where prose delivery applies.
-The emitted document does not replace the question flow.
+In interactive mode, the host question menus still run for pending questions.
+Ask directly if the host cannot deliver a prompt.
+In non-interactive mode, present the pending decisions and choices without opening a host prompt and wait for a reply.
 
 Answers may still arrive as menu selections, natural-language responses, or a returned document.
 
-While the exchange is in use - an armed mode, an explicit JSON request, or a returned document - a malformed returned document, an unresolved parameter conflict, or an intake validation failure re-emits the parameter document with the failure named in a text note, while the menus proceed.
+While the exchange is in use, a malformed returned document, an unresolved parameter conflict, or an intake validation failure re-emits the parameter document with the failure named in a text note, then presents the pending decision in the current mode.
 
 ## Emitted Document
 
@@ -60,7 +61,7 @@ Each parameter object keeps a fixed key order: `id`, `question`, `answer`, `desc
 - `menu` - required for `choice` and `selection` types and omitted for `text`, letter-keyed (`A`, `B`, `C`, ...), and the recommended option label carries "(recommended)".
   `Cancel - abort the operation` is the last entry of every `choice` and `selection` menu, and `Cancel` is never the `default`.
 - `open` - whether the answer is open to free text beyond the listed options.
-- `default` - the option letter or suggested text applied when the answer stays empty - for `selection`, the array of letters that are pre-checked.
+- `default` - the recommended option letter or suggested text. An unanswered routine parameter can use it, and a `selection` uses an array of pre-checked letters. Required approvals still need an explicit answer in modes that await replies.
 
 Routine prompts' trailing `Use default: <value>` and `Use defaults for all remaining questions` options do not become `menu` entries - the `default` key and the returned document's "use defaults" semantics cover them.
 
@@ -70,7 +71,7 @@ The same menu rules apply to the emitted document and to interactive questions a
   A cancel-class answer means no answer - the operation pauses for the next user prompt, and a later `repeat` re-asks the last question and continues.
 - Five or more candidates page the question - a non-final page ends with a `Next` continuation entry, the final page carries the cancel entry, and a page asks only after `Next` was selected.
   The emitted document still carries the full menu - paging is a prompt-side mechanism only.
-- A `Proceed` entry may replace the cancel entry where skipping is meaningful - it accepts every recommendation and answers the current and all remaining questions at once.
+- A `Proceed` entry may replace the cancel entry where skipping is meaningful. It accepts routine recommendations and leaves required approvals pending.
 
 ```json
 {
@@ -179,11 +180,11 @@ Lens itself keeps emitting pending questions with empty `answer` fields only.
 
 In the condensed form, each key is a parameter `id` and each value is its `answer`.
 
-An empty or missing `answer` - including an `id` absent from the condensed object - applies the parameter's `default`.
+An empty or missing `answer`, including an `id` absent from the condensed object, applies the default for a routine parameter when that parameter allows an empty answer.
 
 Entries or keys with an unknown `id` are ignored.
 
-Answering "use defaults" applies every `default` value.
+Answering "use defaults" applies routine defaults. In interactive and non-interactive modes, an empty or omitted answer, "use defaults", and `Proceed` leave required approvals pending.
 
 A returned document is accepted whenever it appears - on any question surface, on its own or embedded inside a natural-language reply.
 
@@ -233,7 +234,7 @@ A verbose flag additionally reports the full `menu` and the rationale behind eac
 
 ## Authority
 
-The JSON format is a presentation format, not an authority change.
+JSON formats the question surface. The governing decision mode and required approvals still apply.
 
 Every gate still follows `process/audit-workflow/`: blocking gates still wait for an answer, and returned documents answer the same questions the menus would have asked.
 

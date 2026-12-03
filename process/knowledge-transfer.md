@@ -209,8 +209,8 @@ The adoption plan never contains substantial copied source text, secrets, custom
 
 ## Approval
 
-Interactive mode is the default.
-Present the adoption plan through the host's question mechanism before editing any shipped file.
+Present the adoption plan in the current mode per `process/decision-modes.md`.
+In interactive or non-interactive mode, wait for explicit approval before editing a shipped file.
 Under JSON exchange the gate emits as the `knowledge-transfer-approval` `choice` parameter per `process/json-exchange.md`.
 The gate offers `Apply` as the recommended option when verification and permission boundaries are complete, plus `Adjust` and `Cancel`.
 `Adjust` takes a correction to scope, ownership, dispositions, or boundaries and produces a revised plan.

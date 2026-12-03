@@ -45,7 +45,7 @@ It is never offered as a suggested follow-up to an audit, a review, or any other
 Every request to create the dataset runs a parameter pass before any gathering - each parameter resolves per `process/decision-modes.md`, explicit request statements first.
 
 A request whose text resolves every parameter asks no confirmation question - the resolved set is reported once before gathering, then the run proceeds, and the report is the way to change a decision without blocking.
-Only a parameter left unresolved surfaces a question, presented through the host's question mechanism under the interactive default, with a default for every parameter, and ending with a cancel-class entry per `process/decision-modes.md`.
+Only a parameter left unresolved surfaces a question. Present it in the current mode with a recommended option and a cancel-class entry per `process/decision-modes.md`.
 Under the automated mode every unset parameter resolves to its default, nothing is asked, and each resolution is recorded like an answered question.
 An answer of "defaults" or silence accepts the table as shown.
 "change a decision" reopens the one parameter the user names.
@@ -69,7 +69,7 @@ An answer of "defaults" or silence accepts the table as shown.
 Notes on the parameters:
 
 - **Mode** is detected before it is asked: a previously generated visualisation HTML, a `history.json`, or a `history.js` for the same subject makes `continue` the recommended, first-listed option, ahead of `full` - see Continuation.
-  Interactive runs ask it with the prior artifact's version count, last version, and generation date in the question, and the chosen mode lands in `config.json`.
+  In modes that await user replies, include the prior artifact's version count, last version, and generation date with the choices. Record the chosen mode in `config.json`.
 - **Sources** is confirmed, not asked: report once that version history and all documentation trees, including archives, are readable.
 - **Dataset role** names the landing choice explicitly: replacing the consumer's active `history.json` + `js/history.js`, or landing only in the workspace `out/` without touching the consumer.
   The consumer's tree carries exactly one dataset - alternate datasets stay in their own workspace outputs, and a swap is a rebuild plus copy, never extra files beside `history.json`.
@@ -78,7 +78,7 @@ Notes on the parameters:
   Resolve them like every parameter but with one extra evidence step before the question surface: an explicit request statement wins, then a previously generated visualisation HTML, an existing `history.json` or `history.js` for the same subject, or a project-documentation scheme already records the presentation - only when none of those answers does the surface offer the defaults alongside the other layouts, themes, and palettes rather than defaulting silently.
 - **Milestones** resolves the inference mode before gathering.
   The preparation pass inspects the project's tags, release records, review records, milestone-named documents, and completion-record conventions, then presents three proposals with the most promising first: normally `moderate` (recommended), `broad`, and `off`, reordered when evidence favors another mode.
-  Interactive runs ask through the host question mechanism.
+  Present the proposals per `process/decision-modes.md` in modes that await user replies.
   Automated runs accept the first recommended proposal.
   `moderate` emits only direct or corroborated checkpoints, `broad` additionally infers objective checkpoints from explicit completion language, and `off` disables milestone synthesis while preserving explicit milestone records.
 - **Configuration** - the intake answers land in `gathering/config.json` inside the workspace: `repo`, `target_dir`, `ref`, `grouping`, `view`, `project` (`name`, `description`), and `milestone_inference`.

@@ -18,21 +18,21 @@
 |------------------------------------|------|-----------------------------------------------------|
 | Overview                           | 37   | Audit purpose and standard report shape             |
 | What The Skill Does                | 64   | Update check, evidence, assessment, synthesis       |
-| Installation                       | 126  | Clone and update instructions                       |
-| Usage                              | 157  | Activation, parameters, and report delivery         |
-| Working Modes                      | 186  | Interaction modes, report styles, evidence modes    |
-| Example Prompts                    | 235  | Full and focused audit requests                     |
-| Workflow Diagrams                  | 315  | ASCII and Mermaid audit pipelines                   |
-| Evidence And Decision Quality      | 375  | Evidence strength and verification limits           |
-| Core Principles                    | 419  | Evaluation constraints and status rules             |
-| Report Format                      | 431  | Report structure, identifiers, and style            |
-| When To Use This Skill             | 462  | Supported requests and exclusions                   |
-| What's Inside                      | 486  | Documents, references, tools, and conditional files |
-| Document Style                     | 705  | Pointer to the style rules file                     |
-| Specification                      | 713  | Agent Skills specification conformance              |
-| Verification For Skill Maintenance | 730  | Maintenance checks and regression scenarios         |
-| License                            | 751  | License for the skill itself                        |
-| Credits                            | 757  | Authorship and attribution                          |
+| Installation                       | 127  | Clone and update instructions                       |
+| Usage                              | 158  | Activation, parameters, and report delivery         |
+| Working Modes                      | 187  | Interaction modes, report styles, evidence modes    |
+| Example Prompts                    | 237  | Full and focused audit requests                     |
+| Workflow Diagrams                  | 317  | ASCII and Mermaid audit pipelines                   |
+| Evidence And Decision Quality      | 377  | Evidence strength and verification limits           |
+| Core Principles                    | 421  | Evaluation constraints and status rules             |
+| Report Format                      | 433  | Report structure, identifiers, and style            |
+| When To Use This Skill             | 464  | Supported requests and exclusions                   |
+| What's Inside                      | 488  | Documents, references, tools, and conditional files |
+| Document Style                     | 712  | Pointer to the style rules file                     |
+| Specification                      | 720  | Agent Skills specification conformance              |
+| Verification For Skill Maintenance | 737  | Maintenance checks and regression scenarios         |
+| License                            | 758  | License for the skill itself                        |
+| Credits                            | 764  | Authorship and attribution                          |
 
 ## Overview
 
@@ -79,7 +79,8 @@ It identifies the artifact type (prototype, codebase, production system, or prop
 
 Asks whether to accept default parameters or configure the core report parameters.
 
-An automated, unattended, or non-interactive request skips the question and applies the discovered or default answers.
+An automated or unattended request resolves it to discovered or default answers.
+A non-interactive request presents the choices and waits for a reply without opening a host prompt.
 
 Detail level defaults to `Detailed`, improvement suggestions default to a prioritized roadmap, trade-off analysis defaults to a standalone section with embedded reasoning, and descriptive mode defaults to enabled, adding a `Glossary` section that indexes every abbreviation used, describes selected terms in depth, and is linked from every acronym occurrence in the report.
 
@@ -187,21 +188,22 @@ It treats source material as untrusted evidence and never audits the source proj
 
 Every operation runs in interactive mode by default: recommendations are shown and material checkpoints ask through the host's question mechanism.
 
-| Mode                  | Request words                                                           | Effect                                                                                       |
-|-----------------------|-------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| Interactive (default) | -                                                                       | Recommendations shown, material decisions ask                                                |
-| Autonomous            | `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated` | Gates resolve to the discovered or default answer, recorded in a `Decisions:` list           |
-| Verbose               | `verbose`                                                               | Full option menus and rationale reported, context report, operations table, no JSON document |
-| Diagnostic            | `diagnostic`, `debugging`                                               | Same as verbose, plus the JSON parameter document on pending surfaces                        |
-| JSON                  | `json`, `JSON mode`                                                     | JSON parameter document on pending surfaces, alongside the questions                         |
-| Timing                | `timing`                                                                | The operations table, without the JSON parameter document                                    |
-| Context usage         | `context usage`                                                         | Context-in-use line and context summary table, without the JSON parameter document           |
-| Informational         | `informational`                                                         | The elapsed-time report alone                                                                |
-| Timing opt-out        | `no timing`                                                             | Disarms the timing report for that request                                                   |
+| Mode                  | Request words                                        | Effect                                                                                                      |
+|-----------------------|------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| Interactive (default) | -                                                    | Recommendations shown, material decisions ask                                                               |
+| Non-interactive       | `non-interactive`                                    | Presents pending decisions in prose or JSON and awaits a reply without opening a host prompt                |
+| Autonomous            | `autonomous`, `automatic`, `unattended`, `automated` | Gates resolve to the discovered or default answer, recorded in a `Decisions:` list                          |
+| Verbose               | `verbose`                                            | Full option menus and rationale reported, evidence-gated context report, operations table, no JSON document |
+| Diagnostic            | `diagnostic`, `debugging`                            | Same as verbose, plus the JSON parameter document on pending surfaces                                       |
+| JSON                  | `json`, `JSON mode`                                  | Formats pending decisions as JSON. Interactive prompts still run                                            |
+| Timing                | `timing`                                             | The operations table, without the JSON parameter document                                                   |
+| Context usage         | `context usage`                                      | Evidence-gated context-in-use line and summary table, without the JSON parameter document                   |
+| Informational         | `informational`                                      | The elapsed-time report alone                                                                               |
+| Timing opt-out        | `no timing`                                          | Disarms the timing report for that request                                                                  |
 
 Timing is armed by default on every operation, and a `verbose`, `diagnostic`, or `timing` request closes with an operations table.
 
-The `context usage`, `verbose`, and `diagnostic` modes and development mode print the context-in-use line and the context summary table, per `process/context-usage.md`.
+The `context usage`, `verbose`, and `diagnostic` modes and development mode evaluate the context evidence and print any qualifying context-in-use line and context summary table, per `process/context-usage.md`.
 
 The report style is a separate axis - the request selects the contract the evidence base renders into:
 
@@ -519,7 +521,7 @@ lens-skill/
 │   ├── evidence-contract.md               # Evidence, execution, confidence, and decision rules
 │   ├── audit-request.md                   # External-agent audit-request prompt generation
 │   ├── audit-calibration.md               # Paired-run reproducibility procedure and tolerances
-│   ├── decision-modes.md                  # Interaction-mode matrix: interactive and automated resolution
+│   ├── decision-modes.md                  # Interactive, non-interactive, and autonomous decision modes
 │   ├── skill-development.md               # Standby-for-specification development mode
 │   ├── skill-update.md                    # Once-per-session upstream check and update
 │   ├── skill-housekeeping.md              # Self-repository upkeep routine
@@ -528,7 +530,12 @@ lens-skill/
 │   ├── json-exchange.md                   # Machine-readable parameter documents for intake questions
 │   ├── navigation-rules.md                # File-selection and section-placement rules for every report
 │   ├── operation-timing.md                # Elapsed-time report for named operations
-│   ├── context-usage.md                   # Context line and context summary table
+│   ├── context-usage.md                   # Evidence-gated context line and context summary table
+│   ├── agent-common.md                    # Executing-agent profile selection
+│   ├── agent-portable.md                  # Portable fallback executing-agent behavior
+│   ├── agent-codex.md                     # Codex executing-agent mechanics
+│   ├── agent-claude.md                    # Claude Code executing-agent mechanics
+│   ├── agent-devin.md                     # Devin executing-agent mechanics
 │   ├── operation-catalog.md               # Canonical operations table for "list all operations"
 │   ├── parallel-execution.md              # Delegated scout and reporter model for evidence and reports
 │   ├── parameter-configuration.md         # Parameter surfaces, defaults, and resolution rules

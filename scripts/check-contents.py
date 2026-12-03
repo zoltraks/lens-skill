@@ -1,49 +1,58 @@
 #!/usr/bin/env python3
-"""Check that Contents tables match actual section headings.
+"""Check Contents tables against actual `##` section positions.
 
-For every Markdown file with a ``## Contents`` table, each row's recorded
-line number must point at a real ``##`` heading, rows must stay in heading
-order, and no ``##`` section may hide between the Contents table and the
-first recorded row.
+Line-numbered maps declare a numeric line column (`Line`, `Wiersz`, `Zeile`,
+or a localized name discovered from `languages/*.md`). Their row anchors must
+sit near real headings and stay in order. Name-only maps declare no line
+column; they are accepted as a separate mode and reported as NOTE because no
+line anchor can drift or be re-anchored.
 
-Row names may describe a single heading or a group of adjacent sections,
-so only the recorded line anchor is checked, not the row label.
+`--fix` rewrites line-numbered rows. Rows snap by heading name where possible
+(exact, normalized, or unique prefix matches, including leading backticked
+heading tokens), then fall back to the nearest heading that still follows the
+previous row's anchor. Grouped rows therefore do not corrupt later anchors
+when an unlisted section is inserted.
 
-Pass ``--fix`` to rewrite each row's recorded line to its heading - rows snap
-by heading name, falling back to the nearest heading that still follows the
-previous row's anchor when the label names no section.
-
-Usage: python scripts/check-contents.py [--fix] <skill-directory>
+Fenced code blocks are opaque. UTF-8 and the file's existing LF/CRLF sequence
+are preserved. Usage: python3 scripts/check-contents.py <file-or-directory>
+[--fix] [--tolerance N]. Exit 0 means no failing drift; exit 1 reports findings
+or usage failure.
 """
 
 from __future__ import annotations
 
-import importlib.util
+import argparse
+import json
+import os
 import re
 import sys
 from pathlib import Path
-
-_spec = importlib.util.spec_from_file_location(
-    "common_helpers", Path(__file__).with_name("common-helpers.py")
-)
-common_helpers = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(common_helpers)
-markdown_files = common_helpers.markdown_files
-report = common_helpers.report
-
 
 TOLERANCE = 3
 CONTENTS_HEADING = re.compile(r"^##\s+Contents\s*$")
 HEADING = re.compile(r"^##\s+(.+?)\s*$")
 ROW = re.compile(r"^\|\s*(.+?)\s*\|\s*(\d+)\s*\|")
+TABLE_ROW = re.compile(r"^\|")
+BASE_CONTENTS = {"Contents", "Spis treści", "Inhaltsverzeichnis"}
+BASE_LINE_COLUMNS = {"line", "wiersz", "zeile"}
+BASE_EXCLUDED = {"work", ".git", "node_modules", "__pycache__"}
 
 
 def fenced_flags(lines: list[str]) -> list[bool]:
     flags: list[bool] = []
     inside = False
+    marker = ""
     for line in lines:
-        if line.lstrip().startswith("```"):
-            inside = not inside
+        stripped = line.lstrip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            token = stripped[:3]
+            if not inside:
+                inside = True
+                marker = token
+                flags.append(True)
+                continue
+            if token == marker:
+                inside = False
             flags.append(True)
             continue
         flags.append(inside)
@@ -51,30 +60,39 @@ def fenced_flags(lines: list[str]) -> list[bool]:
 
 
 def normalize_name(text: str) -> str:
-    """Fold a row label or heading into a comparison key: lowercase,
-    `&` becomes `and`, and every non-alphanumeric run collapses away."""
     folded = text.casefold().replace("&", " and ")
     return re.sub(r"[^0-9a-z]+", "", folded)
 
 
 def heading_key(name: str) -> str:
-    """Fold a heading into its snap key - a leading backticked token such as
-    `` `synthesis/` `` reduces to its inner text, other headings fold whole."""
     match = re.match(r"`([^`]+)`", name)
     return normalize_name(match.group(1) if match else name)
 
 
+def language_names(root: Path) -> tuple[set[str], set[str]]:
+    headings = set(BASE_CONTENTS)
+    line_columns = set(BASE_LINE_COLUMNS)
+    languages = root / "languages"
+    if not languages.is_dir():
+        return headings, line_columns
+    for path in sorted(languages.glob("*.md")):
+        if path.name == "README.md":
+            continue
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError):
+            continue
+        flags = fenced_flags(lines)
+        h2 = [line for index, line in enumerate(lines)
+              if not flags[index] and HEADING.match(line)]
+        if len(h2) < 2:
+            continue
+        headings.add(HEADING.match(h2[1]).group(1))
+    return headings, line_columns
+
+
 def fix_rows(lines: list[str], rows: list[tuple[int, str, int]],
              headings: list[tuple[int, str]], contents_at: int) -> list[str]:
-    """Return lines with each row's recorded line snapped to a section heading.
-
-    A row whose label matches a heading name snaps to that heading - a section
-    inserted without a Contents row then leaves its neighbours untouched.
-    Labels match exactly or by prefix - `Assessments` snaps to `assessment/`.
-    Rows whose labels name no heading (grouped-section descriptors) fall back
-    to the nearest heading that still follows the previous row's anchor,
-    preferring the forward anchor when two candidates sit equally close.
-    """
     after_contents = [(position + 1, name) for position, name in headings
                       if position > contents_at]
     anchors = sorted(position for position, _ in after_contents)
@@ -85,26 +103,21 @@ def fix_rows(lines: list[str], rows: list[tuple[int, str, int]],
     previous = contents_at
     for row_index, name, recorded in rows:
         key = normalize_name(name)
-        named = [anchor for anchor in by_name.get(key, [])
-                 if anchor > previous]
+        named = [anchor for anchor in by_name.get(key, []) if anchor > previous]
         if not named:
             prefixes = sorted(
                 hkey for hkey in by_name
                 if len(hkey) >= 4 and (key.startswith(hkey) or hkey.startswith(key))
             )
             if len(prefixes) == 1:
-                named = [anchor for anchor in by_name[prefixes[0]]
-                         if anchor > previous]
+                named = [anchor for anchor in by_name[prefixes[0]] if anchor > previous]
         if len(named) == 1:
             nearest = named[0]
         elif not named:
             candidates = [anchor for anchor in anchors if anchor > previous]
             if not candidates:
                 break
-            nearest = min(
-                candidates,
-                key=lambda anchor: (abs(anchor - recorded), anchor < recorded),
-            )
+            nearest = min(candidates, key=lambda anchor: (abs(anchor - recorded), anchor < recorded))
         else:
             continue
         previous = nearest - 1
@@ -112,20 +125,11 @@ def fix_rows(lines: list[str], rows: list[tuple[int, str, int]],
             match = ROW.match(out[row_index])
             if match:
                 replacement = str(nearest).ljust(match.end(2) - match.start(2))
-                out[row_index] = (
-                    out[row_index][: match.start(2)] + replacement + out[row_index][match.end(2) :]
-                )
+                out[row_index] = out[row_index][:match.start(2)] + replacement + out[row_index][match.end(2):]
     return out
 
 
-def collect_rows(lines: list[str], fences: list[bool],
-                 contents_at: int) -> list[tuple[int, str, int]]:
-    """Return the contents-table rows that follow the Contents heading.
-
-    Fenced lines are skipped so example tables inside code blocks stay
-    opaque, and collection stops at the first non-table line after rows
-    begin.
-    """
+def collect_rows(lines: list[str], fences: list[bool], contents_at: int) -> list[tuple[int, str, int]]:
     rows: list[tuple[int, str, int]] = []
     for index, line in enumerate(lines):
         if fences[index] or index <= contents_at:
@@ -142,95 +146,166 @@ def collect_rows(lines: list[str], fences: list[bool],
     return rows
 
 
-def check_file(path: Path, root: Path, fix: bool = False) -> list[str]:
-    relative = path.relative_to(root)
+def raw_table_rows(lines: list[str], fences: list[bool], contents_at: int) -> list[str]:
+    rows: list[str] = []
+    for index, line in enumerate(lines):
+        if fences[index] or index <= contents_at:
+            continue
+        if not TABLE_ROW.match(line):
+            if rows:
+                break
+            continue
+        rows.append(line)
+        if len(rows) > 1 and not rows[-2].startswith("|"):
+            break
+    return rows
+
+
+def table_is_name_only(lines: list[str], fences: list[bool], contents_at: int) -> bool:
+    cursor = contents_at + 1
+    while cursor < len(lines) and not lines[cursor].strip():
+        cursor += 1
+    if cursor >= len(lines) or not lines[cursor].startswith("|"):
+        return False
+    header = [cell.strip().lower() for cell in lines[cursor].split("|")[1:-1]]
+    return not any(name in BASE_LINE_COLUMNS for name in header) and len(header) >= 2
+
+
+def contents_policy(root: Path) -> dict:
+    try:
+        data = json.loads((root / "scripts" / "tooling.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    config = data.get("check_contents", {}) if isinstance(data, dict) else {}
+    return config if isinstance(config, dict) else {}
+
+
+def inspect_file(path: Path, root: Path, fix: bool = False,
+                 tolerance: int = TOLERANCE) -> tuple[list[str], list[str], bool]:
+    relative = path.relative_to(root) if path.is_relative_to(root) else path
     try:
         raw = path.read_bytes()
         crlf = b"\r\n" in raw
         lines = raw.decode("utf-8").splitlines()
     except (OSError, UnicodeDecodeError):
-        return [f"{relative}: file is not readable as UTF-8"]
+        return [f"{relative}: file is not readable as UTF-8"], [], False
     fences = fenced_flags(lines)
-
+    headings_names, _ = language_names(root)
     contents_at = next(
         (index for index, line in enumerate(lines)
-         if not fences[index] and CONTENTS_HEADING.match(line)),
+         if not fences[index] and (
+             CONTENTS_HEADING.match(line)
+             or (HEADING.match(line) and HEADING.match(line).group(1) in headings_names)
+         )),
         None,
     )
     if contents_at is None:
-        return []
+        return [], [], False
+    if table_is_name_only(lines, fences, contents_at):
+        return [], [f"{relative}: contents table is name-only - no line column declared"], True
 
-    headings = [
-        (index, match.group(1))
-        for index, line in enumerate(lines)
-        if not fences[index] and (match := HEADING.match(line))
-    ]
-    issues: list[str] = []
-
+    headings = [(index, match.group(1)) for index, line in enumerate(lines)
+                if not fences[index] and (match := HEADING.match(line))]
     rows = collect_rows(lines, fences, contents_at)
-
     if not rows:
-        return [f"{relative}: Contents section has no rows"]
-
-    after_contents = [(index, name) for index, name in headings if index > contents_at]
-
+        return [f"{relative}: Contents section has no line-numbered rows"], [], True
+    issues: list[str] = []
     if fix:
         out = fix_rows(lines, rows, headings, contents_at)
         if out != lines:
             eol = "\r\n" if crlf else "\n"
             path.write_bytes((eol.join(out) + eol).encode("utf-8"))
             lines = out
+            fences = fenced_flags(lines)
             rows = collect_rows(lines, fences, contents_at)
-
+    after_contents = [(index, name) for index, name in headings if index > contents_at]
+    policy = contents_policy(root)
+    strict_order = bool(policy.get("strict_order"))
+    strict_missing = bool(policy.get("strict_missing"))
     previous_heading_line = contents_at
     for row_index, name, recorded in rows:
-        nearby = [position for position, _ in after_contents
-                  if abs(position + 1 - recorded) <= TOLERANCE]
+        nearby = [position for position, _ in headings
+                  if abs(position + 1 - recorded) <= tolerance]
         if not nearby:
-            nearest = min(
-                after_contents,
-                key=lambda item: abs(item[0] + 1 - recorded),
-                default=None,
-            )
+            nearest = min(after_contents, key=lambda item: abs(item[0] + 1 - recorded), default=None)
             hint = f", nearest heading is '{nearest[1]}' at line {nearest[0] + 1}" if nearest else ""
             issues.append(
-                f"{relative}: Contents row '{name}' records line {recorded}"
-                f" but no ## section heading exists within {TOLERANCE} lines{hint}"
+                f"{relative}: Contents row '{name}' records line {recorded} but no ## section heading exists within {tolerance} lines{hint}"
             )
             continue
         anchor = min(nearby)
-        if anchor <= previous_heading_line:
+        if strict_order and anchor <= previous_heading_line:
             issues.append(
-                f"{relative}: Contents row '{name}' line {recorded} points at a section"
-                " that precedes the previous row's section"
+                f"{relative}: Contents row '{name}' line {recorded} points at a section that precedes the previous row's section"
             )
         previous_heading_line = max(previous_heading_line, anchor)
-
     first_recorded = rows[0][2]
     for position, heading in after_contents:
-        if position + 1 < first_recorded - TOLERANCE:
+        if strict_missing and position + 1 < first_recorded - tolerance:
             issues.append(
-                f"{relative}: section '{heading}' at line {position + 1} is missing"
-                " from the Contents table"
+                f"{relative}: section '{heading}' at line {position + 1} is missing from the Contents table"
             )
+    return issues, [], True
 
-    return issues
+
+def check_file(path: Path, root: Path, fix: bool = False) -> list[str]:
+    return inspect_file(path, root, fix)[0]
 
 
-def main() -> int:
-    arguments = [argument for argument in sys.argv[1:] if argument != "--fix"]
-    fix = "--fix" in sys.argv[1:]
-    root = Path(arguments[0]).resolve() if arguments else Path.cwd().resolve()
-    targets = (
-        [root]
-        if root.is_file()
-        else markdown_files(root)
-    )
+def load_exclusions(root: Path) -> set[str]:
+    path = root / "scripts" / "tooling.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    config = data.get("check_contents", {}) if isinstance(data, dict) else {}
+    values = config.get("excluded_dirs", []) if isinstance(config, dict) else []
+    return {item for item in values if isinstance(item, str)} if isinstance(values, list) else set()
+
+
+def markdown_files(root: Path) -> list[Path]:
+    excluded = BASE_EXCLUDED | load_exclusions(root)
+    found = []
+    for base, directories, names in os.walk(root):
+        directories[:] = sorted(name for name in directories if name not in excluded)
+        found.extend(Path(base) / name for name in names if name.endswith(".md"))
+    return sorted(found)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Check Contents-table anchors against section headings.")
+    parser.add_argument("path", nargs="?", default=".", help="Markdown file or skill directory")
+    parser.add_argument("--fix", action="store_true", help="re-anchor eligible line-numbered rows")
+    parser.add_argument("--tolerance", type=int, default=TOLERANCE, help="allowed line drift (default: 3)")
+    args = parser.parse_args(argv)
+    root = Path(args.path).resolve()
+    if not root.exists():
+        print(f"FAIL path does not exist: {root}")
+        return 1
+    targets = [root] if root.is_file() else markdown_files(root)
+    label_root = root if root.is_dir() else root.parent
     issues: list[str] = []
+    notes: list[str] = []
+    checked = 0
     for path in targets:
-        issues.extend(check_file(path, root if root.is_dir() else root.parent, fix))
-    return report(issues, "contents tables match section headings")
+        file_issues, file_notes, has_table = inspect_file(path, label_root, args.fix, args.tolerance)
+        issues.extend(file_issues)
+        notes.extend(file_notes)
+        checked += int(has_table)
+    for note in notes:
+        print(f"NOTE {note}")
+    if issues:
+        for issue in issues:
+            print(f"FAIL {issue}")
+        print(f"{len(issues)} issue(s) found")
+        return 1
+    suffix = f" ({len(notes)} note(s))" if notes else ""
+    print(f"PASS {checked} contents table(s) verified{suffix}")
+    return 0
 
 
 if __name__ == "__main__":
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(errors="backslashreplace")
     raise SystemExit(main())

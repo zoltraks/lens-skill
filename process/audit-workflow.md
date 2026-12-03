@@ -60,7 +60,7 @@ Use this checklist to confirm you understand the input before assessing.
 | What automation signal census resulted?         | `signals` / `external` / `none` per project          |
 | What output subdirectory pattern exists?        | `version-numbered` / `date-named` / `mixed` / `none` |
 | Was a previous report found, and which mode?    | none / re-audit / re-audit + changed params / fresh  |
-| Was the run automated?                          | `automated` / `interactive`                          |
+| What decision mode applies?                     | `interactive` / `non-interactive` / `automated`      |
 
 ## Handling Thin Input
 

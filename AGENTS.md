@@ -42,7 +42,7 @@ Keep each rule in its owning document and link to it instead of duplicating it.
   The one exception is a commit completing a user-approved upstream merge, which may be made - pushing always runs on a separate request.
 - A bare `work on lens-skill` request that names no operation is standby - read this file, `SKILL.md`, and `process/skill-activation.md`, answer per its standby contract, and wait for the named operation without loading further files, resuming plans, or editing on assumption.
 - On a named operation, decide which additional skill documents the task needs and read them first, loading the smallest useful set per the router.
-- Pending questions and option surfaces are asked through the host's question mechanism, never appended to a reply in prose.
+- Follow `process/decision-modes.md` for pending questions and option surfaces.
 
 ## Local Workspace
 
@@ -72,7 +72,7 @@ Changes to audit workflow, report format, or skill behavior also exercise the re
 
 Structural, routing, or gate changes follow the procedures in `docs/MAINTENANCE.md`.
 
-A request to improve the skill from the current session follows `process/session-review.md` - gather, findings, approval gate, apply, validate - with autonomous and verbose modes for the gate behavior.
+A request to improve the skill from the current session follows `process/session-review.md` for findings, approval, application, and validation.
 
 When work runs with the `improvement` flag, every error class fixed in an artifact is encoded into the skill in the same change set - a check in `scripts/`, a contract line in `process/` or `docs/`, or a tooling rule - never left as an artifact-only fix.
 

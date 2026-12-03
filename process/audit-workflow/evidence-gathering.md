@@ -22,15 +22,15 @@ On completion, proceed to `process/audit-workflow/category-assessment.md`.
 | Toolchain Compatibility Check                     | 79   | Toolchain Compatibility Check                     |
 | Correctness Defect Census                         | 85   | Correctness Defect Census                         |
 | Lifecycle And Defaults Sweep                      | 95   | Lifecycle And Defaults Sweep                      |
-| Collected Evidence Coverage                       | 147  | Collected Evidence Coverage                       |
-| Read-depth Floor                                  | 160  | Read-depth Floor                                  |
-| Check-execution Reconciliation                    | 168  | Check-execution Reconciliation                    |
-| Candidate And Check Coverage                      | 180  | Candidate And Check Coverage                      |
-| Shared Evidence Capture (`work/audit-model.json`) | 217  | Shared Evidence Capture (`work/audit-model.json`) |
-| Verification Plan                                 | 236  | Verification Plan                                 |
-| No Execution                                      | 274  | No Execution                                      |
-| Evidence Ledger                                   | 292  | Evidence Ledger                                   |
-| Claim And Evidence Traceability                   | 323  | Claim And Evidence Traceability                   |
+| Collected Evidence Coverage                       | 149  | Collected Evidence Coverage                       |
+| Read-depth Floor                                  | 162  | Read-depth Floor                                  |
+| Check-execution Reconciliation                    | 170  | Check-execution Reconciliation                    |
+| Candidate And Check Coverage                      | 182  | Candidate And Check Coverage                      |
+| Shared Evidence Capture (`work/audit-model.json`) | 219  | Shared Evidence Capture (`work/audit-model.json`) |
+| Verification Plan                                 | 238  | Verification Plan                                 |
+| No Execution                                      | 276  | No Execution                                      |
+| Evidence Ledger                                   | 294  | Evidence Ledger                                   |
+| Claim And Evidence Traceability                   | 325  | Claim And Evidence Traceability                   |
 
 ## Evidence Gathering
 

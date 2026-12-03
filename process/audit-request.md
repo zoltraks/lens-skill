@@ -38,7 +38,7 @@ Two surfaces resolve before emission.
 ## Procedure
 
 1. Resolve the prompt target - the repository or subject the external agent will audit, defaulting to the working repository.
-2. Resolve `prompt-shape` and `prompt-delivery`, asking once through the host's question mechanism when the request does not name them.
+2. Resolve `prompt-shape` and `prompt-delivery` under `process/decision-modes.md` when the request does not name them.
 3. Emit the canonical skeleton below, filling the parameters clause for the configured shape.
 4. Deliver per `prompt-delivery` and stop - no intake classification, subject discovery, or audit phase runs.
 

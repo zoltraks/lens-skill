@@ -4,6 +4,9 @@
 
 > **Scope:**Report-production and skill-maintenance scripts**Key items:** table formatting, report validation, skill validation, reference integrity, self-update check
 
+`check-all.py` runs the local skill-maintenance validation suite in one compact PASS/FAIL report; file-scoped editorial tools still run per edited file.
+`check-all.json` declares the suite steps and timeouts, while `tooling.json` holds member-specific validator and scan policy.
+
 These scripts support deterministic maintenance of Lens and production of audit reports.
 
 They do not build, test, scan, install dependencies for, or execute the audited project.
