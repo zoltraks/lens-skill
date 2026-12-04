@@ -13,7 +13,7 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document for the pending decisions.
 
 Repository discovery and the blocking-gate conditions still run first:
-the document contains only the questions that are actually pending in this session.
+the document contains only the questions pending in this session.
 
 Emit the document where the request directs - inline in the response by default.
 
