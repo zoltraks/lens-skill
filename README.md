@@ -28,11 +28,11 @@
 | Report Format                      | 433  | Report structure, identifiers, and style            |
 | When To Use This Skill             | 464  | Supported requests and exclusions                   |
 | What's Inside                      | 488  | Documents, references, tools, and conditional files |
-| Document Style                     | 712  | Pointer to the style rules file                     |
-| Specification                      | 720  | Agent Skills specification conformance              |
-| Verification For Skill Maintenance | 737  | Maintenance checks and regression scenarios         |
-| License                            | 758  | License for the skill itself                        |
-| Credits                            | 764  | Authorship and attribution                          |
+| Document Style                     | 715  | Pointer to the style rules file                     |
+| Specification                      | 723  | Agent Skills specification conformance              |
+| Verification For Skill Maintenance | 740  | Maintenance checks and regression scenarios         |
+| License                            | 761  | License for the skill itself                        |
+| Credits                            | 767  | Authorship and attribution                          |
 
 ## Overview
 
@@ -503,6 +503,7 @@ lens-skill/
 ├── principles/
 │   ├── README.md                          # Evaluation-rules index
 │   ├── evaluation-rules.md                # Evidence-only, no assumptions, neutrality, status markers, constraints
+│   ├── multilingual-output.md             # Non-English reports and language pairs, loaded only when needed
 │   └── output-style.md                    # Tone, fixed vocabularies, consistency, determinism
 ├── process/
 │   ├── README.md                          # Process index: procedures, contracts, lifecycle operations
@@ -516,6 +517,8 @@ lens-skill/
 │   │   ├── report-synthesis.md            # Synthesis phase: drafting, assembly, counter-evidence
 │   │   ├── report-validation.md           # Validation phase: mechanical gates, decision checks
 │   │   ├── final-adjustments.md           # Final Adjustments phase: confirmation, corrections, delivery
+│   │   ├── re-audit.md                    # Conditional: audit-mode gate and re-audit procedure
+│   │   ├── multi-project-audit.md         # Conditional: several projects or several report types
 │   │   └── regression-scenarios.md        # Skill-maintenance regression scenario table
 │   ├── audit-model.md                     # Evidence-to-finding pipeline and canonical audit-model.json
 │   ├── evidence-contract.md               # Evidence, execution, confidence, and decision rules

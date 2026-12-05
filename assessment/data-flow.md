@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Data flow diagrams, trust boundaries, data stores, inter-process flows **Key items:** Level-0 context diagram, Level-1 decomposition, external entities, processes, data stores, trust boundaries
+> **Scope:** Data flow diagrams, trust boundaries, data stores, inter-process flows
+
+> **Key items:** Level-0 context diagram, Level-1 decomposition, external entities, processes, data stores, trust boundaries
 
 This file guides construction of a data flow model that makes the system's data movement and trust boundaries explicit.
 

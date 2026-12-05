@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Structured threat enumeration using STRIDE, mapped to trust boundaries and data flows **Key items:** Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege, attack surface, trust boundaries
+> **Scope:** Structured threat enumeration using STRIDE, mapped to trust boundaries and data flows
+
+> **Key items:** Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege, attack surface, trust boundaries
 
 This file guides a structured threat model of the system using the STRIDE framework, anchored to the data flow model in `assessment/data-flow.md`.
 

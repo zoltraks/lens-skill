@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The Scope Definition phase of the audit workflow - scope statement, domain profile, verification scope, and criteria planning **Key items:** scope, domain profile, verification scope, criteria planning
+> **Scope:** The Scope Definition phase of the audit workflow - scope statement, domain profile, verification scope, and criteria planning
+
+> **Key items:** scope, domain profile, verification scope, criteria planning
 
 This file is a phase of the audit workflow indexed by `process/audit-workflow.md`.
 

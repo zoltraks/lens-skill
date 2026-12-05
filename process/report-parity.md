@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The mandatory core checklist applied to every audit report and the consistency gate that runs before a report is marked final **Key items:** core checklist, capability set, consistency gate, applicability justifications, cross-report discovery
+> **Scope:** The mandatory core checklist applied to every audit report and the consistency gate that runs before a report is marked final
+
+> **Key items:** core checklist, capability set, consistency gate, applicability justifications, cross-report discovery
 
 This file defines what a complete audit report must contain regardless of subject, language, or detail level.
 
@@ -50,7 +52,7 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 | PAR-28 | Check-execution reconciliation is present: every activated probe and every applicable check in the loaded assessment files produced `EVD` rows or a recorded `NOT ASSESSED` or `inapplicable` skip                    | `process/audit-workflow/evidence-gathering.md`                        |
 | PAR-29 | The read-depth floor is honored: `Sampled` and `Listed` rows in the read-depth table carry justifications and touch no file an activated check reaches                                                                | `process/report-format/methodology-scoring.md`                        |
 | PAR-30 | When Requirements Conformance applies, the conformance table enumerates every stated requirement and acceptance criteria entry, one row each                                                                          | `assessment/requirements-conformance.md`                              |
-| PAR-31 | Every `FND` row in each Technical Findings summary table has exactly one `### FND-<id>:` block and every block has exactly one summary row - a truncated or partial emission reconciles before delivery               | `process/report-format/findings-registers.md`                         |
+| PAR-31 | Every `FND` row in each Technical Findings summary table has exactly one `### FND-<id>` block and every block has exactly one summary row - a truncated or partial emission reconciles before delivery                | `process/report-format/findings-registers.md`                         |
 | PAR-32 | When generation constraints force the report below the declared detail level or register layout, the Document Information and Limitations sections declare the effective level and the compressed element             | `process/report-format/methodology-scoring.md`                        |
 | PAR-33 | When a report extends or rebuilds an existing report, `EVD` references in added or carried content resolve to the report's single evidence ledger - numbering is remapped to the inherited ledger, never duplicated   | `process/report-format.md`                                            |
 

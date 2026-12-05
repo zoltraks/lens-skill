@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Topology and authority of a repository's agent-guidance documentation set - entry routes, index of record, topic ownership, role resolution, restricted directories, and vendored-document currency **Key items:** entry route, index of record, consolidated topology, owner selection, role resolution, restricted directories, vendored documents, execution policy
+> **Scope:** Topology and authority of a repository's agent-guidance documentation set - entry routes, index of record, topic ownership, role resolution, restricted directories, and vendored-document currency
+
+> **Key items:** entry route, index of record, consolidated topology, owner selection, role resolution, restricted directories, vendored documents, execution policy
 
 This file guides assessment of whether a repository's agent-facing guidance documents form a coherent set: whether an agent entering at a documented entry point reaches authoritative rules, whether exactly one document declares which documents are authoritative, and whether declared documentation roles resolve to real paths.
 

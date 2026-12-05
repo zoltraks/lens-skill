@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for Node.js runtimes, npm packages, Express/Fastify services, and Node-based CLIs **Key items:** release floor, manifest fields, lockfile rules, security checklist, testing and packaging expectations
+> **Scope:** Checkable constraints for Node.js runtimes, npm packages, Express/Fastify services, and Node-based CLIs
+
+> **Key items:** release floor, manifest fields, lockfile rules, security checklist, testing and packaging expectations
 
 This file distills the authoritative Node.js, npm, Express, Fastify, and OWASP sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source alone.
 

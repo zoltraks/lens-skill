@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for PHP services and libraries**Key items:** PSR-4 autoload layout, PSR-12 style, Composer commands, PHPUnit, PHPStan ladder, php.ini hardening
+> **Scope:** Checkable constraints for PHP services and libraries
+
+> **Key items:** PSR-4 autoload layout, PSR-12 style, Composer commands, PHPUnit, PHPStan ladder, php.ini hardening
 
 This file distills the PHP-FIG standards, PHP security manual, Composer, PHPUnit, PHPStan, and OWASP PHP sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

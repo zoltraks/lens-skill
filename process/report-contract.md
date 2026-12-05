@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**The mechanically enforced surface of every Lens report**Key items:** required sections, field syntax, token vocabularies, style-specific rules
+> **Scope:** The mechanically enforced surface of every Lens report
+
+> **Key items:** required sections, field syntax, token vocabularies, style-specific rules
 
 This file lists only what `scripts/validate-report.py` enforces - nothing more.
 
@@ -16,15 +18,15 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 | Section                     | Line | What it covers                                 |
 |-----------------------------|------|------------------------------------------------|
-| Every Report                | 29   | Heading, table, and field rules for all styles |
-| Field Blocks                | 56   | Document Information and finding field syntax  |
-| Token Casing                | 78   | Vocabulary casing rules                        |
-| Scorecard And Overall Score | 88   | Dimension list and overall score computation   |
-| Multi-Project               | 103  | Per-project block rules                        |
-| Audit Style                 | 111  | Audit decision and audit legacy variant rules  |
-| Hunt Style                  | 136  | Hunt defect and hunt legacy variant rules      |
-| Review Style                | 173  | Review variant rules                           |
-| Generated Contract          | 185  | Machine-rendered constants block               |
+| Every Report                | 31   | Heading, table, and field rules for all styles |
+| Field Blocks                | 58   | Document Information and finding field syntax  |
+| Token Casing                | 80   | Vocabulary casing rules                        |
+| Scorecard And Overall Score | 90   | Dimension list and overall score computation   |
+| Multi-Project               | 105  | Per-project block rules                        |
+| Audit Style                 | 113  | Audit decision and audit legacy variant rules  |
+| Hunt Style                  | 138  | Hunt defect and hunt legacy variant rules      |
+| Review Style                | 175  | Review variant rules                           |
+| Generated Contract          | 187  | Machine-rendered constants block               |
 
 ## Every Report
 
@@ -40,8 +42,8 @@ Read the sections the task needs - grep the `## ` headings for the section map.
   Link markup counts toward cell width, which is why register titles stay terse.
 - Every table's separator widths match its header cell widths and all pipes align vertically - run `scripts/format-table.py` rather than aligning by hand.
   Column widths count the full `[text](target)` markup - brackets, text, and target together.
-- Every register identifier (`EVD`, `FND`, `RSK`, `REC`, `TDR`, `PAR`) cited outside its defining location links to its definition - `### <ID>:` heading anchors for block registers, the register's section anchor for `EVD` / `PAR` rows - and every such link resolves to a real heading anchor, and `scripts/link-references.py` applies the pass.
-- The `### <ID>:` headings of register blocks stay plain - wrapping a heading's text in a link destroys the anchor its citations resolve to, so links point at a heading and never wrap it.
+- Every register identifier (`EVD`, `FND`, `RSK`, `REC`, `TDR`, `PAR`) cited outside its defining location links to its definition - `### <ID>` heading anchors for block registers, the register's section anchor for `EVD` / `PAR` rows - and every such link resolves to a real heading anchor, and `scripts/link-references.py` applies the pass.
+- The `### <ID>` headings of register blocks stay plain - wrapping a heading's text in a link destroys the anchor its citations resolve to, so links point at a heading and never wrap it.
 - No trailing whitespace, and the closing line `End of audit report` is never written.
 - Document Information carries `Report Style`, `Evidence Mode`, and a `Subject Revision` snapshot anchor.
 - A report under `Evidence Mode: source-only` carries a `Further Verification` - under `executed-readonly` or `executed-commands` an `Executed Evidence` replaces it, and an executed `review` -style report additionally carries an Artifact Manifest.

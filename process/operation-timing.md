@@ -8,7 +8,7 @@
 
 This file defines how Lens closes an operation with its time report.
 
-Evidence-gated context reporting lives in `process/context-usage.md`; qualifying elements print before this report.
+Evidence-gated context reporting lives in `process/context-usage.md`, and qualifying elements print before this report.
 
 ## Trigger
 
@@ -30,7 +30,7 @@ Modes are named in the request text, never resolved from environment variables.
 
 ## Timing
 
-The default timing sentence is mandatory even when no reporting mode is named. The `timing`, `verbose`, and `diagnostic` modes add report elements; they do not arm the sentence itself.
+The default timing sentence is mandatory even when no reporting mode is named. The `timing`, `verbose`, and `diagnostic` modes add report elements, but they do not arm the sentence itself.
 Before closing, verify that the timing sentence is the final sentence after every table and code block. When no start clock was captured, close with `<description> operation timing was not measured` as the final sentence instead of inventing or reconstructing elapsed time.
 
 The agent notes the system clock before starting the operation's work.

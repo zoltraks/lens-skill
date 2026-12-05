@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The organization model an audit builds from the structure scan, and the responsibility inventory that maps what each area actually does **Key items:** area map, declared versus observed responsibility, responsibility inventory, producer-consumer edges, ownership findings
+> **Scope:** The organization model an audit builds from the structure scan, and the responsibility inventory that maps what each area actually does
+
+> **Key items:** area map, declared versus observed responsibility, responsibility inventory, producer-consumer edges, ownership findings
 
 This file defines the two intermediate artifacts the architecture-analyzer stage of `process/audit-model.md` builds before structural findings are evaluated.
 

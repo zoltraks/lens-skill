@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable anchors for supply-chain integrity and advisory conventions**Key items:**
-> SLSA levels, OpenSSF Scorecard checks, provenance vocabulary, GHSA/OSV advisory format
+> **Scope:** Checkable anchors for supply-chain integrity and advisory conventions
+
+> **Key items:** SLSA levels, OpenSSF Scorecard checks, provenance vocabulary, GHSA/OSV advisory format
 
 This file distills the SLSA, OpenSSF Scorecard, GitHub Advisory Database, and OSV sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Registry of the authoritative external sources Lens relies on, each mapped to the local corpus file that consolidates it **Key items:** canonical addresses, publishers, consuming reference files, consolidation status, applicability metadata
+> **Scope:** Registry of the authoritative external sources Lens relies on, each mapped to the local corpus file that consolidates it
+
+> **Key items:** canonical addresses, publishers, consuming reference files, consolidation status, applicability metadata
 
 This catalog is the single registry mapping each live source to its bundled static digest.
 
@@ -32,10 +34,10 @@ Statuses: `pending` (registered, not yet consolidated), `distilled` (consolidate
 
 | Section                            | Line | What it covers                                   |
 |------------------------------------|------|--------------------------------------------------|
-| Sources                            | 40   | Source registry grouped by consuming corpus file |
-| Session-Derived Files              | 606  | Corpus files built from session knowledge        |
-| Unresolved And Alternate Addresses | 622  | Fetch failures and working alternates            |
-| Maintenance                        | 641  | Row-addition and canonicalization rules          |
+| Sources                            | 42   | Source registry grouped by consuming corpus file |
+| Session-Derived Files              | 608  | Corpus files built from session knowledge        |
+| Unresolved And Alternate Addresses | 624  | Fetch failures and working alternates            |
+| Maintenance                        | 643  | Row-addition and canonicalization rules          |
 
 ## Sources
 

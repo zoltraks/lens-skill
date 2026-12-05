@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** How to judge whether a project's own development-standard documents are scoped, detectable, verifiable, and enforceable - the meta-level structure that makes a standard an audit instrument rather than a style essay **Key items:** scope and precedence, detection-first intake, non-negotiables, verification section, definition of done, versioned snapshots, source attribution
+> **Scope:** How to judge whether a project's own development-standard documents are scoped, detectable, verifiable, and enforceable - the meta-level structure that makes a standard an audit instrument rather than a style essay
+
+> **Key items:** scope and precedence, detection-first intake, non-negotiables, verification section, definition of done, versioned snapshots, source attribution
 
 This file is distilled from engineering-standard corpora supplied to the maintainer during skill upkeep.
 

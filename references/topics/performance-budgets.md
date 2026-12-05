@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for performance budgets, their measurement discipline, and CI enforcement across frontend, service, CLI, and database surfaces **Key items:** budget tables by surface, percentile discipline, regression gates, detection signals
+> **Scope:** Checkable constraints for performance budgets, their measurement discipline, and CI enforcement across frontend, service, CLI, and database surfaces
+
+> **Key items:** budget tables by surface, percentile discipline, regression gates, detection signals
 
 This file distills the Core Web Vitals, Lighthouse CI, k6, and hyperfine sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

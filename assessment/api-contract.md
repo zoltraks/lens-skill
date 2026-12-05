@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** API specification conformance, schema validation, error standardization, versioning, spec-to-code agreement **Key items:** OpenAPI/contract presence, request and response schema enforcement, RFC 9457 error format, versioning strategy, OWASP API Security Top 10 (2023)
+> **Scope:** API specification conformance, schema validation, error standardization, versioning, spec-to-code agreement
+
+> **Key items:** OpenAPI/contract presence, request and response schema enforcement, RFC 9457 error format, versioning strategy, OWASP API Security Top 10 (2023)
 
 This file guides assessment of whether a system that exposes an API conforms to its own contract and to API design standards, and whether a system that consumes a documented API contract calls it conformantly.
 

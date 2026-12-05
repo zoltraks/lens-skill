@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Agent Skills specification conformance, agent-facing artifact discovery, authored versus installed classification, skill structure, progressive disclosure, triggering description quality, file reference integrity, skill collections, agent configuration formats **Key items:** SKILL.md frontmatter, directory structure, embedded skills, per-skill matrix, description triggering, spec baseline, file references, artifact inventory
+> **Scope:** Agent Skills specification conformance, agent-facing artifact discovery, authored versus installed classification, skill structure, progressive disclosure, triggering description quality, file reference integrity, skill collections, agent configuration formats
+
+> **Key items:** SKILL.md frontmatter, directory structure, embedded skills, per-skill matrix, description triggering, spec baseline, file references, artifact inventory
 
 This file guides assessment of whether a project that is an Agent Skill, contains Agent Skills, is a skill collection, or ships other agent-facing configuration conforms to the [Agent Skills specification](https://agentskills.io/specification) and follows the quality practices defined by the skill-creator skill.
 
@@ -28,16 +30,16 @@ Treat a frontmatter field that contradicts the spec as a conformance finding.
 
 | Section                              | Line | What it covers                                |
 |--------------------------------------|------|-----------------------------------------------|
-| Agent-Facing Artifact Discovery      | 42   | Locating skills and agent configuration files |
-| Authored Versus Installed            | 79   | Classification signals and exclusion handling |
-| When This Applies                    | 113  | Applicability and N/A conditions              |
-| What To Evaluate                     | 125  | Per-skill conformance dimensions              |
-| Collection-Level Checks              | 158  | Multi-skill consistency and inventory         |
-| Agent Skills Specification Reference | 169  | Field-constraint table and clause citations   |
-| Evidence To Look For                 | 186  | Source signals per dimension                  |
-| Status Criteria                      | 205  | PASS through N/A verdict definitions          |
-| Common Risks                         | 225  | Typical failure modes                         |
-| What Raises Confidence               | 242  | Positive evidence signals                     |
+| Agent-Facing Artifact Discovery      | 44   | Locating skills and agent configuration files |
+| Authored Versus Installed            | 81   | Classification signals and exclusion handling |
+| When This Applies                    | 115  | Applicability and N/A conditions              |
+| What To Evaluate                     | 127  | Per-skill conformance dimensions              |
+| Collection-Level Checks              | 160  | Multi-skill consistency and inventory         |
+| Agent Skills Specification Reference | 171  | Field-constraint table and clause citations   |
+| Evidence To Look For                 | 188  | Source signals per dimension                  |
+| Status Criteria                      | 207  | PASS through N/A verdict definitions          |
+| Common Risks                         | 227  | Typical failure modes                         |
+| What Raises Confidence               | 244  | Positive evidence signals                     |
 
 ## Agent-Facing Artifact Discovery
 

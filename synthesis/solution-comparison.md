@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Surfacing and presenting engineering trade-offs as a standalone section and within findings **Key items:** option comparisons, cost versus quality, speed versus maintainability, simplicity versus flexibility
+> **Scope:** Surfacing and presenting engineering trade-offs as a standalone section and within findings
+
+> **Key items:** option comparisons, cost versus quality, speed versus maintainability, simplicity versus flexibility
 
 This file guides trade-off reasoning that appears in two places:
 

@@ -2,16 +2,18 @@
 
 ## Purpose
 
-> **Scope:** Document information, audit-type coverage, and glossary at the top of the report **Key items:** document information, coverage matrix, glossary, descriptive-mode gate
+> **Scope:** Document information, audit-type coverage, and glossary at the top of the report
+
+> **Key items:** document information, coverage matrix, glossary, descriptive-mode gate
 
 ## Contents
 
 | Section              | Line | What it covers                       |
 |----------------------|------|--------------------------------------|
-| Document Information | 16   | Report metadata and revisions        |
-| Contents             | 134  | Linked navigation of report sections |
-| Audit Coverage       | 148  | Coverage of canonical audit types    |
-| Glossary             | 196  | Abbreviation and acronym definitions |
+| Document Information | 18   | Report metadata and revisions        |
+| Contents             | 136  | Linked navigation of report sections |
+| Audit Coverage       | 150  | Coverage of canonical audit types    |
+| Glossary             | 198  | Abbreviation and acronym definitions |
 
 ## Document Information
 
@@ -52,7 +54,7 @@ Rows appear in this order, each label in the first column and its value in the s
 - `Evaluation Scale` - `1-10`, `1-5`, `1-3`, `5 stars`, or `3 stars`.
 
 - `Language` - the report language, required on every report - an English report writes `English`, a translation writes its own language name.
-- `Translations` - the sibling language renderings of the same report, written only when the run ships a language pair per `principles/output-style.md`:
+- `Translations` - the sibling language renderings of the same report, written only when the run ships a language pair per `principles/multilingual-output.md`:
   names each sibling file and its language, for example `AUDIT-1.4-PL.md (Polish)` in the English report and `AUDIT-1.4-EN.md (English - canonical)` in the translation.
   Omit the row on a single-language report.
 - `Audit Purpose` - engineering improvement, production readiness, or technical due diligence.
@@ -70,7 +72,7 @@ Rows appear in this order, each label in the first column and its value in the s
   Before the remaining skill rule documents are loaded - to the final clock reading before report delivery. The window spans document familiarization, evidence gathering, report part composition, concatenation, formatting, and validation, and an interrupted or re-done assembly does not reset the start timestamp.
 - `Previous Report` - the previous report path and revision, only on a confirmed re-audit.
   Omit the row on a fresh audit.
-  The cell names a report file that exists in the delivery tree - never cite a title or filename for a document that was not produced; when the revision's evidence is restated without a produced predecessor, the cell records `None` and names the sibling reports sharing the evidence instead.
+  The cell names a report file that exists in the delivery tree - never cite a title or filename for a document that was not produced. When the revision's evidence is restated without a produced predecessor, the cell records `None` and names the sibling reports sharing the evidence instead.
 - `Projects` - the audited project names rendered as links to their `##` sections, multi-project reports only - `[api-service](#api-service)`.
 
 Omit a row entirely when the input does not establish its value.
@@ -137,7 +139,7 @@ Under the default `audit` style a `## Contents` section is required and sits imm
 
 Group its entries under the bold reader-task labels `**Scope and context**`, `**Overview and decisions**`, `**Dependencies and conformance**`, `**Methodology and evidence**`, `**Engineering assessment**`, `**Findings and action**`, and `**Glossary and sources**` - navigation grouping only, never extra heading levels.
 
-The groups link every substantive section plus direct links to the `### Scorecard Summary` and `### Immediate Actions` subsections; they never list individual `###` register records.
+The groups link every substantive section plus direct links to the `### Scorecard Summary` and `### Immediate Actions` subsections. They never list individual `###` register records.
 
 Under `audit (legacy)` a `## Contents` is optional and flat, following Document Information.
 

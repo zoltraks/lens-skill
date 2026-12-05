@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The Synthesis phase of the audit workflow - style dispatch, report part assembly, reconciliations, and the counter-evidence review **Key items:** style dispatch, part assembly, counter-evidence review
+> **Scope:** The Synthesis phase of the audit workflow - style dispatch, report part assembly, reconciliations, and the counter-evidence review
+
+> **Key items:** style dispatch, part assembly, counter-evidence review
 
 This file is a phase of the audit workflow indexed by `process/audit-workflow.md`.
 
@@ -153,7 +155,7 @@ Run the Pre-Delivery Mechanical Checklist and the formatting script on the assem
 
 ## Register-and-block Reconciliation
 
-After any emission path - part assembly, in-place edit, or chunked append - verify every `FND` row in each Technical Findings summary table pairs with exactly one `### FND-<id>:` block and the file ends on a complete line.
+After any emission path - part assembly, in-place edit, or chunked append - verify every `FND` row in each Technical Findings summary table pairs with exactly one `### FND-<id>` block and the file ends on a complete line.
 
 A row without a block or a block without a row is truncated emission, not a valid report.
 

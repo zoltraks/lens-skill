@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** AI and machine-learning system risk, provenance, evaluation, safety, privacy, and operational controls **Key items:** model and data provenance, evaluation, misuse resistance, monitoring, rollback
+> **Scope:** AI and machine-learning system risk, provenance, evaluation, safety, privacy, and operational controls
+
+> **Key items:** model and data provenance, evaluation, misuse resistance, monitoring, rollback
 
 This file guides assessment of a software project that trains, fine-tunes, serves, or materially depends on an AI or machine-learning model.
 

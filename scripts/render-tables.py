@@ -370,7 +370,7 @@ def render_risks(model: dict, project: str | None) -> str:
     """Risk register table: one row per model risk.
 
     The Description cell carries the block title so the register row matches
-    its `### <ID>: <title>` detail block, per the register-fields contract.
+    its `### <ID> <title>` detail block, per the register-fields contract.
     """
     prefix = f"{project}::" if project else ""
     rows = []
@@ -537,7 +537,7 @@ SPLICE_MARKERS = {
 
 
 def block_titles(text: str) -> dict[str, str]:
-    """Map `### <id>:` heading prefixes to their block titles."""
+    """Map `### <id>` heading prefixes to their block titles."""
     titles = {}
     for match in re.finditer(
         r"^### ((?:FND|RSK|REC|TDR)-[A-Z]+-\d{3}):?\s+(.+)$", text, re.MULTILINE
@@ -581,7 +581,9 @@ def splice_table(report: Path, marker: str, table: str) -> bool:
     )
     if updated == text:
         return False
-    report.write_text(updated, encoding="utf-8")
+    eol = "\r\n" if b"\r\n" in report.read_bytes() else "\n"
+    with open(report, "w", encoding="utf-8", newline=eol) as handle:
+        handle.write(updated)
     return True
 
 
@@ -710,7 +712,7 @@ def main(argv: list[str]) -> int:
     text = "\n\n".join(render() for render in selected) + "\n"
 
     if args.output:
-        Path(args.output).write_text(text, encoding="utf-8")
+        Path(args.output).write_text(text, encoding="utf-8", newline="\n")
     else:
         sys.stdout.write(text)
     return 0

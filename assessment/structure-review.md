@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Physical organization of directories, files, source code components, code division, and in-code identifier naming **Key items:** per-component evaluation, directory hierarchy, file naming, language-idiomatic code division, class/method/variable naming, supporting-artifact placement, fallback for unlisted stacks
+> **Scope:** Physical organization of directories, files, source code components, code division, and in-code identifier naming
+
+> **Key items:** per-component evaluation, directory hierarchy, file naming, language-idiomatic code division, class/method/variable naming, supporting-artifact placement, fallback for unlisted stacks
 
 This file guides assessment of how a project organizes its directories, files, source code components, code division, and identifier naming.
 

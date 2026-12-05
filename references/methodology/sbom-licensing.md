@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable anchors for SBOM content, license identification, and license-file placement **Key items:** CISA minimum elements, SPDX identifiers, CycloneDX component model, REUSE per-file convention, OSI classification
+> **Scope:** Checkable anchors for SBOM content, license identification, and license-file placement
+
+> **Key items:** CISA minimum elements, SPDX identifiers, CycloneDX component model, REUSE per-file convention, OSI classification
 
 This file distills the CISA, SPDX, CycloneDX, REUSE, and OSI sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

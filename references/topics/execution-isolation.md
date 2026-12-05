@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Session-proven procedure for commissioned non-mutating execution under the `executed-readonly` and `executed-commands` evidence modes **Key items:** environment census, isolation recipe, bounded inputs, proxy labeling, adaptation harnesses, failure-output mining, result triage
+> **Scope:** Session-proven procedure for commissioned non-mutating execution under the `executed-readonly` and `executed-commands` evidence modes
+
+> **Key items:** environment census, isolation recipe, bounded inputs, proxy labeling, adaptation harnesses, failure-output mining, result triage
 
 This file defines how commissioned checks run without touching the audited tree and how their results become reliable evidence.
 

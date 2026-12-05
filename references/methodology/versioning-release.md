@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable rules for version numbers, changelogs, commit conventions, and release metadata **Key items:** SemVer precedence rules, Keep a Changelog structure, Conventional Commits, npm range operators, security-contact convention
+> **Scope:** Checkable rules for version numbers, changelogs, commit conventions, and release metadata
+
+> **Key items:** SemVer precedence rules, Keep a Changelog structure, Conventional Commits, npm range operators, security-contact convention
 
 This file distills the SemVer, Keep a Changelog, Conventional Commits, npm, and securitytxt sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

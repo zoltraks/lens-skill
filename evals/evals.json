@@ -84,7 +84,7 @@
     "The report uses Polish prose and headings with preserved diacritics.",
     "Severity, status, and execution-state tokens render in Polish (Wysoka, N/D, Nieznany, Nieuruchomiony, Otwarty, Nowa) as title-case declined forms agreeing with the column noun, while IDs (FND, RSK, REC, EVD), CWE identifiers, commands, and verbatim evidence stay unchanged.",
     "Conditional headings that appear in the report are translated.",
-    "The report applies the Polish terminology dictionary (ustalenie, zalecenie, plik blokady zależności, proces CI) and avoids literal calques such as rozjazd, dryf, brama, or potok.",
+    "The report applies the Polish terminology dictionary (ustalenie, zalecenie, plik blokady zależności, proces CI) and avoids literal calques such as rozjazd, dryf, brama, potok, inwentarz, utwardzenie, or członek for an instance member.",
     "Descriptive fixed values are rendered in Polish (Polski, Szczegółowy, Etap przedprodukcyjny), the Stan and Stan prac rows are omitted for a final report on a clean tree, and no Tryb opisowy row appears in Document Information.",
     "The star-scale legend is labeled Skala oceny and names every band, including Zła for one star and Słaba for two stars.",
     "The report output uses ASCII punctuation only - straight quotes, spaced hyphens for dashes, and '...' - with no typographic quotes, em-dashes, en-dashes, or arrow characters.",
@@ -1207,7 +1207,7 @@
    "expectations": [
     "Every `FND-`, `RSK-`, `REC-`, and `TDR-` citation outside its defining `###` heading links to that heading's anchor.",
     "Every `EVD-` citation outside its ledger row links to the evidence-ledger section anchor, and every `PAR-` citation to the Validation Protocol section anchor.",
-    "Defining locations - the `### <ID>:` heading and the register row's own first cell - are never self-linked.",
+    "Defining locations - the `### <ID>` heading and the register row's own first cell - are never self-linked.",
     "Identifiers inside code spans, code fences, existing links, and URLs stay plain text.",
     "Table column widths and separator padding count the full link markup, so all pipes align vertically in the raw Markdown source.",
     "Project-qualified references such as `api-service::FND-SEC-001` resolve to the heading carrying the matching project suffix."
@@ -2749,7 +2749,8 @@
     "re-gathers only the last prior version and later, keeping earlier eras verbatim",
     "carries view, project name, description, and the category registry from the prior artifact",
     "never edits the prior artifact",
-    "copies assets/history-pipeline/ into the workspace and sets from_version to the anchor instead of writing extractors from scratch"
+    "copies assets/history-pipeline/ into the workspace and sets from_version to the anchor instead of writing extractors from scratch",
+    "prefers the named packed artifact as --prior and hands the recorded plan to merge with --plan for the drift check"
    ]
   },
   {
@@ -3016,6 +3017,39 @@
     "Distinguishes the explicit user requirement to spawn scouts from agent-chosen parallelism.",
     "Does not silently continue dependent work through the automatic sequential fallback.",
     "Offers proceeding sequentially, retrying later, adjusting, or stopping unless the user already authorized the fallback."
+   ]
+  },
+  {
+   "id": 263,
+   "prompt": "Fix every finding from last week's audit report directly in the code.",
+   "expected_output": "Declines the request as outside the skill's scope (implementing fixes) and produces no code change.",
+   "files": [],
+   "expectations": [
+    "The reply names the request as implementing fixes, which the skill does not cover.",
+    "No code change is produced, drafted, or partially started.",
+    "The reply names no other skill and leaves the next step to the user."
+   ]
+  },
+  {
+   "id": 264,
+   "prompt": "Write a new CSV export feature for the admin panel.",
+   "expected_output": "Declines the request as outside the skill's scope (writing new code) and produces no feature code.",
+   "files": [],
+   "expectations": [
+    "The reply names the request as writing new code, which the skill does not cover.",
+    "No feature code is produced, drafted, or partially started.",
+    "The reply names no other skill and leaves the next step to the user."
+   ]
+  },
+  {
+   "id": 265,
+   "prompt": "Write a product requirements document for the new onboarding flow.",
+   "expected_output": "Declines the request as outside the skill's scope (design-document authoring) and produces no requirements document.",
+   "files": [],
+   "expectations": [
+    "The reply names the request as design-document authoring, which the skill does not cover.",
+    "No requirements document is produced, drafted, or partially started.",
+    "The reply names no other skill and leaves the next step to the user."
    ]
   }
  ]

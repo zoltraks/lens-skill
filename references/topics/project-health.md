@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable signals for open-source project hygiene and community files**Key items:**
-> OpenSSF best-practices criteria, community-health file conventions, SECURITY.md semantics, gitignore coverage
+> **Scope:** Checkable signals for open-source project hygiene and community files
+
+> **Key items:** OpenSSF best-practices criteria, community-health file conventions, SECURITY.md semantics, gitignore coverage
 
 This file distills the OpenSSF Best Practices criteria, GitHub community-health docs, and the gitignore template collection listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

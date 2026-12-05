@@ -2,14 +2,16 @@
 
 ## Purpose
 
-> **Scope:**Auditing methodology and scoring rubric sections**Key items:** method, standards, evidence ledger, score bands, ISO crosswalk
+> **Scope:** Auditing methodology and scoring rubric sections
+
+> **Key items:** method, standards, evidence ledger, score bands, ISO crosswalk
 
 ## Contents
 
 | Section              | Line | What it covers                             |
 |----------------------|------|--------------------------------------------|
-| Auditing Methodology | 14   | Method, standards, criteria matrix, ledger |
-| Scoring Rubrics      | 245  | Score bands, grouping, ISO crosswalk       |
+| Auditing Methodology | 16   | Method, standards, criteria matrix, ledger |
+| Scoring Rubrics      | 247  | Score bands, grouping, ISO crosswalk       |
 
 ## Auditing Methodology
 

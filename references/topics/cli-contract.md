@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The checkable contract a command-line tool keeps with scripts, agents, and users **Key items:** stdout/stderr separation, exit-code taxonomy, discoverability, machine-readable output stability, non-interactive behavior, artifact freshness
+> **Scope:** The checkable contract a command-line tool keeps with scripts, agents, and users
+
+> **Key items:** stdout/stderr separation, exit-code taxonomy, discoverability, machine-readable output stability, non-interactive behavior, artifact freshness
 
 This file distills the Command Line Interface Guidelines, POSIX utility conventions, and the NO_COLOR specification listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

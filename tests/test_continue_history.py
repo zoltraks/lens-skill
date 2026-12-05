@@ -92,6 +92,46 @@ class ContinueHistoryTests(unittest.TestCase):
                               str(root / "update.json"), "--out", str(root / "out.json"))
                 self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_merge_warns_when_prior_drifts_from_recorded_plan(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            stale = _prior()
+            stale["versions"] = stale["versions"][:1]
+            stale["project"]["generated"] = "2025-12-01T00:00:00+00:00"
+            stale["project"]["head"] = "0" * 40
+            (root / "stale.json").write_text(json.dumps(stale), encoding="utf-8")
+            (root / "update.json").write_text(json.dumps(_update()), encoding="utf-8")
+            (root / "plan.json").write_text(json.dumps(
+                {"anchor": "1.1.0", "prior_head": "f" * 40,
+                 "prior_generated": "2026-01-10T00:00:00+00:00"}), encoding="utf-8")
+            result = _run("merge", "--prior", str(root / "stale.json"), "--update",
+                          str(root / "update.json"), "--out", str(root / "out.json"),
+                          "--plan", str(root / "plan.json"),
+                          "--provenance", str(root / "prov.json"))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("WARNING", result.stderr)
+            self.assertIn("anchor 1.0.0 differs from the planned 1.1.0", result.stderr)
+            self.assertIn("stale", result.stderr)
+            provenance = json.loads((root / "prov.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(provenance["prior_warnings"]), 3)
+
+    def test_merge_with_matching_plan_stays_quiet(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "prior.json").write_text(json.dumps(_prior()), encoding="utf-8")
+            (root / "update.json").write_text(json.dumps(_update()), encoding="utf-8")
+            (root / "plan.json").write_text(json.dumps(
+                {"anchor": "1.1.0", "prior_head": "f" * 40,
+                 "prior_generated": "2026-01-10T00:00:00+00:00"}), encoding="utf-8")
+            result = _run("merge", "--prior", str(root / "prior.json"), "--update",
+                          str(root / "update.json"), "--out", str(root / "out.json"),
+                          "--plan", str(root / "plan.json"),
+                          "--provenance", str(root / "prov.json"))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertNotIn("WARNING", result.stderr)
+            provenance = json.loads((root / "prov.json").read_text(encoding="utf-8"))
+            self.assertNotIn("prior_warnings", provenance)
+
     def test_plan_reports_anchor_without_repository_commits(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)

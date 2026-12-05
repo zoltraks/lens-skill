@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The canonical intermediate model every audit builds and the stage pipeline that separates collection, interpretation, scoring, and presentation **Key items:** `work/audit-model.json`, stage table, derivation rule, counter-evidence pass, publication stops
+> **Scope:** The canonical intermediate model every audit builds and the stage pipeline that separates collection, interpretation, scoring, and presentation
+
+> **Key items:** `work/audit-model.json`, stage table, derivation rule, counter-evidence pass, publication stops
 
 This file defines the machine-readable intermediate model that makes the audit reproducible.
 

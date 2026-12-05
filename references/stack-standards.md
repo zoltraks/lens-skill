@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Canonical standards, guidelines, and authoritative sources per detected stack **Key items:** stack detection, canonical citations, security advisories, compatibility tooling
+> **Scope:** Canonical standards, guidelines, and authoritative sources per detected stack
+
+> **Key items:** stack detection, canonical citations, security advisories, compatibility tooling
 
 This file maps detected languages and ecosystems to the canonical references the audit should consult and cite.
 

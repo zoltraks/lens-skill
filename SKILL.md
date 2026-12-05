@@ -1,17 +1,17 @@
 ---
 name: lens-skill
 description: >-
-  Audit software and produce evidence-based engineering reviews, findings, risk registers,
-  or remediation roadmaps. Use for code quality, security, dependencies, readiness, standards,
-  or project structure. Transfer audit, evidence, verification, scoring, or reporting knowledge
-  from bounded sources into the skill. Defaults to source inspection.
+  Audits software by source inspection and produces evidence-based engineering reviews, findings,
+  risk registers, and remediation roadmaps. Use when code quality, security, dependencies,
+  release readiness, standards conformance, or project structure needs an audit, a defect hunt,
+  or a review report. Not for implementing fixes or writing new code.
 license: MIT
 compatibility: >-
   Requires access to source files and the ability to write Markdown reports.
   Python 3.10+ is used for bundled tools. External sources and upstream checks require network
   access.
 metadata:
-  version: "3.2.9"
+  version: "3.3.0"
   author: Filip Golewski
 ---
 
@@ -66,6 +66,7 @@ Resolve and present pending questions under [decision modes](process/decision-mo
 For an audit, use the workflow's intake and parameter phase before assessing the subject.
 Honor supplied parameters and the documented defaults bypass.
 Read [report contract](process/report-contract.md) and [navigation](process/navigation-rules.md) before planning a report, then open the selected style and section rules from [report format](process/report-format.md).
+From the report contract read `Every Report`, `Field Blocks`, `Token Casing`, `Scorecard And Overall Score`, and the resolved style's section only, plus `Multi-Project` when intake keeps more than one project. From the report format skip `Report Delivery And Parameter Configuration`, which the parameter phase already resolved, and read only the resolved detail level inside `Detail Level Configuration`.
 
 ## Resource Map
 

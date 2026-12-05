@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The 1-10 project scorecard, dimensions, scoring rubric, with optional 1-5, 1-3, and star-bar scales **Key items:** fixed dimensions, integer scores, star bars, evidence per score, unknown handling
+> **Scope:** The 1-10 project scorecard, dimensions, scoring rubric, with optional 1-5, 1-3, and star-bar scales
+
+> **Key items:** fixed dimensions, integer scores, star bars, evidence per score, unknown handling
 
 This file defines the comparative project scorecard.
 
@@ -18,14 +20,14 @@ A score is a summary of evidence, not an impression.
 
 | Section                          | Line | What it covers                           |
 |----------------------------------|------|------------------------------------------|
-| Table Format                     | 30   | Fixed dimension set and column order     |
-| Scoring Rubric                   | 86   | Band definitions and alternative scales  |
-| Handling Unknowns                | 189  | Unknown handling guidance                |
-| Handling Not Applicable          | 197  | N/A handling guidance                    |
-| Dimension To Category Mapping    | 209  | Dimension to assessment-category mapping |
-| ISO/IEC 25010:2023 Crosswalk     | 236  | Standards crosswalk mapping              |
-| Score Confidence And Aggregation | 272  | Confidence and aggregation rules         |
-| Rules                            | 300  | Scorecard rules                          |
+| Table Format                     | 32   | Fixed dimension set and column order     |
+| Scoring Rubric                   | 88   | Band definitions and alternative scales  |
+| Handling Unknowns                | 191  | Unknown handling guidance                |
+| Handling Not Applicable          | 199  | N/A handling guidance                    |
+| Dimension To Category Mapping    | 211  | Dimension to assessment-category mapping |
+| ISO/IEC 25010:2023 Crosswalk     | 238  | Standards crosswalk mapping              |
+| Score Confidence And Aggregation | 274  | Confidence and aggregation rules         |
+| Rules                            | 302  | Scorecard rules                          |
 
 ## Table Format
 

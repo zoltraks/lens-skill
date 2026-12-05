@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Test pyramid (unit, integration, end-to-end), TDD practice, coverage, CI automation, design-for-testability **Key items:** test layers, test-driven development, coverage evidence, automated execution, seams and injectability
+> **Scope:** Test pyramid (unit, integration, end-to-end), TDD practice, coverage, CI automation, design-for-testability
+
+> **Key items:** test layers, test-driven development, coverage evidence, automated execution, seams and injectability
 
 This file guides assessment of how the system verifies its own behavior and how amenable the code is to testing.
 

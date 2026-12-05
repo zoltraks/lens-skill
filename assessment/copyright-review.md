@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Verifying code originality, license compliance, and proper attribution of third-party code and assets **Key items:** original code, license headers, dependency licenses, copied snippets, attribution, binary asset rights
+> **Scope:** Verifying code originality, license compliance, and proper attribution of third-party code and assets
+
+> **Key items:** original code, license headers, dependency licenses, copied snippets, attribution, binary asset rights
 
 This file defines how to assess whether a codebase respects copyright and licensing rules.
 

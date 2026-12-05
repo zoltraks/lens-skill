@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The authored-side checklist run before report assembly and the delivery gate run before the completion message **Key items:** register shapes, link semantics, ordering, parity, timing
+> **Scope:** The authored-side checklist run before report assembly and the delivery gate run before the completion message
+
+> **Key items:** register shapes, link semantics, ordering, parity, timing
 
 The checklist consolidates what the validator enforces so authoring lands it on the first pass - run it against the assembled report before the delivery gate, and run the gate before the completion message.
 

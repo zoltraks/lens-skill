@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**The combined multi-project report layout**Key items:** project inventory, shared sections, per-project blocks
+> **Scope:** The combined multi-project report layout
+
+> **Key items:** project inventory, shared sections, per-project blocks
 
 When the audit covers more than one project in a repository or directory, the report uses a combined structure.
 

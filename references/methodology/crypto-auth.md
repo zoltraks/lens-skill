@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable anchors for credential handling, token validation, TLS posture, and secret-free configuration **Key items:** password-hash parameters, TLS expectations, JWT/OAuth rules, 12-factor config, never-logged data classes
+> **Scope:** Checkable anchors for credential handling, token validation, TLS posture, and secret-free configuration
+
+> **Key items:** password-hash parameters, TLS expectations, JWT/OAuth rules, 12-factor config, never-logged data classes
 
 This file distills the OWASP cheat sheets, JWT/OAuth RFCs, and 12-factor source listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

@@ -2,21 +2,23 @@
 
 ## Purpose
 
-> **Scope:**The conditional conformance sections of the report**Key items:** API contract, skill definition, agent guidance, AI system, standards, requirements, engineering baseline, naming and layout, API compatibility
+> **Scope:** The conditional conformance sections of the report
+
+> **Key items:** API contract, skill definition, agent guidance, AI system, standards, requirements, engineering baseline, naming and layout, API compatibility
 
 ## Contents
 
 | Section                                   | Line | What it covers                             |
 |-------------------------------------------|------|--------------------------------------------|
-| API Contract Conformance                  | 21   | API specification and security conformance |
-| Skill Definition Conformance              | 43   | Agent Skill and artifact spec conformance  |
-| Guidance Conformance                      | 94   | Guidance-set topology and ownership        |
-| AI System Assessment                      | 119  | AI model, dataset, and safety assessment   |
-| Standards Conformance                     | 133  | Project development standards conformance  |
-| Requirements Conformance                  | 186  | Declared requirements and criteria checks  |
-| Baseline Conformance                      | 223  | Bundled stack and purpose baseline floor   |
-| Structure Conformance                     | 244  | Directory, file, and code-division rules   |
-| API Compatibility & Versioning Discipline | 281  | Library API surface and SemVer discipline  |
+| API Contract Conformance                  | 23   | API specification and security conformance |
+| Skill Definition Conformance              | 45   | Agent Skill and artifact spec conformance  |
+| Guidance Conformance                      | 96   | Guidance-set topology and ownership        |
+| AI System Assessment                      | 121  | AI model, dataset, and safety assessment   |
+| Standards Conformance                     | 135  | Project development standards conformance  |
+| Requirements Conformance                  | 188  | Declared requirements and criteria checks  |
+| Baseline Conformance                      | 225  | Bundled stack and purpose baseline floor   |
+| Structure Conformance                     | 246  | Directory, file, and code-division rules   |
+| API Compatibility & Versioning Discipline | 283  | Library API surface and SemVer discipline  |
 
 ## API Contract Conformance
 

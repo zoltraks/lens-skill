@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for small glue scripts and shell-embedded code shipped inside a repository: batch files, PowerShell helpers, Python one-liners and scripts **Key items:** host discovery, quoting and encoding, stream and exit-code discipline, scratch conventions, secrets hygiene
+> **Scope:** Checkable constraints for small glue scripts and shell-embedded code shipped inside a repository: batch files, PowerShell helpers, Python one-liners and scripts
+
+> **Key items:** host discovery, quoting and encoding, stream and exit-code discipline, scratch conventions, secrets hygiene
 
 This file distills the Microsoft cmd and PowerShell documentation, the Python command-line documentation, and the SS64 command reference listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

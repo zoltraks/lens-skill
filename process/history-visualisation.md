@@ -30,7 +30,7 @@ It is not an audit and produces no report.
 | Verification        | 317  | Mechanical checks before delivery                  |
 | Incremental Reuse   | 337  | Ref-sha comparison and resume state                |
 | Continuation        | 344  | Reuse a prior visualisation, re-gather the tail    |
-| Boundaries          | 360  | Source-only limits of the operation                |
+| Boundaries          | 367  | Source-only limits of the operation                |
 
 ## Activation Contract
 
@@ -237,9 +237,9 @@ The mode is evidence-sensitive rather than project-specific: when uncertain, com
 
 ### Log Extraction
 
-The generalized `log_items` field is the era's provenance-tagged change log. Extraction mines every visible release-history document (`CHANGELOG`, `CHANGES`, `HISTORY`, `NEWS`, `RELEASE`, `RELEASES`, `release-notes`, or versioned files under release-note directories) for versioned bullets, then the merge adds independent commit-log entries, completion-record entries, and tag entries. Each item carries its `source` plus `sha` or `ref` traceability. Commit and completion entries are evidence even when a project has no curated changelog; curated entries never suppress the independent commit log.
+The generalized `log_items` field is the era's provenance-tagged change log. Extraction mines every visible release-history document (`CHANGELOG`, `CHANGES`, `HISTORY`, `NEWS`, `RELEASE`, `RELEASES`, `release-notes`, or versioned files under release-note directories) for versioned bullets, then the merge adds independent commit-log entries, completion-record entries, and tag entries. Each item carries its `source` plus `sha` or `ref` traceability. Commit and completion entries are evidence even when a project has no curated changelog. Curated entries never suppress the independent commit log.
 
-New datasets emit `log_items`; `changelog_items` remains a legacy input/output shape for older artifacts.
+New datasets emit `log_items`. `changelog_items` remains a legacy input/output shape for older artifacts.
 
 ### Merge
 
@@ -347,13 +347,20 @@ A prior visualisation is evidence the repository may no longer hold - retention,
 Continuation keeps the prior eras and re-gathers only the last included version and later.
 
 1. Recover the prior dataset - `scripts/continue-history.py plan --prior <file> --repo <target>` reads a packed HTML, a `history.json`, or a `history.js` shim and reports the anchor (the last prior version with a commit range), the kept versions, the gather range from the boundary before the anchor to the chosen ref, whether the prior head and first commit still resolve, and the carried settings.
+   Pass the named packed artifact as `--prior`, not a workspace-cached dataset file - a `gathering/out/` dataset recovered for an earlier run can silently hold an older artifact's eras, and the plan then records a prior the splice never sees.
 2. Present the plan with the mode question - continuation first and recommended, full regeneration second. A plan whose boundary before the anchor no longer resolves says so, and the anchor is re-gathered by its version signal instead of its sha.
 3. Gather and extract from the gather range only - the reference pipeline does this when `config.json` sets `from_version` to the anchor - and merge into a dataset whose first version is the anchor.
-4. Splice - `scripts/continue-history.py merge --prior <file> --update <dataset> --out
-   <history.json> --provenance <file>` keeps every prior version before the anchor verbatim,
-   takes the anchor and later versions from the update, re-bases `commit_span` indices, recomputes the anchor's `gapDays`, and carries the prior `view`, project name, description, repository, and category registry - new categories append, prior ones never change.
+4. Splice - `scripts/continue-history.py merge --prior <file> --update <dataset> --out <history.json> --provenance <file> [--plan <plan.json>]` keeps every prior version before the anchor verbatim, takes the anchor and later versions from the update, re-bases `commit_span` indices, recomputes the anchor's `gapDays`, and carries the prior `view`, project name, description, repository, and category registry - new categories append, prior ones never change.
+   Hand the recorded plan to the splice with `--plan` - the merge warns when `--prior` resolves a different anchor, head, or generation stamp than the plan recorded.
+   When a cached prior is used anyway, verify its `anchor` and `prior_head` against the plan output before splicing, and on a mismatch re-extract the dataset from the named artifact with `scripts/extract-visualisation.py` and rerun the plan against it.
 5. Verify the spliced dataset like a full run, then pack it with the carried view.
    The provenance record lands in `gathering/out/` beside `manifest.json`.
+
+The `from_version` continuation scope filters at three points, and a custom pipeline implements the same filters - the reference pipeline in `assets/history-pipeline/` is the source of truth:
+
+- Era filter - `extract_git.py` drops every era whose version precedes the anchor, so the update's first version is the anchor itself.
+- Record guards - `build_history.py` drops a record whose declared version directory precedes the anchor and a record whose add-commit index falls before the first kept era, while a record whose add-commit the gathered range never saw lands in `notes/unassigned.json`.
+- Dependency guard - `build_history.py` folds dependency and milestone events into an era only when their commit sha belongs to a kept era, so pre-anchor events never leak into the update.
 
 Continuation never edits the prior artifact, and a request for a full regeneration still carries the prior settings unless it names new ones.
 

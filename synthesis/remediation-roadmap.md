@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Prioritized, traceable remediation plan with Impact vs Effort matrix, complexity ratings, and explicit verification steps **Key items:** `REC-[001]` indexing, `FND-XXX` traceability, priority tiers, non-prescriptive options
+> **Scope:** Prioritized, traceable remediation plan with Impact vs Effort matrix, complexity ratings, and explicit verification steps
+
+> **Key items:** `REC-[001]` indexing, `FND-XXX` traceability, priority tiers, non-prescriptive options
 
 This file guides the remediation roadmap section.
 

@@ -218,7 +218,9 @@ def main(argv):
         return 1
     h["categories"] = cats
     dst = out or src
-    open(dst, "w", encoding="utf-8").write(json.dumps(h, indent=1))
+    eol = "\r\n" if b"\r\n" in open(src, "rb").read() else "\n"
+    with open(dst, "w", encoding="utf-8", newline=eol) as handle:
+        handle.write(json.dumps(h, indent=1))
     print("wrote %s" % dst)
     return 0
 

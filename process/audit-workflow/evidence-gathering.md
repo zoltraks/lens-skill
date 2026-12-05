@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The Evidence Gathering phase of the audit workflow - evidence anchors, sweeps, the Verification Plan, the no-execution rule, and the evidence ledger **Key items:** operation matrix, read-depth floor, Verification Plan, evidence ledger
+> **Scope:** The Evidence Gathering phase of the audit workflow - evidence anchors, sweeps, the Verification Plan, the no-execution rule, and the evidence ledger
+
+> **Key items:** operation matrix, read-depth floor, Verification Plan, evidence ledger
 
 This file is a phase of the audit workflow indexed by `process/audit-workflow.md`.
 
@@ -14,23 +16,23 @@ On completion, proceed to `process/audit-workflow/category-assessment.md`.
 
 | Section                                           | Line | What it covers                                    |
 |---------------------------------------------------|------|---------------------------------------------------|
-| Evidence Gathering                                | 35   | Evidence Gathering                                |
-| Organization Model                                | 43   | Organization Model                                |
-| Cross-boundary Traces                             | 49   | Cross-boundary Traces                             |
-| Per-entry-point Operation Matrix                  | 63   | Per-entry-point Operation Matrix                  |
-| Advertised-capability Reality Check               | 72   | Advertised-capability Reality Check               |
-| Toolchain Compatibility Check                     | 79   | Toolchain Compatibility Check                     |
-| Correctness Defect Census                         | 85   | Correctness Defect Census                         |
-| Lifecycle And Defaults Sweep                      | 95   | Lifecycle And Defaults Sweep                      |
-| Collected Evidence Coverage                       | 149  | Collected Evidence Coverage                       |
-| Read-depth Floor                                  | 162  | Read-depth Floor                                  |
-| Check-execution Reconciliation                    | 170  | Check-execution Reconciliation                    |
-| Candidate And Check Coverage                      | 182  | Candidate And Check Coverage                      |
-| Shared Evidence Capture (`work/audit-model.json`) | 219  | Shared Evidence Capture (`work/audit-model.json`) |
-| Verification Plan                                 | 238  | Verification Plan                                 |
-| No Execution                                      | 276  | No Execution                                      |
-| Evidence Ledger                                   | 294  | Evidence Ledger                                   |
-| Claim And Evidence Traceability                   | 325  | Claim And Evidence Traceability                   |
+| Evidence Gathering                                | 37   | Evidence Gathering                                |
+| Organization Model                                | 45   | Organization Model                                |
+| Cross-boundary Traces                             | 51   | Cross-boundary Traces                             |
+| Per-entry-point Operation Matrix                  | 65   | Per-entry-point Operation Matrix                  |
+| Advertised-capability Reality Check               | 74   | Advertised-capability Reality Check               |
+| Toolchain Compatibility Check                     | 81   | Toolchain Compatibility Check                     |
+| Correctness Defect Census                         | 87   | Correctness Defect Census                         |
+| Lifecycle And Defaults Sweep                      | 97   | Lifecycle And Defaults Sweep                      |
+| Collected Evidence Coverage                       | 151  | Collected Evidence Coverage                       |
+| Read-depth Floor                                  | 164  | Read-depth Floor                                  |
+| Check-execution Reconciliation                    | 172  | Check-execution Reconciliation                    |
+| Candidate And Check Coverage                      | 184  | Candidate And Check Coverage                      |
+| Shared Evidence Capture (`work/audit-model.json`) | 221  | Shared Evidence Capture (`work/audit-model.json`) |
+| Verification Plan                                 | 240  | Verification Plan                                 |
+| No Execution                                      | 278  | No Execution                                      |
+| Evidence Ledger                                   | 296  | Evidence Ledger                                   |
+| Claim And Evidence Traceability                   | 327  | Claim And Evidence Traceability                   |
 
 ## Evidence Gathering
 
@@ -172,7 +174,7 @@ Every non-full-read area named in the read-depth table carries a recorded justif
 Before leaving Evidence Gathering, reconcile three frozen denominators:
 every probe activated by the domain profile, every applicable check named in the loaded assessment files, and every criteria entry's declared `method`.
 
-Each must produce at least one `evidence[]` row, or a recorded `NOT ASSESSED` or `inapplicable` entry in `audit-model.json` with its reason. When `coverage.items[]` is populated, a skipped probe or check carries that same reason once as a `not-investigated` item; the register is the compact ledger view, not an additional denominator.
+Each must produce at least one `evidence[]` row, or a recorded `NOT ASSESSED` or `inapplicable` entry in `audit-model.json` with its reason. When `coverage.items[]` is populated, a skipped probe or check carries that same reason once as a `not-investigated` item. The register is the compact ledger view, not an additional denominator.
 
 An unreconciled denominator - a probe or check that produced neither evidence nor a recorded skip - is unfinished work, and the consistency gate in `process/report-parity.md` fails on it.
 

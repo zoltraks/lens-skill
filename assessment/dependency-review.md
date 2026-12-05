@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Dependency health, known vulnerabilities, license compliance, lockfiles, provenance **Key items:** outdated dependencies, known CVEs, license obligations, pinning, SBOM, build provenance
+> **Scope:** Dependency health, known vulnerabilities, license compliance, lockfiles, provenance
+
+> **Key items:** outdated dependencies, known CVEs, license obligations, pinning, SBOM, build provenance
 
 This file guides assessment of third-party dependencies and the software supply chain, a primary concern for production code.
 

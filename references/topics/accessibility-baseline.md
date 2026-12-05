@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**The source-inspectable subset of WCAG 2.2 and WAI-ARIA practice**Key items:**
-> checkable conformance criteria, keyboard and focus rules, ARIA discipline, media and form requirements
+> **Scope:** The source-inspectable subset of WCAG 2.2 and WAI-ARIA practice
+
+> **Key items:** checkable conformance criteria, keyboard and focus rules, ARIA discipline, media and form requirements
 
 This file distills the WCAG 2.2, WAI overview, ARIA Authoring Practices, and MDN sources listed in `references/source-catalog.md` into the constraints an audit can verify from markup and script source.
 

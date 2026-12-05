@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Idiomatic use of the chosen languages, frameworks, runtimes, and libraries, stack-specific conventions and anti-patterns **Key items:** language idioms, framework conventions, ecosystem layout, official style guides, recommended libraries, deprecated APIs, version-appropriate patterns
+> **Scope:** Idiomatic use of the chosen languages, frameworks, runtimes, and libraries, stack-specific conventions and anti-patterns
+
+> **Key items:** language idioms, framework conventions, ecosystem layout, official style guides, recommended libraries, deprecated APIs, version-appropriate patterns
 
 This file guides assessment of how closely the code follows the documented best practices and idioms of its own technology stack.
 

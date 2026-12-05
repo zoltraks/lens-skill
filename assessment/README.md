@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Index of the per-dimension assessment guides loaded during an audit, hunt, or review **Key items:** core assessment files, conditional assessment files, loading rules
+> **Scope:** Index of the per-dimension assessment guides loaded during an audit, hunt, or review
+
+> **Key items:** core assessment files, conditional assessment files, loading rules
 
 Open only the assessment files that match the system under audit - a single-dimension request loads its one matching file, a full audit loads every relevant file.
 

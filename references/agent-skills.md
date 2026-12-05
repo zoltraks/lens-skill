@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable requirements of the Agent Skills specification used as the conformance baseline for the Skill Definition Conformance assessment **Key items:** frontmatter field constraints, platform constraints, directory conventions, progressive disclosure, file-reference rules, skill security surface, live-check drift procedure
+> **Scope:** Checkable requirements of the Agent Skills specification used as the conformance baseline for the Skill Definition Conformance assessment
+
+> **Key items:** frontmatter field constraints, platform constraints, directory conventions, progressive disclosure, file-reference rules, skill security surface, live-check drift procedure
 
 This file distills the [Agent Skills specification](https://agentskills.io/specification) into the constraints an audit can check mechanically.
 

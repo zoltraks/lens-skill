@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable anchors for commit signing, release provenance, and update-path integrity **Key items:** signing mechanics, Sigstore keyless model, TUF roles, hash-pinning rule, unsigned-update finding class (CWE-494)
+> **Scope:** Checkable anchors for commit signing, release provenance, and update-path integrity
+
+> **Key items:** signing mechanics, Sigstore keyless model, TUF roles, hash-pinning rule, unsigned-update finding class (CWE-494)
 
 This file distills the Git signing chapter, Sigstore, and TUF sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

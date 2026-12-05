@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Canonical software audit types, the fixed coverage-status vocabulary, and the verified source corpus the taxonomy and related methodology draw on **Key items:**
-> audit-type table, coverage statuses, source corpus, coverage matrix rules
+> **Scope:** Canonical software audit types, the fixed coverage-status vocabulary, and the verified source corpus the taxonomy and related methodology draw on
+
+> **Key items:** audit-type table, coverage statuses, source corpus, coverage matrix rules
 
 This file names the audit types a synthesis report distinguishes and defines the fixed status vocabulary used by the Audit Coverage table in `process/report-format/report-opening.md`.
 

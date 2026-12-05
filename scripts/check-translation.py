@@ -204,7 +204,7 @@ def fenced_mask(lines):
 
 
 def check_summary_titles(lines):
-    """Every `### ID: title` block must have a register row whose cells
+    """Every `### ID title` block must have a register row whose cells
     include the same title after markup stripping."""
     failures = []
     rows = {}
@@ -227,7 +227,7 @@ def check_summary_titles(lines):
             )
             continue
         wanted = normalize(title)
-        # the contract's `### ID: title (project)` heading carries the project
+        # the contract's `### ID title (project)` heading carries the project
         # suffix while the summary cell repeats the bare title - compare both
         wanted_core = normalize(re.sub(r"\s*\([^)]+\)\s*$", "", title))
         if any(

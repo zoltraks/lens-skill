@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for projects built on an async task runtime - lock discipline, cancellation safety, bounded channels, backpressure, blocking work placement, shutdown ordering **Key items:** mutex-across-await, cancel-safe select branches, bounded queues, spawn-blocking, drain order
+> **Scope:** Checkable constraints for projects built on an async task runtime - lock discipline, cancellation safety, bounded channels, backpressure, blocking work placement, shutdown ordering
+
+> **Key items:** mutex-across-await, cancel-safe select branches, bounded queues, spawn-blocking, drain order
 
 This file distills the Tokio tutorial and API documentation, the cancellation-safety literature, and the async-pitfalls engineering guidance listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

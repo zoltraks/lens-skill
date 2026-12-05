@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**The regression scenario table exercised when maintaining this skill**Key items:**
-> scenario, expected behavior
+> **Scope:** The regression scenario table exercised when maintaining this skill
+
+> **Key items:** scenario, expected behavior
 
 This file is part of the audit workflow package indexed by `process/audit-workflow.md`.
 

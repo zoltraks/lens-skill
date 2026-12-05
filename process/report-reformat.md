@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The `reformat report` operation - bring an existing report to the current report contract **Key items:** mechanical pass, tool pipeline, manual tail
+> **Scope:** The `reformat report` operation - bring an existing report to the current report contract
+
+> **Key items:** mechanical pass, tool pipeline, manual tail
 
 When a user asks to reformat a report - "reformat AUDIT-x.y", "bring this report to current format", "apply the current conventions" - run this pipeline rather than hand-editing.
 Hand transformation is how stale surfaces survive:

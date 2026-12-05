@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for shell scripts, Windows batch, and PowerShell automation **Key items:** ShellCheck rule classes, Google shell style, PSScriptAnalyzer conventions, quoting and error-handling review classes
+> **Scope:** Checkable constraints for shell scripts, Windows batch, and PowerShell automation
+
+> **Key items:** ShellCheck rule classes, Google shell style, PSScriptAnalyzer conventions, quoting and error-handling review classes
 
 This file distills the ShellCheck wiki, Google Shell Style Guide, and PSScriptAnalyzer sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

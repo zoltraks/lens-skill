@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Project-internal development standards and their conformance with the codebase, plus the quality of the standards themselves against external best practices **Key items:**
-> standards discovery, code-to-standards conformance, standards-to-best-practices quality, external references
+> **Scope:** Project-internal development standards and their conformance with the codebase, plus the quality of the standards themselves against external best practices
+
+> **Key items:** standards discovery, code-to-standards conformance, standards-to-best-practices quality, external references
 
 This file guides assessment of whether the project documents its own development standards and whether the codebase conforms to them.
 

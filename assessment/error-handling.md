@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Exception handling strategy, retries, fallbacks, user-facing error handling **Key items:** consistent error strategy, retry safety, graceful degradation, clear failures
+> **Scope:** Exception handling strategy, retries, fallbacks, user-facing error handling
+
+> **Key items:** consistent error strategy, retry safety, graceful degradation, clear failures
 
 This file guides assessment of how the system behaves when operations fail.
 

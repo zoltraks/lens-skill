@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for Zig toolchains and codebases**Key items:** build.zig conventions, allocator discipline, comptime idioms, version pinning
+> **Scope:** Checkable constraints for Zig toolchains and codebases
+
+> **Key items:** build.zig conventions, allocator discipline, comptime idioms, version pinning
 
 This file distills the Zig language documentation listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

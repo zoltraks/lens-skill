@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**The report-table schema for the per-project Software Bill of Materials section**Key items:** column contract, license and advisory fields, completeness touchstone, source-derived disclaimer
+> **Scope:** The report-table schema for the per-project Software Bill of Materials section
+
+> **Key items:** column contract, license and advisory fields, completeness touchstone, source-derived disclaimer
 
 This file defines the table shape of the Software Bill of Materials section in `process/report-format/context-compliance.md`.
 

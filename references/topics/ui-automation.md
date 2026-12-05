@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for software that drives or inspects an application a human user may be operating at the same time **Key items:** control-channel selection, read-only contract, live-user cohabitation, state detection, bounded enumeration, calibration discipline
+> **Scope:** Checkable constraints for software that drives or inspects an application a human user may be operating at the same time
+
+> **Key items:** control-channel selection, read-only contract, live-user cohabitation, state detection, bounded enumeration, calibration discipline
 
 This file distills the Microsoft UI Automation documentation, W3C WebDriver, the ARIA Authoring Practices Guide, the Chromium and Gecko accessibility architecture documents, and AT-SPI listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

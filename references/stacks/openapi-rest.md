@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for OpenAPI-described APIs and REST services**Key items:**
-> spec-required fields, schema-object rules, error contract (RFC 9457), lint expectations, OWASP REST hardening
+> **Scope:** Checkable constraints for OpenAPI-described APIs and REST services
+
+> **Key items:** spec-required fields, schema-object rules, error contract (RFC 9457), lint expectations, OWASP REST hardening
 
 This file distills the OpenAPI Specification, Spectral, OWASP REST, and RFC 9457 sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

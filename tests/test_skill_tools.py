@@ -60,8 +60,9 @@ class TestCheckContents(unittest.TestCase):
         ]
         rows = self.checker.collect_rows(lines, fences, contents_at)
         out = self.checker.fix_rows(lines, rows, headings, contents_at)
-        self.assertIn("| Alpha | 10   |", out)
-        self.assertIn("| Beta | 14   |", out)
+        # The rewritten number keeps the cell's width, so alignment survives.
+        self.assertIn("| Alpha | 10  |", out)
+        self.assertIn("| Beta | 14  |", out)
 
     def test_fix_falls_back_to_nearest_for_unnamed_rows(self):
         lines = (
@@ -101,8 +102,8 @@ class TestCheckContents(unittest.TestCase):
         ]
         rows = self.checker.collect_rows(lines, fences, contents_at)
         out = self.checker.fix_rows(lines, rows, headings, contents_at)
-        self.assertIn("| Assessments | 10  |", out)
-        self.assertIn("| Synthesis | 12  |", out)
+        self.assertIn("| Assessments | 10 |", out)
+        self.assertIn("| Synthesis | 12 |", out)
 
     def test_fix_tie_prefers_forward_anchor(self):
         # A recorded anchor equidistant from two headings must snap forward -

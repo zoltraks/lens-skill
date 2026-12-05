@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable client-side injection and browser-policy constraints**Key items:** DOM sink inventory, CSP directives and delivery, Trusted Types, Permissions-Policy, eslint rule cross-refs
+> **Scope:** Checkable client-side injection and browser-policy constraints
+
+> **Key items:** DOM sink inventory, CSP directives and delivery, Trusted Types, Permissions-Policy, eslint rule cross-refs
 
 This file distills the OWASP DOM-XSS, XSS-prevention, CSP, and web-frontend cheat sheets plus the MDN header references listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

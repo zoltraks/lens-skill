@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Locating a previously created audit report, assigning and naming the new report revision, and building the Changes Since Previous Audit section **Key items:** previous report discovery, iterative revisions, revisioned filenames, status transitions, `FND-XXX` continuity, fresh audit
+> **Scope:** Locating a previously created audit report, assigning and naming the new report revision, and building the Changes Since Previous Audit section
+
+> **Key items:** previous report discovery, iterative revisions, revisioned filenames, status transitions, `FND-XXX` continuity, fresh audit
 
 This file defines how an audit incorporates a previously created audit report.
 
@@ -16,23 +18,23 @@ A status transition is asserted only from evidence in the current audit, never a
 
 | Section                          | Line | What it covers                             |
 |----------------------------------|------|--------------------------------------------|
-| When This Applies                | 33   | Baseline discovery and confirmation        |
-| Fresh Audit                      | 93   | What does and does not carry over          |
-| Cross-Subject Parity Baseline    | 112  | Any-subject baseline for the parity gate   |
-| Report Revision                  | 120  | Revision numbering                         |
-| Output Filename                  | 138  | Revisioned filename rules                  |
-| Comparison Content               | 179  | What the Changes section compares          |
-| Re-Audit With Changed Params     | 206  | Parameter-change comparison                |
-| Evidence Transitions             | 220  | Finding, evidence, and capability deltas   |
-| Observation Folding              | 232  | Attaching new defects to existing findings |
-| Identifier Continuity            | 240  | FND/RSK/REC sequence rules                 |
-| Status, Change, And Verification | 260  | Status/Change vocabulary for re-audits     |
-| Legacy Field Names               | 287  | Old-schema-to-current name mapping         |
-| Rules                            | 322  | Comparison constraints                     |
+| When This Applies                | 35   | Baseline discovery and confirmation        |
+| Fresh Audit                      | 95   | What does and does not carry over          |
+| Cross-Subject Parity Baseline    | 114  | Any-subject baseline for the parity gate   |
+| Report Revision                  | 122  | Revision numbering                         |
+| Output Filename                  | 140  | Revisioned filename rules                  |
+| Comparison Content               | 181  | What the Changes section compares          |
+| Re-Audit With Changed Params     | 208  | Parameter-change comparison                |
+| Evidence Transitions             | 222  | Finding, evidence, and capability deltas   |
+| Observation Folding              | 234  | Attaching new defects to existing findings |
+| Identifier Continuity            | 242  | FND/RSK/REC sequence rules                 |
+| Status, Change, And Verification | 262  | Status/Change vocabulary for re-audits     |
+| Legacy Field Names               | 289  | Old-schema-to-current name mapping         |
+| Rules                            | 324  | Comparison constraints                     |
 
 ## When This Applies
 
-Apply this file when a previously created audit report exists in the audited repository or directory and the user confirmed it as the re-audit baseline in the audit-mode question of `process/audit-workflow/audit-intake.md`.
+Apply this file when a previously created audit report exists in the audited repository or directory and the user confirmed it as the re-audit baseline in the audit-mode question of `process/audit-workflow/re-audit.md`.
 
 A previous report is identified by the audit report Document Information section, a `Software Audit Report` title with `Report Revision`, `Report Date`, `State`, and `Detail Level` rows, or by the audit filename convention: `AUDIT.md`, `AUDIT-<revision>.md`, or the language-specific filename defined in `translations/`.
 
@@ -180,7 +182,7 @@ Never write a revision into a different report's directory and never modify dire
 
 Build the comparison from the previous report's Document Information, category assessments, Technical Findings, Risk Register, and Scorecard Summary.
 
-Drive it from the prior-finding mapping table built during the Re-Audit section of `process/audit-workflow.md` - every prior `FND-XXX` resolves to a disposition (`carried`, `closed`, `superseded`, `dropped`) with its current identifier and evidence before the Changes section is written.
+Drive it from the prior-finding mapping table built during the Re-Audit Procedure section of `process/audit-workflow/re-audit.md` - every prior `FND-XXX` resolves to a disposition (`carried`, `closed`, `superseded`, `dropped`) with its current identifier and evidence before the Changes section is written.
 
 Remediation records - a claimed fix, a tracking issue, a changelog entry - never close a finding on their own.
 
@@ -205,7 +207,7 @@ When parameters differ between reports, for example a different evaluation scale
 
 ## Re-Audit With Changed Parameters
 
-When the user chose the changed-parameters mode in the audit-mode question of `process/audit-workflow/audit-intake.md`, the audit still compares against the previous report:
+When the user chose the changed-parameters mode in the audit-mode question of `process/audit-workflow/re-audit.md`, the audit still compares against the previous report:
 identifier continuity, remediation-status carryover, finding transitions, and the Changes Since Previous Audit section all apply unchanged.
 
 The field table at the top of the Changes section lists every parameter that differs between the two reports, showing the recovered previous value and the new value.

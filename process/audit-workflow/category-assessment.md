@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The Category Assessment phase of the audit workflow - per-category assessment dispatched to the matching assessment files **Key items:** category checklist dispatch, conditional files
+> **Scope:** The Category Assessment phase of the audit workflow - per-category assessment dispatched to the matching assessment files
+
+> **Key items:** category checklist dispatch, conditional files
 
 This file is a phase of the audit workflow indexed by `process/audit-workflow.md`.
 

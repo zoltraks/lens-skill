@@ -2,13 +2,15 @@
 
 ## Purpose
 
-> **Scope:** Emit and consume machine-readable parameter documents in place of, or alongside, the question surfaces in `process/audit-workflow/` **Key items:** emission trigger, JSON mode output, emitted document, parameter catalog, returned document, authority
+> **Scope:** Emit and consume machine-readable parameter documents in place of, or alongside, the question surfaces in `process/audit-workflow/`
+
+> **Key items:** emission trigger, JSON mode output, emitted document, parameter catalog, returned document, authority
 
 This file defines how Lens exposes its intake questions as JSON and how it consumes JSON answers.
 
 Read the sections the task needs - grep the `## ` headings for the section map.
 
-## When to Emit
+## When To Emit
 
 When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document for the pending decisions.
 

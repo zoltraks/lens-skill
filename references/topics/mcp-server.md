@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for servers that expose tools to agents over the Model Context Protocol **Key items:** stdio stream ownership, tool manifest single-sourcing, input schemas, permission gating, bounded invocation, structured results, surface parity
+> **Scope:** Checkable constraints for servers that expose tools to agents over the Model Context Protocol
+
+> **Key items:** stdio stream ownership, tool manifest single-sourcing, input schemas, permission gating, bounded invocation, structured results, surface parity
 
 This file distills the Model Context Protocol specification and the official C# and Rust SDK sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

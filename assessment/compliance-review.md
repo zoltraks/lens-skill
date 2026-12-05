@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Data protection, privacy, regulatory obligations, licensing, auditability **Key items:** personal data handling, retention, consent, regulatory scope, license compliance, audit trail
+> **Scope:** Data protection, privacy, regulatory obligations, licensing, auditability
+
+> **Key items:** personal data handling, retention, consent, regulatory scope, license compliance, audit trail
 
 This file guides assessment of legal and regulatory obligations that apply to a system, especially one handling user or business data in production.
 

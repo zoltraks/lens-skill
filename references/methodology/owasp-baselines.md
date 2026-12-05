@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable vocabulary and category anchors from the OWASP flagship documents**Key items:** Top 10 and API Top 10 category names, ASVS level structure, LLM Top 10, agentic ASI and AST vocabularies, cheat-sheet index, SAMM maturity levels, Secure Headers checklist
+> **Scope:** Checkable vocabulary and category anchors from the OWASP flagship documents
+
+> **Key items:** Top 10 and API Top 10 category names, ASVS level structure, LLM Top 10, agentic ASI and AST vocabularies, cheat-sheet index, SAMM maturity levels, Secure Headers checklist
 
 This file distills the OWASP sources listed in `references/source-catalog.md` into the classification anchors an audit uses for security findings.
 

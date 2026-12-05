@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The `brief` report genre - a compact, status-driven decision brief for one project revision **Key items:** report overview, current state and gates, canonical findings, governed statuses, plan, known and deferred, evidence and trust, single report file
+> **Scope:** The `brief` report genre - a compact, status-driven decision brief for one project revision
+
+> **Key items:** report overview, current state and gates, canonical findings, governed statuses, plan, known and deferred, evidence and trust, single report file
 
 This file defines the report produced when `report-style: brief` is resolved during Parameter Configuration in `process/audit-workflow/parameter-phase.md`.
 
@@ -26,19 +28,19 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 | Section                       | Line | What it covers                                  |
 |-------------------------------|------|-------------------------------------------------|
-| Shared Contract               | 43   | Carried-over rules from the shared format specs |
-| Deliverables                  | 56   | One self-contained report file                  |
-| Section Order                 | 64   | Required and conditional section sequence       |
-| Document Information          | 79   | Metadata table and executive summary            |
-| Current State                 | 89   | Status-driven readiness and gate block          |
-| Findings                      | 120  | Canonical defect register                       |
-| Plan                          | 180  | Prioritized action plan                         |
-| Known And Deferred            | 191  | Accepted and deferred items                     |
-| Evidence And Trust            | 204  | Evidence mode and confidence statement          |
-| Changes Since Previous Report | 218  | Revision comparison block                       |
-| Detail Levels                 | 246  | Standard, detailed, and brief depth             |
-| Polish Edition                | 252  | Polish rendering notes                          |
-| Output Filename               | 256  | Brief filename convention                       |
+| Shared Contract               | 45   | Carried-over rules from the shared format specs |
+| Deliverables                  | 58   | One self-contained report file                  |
+| Section Order                 | 66   | Required and conditional section sequence       |
+| Document Information          | 81   | Metadata table and executive summary            |
+| Current State                 | 91   | Status-driven readiness and gate block          |
+| Findings                      | 122  | Canonical defect register                       |
+| Plan                          | 182  | Prioritized action plan                         |
+| Known And Deferred            | 193  | Accepted and deferred items                     |
+| Evidence And Trust            | 206  | Evidence mode and confidence statement          |
+| Changes Since Previous Report | 220  | Revision comparison block                       |
+| Detail Levels                 | 248  | Standard, detailed, and brief depth             |
+| Polish Edition                | 254  | Polish rendering notes                          |
+| Output Filename               | 258  | Brief filename convention                       |
 
 ## Shared Contract
 
@@ -129,7 +131,7 @@ The section opens with one summary table carrying every finding - a single row p
 Every `### FND-<pillar>-NNN` block carries the description paragraph, then the field list:
 
 ```markdown
-### FND-SEC-001: Custom provider headers expose secrets in API responses
+### FND-SEC-001 Custom provider headers expose secrets in API responses
 
 <what is wrong, where it lives, and why it is a defect>
 
@@ -166,13 +168,13 @@ Field vocabularies:
 
 The status carries its own obligations:
 
-- `Open` - a confirmed defect not yet scheduled; `Fix` is required.
-- `Planned` - assigned to the plan; `Fix` names the phase from the Plan table.
+- `Open` - a confirmed defect not yet scheduled. `Fix` is required.
+- `Planned` - assigned to the plan. `Fix` names the phase from the Plan table.
 - `In Progress` - actively being worked.
 - `Investigating` - a hypothesis awaiting the check named in `Closure`.
-- `Fixed` - closed during this review or since the previous report; `Closure` cites the evidence that establishes it.
+- `Fixed` - closed during this review or since the previous report. `Closure` cites the evidence that establishes it.
 - `Not a defect` - rejected, with `Observation` carrying the justification.
-- `Known` - deliberately not fixed now; four additional fields are required:
+- `Known` - deliberately not fixed now. Four additional fields are required:
   `Reason` (why), `Owner` (who approved or `Not recorded`), `Review` (the review-by date or milestone), `Control` (the compensating control, or `None`).
 
 The `Review` date resolves against the `Known Horizon` parameter - `Next milestone` by default, a `90-day cap`, or a project-set horizon.

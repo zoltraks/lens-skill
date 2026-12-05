@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Static analysis, complexity, duplication, dead code, type safety, style enforcement **Key items:** linting, formatting, type strictness, cyclomatic complexity, duplication, dead code
+> **Scope:** Static analysis, complexity, duplication, dead code, type safety, style enforcement
+
+> **Key items:** linting, formatting, type strictness, cyclomatic complexity, duplication, dead code
 
 This file guides assessment of code-level quality in an existing or production codebase.
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Rules for extending, restructuring, and maintaining the Lens skill repository **Key items:** directory roles, file naming, registration, extension procedures, validation, versioning
+> **Scope:** Rules for extending, restructuring, and maintaining the Lens skill repository
+
+> **Key items:** directory roles, file naming, registration, extension procedures, validation, versioning
 
 These rules govern Lens's own files, not the audit reports it produces.
 

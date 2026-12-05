@@ -125,7 +125,9 @@ def main(argv: list[str]) -> int:
             f"scripts/render-contract.py {target}"
         )
         return 1
-    target.write_text(text[:start] + block + text[end:], encoding="utf-8")
+    eol = "\r\n" if b"\r\n" in target.read_bytes() else "\n"
+    with open(target, "w", encoding="utf-8", newline=eol) as handle:
+        handle.write(text[:start] + block + text[end:])
     print(f"rendered contract block in {target.name}")
     return 0
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Reconciling the audit's claims against prior or external audit reports of the same subject **Key items:** second-opinion input, contradiction register, snapshot binding, merge-versus-triangulate rule
+> **Scope:** Reconciling the audit's claims against prior or external audit reports of the same subject
+
+> **Key items:** second-opinion input, contradiction register, snapshot binding, merge-versus-triangulate rule
 
 This file defines how an audit treats another report about the same subject.
 

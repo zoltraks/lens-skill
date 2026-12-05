@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Feature flags, ADR usage, release governance**Key items:** controlled rollout, recorded decisions, change approval, traceability
+> **Scope:** Feature flags, ADR usage, release governance
+
+> **Key items:** controlled rollout, recorded decisions, change approval, traceability
 
 This file guides assessment of how changes are introduced, recorded, and governed.
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for TypeScript projects and the common frontend toolchain (Vite, Vitest, Playwright, Jest, Testing Library, Zustand) **Key items:** strictness flags, compiler options, test-runner configuration, lint tiers, state-store conventions
+> **Scope:** Checkable constraints for TypeScript projects and the common frontend toolchain (Vite, Vitest, Playwright, Jest, Testing Library, Zustand)
+
+> **Key items:** strictness flags, compiler options, test-runner configuration, lint tiers, state-store conventions
 
 This file distills the TypeScript handbook, TSConfig reference, typescript-eslint, Vitest, Playwright, Testing Library, Vite, Zustand, and Jest documentation listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

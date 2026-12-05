@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The `review (legacy)` report variant - the preserved execution-oriented technical assessment built around a run register of commissioned checks **Key items:** execution register, check statuses, evidence levels, verdict and gates, retest register, artifact manifest, structure review variant
+> **Scope:** The `review (legacy)` report variant - the preserved execution-oriented technical assessment built around a run register of commissioned checks
+
+> **Key items:** execution register, check statuses, evidence levels, verdict and gates, retest register, artifact manifest, structure review variant
 
 This file defines the report produced when `report-style: review` or `review (legacy)` is resolved during Parameter Configuration in `process/audit-workflow/parameter-phase.md`.
 
@@ -214,7 +216,7 @@ A first review report defaults to the bare stem `REVIEW.md`, with `REVIEW-1.0.md
 
 When a previous review report exists, the filename carries the new revision, for example `REVIEW-1.1.md`, per `synthesis/report-comparison.md`.
 
-When the language output ships a pair per `principles/output-style.md`, both files share the English `REVIEW` stem and differ only by the language suffix - for example `REVIEW-1.1-EN.md` with `REVIEW-1.1-PL.md`.
+When the language output ships a pair per `principles/multilingual-output.md`, both files share the English `REVIEW` stem and differ only by the language suffix - for example `REVIEW-1.1-EN.md` with `REVIEW-1.1-PL.md`.
 
 ## Structure Review Variant
 

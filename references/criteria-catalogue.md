@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The criteria record schema, minimum criteria families, applicability rules, and the freeze discipline that anchors every audit score and verdict **Key items:** criteria records, families, applicability freeze, crosswalk integrity, criticality and weight
+> **Scope:** The criteria record schema, minimum criteria families, applicability rules, and the freeze discipline that anchors every audit score and verdict
+
+> **Key items:** criteria records, families, applicability freeze, crosswalk integrity, criticality and weight
 
 This file defines how an audit declares the criteria it evaluates before it reads the evidence.
 

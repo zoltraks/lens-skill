@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Evidence-based reasoning, no-assumption rule, neutrality, status markers, hard constraints **Key items:** `PASS`, `PARTIAL`, `FAIL`, `UNKNOWN`, `NOT SPECIFIED`, `INSUFFICIENT INFORMATION`, neutrality, no blame
+> **Scope:** Evidence-based reasoning, no-assumption rule, neutrality, status markers, hard constraints
+
+> **Key items:** `PASS`, `PARTIAL`, `FAIL`, `UNKNOWN`, `NOT SPECIFIED`, `INSUFFICIENT INFORMATION`, neutrality, no blame
 
 This file defines the non-negotiable rules that govern every audit.
 
@@ -16,19 +18,19 @@ If a finding cannot satisfy these rules, mark it as unknown rather than guessing
 
 | Section                             | Line | What it covers                        |
 |-------------------------------------|------|---------------------------------------|
-| Evidence-Based Reasoning            | 33   | Traceability and missing-info tokens  |
-| Evidence Strength And Claim Control | 49   | Evidence bases, types, confidence     |
-| No Assumptions                      | 218  | The no-assumption rule                |
-| No Personal Judgement               | 232  | Neutrality toward people              |
-| Architectural Neutrality            | 246  | Judging within stated constraints     |
-| Status Markers                      | 258  | PASS, PARTIAL, FAIL, UNKNOWN, N/A     |
-| Contextual Applicability            | 276  | N/A usage for inapplicable categories |
-| Absent Capability Assessment        | 302  | Intentional-versus-oversight tokens   |
-| Evidence Citation                   | 333  | Anchoring claims to sources           |
-| Confidence And Scope Limits         | 343  | Confidence and scope boundaries       |
-| Information Security And Redaction  | 353  | Secret handling rules                 |
-| Indexing And Traceability           | 371  | ID schemes and ordering               |
-| Critical Constraints                | 439  | Non-negotiable hard limits            |
+| Evidence-Based Reasoning            | 35   | Traceability and missing-info tokens  |
+| Evidence Strength And Claim Control | 51   | Evidence bases, types, confidence     |
+| No Assumptions                      | 220  | The no-assumption rule                |
+| No Personal Judgement               | 234  | Neutrality toward people              |
+| Architectural Neutrality            | 248  | Judging within stated constraints     |
+| Status Markers                      | 260  | PASS, PARTIAL, FAIL, UNKNOWN, N/A     |
+| Contextual Applicability            | 278  | N/A usage for inapplicable categories |
+| Absent Capability Assessment        | 304  | Intentional-versus-oversight tokens   |
+| Evidence Citation                   | 335  | Anchoring claims to sources           |
+| Confidence And Scope Limits         | 345  | Confidence and scope boundaries       |
+| Information Security And Redaction  | 355  | Secret handling rules                 |
+| Indexing And Traceability           | 373  | ID schemes and ordering               |
+| Critical Constraints                | 441  | Non-negotiable hard limits            |
 
 ## Evidence-Based Reasoning
 

@@ -8,13 +8,13 @@ register identifier cited outside its defining location into a
 ``process/report-format.md``.
 
 Block registers (``FND``, ``RSK``, ``REC``, ``TDR``) link to their
-``### <ID>: <title>`` heading anchor. Row-defined registers (``EVD``,
+``### <ID> <title>`` heading anchor. Row-defined registers (``EVD``,
 ``PAR``) link to the anchor of the section holding their register table.
 Project-qualified references such as ``api-service::FND-SEC-001`` resolve
 to the block heading carrying the matching ``(<project>)`` suffix.
 
 Exempt locations: fenced code blocks, inline code, headings, existing
-links, URLs, and the defining location itself - the ``### <ID>:`` heading
+links, URLs, and the defining location itself - the ``### <ID>`` heading
 or the register row whose first cell carries the identifier.
 
 Copy this file into the audited repository's `work/` directory (or the

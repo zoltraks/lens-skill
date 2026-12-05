@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Modularity, coupling, code structure, technical-debt signals **Key items:** module boundaries, dependency direction, structure clarity, debt markers
+> **Scope:** Modularity, coupling, code structure, technical-debt signals
+
+> **Key items:** module boundaries, dependency direction, structure clarity, debt markers
 
 This file guides assessment of how easily the system can be understood and changed.
 

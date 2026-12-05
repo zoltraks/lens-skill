@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The canonical `history.json` dataset schema consumed by lifecycle visualisation interfaces **Key items:** top-level fields, project, categories, version records, stats, events, nullability, producer contract
+> **Scope:** The canonical `history.json` dataset schema consumed by lifecycle visualisation interfaces
+
+> **Key items:** top-level fields, project, categories, version records, stats, events, nullability, producer contract
 
 This document is the field contract for the dataset produced by `process/history-visualisation.md`.
 
@@ -16,17 +18,17 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 | Section           | Line | Description                              |
 |-------------------|------|------------------------------------------|
-| Top Level         | 31   | Root fields and dataset shape            |
-| Project           | 41   | Project identity and grouping strategy   |
-| Categories        | 56   | Registry contract and canonical families |
-| View              | 82   | Presentation defaults                    |
-| Version Record    | 94   | Version kinds and record fields          |
-| Stats             | 121  | LOC and churn stats block                |
-| Metrics           | 135  | Derived metric block                     |
-| Category Detail   | 173  | Per-category detail records              |
-| Events            | 197  | Event fields and traceability            |
-| Nullability       | 280  | The no-null contract                     |
-| Producer Contract | 288  | Producer obligations                     |
+| Top Level         | 33   | Root fields and dataset shape            |
+| Project           | 43   | Project identity and grouping strategy   |
+| Categories        | 58   | Registry contract and canonical families |
+| View              | 84   | Presentation defaults                    |
+| Version Record    | 96   | Version kinds and record fields          |
+| Stats             | 123  | LOC and churn stats block                |
+| Metrics           | 137  | Derived metric block                     |
+| Category Detail   | 175  | Per-category detail records              |
+| Events            | 199  | Event fields and traceability            |
+| Nullability       | 282  | The no-null contract                     |
+| Producer Contract | 290  | Producer obligations                     |
 
 ## Top Level
 
@@ -62,7 +64,7 @@ Each category is `{"id", "label", "color", "order"}`.
 - `color` - `#rrggbb` interface accent.
 - `order` - sort position, spacing of tens inside a family and a jump of 20 or more before the next family - interfaces draw filter group gaps at the jumps.
 
-The canonical registry fixes each shared id's color and family seat; a dataset's registry carries the subset of the vocabulary its data needs, with present members compacted by tens from the family base so an absent member never leaves a gap inside the family:
+The canonical registry fixes each shared id's color and family seat. A dataset's registry carries the subset of the vocabulary its data needs, with present members compacted by tens from the family base so an absent member never leaves a gap inside the family:
 
 | Family block | Base `order` | Members in canonical order (`id` `color`)                                                                                                                                                 |
 |--------------|--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -77,7 +79,7 @@ An id outside this vocabulary keeps a dataset-chosen order inside the family it 
 
 The registry carries one entry per event family - features, changes, refactors, fixes, plans, milestones, releases, reports, tests, decisions, lessons, discards, and similar - plus a `release` entry used by version-tower styling and a `merge` entry for pull/merge commits, which keep their own neutral family so the commit-type mix stays honest.
 
-Every kind the interface renders resolves to a registry id - an event `type`, an `eventCounts` key, and the `changelog` satellites drawn whenever a version carries legacy `changelog_items`, and the `log` satellites drawn whenever a version carries `log_items`; the matching category joins the registry and is never left as an unregistered fallback.
+Every kind the interface renders resolves to a registry id - an event `type`, an `eventCounts` key, and the `changelog` satellites drawn whenever a version carries legacy `changelog_items`, and the `log` satellites drawn whenever a version carries `log_items`. The matching category joins the registry and is never left as an unregistered fallback.
 
 ## View
 
@@ -173,7 +175,7 @@ Any aspect object may additionally carry `summary` - one generated sentence prod
 ## Category Detail
 
 `categoryDetail` maps each category id with era activity to the evidence a per-category sidebar needs - the category's own measures, never the full version dump.
-Keys appear in registry `order`; a category with no era events and no relevant churn is omitted, and so is the whole block on a silent era.
+Keys appear in registry `order`. A category with no era events and no relevant churn is omitted, and so is the whole block on a silent era.
 
 | Field     | Type         | Contents                                                  |
 |-----------|--------------|-----------------------------------------------------------|
@@ -187,10 +189,10 @@ Keys appear in registry `order`; a category with no era events and no relevant c
 | `facts`   | object, opt. | Category-specific structured detail, see below            |
 | `summary` | string, opt. | One generated sentence from the gathered evidence         |
 
-Relevant buckets: `docs` and `test` map to their own buckets; `feature`, `change`, `fix`, `refactor`, `chore`, and `release` map to `src` and `test`; `dependency` and record-driven categories (plans, specs, audits, and similar) carry no `churn`, `modules`, or `loc` slice - their evidence is the record itself.
+Relevant buckets: `docs` and `test` map to their own buckets. `feature`, `change`, `fix`, `refactor`, `chore`, and `release` map to `src` and `test`. `dependency` and record-driven categories (plans, specs, audits, and similar) carry no `churn`, `modules`, or `loc` slice - their evidence is the record itself.
 `docs` and `test` may also appear without era events when their own bucket churned - file-level activity is attributable to them alone, while code-category churn cannot be attributed to an eventless category.
 
-`facts` is the extension point: producers add keys without a schema change. Known shapes: `dependency` carries `added`, `bumped`, `removed` counts, `names` per action, and `prod`/`dev` totals; `test` carries `cases`, `files`, `ratio`; report-family categories carry `records`, `archived`, `scores`, `verdicts`, `findings`, `subjects`; `spec` and `contract` carry `requirements`; log and changelog carry `items`, with log also carrying `sources` when multiple evidence families contribute.
+`facts` is the extension point: producers add keys without a schema change. Known shapes: `dependency` carries `added`, `bumped`, `removed` counts, `names` per action, and `prod`/`dev` totals. `test` carries `cases`, `files`, `ratio`. Report-family categories carry `records`, `archived`, `scores`, `verdicts`, `findings`, `subjects`. `spec` and `contract` carry `requirements`. Log and changelog carry `items`, with log also carrying `sources` when multiple evidence families contribute.
 
 `summary` is generated by deterministic templates over the gathered evidence - counts, churn, module hotspots, names - and never fabricates content the gatherers did not find.
 

@@ -718,9 +718,29 @@ class TestNewReport(unittest.TestCase):
             target.write_text(
                 body
                 + "\n## Verdict\n\nVerdict: Not ready.\n\n"
-                + "## Risk Register\n\n### RSK-001: leftover register\n\n<desc>\n"
+                + "## Risk Register\n\n### RSK-001 Leftover register\n\n<desc>\n"
             )
             self.assertEqual(validator.main(str(target)), 1)
+
+
+class TestReformatReport(unittest.TestCase):
+    def setUp(self):
+        self.reformat = load_script("reformat-report.py")
+
+    def test_overlong_title_note_fires_on_pillar_finding_ids(self):
+        title = ("Hardcoded JWT signing key in a tracked configuration file "
+                 "at the service root directory")
+        text = f"# T Audit Report\n\n### FND-SEC-001 {title}\n\nBody.\n"
+        _new, changes = self.reformat.reformat(text)
+        self.assertTrue(any(c.startswith("NOTE FND-SEC-001") for c in changes))
+        text = f"# T Audit Report\n\n### RSK-003 {title}\n\nBody.\n"
+        _new, changes = self.reformat.reformat(text)
+        self.assertTrue(any(c.startswith("NOTE RSK-003") for c in changes))
+
+    def test_short_register_title_stays_quiet(self):
+        text = "# T Audit Report\n\n### FND-SEC-001 Short title\n\nBody.\n"
+        _new, changes = self.reformat.reformat(text)
+        self.assertFalse(any(c.startswith("NOTE ") for c in changes))
 
 
 RULES = SCRIPTS.parent / "translations" / "polish-language.md"

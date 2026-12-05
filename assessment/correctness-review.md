@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Logic defects, contract violations, unimplemented surface, boundary and ordering errors detectable from source **Key items:** defect-pattern census, shipped-surface completeness, read-confirmation discipline, reachability
+> **Scope:** Logic defects, contract violations, unimplemented surface, boundary and ordering errors detectable from source
+
+> **Key items:** defect-pattern census, shipped-surface completeness, read-confirmation discipline, reachability
 
 This file guides assessment of whether the code does what it claims to do - the `FNC` criteria family in `references/criteria-catalogue.md`.
 

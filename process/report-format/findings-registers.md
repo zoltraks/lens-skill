@@ -2,18 +2,20 @@
 
 ## Purpose
 
-> **Scope:** Strengths, detailed findings, the debt, risk, and roadmap registers, and the recommendation classification **Key items:** finding blocks, TDR items, RSK items, REC items, severity and priority vocabularies, recommendation classes
+> **Scope:** Strengths, detailed findings, the debt, risk, and roadmap registers, and the recommendation classification
+
+> **Key items:** finding blocks, TDR items, RSK items, REC items, severity and priority vocabularies, recommendation classes
 
 ## Contents
 
 | Section                       | Line | What it covers                      |
 |-------------------------------|------|-------------------------------------|
-| Strengths and What's Working  | 18   | Evidence-based positive baselines   |
-| Technical Findings            | 53   | Finding summary and detail blocks   |
-| Technical Debt Register       | 321  | Distinct accumulated debt           |
-| Risk Register                 | 363  | Cross-referenced risks              |
-| Remediation Roadmap           | 462  | Prioritized recommendations, once   |
-| Recommendation Classification | 548  | Roadmap-closing disposition classes |
+| Strengths and What's Working  | 20   | Evidence-based positive baselines   |
+| Technical Findings            | 55   | Finding summary and detail blocks   |
+| Technical Debt Register       | 323  | Distinct accumulated debt           |
+| Risk Register                 | 365  | Cross-referenced risks              |
+| Remediation Roadmap           | 464  | Prioritized recommendations, once   |
+| Recommendation Classification | 550  | Roadmap-closing disposition classes |
 
 ## Strengths and What's Working
 
@@ -95,7 +97,7 @@ English cells render the natural forms (`Open`, `New`, `Pass`, `High`, `Verified
 The rendered-forms table in `principles/output-style.md` is the single source of truth for every fixed vocabulary, and a token followed by a qualifier inside a `- **Field:**`
 value joins with a comma.
 
-Languages that decline tokens render the agreed form per the matching `translations/` file, per `principles/output-style.md`.
+Languages that decline tokens render the agreed form per the matching `translations/` file, per `principles/multilingual-output.md`.
 
 Established phrase tokens such as `IN PROGRESS` or `NOT APPLICABLE` stay phrases.
 
@@ -147,7 +149,7 @@ After the summary table, write one block per finding in the same order.
 Use this exact markdown block pattern:
 
 ```markdown
-### FND-[PILLAR]-[NUMBER]: [Clear, Concise Title of Finding]
+### FND-[PILLAR]-[NUMBER] [Clear, Concise Title of Finding]
 
 [Description - one sentence per line, each line starting with a capital letter or digit
 and ending with a period, no sentence over 20 words]

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for projects exposing network listeners - WebSocket handshake security, authentication ordering, protocol negotiation, HTTP error shape, stream semantics, abuse bounds **Key items:** Origin allowlist, auth-before-upgrade, subprotocol enforcement, RFC 9457, idempotency, bounded everything
+> **Scope:** Checkable constraints for projects exposing network listeners - WebSocket handshake security, authentication ordering, protocol negotiation, HTTP error shape, stream semantics, abuse bounds
+
+> **Key items:** Origin allowlist, auth-before-upgrade, subprotocol enforcement, RFC 9457, idempotency, bounded everything
 
 This file distills the OWASP WebSocket Security Cheat Sheet, the OWASP Web Security Testing Guide WebSocket chapter, the OWASP Application Security Verification Standard, and RFC 6455 and RFC 9457, as listed in `references/source-catalog.md`, into constraints an audit can verify from repository source.
 

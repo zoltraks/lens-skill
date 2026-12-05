@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Rendered-UI subjects - client-side injection surface, storage residue, accessibility, dead features, and frontend-backend agreement **Key items:** DOM-sink census, client-storage census, accessibility census, dead-feature census, coupled-client contract reconciliation
+> **Scope:** Rendered-UI subjects - client-side injection surface, storage residue, accessibility, dead features, and frontend-backend agreement
+
+> **Key items:** DOM-sink census, client-storage census, accessibility census, dead-feature census, coupled-client contract reconciliation
 
 This file guides assessment of subjects that ship a rendered user interface - a browser SPA, a server-rendered UI, or a desktop shell.
 

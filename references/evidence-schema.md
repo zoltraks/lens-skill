@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The canonical evidence kinds, outcome states, record fields, sufficiency rules, advisory states, and coverage labels used by the audit model **Key items:** `DECLARED`, `INSPECTED`, `STATICALLY_DERIVED`, `EXECUTED`, `MEASURED`, `CORROBORATED`, outcome vocabulary, claim sufficiency, advisory states, coverage labels
+> **Scope:** The canonical evidence kinds, outcome states, record fields, sufficiency rules, advisory states, and coverage labels used by the audit model
+
+> **Key items:** `DECLARED`, `INSPECTED`, `STATICALLY_DERIVED`, `EXECUTED`, `MEASURED`, `CORROBORATED`, outcome vocabulary, claim sufficiency, advisory states, coverage labels
 
 This file defines the evidence vocabulary the audit model uses, per `process/audit-model.md`.
 

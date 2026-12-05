@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for Electron shells and desktop-packaged web apps**Key items:**
-> context isolation, nodeIntegration, IPC contracts, sandboxing, code signing and distribution
+> **Scope:** Checkable constraints for Electron shells and desktop-packaged web apps
+
+> **Key items:** context isolation, nodeIntegration, IPC contracts, sandboxing, code signing and distribution
 
 This file distills the Electron security, IPC, context-isolation, and process-model docs plus electron-builder signing guidance listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

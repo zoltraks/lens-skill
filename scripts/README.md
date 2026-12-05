@@ -2,9 +2,11 @@
 
 ## Purpose
 
-> **Scope:**Report-production and skill-maintenance scripts**Key items:** table formatting, report validation, skill validation, reference integrity, self-update check
+> **Scope:** Report-production and skill-maintenance scripts
 
-`check-all.py` runs the local skill-maintenance validation suite in one compact PASS/FAIL report; file-scoped editorial tools still run per edited file.
+> **Key items:** table formatting, report validation, skill validation, reference integrity, self-update check
+
+`check-all.py` runs the local skill-maintenance validation suite in one compact PASS/FAIL report. File-scoped editorial tools still run per edited file.
 `check-all.json` declares the suite steps and timeouts, while `tooling.json` holds member-specific validator and scan policy.
 
 These scripts support deterministic maintenance of Lens and production of audit reports.
@@ -84,9 +86,9 @@ Run it on any document that contains directory trees, file listings, or commente
 `--check` (either language) verifies coverage without writing:
 it prints every eligible-but-unlinked term with its line number and exits `1` when any exist.
 
-`link-references.py` links every register identifier cited outside its defining location: `FND`, `RSK`, `REC`, and `TDR` references point at their `### <ID>:` heading anchors, while `EVD` and `PAR` references - defined as table rows - point at the anchor of the section holding the register table.
+`link-references.py` links every register identifier cited outside its defining location: `FND`, `RSK`, `REC`, and `TDR` references point at their `### <ID>` heading anchors, while `EVD` and `PAR` references - defined as table rows - point at the anchor of the section holding the register table.
 
-Defining locations (the `### <ID>:` heading itself and the row whose first cell carries the identifier) stay unlinked, as do fenced code, inline code, headings, URLs, and existing links.
+Defining locations (the `### <ID>` heading itself and the row whose first cell carries the identifier) stay unlinked, as do fenced code, inline code, headings, URLs, and existing links.
 
 Existing `[ID](#anchor)` links whose anchor resolves to the wrong target are repaired in place - the pass rewrites the anchor to the computed slug and reports the repair count, so hand-written or stale anchors never survive to validation.
 
@@ -247,9 +249,10 @@ Copy it into the history workspace under a `.tmp.` name per the report-productio
 `continue-history.py` continues a dataset from a prior visualisation.
 The `plan` subcommand reads a packed HTML, a `history.json`, or a `history.js` shim with the repository and reports the anchor version, the kept versions, the gather range, which prior commits still resolve, and the carried settings.
 The `merge` subcommand splices a dataset gathered from the anchor onward onto the kept prior versions, re-bases `commit_span`, and carries the prior view, project identity, and category registry.
+Passing `--plan` with the recorded plan output warns when `--prior` resolves a different anchor, head, or generation stamp than the plan recorded - the signal that a workspace-cached dataset drifted from the named artifact.
 It reads the repository through `git` only and never writes to it or to the prior artifact.
 
-`repair-history.py` mechanically repairs a dataset's `categories` registry against the canonical contract in `references/history-schema.md` - family bases with tens-compacted member orders, canonical colors, and registration of every kind the interface draws, including `changelog` satellites from `changelog_items`. `--check` lists the proposed changes and exits non-zero when any are needed; otherwise the repaired dataset is written in place or to `--out`. Only the `categories` array is touched - rerun `validate-history.py` after a repair.
+`repair-history.py` mechanically repairs a dataset's `categories` registry against the canonical contract in `references/history-schema.md` - family bases with tens-compacted member orders, canonical colors, and registration of every kind the interface draws, including `changelog` satellites from `changelog_items`. `--check` lists the proposed changes and exits non-zero when any are needed. Otherwise the repaired dataset is written in place or to `--out`. Only the `categories` array is touched - rerun `validate-history.py` after a repair.
 
 Copy it into the history workspace under a `.tmp.` name per the report-production copy contract, or run it from the skill tree.
 
@@ -282,7 +285,7 @@ python scripts/pack-visualisation.py --history path/to/history.json [--out path/
 python scripts/extract-visualisation.py --html path/to/city.html [--out path/to/history.json] [--check]
 python scripts/repair-history.py path/to/history.json [--out path/to/fixed.json] [--check]
 python scripts/continue-history.py plan --prior path/to/old.html --repo path/to/repo [--ref HEAD] [--out plan.json]
-python scripts/continue-history.py merge --prior path/to/old.html --update tail.json --out history.json [--provenance prov.json]
+python scripts/continue-history.py merge --prior path/to/old.html --update tail.json --out history.json [--plan plan.json] [--provenance prov.json]
 python -m unittest discover -s tests
 ```
 

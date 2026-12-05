@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Deterministic scorecard aggregation, evidence confidence, maturity, and production-readiness gates **Key items:** score inputs, score caps, confidence, readiness state, sign-off limits
+> **Scope:** Deterministic scorecard aggregation, evidence confidence, maturity, and production-readiness gates
+
+> **Key items:** score inputs, score caps, confidence, readiness state, sign-off limits
 
 This file defines how Lens converts criteria outcomes into comparable scores without treating an average as a production approval.
 
@@ -12,16 +14,16 @@ Apply `principles/evaluation-rules.md` throughout.
 
 | Section                   | Line | What it covers                     |
 |---------------------------|------|------------------------------------|
-| Separate Decision Outputs | 26   | Category status vs dimension score |
-| Criteria Inputs           | 44   | Criteria Inputs guidance           |
-| Dimension Scoring         | 65   | Dimension Scoring guidance         |
-| Scoring Policy 3          | 153  | Scoring Policy 3 guidance          |
-| Overall Score             | 176  | Overall Score guidance             |
-| Confidence                | 200  | Confidence guidance                |
-| Maturity Levels           | 218  | Maturity Levels guidance           |
-| Readiness Gates           | 236  | Readiness Gates guidance           |
-| Required Summary Fields   | 286  | Required Summary Fields guidance   |
-| Multi-Project Rules       | 299  | Multi-Project Rules guidance       |
+| Separate Decision Outputs | 28   | Category status vs dimension score |
+| Criteria Inputs           | 46   | Criteria Inputs guidance           |
+| Dimension Scoring         | 67   | Dimension Scoring guidance         |
+| Scoring Policy 3          | 155  | Scoring Policy 3 guidance          |
+| Overall Score             | 178  | Overall Score guidance             |
+| Confidence                | 202  | Confidence guidance                |
+| Maturity Levels           | 220  | Maturity Levels guidance           |
+| Readiness Gates           | 238  | Readiness Gates guidance           |
+| Required Summary Fields   | 288  | Required Summary Fields guidance   |
+| Multi-Project Rules       | 301  | Multi-Project Rules guidance       |
 
 ## Separate Decision Outputs
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Classifying component licenses from inspected declarations and detecting copyleft-versus-distribution conflicts **Key items:** license classes, declaration sources, copyleft trap, Unknown handling
+> **Scope:** Classifying component licenses from inspected declarations and detecting copyleft-versus-distribution conflicts
+
+> **Key items:** license classes, declaration sources, copyleft trap, Unknown handling
 
 This file defines the license-classification pass that runs over the SBOM table (`references/sbom-schema.md`) and feeds the License Compliance section and `assessment/copyright-review.md` findings.
 

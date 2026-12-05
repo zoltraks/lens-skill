@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Vocabulary anchors for quality characteristics, technical debt, and test/review practice **Key items:** ISO 25010 characteristic map, ISO 19011 scope, CISQ/SQALE debt vocabulary, test pyramid, review-practice expectations
+> **Scope:** Vocabulary anchors for quality characteristics, technical debt, and test/review practice
+
+> **Key items:** ISO 25010 characteristic map, ISO 19011 scope, CISQ/SQALE debt vocabulary, test pyramid, review-practice expectations
 
 This file distills the ISO portal pages, CISQ, SQALE, test-pyramid, and review-practice sources listed in `references/source-catalog.md` into the vocabulary an audit uses for quality findings.
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** In-code identifier naming, style consistency, naming quality, and readability of source code **Key items:** convention-tier resolution, dominance censuses, consistency-versus-correctness matrix, ecosystem anti-patterns, naming-quality heuristics, craft notes, remediation ladder
+> **Scope:** In-code identifier naming, style consistency, naming quality, and readability of source code
+
+> **Key items:** convention-tier resolution, dominance censuses, consistency-versus-correctness matrix, ecosystem anti-patterns, naming-quality heuristics, craft notes, remediation ladder
 
 This file guides assessment of whether source code follows a coherent convention and whether its names and structure are readable to a programmer.
 
@@ -16,21 +18,21 @@ A subject with no source code marks the category `N/A` and records the omission 
 
 | Section                          | Line | What it covers                                 |
 |----------------------------------|------|------------------------------------------------|
-| Boundary                         | 35   | Owned versus delegated concerns                |
-| Convention Resolution            | 49   | Tier ordering and the winning-yardstick rule   |
-| Consistency And Correctness      | 67   | Status matrix for shape and idiom combinations |
-| Ecosystem Anti-Patterns          | 95   | Cross-language style smells                    |
-| Assessment Procedure             | 107  | Step-by-step pass order                        |
-| What To Evaluate: Lenses         | 124  | SL-1 through SL-8 lens definitions             |
-| Naming-Quality Heuristics (SL-3) | 139  | Semantic naming smells and evidence rules      |
-| Evidence And Ledger Conventions  | 157  | EVD row requirements and census anchoring      |
-| Severity And Confidence          | 165  | Severity guide and naming-confidence cap       |
-| Scoring And Dimension            | 181  | Code Style scorecard dimension feeding         |
-| Status Criteria                  | 189  | PASS through FAIL verdict definitions          |
-| Common Risks                     | 197  | Typical failure modes                          |
-| What Raises Confidence           | 205  | Positive evidence signals                      |
-| Remediation Ladder               | 214  | Escalation order for style fixes               |
-| Craft Notes                      | 226  | Suggestion handling outside findings           |
+| Boundary                         | 37   | Owned versus delegated concerns                |
+| Convention Resolution            | 51   | Tier ordering and the winning-yardstick rule   |
+| Consistency And Correctness      | 69   | Status matrix for shape and idiom combinations |
+| Ecosystem Anti-Patterns          | 97   | Cross-language style smells                    |
+| Assessment Procedure             | 109  | Step-by-step pass order                        |
+| What To Evaluate: Lenses         | 126  | SL-1 through SL-8 lens definitions             |
+| Naming-Quality Heuristics (SL-3) | 141  | Semantic naming smells and evidence rules      |
+| Evidence And Ledger Conventions  | 159  | EVD row requirements and census anchoring      |
+| Severity And Confidence          | 167  | Severity guide and naming-confidence cap       |
+| Scoring And Dimension            | 183  | Code Style scorecard dimension feeding         |
+| Status Criteria                  | 191  | PASS through FAIL verdict definitions          |
+| Common Risks                     | 199  | Typical failure modes                          |
+| What Raises Confidence           | 207  | Positive evidence signals                      |
+| Remediation Ladder               | 216  | Escalation order for style fixes               |
+| Craft Notes                      | 228  | Suggestion handling outside findings           |
 
 ## Boundary
 

@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Session-proven mechanical evidence patterns that no external source owns**Key items:**
-> dispatch enumeration, stub detection, shipped-surface completeness, version coherence, artifact sweeps, secret-chain tracing, spec-conformance diffs, NOT RUN ledger convention
+> **Scope:** Session-proven mechanical evidence patterns that no external source owns
+
+> **Key items:** dispatch enumeration, stub detection, shipped-surface completeness, version coherence, artifact sweeps, secret-chain tracing, spec-conformance diffs, NOT RUN ledger convention
 
 This file consolidates evidence-gathering recipes proven across the audit sessions recorded in `work/improvement/` into reusable checklists.
 

@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for React-class single-page applications and PWAs**Key items:**
-> rules of hooks, effect-misuse checklist, key discipline, PWA/service-worker surface
+> **Scope:** Checkable constraints for React-class single-page applications and PWAs
+
+> **Key items:** rules of hooks, effect-misuse checklist, key discipline, PWA/service-worker surface
 
 This file distills the React documentation and MDN Service Worker source listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

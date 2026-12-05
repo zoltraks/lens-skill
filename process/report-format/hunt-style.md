@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The `hunt` report genre - a version-specific defect and health register built around one canonical record per finding **Key items:** report overview, health assessment, canonical findings, finding lifecycle and dispositions, remediation plan, previous findings
+> **Scope:** The `hunt` report genre - a version-specific defect and health register built around one canonical record per finding
+
+> **Key items:** report overview, health assessment, canonical findings, finding lifecycle and dispositions, remediation plan, previous findings
 
 This file defines the report produced when `report-style: hunt` is resolved during Parameter Configuration in `process/audit-workflow/parameter-phase.md`.
 
@@ -12,17 +14,17 @@ The pre-redesign layout - verdict block, domain ratings, journey traces, and rem
 
 | Section               | Line | What it covers                                  |
 |-----------------------|------|-------------------------------------------------|
-| Shared Contract       | 38   | Carried-over rules from the shared format specs |
-| Section Order         | 51   | Required and conditional section sequence       |
-| Document Information  | 79   | Metadata table and verdict block                |
-| Contents              | 91   | Generated report navigation                     |
-| Health Assessment     | 99   | Readiness and severity distribution             |
-| Findings              | 129  | Canonical defect register                       |
-| Remediation Plan      | 194  | Prioritized action plan                         |
-| Previous Findings     | 208  | Delta against the previous report               |
-| Scope and Limitations | 223  | Boundaries and exclusions                       |
-| Detail Levels         | 229  | Compact, standard, and detailed forms           |
-| Output Filename       | 236  | Naming and stems                                |
+| Shared Contract       | 40   | Carried-over rules from the shared format specs |
+| Section Order         | 53   | Required and conditional section sequence       |
+| Document Information  | 81   | Metadata table and verdict block                |
+| Contents              | 93   | Generated report navigation                     |
+| Health Assessment     | 101  | Readiness and severity distribution             |
+| Findings              | 131  | Canonical defect register                       |
+| Remediation Plan      | 196  | Prioritized action plan                         |
+| Previous Findings     | 210  | Delta against the previous report               |
+| Scope and Limitations | 225  | Boundaries and exclusions                       |
+| Detail Levels         | 231  | Compact, standard, and detailed forms           |
+| Output Filename       | 238  | Naming and stems                                |
 
 A report under this contract records `Report Style: Hunt` in its metadata table, with no variant suffix.
 
@@ -139,7 +141,7 @@ Domains follow the shared set: Correctness, Security, Reliability, Performance, 
 Every `### FND-<pillar>-NNN` block opens with a description paragraph, then the field list:
 
 ```markdown
-### FND-SEC-001: Custom provider headers expose secrets in API responses
+### FND-SEC-001 Custom provider headers expose secrets in API responses
 
 <what is wrong, where it lives, and why it is a defect>
 

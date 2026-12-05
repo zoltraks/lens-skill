@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for projects that persist data: query construction, transaction and async boundaries, schema evolution, connection lifecycle, engine fidelity in tests **Key items:** bound parameters, migration discipline, short transactions, pragma/practice floors, engine-match testing
+> **Scope:** Checkable constraints for projects that persist data: query construction, transaction and async boundaries, schema evolution, connection lifecycle, engine fidelity in tests
+
+> **Key items:** bound parameters, migration discipline, short transactions, pragma/practice floors, engine-match testing
 
 This file distills the SQLite documentation, the OWASP SQL Injection cheat sheet, and the Jakarta Persistence specification sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

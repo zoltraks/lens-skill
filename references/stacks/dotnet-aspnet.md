@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for .NET libraries and ASP.NET Core services**Key items:**
-> naming/design rules, security analyzers, TLS enforcement, authentication middleware, rate limiting, NuGet lockfiles, constant-time comparison
+> **Scope:** Checkable constraints for .NET libraries and ASP.NET Core services
+
+> **Key items:** naming/design rules, security analyzers, TLS enforcement, authentication middleware, rate limiting, NuGet lockfiles, constant-time comparison
 
 This file distills the Microsoft Learn design, security-analysis, ASP.NET Core, and NuGet sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

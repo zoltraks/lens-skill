@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The Structure Review section, structure findings in `brief` and `review (legacy)` reports, and the structure-review variant contract **Key items:** section layout, verdict table, `FND-STR-` pillar, variant section order
+> **Scope:** The Structure Review section, structure findings in `brief` and `review (legacy)` reports, and the structure-review variant contract
+
+> **Key items:** section layout, verdict table, `FND-STR-` pillar, variant section order
 
 This file defines how structure assessment output renders:
 as a baseline section in `audit` -style reports, as findings inside `brief` and `review (legacy)` reports, and as a standalone structure-scoped variant of the `review` genre.

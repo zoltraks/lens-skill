@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for JVM services built with Java or Kotlin, Spring, Maven, and Gradle **Key items:** filter-chain authorization, TLS/password storage, metrics surface, build verification, API-compatibility tools, Oracle secure-coding rules
+> **Scope:** Checkable constraints for JVM services built with Java or Kotlin, Spring, Maven, and Gradle
+
+> **Key items:** filter-chain authorization, TLS/password storage, metrics surface, build verification, API-compatibility tools, Oracle secure-coding rules
 
 This file distills the Spring Security, Spring Boot, Micrometer, Gradle, Oracle secure-coding, FindSecBugs, japicmp/Revapi, and Kotlin sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

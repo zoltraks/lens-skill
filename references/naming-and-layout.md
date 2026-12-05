@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Cross-stack directory layouts, file-naming rules, language-idiomatic code division, and in-code identifier conventions by component purpose and technology stack **Key items:**
-> component-role layout rules, cross-language naming matrices, code-division idioms, 11 canonical stack fixtures, fallback procedure for unlisted stacks
+> **Scope:** Cross-stack directory layouts, file-naming rules, language-idiomatic code division, and in-code identifier conventions by component purpose and technology stack
+
+> **Key items:** component-role layout rules, cross-language naming matrices, code-division idioms, 11 canonical stack fixtures, fallback procedure for unlisted stacks
 
 This reference consolidates directory-organization rules, source-file naming conventions, language-idiomatic code division, and in-code identifier naming across supported programming languages, frameworks, and documentation projects.
 
@@ -17,15 +18,15 @@ Snapshot date: 2026-10-27.
 
 | Section                            | Line | What it covers                                              |
 |------------------------------------|------|-------------------------------------------------------------|
-| Component-Purpose Layout Rules     | 30   | How libraries, services, apps, CLIs, and docs differ        |
-| Polyglot Repositories              | 58   | Per-partition baseline resolution for multi-stack repos     |
-| Directory Naming Principles        | 73   | Full-word discipline, singular/plural, and catch-all bans   |
-| Cross-Language Naming Matrices     | 85   | File, package, type, member, variable, and test conventions |
-| Framework And Tooling Overrides    | 135  | Framework-imposed names that supersede language defaults    |
-| Language-Idiomatic Code Division   | 158  | Type-to-file rules, interfaces, abstracts, and DI wiring    |
-| Layout Convention Catalog          | 181  | Selectable layout shapes and the toolchain-binding rule     |
-| Canonical Stack Fixtures           | 210  | Reference layouts and idioms across 11 languages/stacks     |
-| Fallback For Unlisted Technologies | 597  | Auditing languages, frameworks, and docs not in the tables  |
+| Component-Purpose Layout Rules     | 31   | How libraries, services, apps, CLIs, and docs differ        |
+| Polyglot Repositories              | 59   | Per-partition baseline resolution for multi-stack repos     |
+| Directory Naming Principles        | 74   | Full-word discipline, singular/plural, and catch-all bans   |
+| Cross-Language Naming Matrices     | 86   | File, package, type, member, variable, and test conventions |
+| Framework And Tooling Overrides    | 136  | Framework-imposed names that supersede language defaults    |
+| Language-Idiomatic Code Division   | 159  | Type-to-file rules, interfaces, abstracts, and DI wiring    |
+| Layout Convention Catalog          | 182  | Selectable layout shapes and the toolchain-binding rule     |
+| Canonical Stack Fixtures           | 211  | Reference layouts and idioms across 11 languages/stacks     |
+| Fallback For Unlisted Technologies | 598  | Auditing languages, frameworks, and docs not in the tables  |
 
 ## Component-Purpose Layout Rules
 

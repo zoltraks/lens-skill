@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for browser subjects built on HTML, CSS, and JavaScript without a framework **Key items:** WHATWG structure/semantics, DOM contracts, Web Storage trust boundary, Web Audio/MIDI lifecycle, MDN security categories
+> **Scope:** Checkable constraints for browser subjects built on HTML, CSS, and JavaScript without a framework
+
+> **Key items:** WHATWG structure/semantics, DOM contracts, Web Storage trust boundary, Web Audio/MIDI lifecycle, MDN security categories
 
 This file distills the WHATWG HTML/DOM, ECMA-262, and MDN sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

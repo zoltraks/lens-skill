@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The Parameter Configuration phase of the audit workflow - acceptance gate, delivery and output file, report language and style, evidence mode, and detail **Key items:** parameters-acceptance, report-delivery, evidence mode, bypass
+> **Scope:** The Parameter Configuration phase of the audit workflow - acceptance gate, delivery and output file, report language and style, evidence mode, and detail
+
+> **Key items:** parameters-acceptance, report-delivery, evidence mode, bypass
 
 This file is a phase of the audit workflow indexed by `process/audit-workflow.md`.
 
@@ -14,21 +16,21 @@ On completion, proceed to `process/audit-workflow/scope-definition.md`.
 
 | Section                                    | Line | What it covers                             |
 |--------------------------------------------|------|--------------------------------------------|
-| Parameter Configuration                    | 33   | Parameter Configuration                    |
-| Saved Parameters (`work/lens-params.json`) | 125  | Saved Parameters (`work/lens-params.json`) |
-| Parameter Prompts                          | 142  | Parameter Prompts                          |
-| Delivery And Output File                   | 163  | Delivery And Output File                   |
-| Previous Report Files                      | 272  | Previous Report Files                      |
-| Report Language                            | 288  | Report Language                            |
-| Report Style                               | 302  | Report Style                               |
-| Project Layout                             | 340  | Project Layout                             |
-| Evidence Mode                              | 349  | Evidence Mode                              |
-| Detail Level                               | 376  | Detail Level                               |
-| Evaluation Scale                           | 388  | Evaluation Scale                           |
-| Improvement Suggestions                    | 414  | Improvement Suggestions                    |
-| Trade-off Analysis                         | 426  | Trade-off Analysis                         |
-| Descriptive Mode                           | 438  | Descriptive Mode                           |
-| Bypass Rule                                | 449  | Bypass Rule                                |
+| Parameter Configuration                    | 35   | Parameter Configuration                    |
+| Saved Parameters (`work/lens-params.json`) | 127  | Saved Parameters (`work/lens-params.json`) |
+| Parameter Prompts                          | 144  | Parameter Prompts                          |
+| Delivery And Output File                   | 165  | Delivery And Output File                   |
+| Previous Report Files                      | 274  | Previous Report Files                      |
+| Report Language                            | 290  | Report Language                            |
+| Report Style                               | 304  | Report Style                               |
+| Project Layout                             | 342  | Project Layout                             |
+| Evidence Mode                              | 351  | Evidence Mode                              |
+| Detail Level                               | 378  | Detail Level                               |
+| Evaluation Scale                           | 390  | Evaluation Scale                           |
+| Improvement Suggestions                    | 416  | Improvement Suggestions                    |
+| Trade-off Analysis                         | 428  | Trade-off Analysis                         |
+| Descriptive Mode                           | 440  | Descriptive Mode                           |
+| Bypass Rule                                | 451  | Bypass Rule                                |
 
 ## Parameter Configuration
 
@@ -293,11 +295,11 @@ When the request language is ambiguous, mixed, or cannot be determined with conf
 
 When the user explicitly specifies a different report language, apply it without a routine follow-up question.
 
-When the report language is not English, load the matching `translations/` file and apply every translation, style rule, and encoding requirement defined there.
+When the report language is not English, or the run ships a language pair, load `principles/multilingual-output.md` and the matching `translations/` file, and apply every translation, style rule, and encoding requirement defined there.
 
 The default filename changes to the language-specific filename defined in the translation file, and the report must be written in UTF-8 encoding with all language-specific diacritics preserved.
 
-Analysis runs in English regardless of the report language: evidence notes, finding drafts, and assembled part files are written in English, and the report is rendered into the report language in a single pass, per `principles/output-style.md`.
+Analysis runs in English regardless of the report language: evidence notes, finding drafts, and assembled part files are written in English, and the report is rendered into the report language in a single pass, per `principles/multilingual-output.md`.
 
 ## Report Style
 

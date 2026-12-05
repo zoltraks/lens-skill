@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Build pipeline, release process, release frequency, manual steps **Key items:** reproducible builds, automation, release cadence, manual intervention points, absent-automation assessment
+> **Scope:** Build pipeline, release process, release frequency, manual steps
+
+> **Key items:** reproducible builds, automation, release cadence, manual intervention points, absent-automation assessment
 
 This file guides assessment of how the system goes from source to a running release.
 

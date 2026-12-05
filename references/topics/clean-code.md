@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Cross-stack clean-code defect classes distilled from the maintainer's general engineering standards **Key items:** SOLID checks, duplication, naming honesty, function shape, comment and error discipline, testability seams
+> **Scope:** Cross-stack clean-code defect classes distilled from the maintainer's general engineering standards
+
+> **Key items:** SOLID checks, duplication, naming honesty, function shape, comment and error discipline, testability seams
 
 This file is distilled from a maintainer-supplied engineering-standards corpus during skill upkeep, cross-checked against the canonical sources each stack row of `references/stack-standards.md` already names.
 

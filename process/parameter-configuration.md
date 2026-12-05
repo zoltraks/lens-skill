@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The audit parameter surfaces, their defaults, and the resolution rules applied before any audit begins **Key items:** core parameters table, the mandatory ask, automated resolution, output location and filename rules, re-audit parameters
+> **Scope:** The audit parameter surfaces, their defaults, and the resolution rules applied before any audit begins
+
+> **Key items:** core parameters table, the mandatory ask, automated resolution, output location and filename rules, re-audit parameters
 
 Before beginning the audit, the agent runs the Parameter Configuration phase in `process/audit-workflow/parameter-phase.md` and MUST ask whether to accept defaults, configure options, or specify the operation to run.
 

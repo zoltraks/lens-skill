@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The Validation phase of the audit workflow - the mechanical validation chain and the evidence and decision checks **Key items:** tool chain, fix loop, evidence and decision checks
+> **Scope:** The Validation phase of the audit workflow - the mechanical validation chain and the evidence and decision checks
+
+> **Key items:** tool chain, fix loop, evidence and decision checks
 
 This file is a phase of the audit workflow indexed by `process/audit-workflow.md`.
 
@@ -12,10 +14,10 @@ Follow it after Synthesis.
 
 | Section                      | Line | What it covers               |
 |------------------------------|------|------------------------------|
-| Validation                   | 20   | Validation                   |
-| Typed Claim Verification     | 227  | Typed Claim Verification     |
-| Evidence And Decision Checks | 268  | Evidence And Decision Checks |
-| Double Verification          | 284  | Double Verification          |
+| Validation                   | 22   | Validation                   |
+| Typed Claim Verification     | 229  | Typed Claim Verification     |
+| Evidence And Decision Checks | 270  | Evidence And Decision Checks |
+| Double Verification          | 286  | Double Verification          |
 
 ## Validation
 
@@ -176,7 +178,7 @@ The validator prints at most ten problems per check, so fix, re-run the formatte
 When the report language is not English, `scripts/validate-report.py` refuses the file with exit 2 and guidance - the English contract never runs on a translated report directly.
 
 Instead, run `scripts/map-translation.py <report> --rules translations/polish-language.md --en <english-sibling.md>` to generate an English-mapped working copy:
-it inverts the contract tables to translate `- **Field:**` finding-block labels, fixed-vocabulary values, and section headings, and remaps every report-internal anchor - glossary links, `### <ID>:` heading links, the evidence-ledger and validation-protocol section anchors - to their English forms.
+it inverts the contract tables to translate `- **Field:**` finding-block labels, fixed-vocabulary values, and section headings, and remaps every report-internal anchor - glossary links, `### <ID>` heading links, the evidence-ledger and validation-protocol section anchors - to their English forms.
 
 A copy that maps only field labels lets the validator skip the required-sections, glossary, and final-state checks instead of running them.
 

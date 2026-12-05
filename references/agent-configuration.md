@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for agent-facing configuration formats other than `SKILL.md`, used as the conformance baseline for the Skill Definition Conformance assessment, plus set-level baselines for the Agent Guidance Conformance assessment **Key items:** memory files, rules directories, plugin manifests, subagent definitions, instruction files, MCP configuration, per-format baselines, live-check procedure, guidance-set baselines
+> **Scope:** Checkable constraints for agent-facing configuration formats other than `SKILL.md`, used as the conformance baseline for the Skill Definition Conformance assessment, plus set-level baselines for the Agent Guidance Conformance assessment
+
+> **Key items:** memory files, rules directories, plugin manifests, subagent definitions, instruction files, MCP configuration, per-format baselines, live-check procedure, guidance-set baselines
 
 This file distills the documented constraints of each agent-facing configuration format into what an audit can check mechanically.
 

@@ -15,12 +15,15 @@ Two subcommands:
          kept, where gathering starts, and which prior commits still resolve.
   merge  Splice a dataset gathered from the anchor onward onto the kept prior
          eras, carrying the prior settings (view, project identity, category
-         registry), and write the continued dataset.
+         registry), and write the continued dataset. With --plan naming a
+         recorded plan output, warn when --prior resolves a different anchor,
+         head, or generation stamp than the plan recorded - the signal that a
+         workspace-cached dataset drifted from the named artifact.
 
 Usage:
   python scripts/continue-history.py plan --prior old.html --repo path/to/repo [--ref HEAD]
   python scripts/continue-history.py merge --prior old.html --update new-history.json \
-      --out history.json [--plan plan.json]
+      --out history.json [--plan plan.json] [--provenance record.json]
 
 The repository is read with `git` only - nothing is written to it. The prior
 artifact is never modified.
@@ -124,6 +127,22 @@ def plan(prior: dict, repo: Path, ref: str) -> dict:
     return result
 
 
+def plan_warnings(prior: dict, recorded: dict) -> list[str]:
+    """How the `--prior` dataset differs from a recorded `plan` output - a
+    workspace-cached prior can silently hold an older artifact's eras, so the
+    splice warns instead of keeping drifted versions."""
+    warnings = []
+    anchor = prior["versions"][anchor_of(prior)]["version"]
+    if recorded.get("anchor") and anchor != recorded["anchor"]:
+        warnings.append(f"anchor {anchor} differs from the planned {recorded['anchor']}")
+    project = prior.get("project", {})
+    for plan_key, project_key in (("prior_head", "head"), ("prior_generated", "generated")):
+        wanted, found = recorded.get(plan_key), project.get(project_key)
+        if wanted and found and wanted != found:
+            warnings.append(f"{project_key} {found} differs from the planned {wanted}")
+    return warnings
+
+
 def days_between(earlier: str, later: str) -> int:
     a = datetime.fromisoformat(earlier[:10])
     b = datetime.fromisoformat(later[:10])
@@ -199,6 +218,7 @@ def main() -> int:
     p_merge.add_argument("--prior", required=True)
     p_merge.add_argument("--update", required=True)
     p_merge.add_argument("--out", required=True)
+    p_merge.add_argument("--plan", help="recorded plan output to cross-check --prior against")
     p_merge.add_argument("--provenance", help="write the continuation record to this file")
     args = parser.parse_args()
 
@@ -210,7 +230,14 @@ def main() -> int:
             Path(args.out).write_text(text + "\n", encoding="utf-8")
         print(text)
         return 0
+    warnings = plan_warnings(prior, json.loads(Path(args.plan).read_text(encoding="utf-8"))) \
+        if args.plan else []
+    for warning in warnings:
+        print(f"continue-history: WARNING {warning} - the --prior dataset may be a stale "
+              "workspace copy, re-extract it from the named artifact", file=sys.stderr)
     data, provenance = merge(prior, load_dataset(Path(args.update)))
+    if warnings:
+        provenance["prior_warnings"] = warnings
     with Path(args.out).open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     if args.provenance:

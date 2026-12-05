@@ -22,7 +22,7 @@ def _project_block(project: str, number: int) -> str:
 |---------|--------|----------|-------|--------|--------|--------|--------------|
 | FND-SEC-{number:03d} | Security & Compliance | High | T | Fail | Open | New | |
 
-### FND-SEC-{number:03d}: T ({project})
+### FND-SEC-{number:03d} T ({project})
 
 Body.
 

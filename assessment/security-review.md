@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Authentication, authorization, input validation, OWASP risks, data exposure **Key items:** identity, access control, untrusted input handling, secret management, data protection
+> **Scope:** Authentication, authorization, input validation, OWASP risks, data exposure
+
+> **Key items:** identity, access control, untrusted input handling, secret management, data protection
 
 This file guides assessment of the system's defensive posture.
 
@@ -16,17 +18,17 @@ Do not perform credential harvesting or offensive actions, this is a defensive r
 
 | Section                                   | Line | What it covers                             |
 |-------------------------------------------|------|--------------------------------------------|
-| What To Evaluate                          | 31   | Assessment dimensions                      |
-| Evidence To Look For                      | 39   | Signal locations                           |
-| Control Verification                      | 50   | End-to-end tracing, scope and trust checks |
-| Weakness And Vulnerability Classification | 148  | CWE and CVSS mapping                       |
-| Analyzer Cross-Reference                  | 184  | Static-analyzer rule equivalents           |
-| Exploitability Narrative                  | 202  | Attack-path reasoning                      |
-| Standards Coverage                        | 214  | OWASP and ASVS baselines                   |
-| Tool Corroboration                        | 236  | Scanner corroboration rules                |
-| Status Criteria                           | 252  | PASS/PARTIAL/FAIL/UNKNOWN                  |
-| Common Risks                              | 259  | Recurring risk patterns                    |
-| What Raises Confidence                    | 267  | Positive signals                           |
+| What To Evaluate                          | 33   | Assessment dimensions                      |
+| Evidence To Look For                      | 41   | Signal locations                           |
+| Control Verification                      | 52   | End-to-end tracing, scope and trust checks |
+| Weakness And Vulnerability Classification | 150  | CWE and CVSS mapping                       |
+| Analyzer Cross-Reference                  | 186  | Static-analyzer rule equivalents           |
+| Exploitability Narrative                  | 204  | Attack-path reasoning                      |
+| Standards Coverage                        | 216  | OWASP and ASVS baselines                   |
+| Tool Corroboration                        | 238  | Scanner corroboration rules                |
+| Status Criteria                           | 254  | PASS/PARTIAL/FAIL/UNKNOWN                  |
+| Common Risks                              | 261  | Recurring risk patterns                    |
+| What Raises Confidence                    | 269  | Positive signals                           |
 
 ## What To Evaluate
 

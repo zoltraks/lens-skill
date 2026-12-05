@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for assembly-language source partitions and projects**Key items:**
-> file and include conventions, label and equate naming per dialect, routine contracts, memory-map documentation, terse-name temperament
+> **Scope:** Checkable constraints for assembly-language source partitions and projects
+
+> **Key items:** file and include conventions, label and equate naming per dialect, routine contracts, memory-map documentation, terse-name temperament
 
 This file distills the DASM user guide and the ca65 users guide listed in `references/source-catalog.md`, plus the assembly row of `references/language-conventions.md`, into constraints an audit can verify from repository source.
 

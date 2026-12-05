@@ -88,7 +88,7 @@ A partially delegated run that loses a worker mid-flight continues sequentially 
 
 ## Report Generation Delegation
 
-When a session produces more than one report type per `process/audit-workflow.md`, each type's Synthesis-through-delivery may run in its own reporting subagent when the host supports delegation - one reporter per type, in place of the parent generating every report itself.
+When a session produces more than one report type per `process/audit-workflow/multi-project-audit.md`, each type's Synthesis-through-delivery may run in its own reporting subagent when the host supports delegation - one reporter per type, in place of the parent generating every report itself.
 
 The parent resolves each type's style, output name, and parameter set up front, then briefs the reporter with the frozen `work/audit-model.json` path, the type's style specification, its output location and filename, and the session-locked parameter values.
 

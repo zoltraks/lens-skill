@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Risk table format, impact and likelihood rating, severity scale, bidirectional cross-referencing with findings **Key items:** structured risks, fixed columns, `Low`, `Medium`, `High`, `Critical`, `RSK-[001]` indexing, `FND-XXX` traceability
+> **Scope:** Risk table format, impact and likelihood rating, severity scale, bidirectional cross-referencing with findings
+
+> **Key items:** structured risks, fixed columns, `Low`, `Medium`, `High`, `Critical`, `RSK-[001]` indexing, `FND-XXX` traceability
 
 This file defines how to record risks surfaced during assessment.
 

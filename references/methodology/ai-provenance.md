@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable anchors for determining whether a coding agent produced repository artifacts - attribution conventions, provenance-document vocabulary, erasure rules, and the evidence behind the style-inference ban **Key items:** per-tool attribution signatures, commit trailers, bot identities, provenance documents, suppression and erasure, detector-research limits, legal context
+> **Scope:** Checkable anchors for determining whether a coding agent produced repository artifacts - attribution conventions, provenance-document vocabulary, erasure rules, and the evidence behind the style-inference ban
+
+> **Key items:** per-tool attribution signatures, commit trailers, bot identities, provenance documents, suppression and erasure, detector-research limits, legal context
 
 This file distills the vendor documentation, supply-chain specifications, legal references, and detection research listed in `references/source-catalog.md` into the anchors an audit uses to establish code authorship.
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for Delphi and Free Pascal (Object Pascal) projects **Key items:** naming and layout conventions, Free Pascal vs Delphi unit naming, memory-management model, project file structure, restricted-source handling
+> **Scope:** Checkable constraints for Delphi and Free Pascal (Object Pascal) projects
+
+> **Key items:** naming and layout conventions, Free Pascal vs Delphi unit naming, memory-management model, project file structure, restricted-source handling
 
 This file distills the Embarcadero Object Pascal style guide, Free Pascal reference guide, and DocWiki anchors listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

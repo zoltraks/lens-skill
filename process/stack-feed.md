@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The intake operation that extends or updates the stack baseline corpus from an external standards source **Key items:** source resolution, intake classification, constraint extraction, gap diff, proposal gate, provenance rules
+> **Scope:** The intake operation that extends or updates the stack baseline corpus from an external standards source
+
+> **Key items:** source resolution, intake classification, constraint extraction, gap diff, proposal gate, provenance rules
 
 The feed operation runs when the user asks to feed the skill with a named source - a skill checkout, a repository, or a directory of standards and engineering documents.
 
@@ -60,7 +62,7 @@ Present the proposed change set before any shipped edit:
 - The outline of each `new-stack` digest.
 - Cross-stack rules targeting `topics/` or flat `references/`.
 
-The gate asks whether to apply - `autonomous` resolves it to apply, per the member-contract flag semantics.
+The gate asks whether to apply, and `autonomous` mode resolves it to apply without asking.
 
 Applied edits follow `docs/MAINTENANCE.md` - new digests register in `SKILL.md` and `README.md`, the version joins the open change set, and evals update when behavior changes.
 

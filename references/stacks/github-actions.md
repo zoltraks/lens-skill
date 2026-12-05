@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for GitHub Actions workflows**Key items:** SHA pinning, permission floors, script-injection rules, OIDC and secrets, workflow-syntax conformance
+> **Scope:** Checkable constraints for GitHub Actions workflows
+
+> **Key items:** SHA pinning, permission floors, script-injection rules, OIDC and secrets, workflow-syntax conformance
 
 This file distills the GitHub Actions security-hardening guide and workflow-syntax reference listed in `references/source-catalog.md` into constraints an audit can verify from workflow YAML.
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** How changes to the Lens skill repository are proposed, reviewed, and released **Key items:** maintainer model, validation before merge, AI-assisted contributions, versioning
+> **Scope:** How changes to the Lens skill repository are proposed, reviewed, and released
+
+> **Key items:** maintainer model, validation before merge, AI-assisted contributions, versioning
 
 ## Maintainer Model
 

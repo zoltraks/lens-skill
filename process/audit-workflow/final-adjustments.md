@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The Final Adjustments phase of the audit workflow - the post-write confirmation and correction pass **Key items:** mechanical confirmation, completeness sweep, style confirmation, adjustment loop, delivery gate
+> **Scope:** The Final Adjustments phase of the audit workflow - the post-write confirmation and correction pass
+
+> **Key items:** mechanical confirmation, completeness sweep, style confirmation, adjustment loop, delivery gate
 
 This file is a phase of the audit workflow indexed by `process/audit-workflow.md`.
 

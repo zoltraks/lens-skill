@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The `audit (legacy)` report variant - the pre-redesign metadata-first audit layout **Key items:** canonical section order, long-form scorecard, wide roadmap matrix, optional Contents, penultimate roadmap
+> **Scope:** The `audit (legacy)` report variant - the pre-redesign metadata-first audit layout
+
+> **Key items:** canonical section order, long-form scorecard, wide roadmap matrix, optional Contents, penultimate roadmap
 
 This file defines the report produced when `report-style: audit (legacy)` is resolved during Parameter Configuration in `process/audit-workflow/parameter-phase.md` or recovered from a previous report whose Document Information records `Report Style: Audit (legacy)`.
 
@@ -40,7 +42,7 @@ The variant's differences are layout only - every rule in this file is a present
 
 The report opens with the `#` document title and `## Document Information` as the first section - the same opening the reorganized contract uses.
 
-A `## Contents` section may follow Document Information when the report keeps one; it is optional, flat, and lists the top-level sections without grouping labels.
+A `## Contents` section may follow Document Information when the report keeps one. It is optional, flat, and lists the top-level sections without grouping labels.
 
 ## Section Order
 
@@ -112,7 +114,7 @@ The dashboard keeps the legacy element order: `**Risk Map**`, `**Legend**`, then
 
 The multi-project scorecard renders long-form - `| Project | Dimension | Score |` - never the reorganized Dimension x project pivot.
 
-The dashboard carries no `**Interpretation limits**` label and no project overview table; the readiness interpretation lives in Executive Summary per `summary-changes.md`.
+The dashboard carries no `**Interpretation limits**` label and no project overview table. The readiness interpretation lives in Executive Summary per `summary-changes.md`.
 
 ## Technical Findings
 

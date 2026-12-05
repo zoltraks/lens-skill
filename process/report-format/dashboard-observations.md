@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Health dashboard, delivery practice, and reader-facing observations **Key items:** risk map, scorecard, continuity proxies, observation blocks
+> **Scope:** Health dashboard, delivery practice, and reader-facing observations
+
+> **Key items:** risk map, scorecard, continuity proxies, observation blocks
 
 Read the sections the task needs - grep the `## ` headings for the section map.
 
@@ -54,7 +56,7 @@ It names the material execution and coverage limits in one or two sentences and 
 
 ### Scorecard Summary
 
-Under the `audit` style the scorecard is a level-3 heading so Contents can link it directly; under `audit (legacy)` it stays a `**Scorecard Summary**` bold label in the legacy order.
+Under the `audit` style the scorecard is a level-3 heading so Contents can link it directly. Under `audit (legacy)` it stays a `**Scorecard Summary**` bold label in the legacy order.
 
 When the report language is not English, apply the heading translation from the matching `translations/` file.
 

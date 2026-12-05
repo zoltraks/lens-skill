@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for Rust crates and binaries**Key items:** API guideline subset, Clippy lint posture, RustSec advisories, Cargo semver rules, unsafe usage
+> **Scope:** Checkable constraints for Rust crates and binaries
+
+> **Key items:** API guideline subset, Clippy lint posture, RustSec advisories, Cargo semver rules, unsafe usage
 
 This file distills the Rust API Guidelines, Clippy lint list, RustSec, and Cargo semver reference listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

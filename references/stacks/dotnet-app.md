@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for non-web .NET codebases - console tools, class libraries, desktop utilities, and multi-project solutions **Key items:** solution/project hierarchy, namespace-directory mirroring, file naming, test-project conventions, role-directory patterns
+> **Scope:** Checkable constraints for non-web .NET codebases - console tools, class libraries, desktop utilities, and multi-project solutions
+
+> **Key items:** solution/project hierarchy, namespace-directory mirroring, file naming, test-project conventions, role-directory patterns
 
 This file distills the Microsoft program-organization and C# coding-convention sources listed in `references/source-catalog.md`, plus the maintainer's C# engineering standards (`csharp-general`, `csharp-cli`, `csharp-mcp`, `csharp-automation`, `csharp-refactoring`, `automation-general`, `automation-web`, `automation-windows`) into constraints an audit can verify from repository source.
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The `work/audit-state.json` run-state artifact - schema, lifecycle, resume, and malformed-state handling **Key items:** state file contract, phase and gate recording, timestamp discipline, resume protocol, single-writer rule
+> **Scope:** The `work/audit-state.json` run-state artifact - schema, lifecycle, resume, and malformed-state handling
+
+> **Key items:** state file contract, phase and gate recording, timestamp discipline, resume protocol, single-writer rule
 
 This file defines the run-state record an audit maintains next to the canonical model.
 

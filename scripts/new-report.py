@@ -127,7 +127,7 @@ BRIEF_DOC_INFO = [
 
 COVERAGE_HEADER = "| Report type | Status | Rationale |\n|---|---|---|\n"
 
-FINDING_BLOCK = """### {fnd_id}: <finding title>{suffix}
+FINDING_BLOCK = """### {fnd_id} <finding title>{suffix}
 
 <what the discovered state is, where, and why it is a finding>
 
@@ -149,7 +149,7 @@ FINDING_BLOCK = """### {fnd_id}: <finding title>{suffix}
 - **Recommendation:** <step-by-step technical guidance>
 """
 
-RISK_BLOCK = """### {rsk_id}: <risk title>{suffix}
+RISK_BLOCK = """### {rsk_id} <risk title>{suffix}
 
 <what could go wrong>
 
@@ -165,7 +165,7 @@ RISK_BLOCK = """### {rsk_id}: <risk title>{suffix}
 - **Mitigation:** <treatment plan>
 """
 
-REC_BLOCK = """### {rec_id}: <recommendation title>{suffix}
+REC_BLOCK = """### {rec_id} <recommendation title>{suffix}
 
 <what the action changes and how it resolves the finding>
 
@@ -228,7 +228,7 @@ def table(header: str, separator: str, rows: list[str] | None = None) -> str:
 def skill_version() -> str:
     skill_md = Path(__file__).resolve().parent.parent / "SKILL.md"
     try:
-        for line in skill_md.read_text().split("\n"):
+        for line in skill_md.read_text(encoding="utf-8").split("\n"):
             if line.strip().startswith("version:"):
                 return line.split(":", 1)[1].strip().strip('"').strip("'")
     except OSError:
@@ -893,7 +893,7 @@ def hunt_legacy_skeleton(projects: list[str], params: dict) -> str:
 
 HUNT_FINDING_BLOCK = FINDING_BLOCK
 
-DEFECT_FINDING_BLOCK = """### {fnd_id}: <finding title>{suffix}
+DEFECT_FINDING_BLOCK = """### {fnd_id} <finding title>{suffix}
 
 <what the problem is, where it lives, and why it is a defect>
 
@@ -1021,7 +1021,7 @@ REVIEW_FINDING_BLOCK = HUNT_FINDING_BLOCK.replace(
 )
 
 
-BRIEF_FINDING_BLOCK = """### {fnd_id}: <finding title>{suffix}
+BRIEF_FINDING_BLOCK = """### {fnd_id} <finding title>{suffix}
 
 <what is wrong, where it lives, and why it is a defect>
 
@@ -1671,7 +1671,7 @@ def main(argv: list[str]) -> int:
             body = populate_audit(body, model)
     if options["output"]:
         target = Path(options["output"])
-        target.write_text(body, encoding="utf-8")
+        target.write_text(body, encoding="utf-8", newline="\n")
         linker = find_tool("link-references")
         if linker is not None:
             subprocess.run([sys.executable, str(linker), str(target)], check=False)

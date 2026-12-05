@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Whether a code-bearing subject carries the engineering floor that well-governed projects of its detected stack and purpose standardize - independent of whether the subject documents its own standards **Key items:** universal floor rows, stack and purpose baseline digests, applicability conditions, baseline selection record
+> **Scope:** Whether a code-bearing subject carries the engineering floor that well-governed projects of its detected stack and purpose standardize - independent of whether the subject documents its own standards
+
+> **Key items:** universal floor rows, stack and purpose baseline digests, applicability conditions, baseline selection record
 
 This file guides assessment of whether the project meets the baseline a comparable well-governed project would carry, even when the subject documents no standards of its own.
 

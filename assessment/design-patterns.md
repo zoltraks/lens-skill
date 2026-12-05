@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Identification of design patterns in use, their fitness for the context, and anti-pattern detection **Key items:** GoF catalog (creational, structural, behavioral), POSA, pattern fitness, anti-patterns, inconsistent application
+> **Scope:** Identification of design patterns in use, their fitness for the context, and anti-pattern detection
+
+> **Key items:** GoF catalog (creational, structural, behavioral), POSA, pattern fitness, anti-patterns, inconsistent application
 
 This file guides assessment of which design patterns the code uses and whether they are applied appropriately.
 

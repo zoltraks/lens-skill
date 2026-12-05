@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** A formal inventory of technical debt items, distinct from the risk register **Key items:** `TDR-[001]` indexing, debt category, remediation cost, cost of delay, `FND-XXX` traceability
+> **Scope:** A formal inventory of technical debt items, distinct from the risk register
+
+> **Key items:** `TDR-[001]` indexing, debt category, remediation cost, cost of delay, `FND-XXX` traceability
 
 This file defines the Technical Debt Register (TDR), a structured inventory of debt items that are not security risks but compound over time.
 

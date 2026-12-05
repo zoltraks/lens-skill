@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Public API stability, versioning practice, and breaking-change tracking for reusable libraries and packages **Key items:** API compatibility gates, versioning scheme consistency, deprecation policy, tracked breaking changes
+> **Scope:** Public API stability, versioning practice, and breaking-change tracking for reusable libraries and packages
+
+> **Key items:** API compatibility gates, versioning scheme consistency, deprecation policy, tracked breaking changes
 
 This file guides assessment of whether a reusable library or package protects its consumers from unplanned breaking changes.
 

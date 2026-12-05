@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Self-repository upkeep for the lens-skill repository - registration reconciliation, coverage checks, workspace hygiene, and validation. **Key items:** upstream state, registration reconciliation, eval coverage, version check, workspace hygiene, proposal report.
+> **Scope:** Self-repository upkeep for the lens-skill repository - registration reconciliation, coverage checks, workspace hygiene, and validation.
+
+> **Key items:** upstream state, registration reconciliation, eval coverage, version check, workspace hygiene, proposal report.
 
 Self-repository housekeeping routine for the lens-skill repository, run on a `housekeep lens-skill` request or as part of a session review's index partition.
 

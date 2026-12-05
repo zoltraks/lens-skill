@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** File-selection, section-placement, and report-construction rules applied to every audit, hunt, or review report **Key items:** assessment file routing, evidence and tagging rules, report skeleton and style rules, multi-project and conditional-section rules
+> **Scope:** File-selection, section-placement, and report-construction rules applied to every audit, hunt, or review report
+
+> **Key items:** assessment file routing, evidence and tagging rules, report skeleton and style rules, multi-project and conditional-section rules
 
 - Always apply `principles/evaluation-rules.md` and `principles/output-style.md` to every report.
 - The `audit` report style is the default deliverable.
@@ -37,7 +39,7 @@
   Installed skills are not audit subjects, an external member audits as an independent project at its checked-out state.
 - Agent-guidance set topology - entry routes, index of record, topic owners, role resolution - belongs in `assessment/agent-guidance.md` for a structured guidance set.
   Per-artifact format conformance stays with `assessment/skill-definition.md`.
-- A location that holds multiple projects, including skill collections with submodule or nested members, audits each included member as an independent project per `process/audit-workflow.md` and `process/report-format/multi-project.md`, unfetched members disclosed in Scope Exclusions.
+- A location that holds multiple projects, including skill collections with submodule or nested members, audits each included member as an independent project per `process/audit-workflow/multi-project-audit.md` and `process/report-format/multi-project.md`, unfetched members disclosed in Scope Exclusions.
 - Standards conformance belongs in `assessment/standards-conformance.md`, only for documented development standards.
   Reference Sources lists every external source consulted.
 - Product requirement and acceptance-criteria conformance belongs in `assessment/requirements-conformance.md`, only for declared product requirements documents - distinct from development-standards conformance and documented-claim verification.

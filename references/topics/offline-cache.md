@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for service-worker caching and offline behavior**Key items:**
-> lifecycle semantics, cache-version cleanup, strategy recipes, HTTP-cache interaction, stale-cache finding class
+> **Scope:** Checkable constraints for service-worker caching and offline behavior
+
+> **Key items:** lifecycle semantics, cache-version cleanup, strategy recipes, HTTP-cache interaction, stale-cache finding class
 
 This file distills the web.dev service-worker articles and MDN Using Service Workers source listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

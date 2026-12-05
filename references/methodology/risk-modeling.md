@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Vocabulary and classification anchors for risk registers, threat models, and severity ratings **Key items:** NIST risk vocabulary, RMF monitor step, STRIDE categories, CVSS v4 vector structure, CWE Top 25 anchors
+> **Scope:** Vocabulary and classification anchors for risk registers, threat models, and severity ratings
+
+> **Key items:** NIST risk vocabulary, RMF monitor step, STRIDE categories, CVSS v4 vector structure, CWE Top 25 anchors
 
 This file distills the NIST, Microsoft, FIRST, and MITRE sources listed in `references/source-catalog.md` into the anchors an audit uses for risk and threat findings.
 

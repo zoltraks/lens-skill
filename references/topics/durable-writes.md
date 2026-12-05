@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for projects that must survive crashes and restarts - flush discipline, atomic replacement, journal/WAL ordering, torn-write handling, fencing **Key items:** fdatasync, directory fsync, tmp+rename, commit ordering, fencing tokens
+> **Scope:** Checkable constraints for projects that must survive crashes and restarts - flush discipline, atomic replacement, journal/WAL ordering, torn-write handling, fencing
+
+> **Key items:** fdatasync, directory fsync, tmp+rename, commit ordering, fencing tokens
 
 This file distills the filesystem-durability literature - the Evan Jones durability survey, "Files are hard", the PostgreSQL fsyncgate discussion, and crash-consistency research - as listed in `references/source-catalog.md`, into constraints an audit can verify from repository source.
 

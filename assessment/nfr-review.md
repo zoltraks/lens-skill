@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Performance, scalability, availability, reliability, resilience **Key items:** stated targets, measured evidence, scaling model, failure tolerance
+> **Scope:** Performance, scalability, availability, reliability, resilience
+
+> **Key items:** stated targets, measured evidence, scaling model, failure tolerance
 
 This file guides assessment of the qualities a system must exhibit beyond its functions.
 

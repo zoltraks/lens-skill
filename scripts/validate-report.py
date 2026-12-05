@@ -4717,7 +4717,7 @@ def check_executed_log(text: str) -> list[str]:
 
 def check_register_numbering(lines: list[str], fences: list[bool], text: str = "") -> list[str]:
     """Register identifiers are report-global: each block identifier defines
-    exactly once in a `### <ID>:` heading (each EVD identifier in exactly one
+    exactly once in a `### <ID>` heading (each EVD identifier in exactly one
     first-cell ledger row), and every family's numbers run contiguously from
     001 in document order - FND contiguous per pillar."""
     failures: list[str] = []

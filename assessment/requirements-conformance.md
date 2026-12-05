@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Conformance of the codebase with the subject's declared product requirements and acceptance criteria **Key items:** requirements inventory, per-requirement grading, spec-to-code traceability, unmet-requirement findings
+> **Scope:** Conformance of the codebase with the subject's declared product requirements and acceptance criteria
+
+> **Key items:** requirements inventory, per-requirement grading, spec-to-code traceability, unmet-requirement findings
 
 This file guides assessment of whether the product does what its own requirements document says it must do.
 

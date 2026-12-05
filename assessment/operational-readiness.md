@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Runbooks, on-call, capacity, backups, incident response **Key items:** day-two operations, recovery procedures, ownership, capacity planning
+> **Scope:** Runbooks, on-call, capacity, backups, incident response
+
+> **Key items:** day-two operations, recovery procedures, ownership, capacity planning
 
 This file guides assessment of whether the system can be run and supported in production.
 

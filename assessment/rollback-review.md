@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Rollback mechanism, deployment safety, versioning strategy, recovery **Key items:** revert path, safe-deploy patterns, version pinning, data migration reversibility
+> **Scope:** Rollback mechanism, deployment safety, versioning strategy, recovery
+
+> **Key items:** revert path, safe-deploy patterns, version pinning, data migration reversibility
 
 This file guides assessment of how the system recovers from a bad release.
 

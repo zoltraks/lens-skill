@@ -2,19 +2,21 @@
 
 ## Purpose
 
-> **Scope:** Scope exclusions, limitations, re-audit plan, validation record, and references **Key items:** exclusions, unknowns, closure evidence, validation record, consulted sources
+> **Scope:** Scope exclusions, limitations, re-audit plan, validation record, and references
+
+> **Key items:** exclusions, unknowns, closure evidence, validation record, consulted sources
 
 ## Contents
 
 | Section              | Line | What it covers                                         |
 |----------------------|------|--------------------------------------------------------|
-| Scope Exclusions     | 19   | exclusion bullets, rationale, coverage alignment       |
-| Known Limitations    | 85   | unresolved limits, unknowns, evidence gaps             |
-| Further Verification | 109  | deferred checks, commands, pass criteria               |
-| Executed Evidence    | 129  | executed-mode checks, commands, results                |
-| Follow-up Plan       | 151  | roadmap-closing retest and re-audit plan               |
-| Validation Protocol  | 182  | PAR-1 through PAR-27 rows, evidence basis              |
-| Reference Sources    | 210  | external sources, link paragraphs, cached-source notes |
+| Scope Exclusions     | 21   | exclusion bullets, rationale, coverage alignment       |
+| Known Limitations    | 87   | unresolved limits, unknowns, evidence gaps             |
+| Further Verification | 111  | deferred checks, commands, pass criteria               |
+| Executed Evidence    | 131  | executed-mode checks, commands, results                |
+| Follow-up Plan       | 153  | roadmap-closing retest and re-audit plan               |
+| Validation Protocol  | 184  | PAR-1 through PAR-27 rows, evidence basis              |
+| Reference Sources    | 212  | external sources, link paragraphs, cached-source notes |
 
 ## Scope Exclusions
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Vocabulary and proxy rules for delivery-performance and reliability metrics**Key items:** DORA five metrics, capability catalog, SLO/SLI definitions, SSDF verification-loop tasks
+> **Scope:** Vocabulary and proxy rules for delivery-performance and reliability metrics
+
+> **Key items:** DORA five metrics, capability catalog, SLO/SLI definitions, SSDF verification-loop tasks
 
 This file distills the DORA, Google SRE, and NIST SSDF sources listed in `references/source-catalog.md` into the anchors the Health Dashboard and delivery-practice assessments use.
 

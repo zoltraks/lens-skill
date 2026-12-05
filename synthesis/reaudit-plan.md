@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Verification ownership, re-audit triggers, sign-off gates, and evidence to close findings **Key items:** verification owner, target date, sign-off gate, closure evidence, `FND-XXX` traceability
+> **Scope:** Verification ownership, re-audit triggers, sign-off gates, and evidence to close findings
+
+> **Key items:** verification owner, target date, sign-off gate, closure evidence, `FND-XXX` traceability
 
 This file defines the Follow-up Plan, a `###` subsection closing the Remediation Roadmap - no standalone section renders.
 

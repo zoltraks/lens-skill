@@ -2,8 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Procedure for improving the skill from the current session's history**Key items:**
-> session gather, findings, approval gate, review modes, rule-file application, validation
+> **Scope:** Procedure for improving the skill from the current session's history
+
+> **Key items:** session gather, findings, approval gate, review modes, rule-file application, validation
 
 This file defines the session-review path of skill maintenance:
 the agent reviews what happened in this conversation, extracts the lessons worth keeping, and lands them in the rule corpus.

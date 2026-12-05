@@ -160,7 +160,7 @@ def reformat(text: str) -> tuple[str, list[str]]:
             changes.append("hoisted shared '## Evaluation Legend'")
 
     # Register titles: flag overlong (manual review hint)
-    for m in re.finditer(r"^### ((?:FND|RSK|REC|TDR)-\d+): (.{60,})", text2, re.M):
+    for m in re.finditer(r"^### ((?:FND|RSK|REC|TDR)-(?:[A-Z]+-)?\d+):? (.{60,})", text2, re.M):
         changes.append(f"NOTE {m.group(1)}: long register title '{m.group(2)[:40]}...' - shorten by hand")
 
     return text2, changes
@@ -171,7 +171,10 @@ def main() -> int:
         print(__doc__); return 2
     path = sys.argv[1]
     check = "--check" in sys.argv
-    text = open(path).read()
+    with open(path, encoding="utf-8", newline="") as handle:
+        raw = handle.read()
+    eol = "\r\n" if "\r\n" in raw else "\n"
+    text = raw.replace("\r\n", "\n")
     new, changes = reformat(text)
     if not changes:
         print(f"{path}: already conforms")
@@ -181,7 +184,8 @@ def main() -> int:
     if check:
         print(f"{path}: {len(changes)} pending change(s)")
         return 1
-    open(path, "w").write(new)
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(new.replace("\n", eol) if eol != "\n" else new)
     print(f"{path}: applied {len(changes)} change(s)")
     return 0
 

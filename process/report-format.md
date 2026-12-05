@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**The required structure and template for the final audit report**Key items:** document information, technology stack, executive summary, health dashboard, auditing methodology, scoring rubrics, system context, architectural assessment, detailed technical findings, unified risk register, trade-off analysis, remediation roadmap, scope exclusions
+> **Scope:** The required structure and template for the final audit report
+
+> **Key items:** document information, technology stack, executive summary, health dashboard, auditing methodology, scoring rubrics, system context, architectural assessment, detailed technical findings, unified risk register, trade-off analysis, remediation roadmap, scope exclusions
 
 This file defines the exact shape of the audit report and indexes the per-section specifications under `process/report-format/`.
 
@@ -31,13 +33,13 @@ A present-but-empty section signals a gap, a missing section hides it.
 
 | Section                                     | Line | What it covers                              |
 |---------------------------------------------|------|---------------------------------------------|
-| Formatting Rules                            | 42   | Formatting Rules guidance                   |
-| Report Delivery And Parameter Configuration | 316  | Report delivery and output configuration    |
-| Detail Level Configuration                  | 354  | Standard, detailed, and brief reports       |
-| Conditional Sections                        | 448  | Inclusion criteria for conditional sections |
-| Section Order                               | 501  | Single-project and multi-project order      |
-| Specification Files                         | 585  | Per-section specification file index        |
-| Pre-Delivery Mechanical Checklist           | 628  | Final mechanical checks                     |
+| Formatting Rules                            | 44   | Formatting Rules guidance                   |
+| Report Delivery And Parameter Configuration | 318  | Report delivery and output configuration    |
+| Detail Level Configuration                  | 356  | Standard, detailed, and brief reports       |
+| Conditional Sections                        | 450  | Inclusion criteria for conditional sections |
+| Section Order                               | 503  | Single-project and multi-project order      |
+| Specification Files                         | 587  | Per-section specification file index        |
+| Pre-Delivery Mechanical Checklist           | 630  | Final mechanical checks                     |
 
 ## Formatting Rules
 
@@ -251,7 +253,7 @@ It is not execution of the audited project.
 Example for finding summary:
 
 ```markdown
-**FND-SEC-001: Hardcoded JWT signing key** `Critical`
+**FND-SEC-001 Hardcoded JWT signing key** `Critical`
 
 `src/backend/appsettings.json` contains a plaintext JWT symmetric key.
 ```

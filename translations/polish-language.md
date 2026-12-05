@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Polish rendering of the audit report and parameter prompts: analysis model, status and severity vocabulary, fixed vocabulary values, terminology dictionary, prompt phrasing, section headings, table headers, style rules, encoding, and diacritics preservation **Key items:** English-first analysis, translation tables, terminology dictionary, prompt phrasing, status and severity mapping, style rules, diacritics
+> **Scope:** Polish rendering of the audit report and parameter prompts: analysis model, status and severity vocabulary, fixed vocabulary values, terminology dictionary, prompt phrasing, section headings, table headers, style rules, encoding, and diacritics preservation
+
+> **Key items:** English-first analysis, translation tables, terminology dictionary, prompt phrasing, status and severity mapping, style rules, diacritics
 
 This file defines the Polish rendering of the audit report and of the parameter-configuration prompts.
 
@@ -16,67 +18,68 @@ This file is loaded only when the report language is Polish.
 
 | Section                                     | Line | What it covers                              |
 |---------------------------------------------|------|---------------------------------------------|
-| Analysis And Rendering                      | 81   | Analysis model and terminology precedence   |
-| Pair Skeleton                               | 100  | English-skeleton pair convention            |
-| Status And Severity Vocabulary              | 133  | Status And Severity Vocabulary guidance     |
-| Fixed Vocabulary Values                     | 267  | Polish renderings of descriptive values     |
-| Terminology                                 | 326  | English to Polish technical dictionary      |
-| Calque And Style Replacements               | 486  | Forbidden calques and their replacements    |
-| Parameter Prompts                           | 629  | Polish phrasing for configuration questions |
-| Style Rules                                 | 663  | Style Rules guidance                        |
-| Translation Pre-Flight Checklist            | 765  | Defect classes to fix before the pipeline   |
-| Diacritics Frequently Misspelled            | 801  | Diacritics Frequently Misspelled guidance   |
-| Output Filename                             | 836  | Output Filename guidance                    |
-| Document Information                        | 862  | Document Information guidance               |
-| Audit Coverage                              | 925  | Coverage rendering                          |
-| Project Inventory                           | 960  | Project Inventory guidance                  |
-| Glossary                                    | 970  | Glossary guidance                           |
-| Technology Stack                            | 1028 | Technology Stack guidance                   |
-| Executive Summary                           | 1045 | Executive Summary guidance                  |
-| Health Dashboard                            | 1069 | Health Dashboard guidance                   |
-| Scorecard                                   | 1084 | Scorecard guidance                          |
-| Scoring Rubrics                             | 1112 | Scoring Rubrics guidance                    |
-| Delivery Practice                           | 1136 | Delivery and continuity rendering           |
-| High-Level Observations                     | 1159 | High-Level Observations guidance            |
-| Auditing Methodology                        | 1166 | Auditing Methodology guidance               |
-| System Context                              | 1195 | System Context guidance                     |
-| Software Bill of Materials                  | 1208 | SBOM section rendering                      |
-| License Compliance                          | 1230 | License and IP section rendering            |
-| Architectural Assessment                    | 1248 | Architectural Assessment guidance           |
-| Architectural Subsections                   | 1255 | Architectural Subsections guidance          |
-| Skill Definition Conformance                | 1271 | Skill Definition Conformance guidance       |
-| Guidance Conformance                        | 1279 | Guidance Conformance guidance               |
-| AI System Assessment                        | 1293 | AI System Assessment guidance               |
-| Standards Conformance                       | 1304 | Standards Conformance guidance              |
-| Requirements Conformance                    | 1325 | Requirements Conformance guidance           |
-| Baseline Conformance                        | 1338 | Baseline Conformance guidance               |
-| Structure Conformance                       | 1352 | Structure Conformance guidance              |
-| Code Style                                  | 1369 | Code Style guidance                         |
-| Reference Sources                           | 1400 | Reference Sources guidance                  |
-| Strengths And What's Working                | 1410 | Strengths And What's Working guidance       |
-| Technical Findings                          | 1416 | Technical Findings guidance                 |
-| Technical Debt Register                     | 1476 | Technical Debt Register guidance            |
-| Risk Register                               | 1490 | Risk Register guidance                      |
-| Solution Comparison                         | 1511 | Solution Comparison guidance                |
-| Remediation Roadmap                         | 1523 | Remediation Roadmap guidance                |
-| Recommendation Classification               | 1546 | Recommendation Classification guidance      |
-| Changes Since Previous Audit                | 1561 | Changes Since Previous Audit guidance       |
-| Scope Exclusions                            | 1595 | Scope Exclusions guidance                   |
-| Limitations And Unknowns                    | 1603 | Limitations And Unknowns guidance           |
-| Follow-up Plan                              | 1617 | Follow-up Plan guidance                     |
-| Further Verification                        | 1632 | Further Verification guidance               |
-| Executed Evidence                           | 1644 | Executed Evidence guidance                  |
-| Hunt Legacy Sections                        | 1657 | Hunt (legacy) Style Sections guidance       |
-| Hunt Defect Sections                        | 1684 | Hunt Defect Sections guidance               |
-| Brief Style Sections                        | 1730 | Brief Style Sections guidance               |
-| Review (legacy) Style Sections              | 1789 | Review (legacy) Style Sections guidance     |
-| Validation Protocol                         | 1825 | Validation Protocol guidance                |
-| Threat Model                                | 1866 | Threat Model guidance                       |
-| API Contract Conformance                    | 1879 | API Contract Conformance guidance           |
-| API Compatibility And Versioning Discipline | 1888 | API Compatibility And Versioning guidance   |
-| Evidence And Decision Terms                 | 1897 | Evidence And Decision Terms guidance        |
-| Skill Definition Conformance Table          | 1956 | Skill Definition Conformance Table guidance |
-| Structure Review                            | 1971 | Structure Review guidance                   |
+| Analysis And Rendering                      | 84   | Analysis model and terminology precedence   |
+| Pair Skeleton                               | 103  | English-skeleton pair convention            |
+| Status And Severity Vocabulary              | 136  | Status And Severity Vocabulary guidance     |
+| Fixed Vocabulary Values                     | 270  | Polish renderings of descriptive values     |
+| Terminology                                 | 329  | English to Polish technical dictionary      |
+| Calque And Style Replacements               | 497  | Forbidden calques and their replacements    |
+| Parameter Prompts                           | 651  | Polish phrasing for configuration questions |
+| Style Rules                                 | 685  | Style Rules guidance                        |
+| Post-Translation Calque Sweep               | 793  | Literal-translation defect classes to sweep |
+| Translation Pre-Flight Checklist            | 808  | Defect classes to fix before the pipeline   |
+| Diacritics Frequently Misspelled            | 844  | Diacritics Frequently Misspelled guidance   |
+| Output Filename                             | 879  | Output Filename guidance                    |
+| Document Information                        | 905  | Document Information guidance               |
+| Audit Coverage                              | 966  | Coverage rendering                          |
+| Project Inventory                           | 1001 | Project Inventory guidance                  |
+| Glossary                                    | 1011 | Glossary guidance                           |
+| Technology Stack                            | 1069 | Technology Stack guidance                   |
+| Executive Summary                           | 1086 | Executive Summary guidance                  |
+| Health Dashboard                            | 1110 | Health Dashboard guidance                   |
+| Scorecard                                   | 1125 | Scorecard guidance                          |
+| Scoring Rubrics                             | 1153 | Scoring Rubrics guidance                    |
+| Delivery Practice                           | 1177 | Delivery and continuity rendering           |
+| High-Level Observations                     | 1200 | High-Level Observations guidance            |
+| Auditing Methodology                        | 1207 | Auditing Methodology guidance               |
+| System Context                              | 1236 | System Context guidance                     |
+| Software Bill of Materials                  | 1249 | SBOM section rendering                      |
+| License Compliance                          | 1271 | License and IP section rendering            |
+| Architectural Assessment                    | 1289 | Architectural Assessment guidance           |
+| Architectural Subsections                   | 1296 | Architectural Subsections guidance          |
+| Skill Definition Conformance                | 1312 | Skill Definition Conformance guidance       |
+| Guidance Conformance                        | 1320 | Guidance Conformance guidance               |
+| AI System Assessment                        | 1334 | AI System Assessment guidance               |
+| Standards Conformance                       | 1345 | Standards Conformance guidance              |
+| Requirements Conformance                    | 1366 | Requirements Conformance guidance           |
+| Baseline Conformance                        | 1379 | Baseline Conformance guidance               |
+| Structure Conformance                       | 1393 | Structure Conformance guidance              |
+| Code Style                                  | 1410 | Code Style guidance                         |
+| Reference Sources                           | 1441 | Reference Sources guidance                  |
+| Strengths And What's Working                | 1451 | Strengths And What's Working guidance       |
+| Technical Findings                          | 1457 | Technical Findings guidance                 |
+| Technical Debt Register                     | 1517 | Technical Debt Register guidance            |
+| Risk Register                               | 1531 | Risk Register guidance                      |
+| Solution Comparison                         | 1552 | Solution Comparison guidance                |
+| Remediation Roadmap                         | 1564 | Remediation Roadmap guidance                |
+| Recommendation Classification               | 1587 | Recommendation Classification guidance      |
+| Changes Since Previous Audit                | 1602 | Changes Since Previous Audit guidance       |
+| Scope Exclusions                            | 1636 | Scope Exclusions guidance                   |
+| Limitations And Unknowns                    | 1644 | Limitations And Unknowns guidance           |
+| Follow-up Plan                              | 1658 | Follow-up Plan guidance                     |
+| Further Verification                        | 1673 | Further Verification guidance               |
+| Executed Evidence                           | 1685 | Executed Evidence guidance                  |
+| Hunt Legacy Sections                        | 1698 | Hunt (legacy) Style Sections guidance       |
+| Hunt Defect Sections                        | 1725 | Hunt Defect Sections guidance               |
+| Brief Style Sections                        | 1771 | Brief Style Sections guidance               |
+| Review (legacy) Style Sections              | 1830 | Review (legacy) Style Sections guidance     |
+| Validation Protocol                         | 1866 | Validation Protocol guidance                |
+| Threat Model                                | 1907 | Threat Model guidance                       |
+| API Contract Conformance                    | 1920 | API Contract Conformance guidance           |
+| API Compatibility And Versioning Discipline | 1929 | API Compatibility And Versioning guidance   |
+| Evidence And Decision Terms                 | 1938 | Evidence And Decision Terms guidance        |
+| Skill Definition Conformance Table          | 1997 | Skill Definition Conformance Table guidance |
+| Structure Review                            | 2012 | Structure Review guidance                   |
 
 ## Analysis And Rendering
 
@@ -87,7 +90,7 @@ Evidence notes, finding drafts, partial conclusions, and assembled part files ar
 Reasoning in English keeps the analysis anchored to the English rules, rubrics, and fixed vocabularies in the rest of the skill, and a single render pass applies one terminology convention to the whole document.
 
 A Polish-language request produces a file pair by default:
-the canonical English report is written and validated first, then this file renders it into Polish, and both files ship in the same operation - `AUDIT-<rewizja>-EN.md` and `AUDIT-<rewizja>-PL.md`, per Output Filename and `principles/output-style.md`.
+the canonical English report is written and validated first, then this file renders it into Polish, and both files ship in the same operation - `AUDIT-<rewizja>-EN.md` and `AUDIT-<rewizja>-PL.md`, per Output Filename and `principles/multilingual-output.md`.
 
 Only an explicit "only the Polish report" scope produces the Polish file alone.
 
@@ -104,7 +107,7 @@ A report shipped as a language pair (`<stem>-<revision>-EN.md` plus `<stem>-<rev
 The English skeleton that remains is the declared set only:
 register and evidence identifiers (`FND-SEC-001`, `EVD-022`, `PAR-1`), `###` glossary acronym and register subsections (`### FND`, `### SPI`, `### SLO (Service Level Objective)`), governed vocabulary declared English in the vocabulary tables, and code spans, file paths, commands, and identifiers, which stay verbatim.
 
-`###` register block headings keep the `ID: <translated title> (proj)` shape - the identifier and project suffix are English, the title is Polish.
+`###` register block headings keep the `ID <translated title> (proj)` shape with no colon after the identifier - the identifier and project suffix are English, the title is Polish.
 
 `](#anchor)` link targets follow the translated headings and become Polish slugs - `[CWE](#słownik-pojęć)`, `](#metodologia-audytu)`, `](#projekt-<name>)` - while targets inside English `###` glossary subsections stay English (`](#fnd)`, `](#rsk)`).
 
@@ -310,7 +313,7 @@ Descriptive values are rendered in Polish and agree in gender with the noun they
 | `Public API` (breaking change)   | `publiczne API`                          |
 | `engineering improvement`        | `doskonalenie inżynieryjne`              |
 | `production readiness`           | `gotowość produkcyjna`                   |
-| `technical due diligence`        | `due diligence techniczne`               |
+| `technical due diligence`        | `due diligence`                          |
 | `No documented rationale`        | `Brak udokumentowanego uzasadnienia`     |
 | `Deliberate - recorded decision` | `Świadome - udokumentowana decyzja`      |
 | `New`                            | `Nowe`                                   |
@@ -352,6 +355,7 @@ Entries with two forms separated by `/` are context-dependent, pick the form tha
 | build job                              | zadanie budowania                                                           |
 | build reproducibility                  | powtarzalność procesu budowania                                             |
 | bus factor                             | bus factor (ryzyko koncentracji wiedzy)                                     |
+| carries / ships / contains             | zawiera / ma / jest obarczony (niepewnością, kosztem)                       |
 | change document                        | dokument zmiany                                                             |
 | change review                          | przegląd zmian                                                              |
 | code provenance                        | pochodzenie kodu                                                            |
@@ -377,10 +381,11 @@ Entries with two forms separated by `/` are context-dependent, pick the form tha
 | deployment job                         | zadanie wdrożeniowe                                                         |
 | documentation drift                    | rozbieżność dokumentacji ze stanem systemu / dezaktualizacja                |
 | embedded repository                    | dołączone repozytorium / repozytorium dołączone                             |
-| endpoint                               | punkt końcowy API / endpoint                                                |
+| endpoint                               | punkt końcowy / endpoint                                                    |
 | error-report intake                    | przyjęcie raportów błędów                                                   |
 | evidence                               | informacje ustalone na podstawie repozytorium / dowód                       |
 | evidence register                      | rejestr dowodów audytowych                                                  |
+| exemption                              | pominięcie                                                                  |
 | exploitability narrative               | narracja wykorzystania podatności                                           |
 | fail-closed                            | odmowa dostępu / zamknięcie w przypadku błędu                               |
 | fail-fast                              | natychmiastowe przerwanie przy błędzie                                      |
@@ -388,11 +393,14 @@ Entries with two forms separated by `/` are context-dependent, pick the form tha
 | finding                                | ustalenie                                                                   |
 | guard                                  | mechanizm ochronny                                                          |
 | handler                                | handler / procedura obsługi                                                 |
-| hardening                              | utwardzanie                                                                 |
+| hardened                               | wzmocniony / wzmocniona / wzmocnione                                        |
+| hardening                              | zabezpieczenia                                                              |
 | host key pinning                       | przypięcie klucza hosta                                                     |
 | installation package                   | pakiet instalacyjny                                                         |
+| inventory                              | wykaz                                                                       |
 | join                                   | łączenie                                                                    |
 | key-person risk                        | ryzyko koncentracji kompetencji                                             |
+| layering                               | podział na warstwy                                                          |
 | lean / slim (pliku, dokumentu)         | mały                                                                        |
 | license compliance                     | zgodność licencyjna                                                         |
 | likelihood                             | prawdopodobieństwo                                                          |
@@ -402,6 +410,8 @@ Entries with two forms separated by `/` are context-dependent, pick the form tha
 | materialized risk                      | ryzyko się zrealizowało                                                     |
 | manual deployment gate                 | ręczne zatwierdzenie wdrożenia                                              |
 | maturity level                         | poziom dojrzałości                                                          |
+| member (instancji, workspace)          | składnik                                                                    |
+| membership                             | przynależność (do instancji)                                                |
 | merge                                  | włączenie do gałęzi / scalenie                                              |
 | merge request / pull request           | żądanie włączenia zmian                                                     |
 | mitigation                             | środek ograniczający ryzyko                                                 |
@@ -458,6 +468,7 @@ Entries with two forms separated by `/` are context-dependent, pick the form tha
 | static handler                         | statyczny handler                                                           |
 | status                                 | status                                                                      |
 | surface area of code                   | zakres kodu                                                                 |
+| suppressed (advisory)                  | pominięty / pominięta / pominięte                                           |
 | testability                            | testowalność                                                                |
 | test inventory                         | rozbudowany zakres testów                                                   |
 | threat                                 | zagrożenie                                                                  |
@@ -489,113 +500,124 @@ This table is machine-readable - `scripts/lint-polish.py` parses it and flags ev
 
 Keep entries as single words or short fixed phrases the checker can match literally.
 
-| Instead of                                                                                                              | Use                                                 | Note                                                                                             |
-|-------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------|--------------------------------------------------------------------------------------------------|
-| rozjazd                                                                                                                 | rozbieżność / niezgodność                           | calque of English drift/mismatch                                                                 |
-| dryf dokumentacji                                                                                                       | dezaktualizacja dokumentacji                        | drift is `narastająca rozbieżność` elsewhere                                                     |
-| dryf                                                                                                                    | narastająca rozbieżność / odchylenie                | context-dependent                                                                                |
-| baseline                                                                                                                | wartość bazowa / lista zaakceptowanych odchyleń     | spell out or keep English only in tool output                                                    |
-| brama                                                                                                                   | warunek / kontrola blokująca                        | `gate`, `quality gate`, `lint gate`                                                              |
-| bramka                                                                                                                  | warunek / kontrola blokująca                        | same calque, diminutive                                                                          |
-| martwa brama                                                                                                            | nieskuteczna kontrola                               | dead gate                                                                                        |
-| strażnik                                                                                                                | mechanizm ochronny                                  | guard                                                                                            |
-| triaż                                                                                                                   | przegląd i klasyfikacja                             | vulnerability triage                                                                             |
-| parzystość                                                                                                              | zgodność / równoważność                             | parity is not parzystość                                                                         |
-| paritet                                                                                                                 | zgodność / równoważność                             | parity is not paritet                                                                            |
-| powierzchnia kodu                                                                                                       | zakres kodu                                         | surface area of code                                                                             |
-| powierzchnia sieci                                                                                                      | powierzchnia ataku dostępna przez sieć              | network surface                                                                                  |
-| kontrola wykonawcza                                                                                                     | kontrola dynamiczna                                 | control execution                                                                                |
-| zmaterializowane ryzyko                                                                                                 | ryzyko się zrealizowało                             | name the concrete effect where possible                                                          |
-| czynnik autobusowy                                                                                                      | bus factor (ryzyko koncentracji wiedzy)             | gloss at first use, then `bus factor`                                                            |
-| commit                                                                                                                  | zatwierdzenie                                       | not a loanword - Terminology entry, code spans and commands stay verbatim                        |
-| commitowany                                                                                                             | zatwierdzony / dodany do repozytorium               | jargon derivative - use the Terminology entry or a description                                   |
-| onboardowanie                                                                                                           | wdrażanie nowych osób / wprowadzenie                | onboarding                                                                                       |
-| progresywne ujawnianie                                                                                                  | stopniowe ujawnianie                                | progressive disclosure                                                                           |
-| wielorazowy                                                                                                             | wielokrotnego użytku                                | reusable                                                                                         |
-| linkowanych                                                                                                             | połączonych / powiązanych                           | linked                                                                                           |
-| multi-agentowy                                                                                                          | wieloagentowy                                       | multi-agent                                                                                      |
-| dostawczone                                                                                                             | dostarczone                                         | misspelling of dostarczone                                                                       |
-| wydawniczy                                                                                                              | wydaniowy                                           | release lifecycle, not publishing                                                                |
-| siostrzana gałąź                                                                                                        | pozostała gałąź / gałąź równoległa                  | sibling branch                                                                                   |
-| siostrzany                                                                                                              | pozostały / równoległy                              | sibling                                                                                          |
-| konsumowana                                                                                                             | używana / pobierana                                 | consumed                                                                                         |
-| zaadresować                                                                                                             | rozwiązać / uwzględnić                              | address an issue                                                                                 |
-| celują w                                                                                                                | kierują do / dotyczą                                | aim at                                                                                           |
-| kosztują kontekst                                                                                                       | zajmują kontekst / zużywają kontekst                | cost context                                                                                     |
-| przypięty (wersja)                                                                                                      | zamrożony (wersja)                                  | `przypięcie` is reserved for host keys                                                           |
-| nieprzypięty toolchain                                                                                                  | nieustalona wersja środowiska                       | unpinned toolchain                                                                               |
-| pod                                                                                                                     | poniżej / w ramach / zgodnie z                      | `under` calque: `pod nagłówkiem` -> `w sekcji`                                                   |
-| plus (spójnik)                                                                                                          | oraz / a także                                      | `plus` never joins Polish clauses                                                                |
-| deweloper                                                                                                               | programista                                         | `deweloper` means a construction developer - a software developer is a `programista`             |
-| deweloperski / deweloperska / deweloperskie                                                                             | programistyczny / programistyczna / programistyczne | the software adjective is `programistyczny`, never `deweloperski`                                |
-| deweloperską / deweloperskiej                                                                                           | programistyczną / programistycznej                  | declined forms of the same calque                                                                |
-| software engineer                                                                                                       | inżynier oprogramowania                             | a `software engineer` renders `inżynier oprogramowania`, not `deweloper`                         |
-| per (przyimek)                                                                                                          | dla każdego / na                                    | `per project` -> `dla każdego projektu`                                                          |
-| niesie (cecha)                                                                                                          | wnosi / powoduje                                    | a branch does not carry traits like a person                                                     |
-| dotyka                                                                                                                  | dotyczy / zmienia                                   | touches                                                                                          |
-| zyskuje                                                                                                                 | zostaje wzbogacony o / otrzymuje                    | gains                                                                                            |
-| właściciel dokumentu / właściciela dokumentu / właściciele dokumentów / właścicieli dokumentów / właścicielem dokumentu | dokument nadrzędny                                  | owner of a document - contract roles such as `Właściciel weryfikacji` stay untouched             |
-| mieszkają                                                                                                               | znajdują się / są umieszczone                       | files do not live                                                                                |
-| żyje (plik)                                                                                                             | znajduje się                                        | same personification                                                                             |
-| lustro                                                                                                                  | kopia struktury / kopia                             | mirror                                                                                           |
-| ładunek                                                                                                                 | zawartość / blok danych                             | payload                                                                                          |
-| zakotwiczone                                                                                                            | osadzone / utrwalone                                | anchored                                                                                         |
-| wyposażenie                                                                                                             | zawartość / skład                                   | files are not equipped                                                                           |
-| rekursują                                                                                                               | przechodzą rekurencyjnie / schodzą rekurencyjnie    | recurse                                                                                          |
-| rozstrzygnięta lokalizacja                                                                                              | ustalona lokalizacja                                | calque of resolved location                                                                      |
-| zastany                                                                                                                 | istniejący wcześniej / odziedziczony                | pre-existing                                                                                     |
-| delta kodowa                                                                                                            | zakres zmian w kodzie                               | code delta                                                                                       |
-| rozdzielczy (rzeczownik)                                                                                                | plik kierujący                                      | router file                                                                                      |
-| paczka                                                                                                                  | pakiet                                              | package                                                                                          |
-| joiny                                                                                                                   | łączenia                                            | joins                                                                                            |
-| lookupy                                                                                                                 | wyszukiwania                                        | lookups                                                                                          |
-| tylko, gdy                                                                                                              | tylko wtedy, gdy                                    | syntax                                                                                           |
-| w. (skrót wierszy)                                                                                                      | wiersze / linie                                     | no `w.` abbreviation                                                                             |
-| potok                                                                                                                   | proces / proces CI                                  | pipeline                                                                                         |
-| deployować                                                                                                              | wdrażać                                             | deploy                                                                                           |
-| requestować                                                                                                             | zgłaszać                                            | request                                                                                          |
-| fixować                                                                                                                 | poprawiać                                           | fix                                                                                              |
-| kastomizacja                                                                                                            | dostosowanie                                        | customization                                                                                    |
-| stakeholderzy                                                                                                           | interesariusze                                      | stakeholders                                                                                     |
-| ownerzy biznesowi                                                                                                       | właściciele biznesowi                               | business owners                                                                                  |
-| status report                                                                                                           | raport o statusie                                   |                                                                                                  |
-| meeting minutes                                                                                                         | protokół zebrania                                   |                                                                                                  |
-| dane skrapane                                                                                                           | dane skrapowane                                     | scraped data                                                                                     |
-| usankcjonować                                                                                                           | sankcjonować / formalizować                         | misspelling                                                                                      |
-| prozatorski                                                                                                             | opisowy / narracyjny                                | prosaic                                                                                          |
-| tier                                                                                                                    | poziom                                              | exploitability tier                                                                              |
-| drift                                                                                                                   | rozbieżność / dezaktualizacja                       | English word inside Polish prose                                                                 |
-| uplok                                                                                                                   | wgrywanie / przesyłanie                             | misspelled `upload`                                                                              |
-| upload                                                                                                                  | wgrywanie / przesyłanie                             | upload to a remote store                                                                         |
-| seed                                                                                                                    | dane inicjalizacyjne / wpis inicjalizacyjny         | seed data, seeded account                                                                        |
-| fallback                                                                                                                | mechanizm awaryjny / obsługa zastępcza              | bare noun - `fallbackData` in code stays verbatim                                                |
-| pipeline                                                                                                                | proces CI / proces                                  | bare noun - a job name in code stays verbatim                                                    |
-| konsumuj                                                                                                                | używają / pobierają                                 | consume                                                                                          |
-| skanery podatności                                                                                                      | skanowanie podatności                               | the unrun activity, not the tools                                                                |
-| skanerów podatności                                                                                                     | skanowania podatności                               | same phrase, genitive                                                                            |
-| stem                                                                                                                    | podstawa nazwy pliku                                | filename stem, for example in the delivery prompt                                                |
-| traversowanie                                                                                                           | manipulacja ścieżką                                 | path traversal                                                                                   |
-| traversowania                                                                                                           | manipulacji ścieżką                                 | path traversal, genitive                                                                         |
-| kanonikalizacja                                                                                                         | normalizacja ścieżek                                | path canonicalization                                                                            |
-| kanonikalizować                                                                                                         | normalizować                                        | canonicalize - `kanoniczny` stays as the adjective                                               |
-| hartowanie                                                                                                              | utwardzanie                                         | hardening                                                                                        |
-| hartowania                                                                                                              | utwardzania                                         | hardening, genitive                                                                              |
-| szew podstawienia                                                                                                       | punkt podstawienia                                  | seam                                                                                             |
-| szew                                                                                                                    | punkt podstawienia                                  | seam in the testability sense                                                                    |
-| szwy                                                                                                                    | punkty podstawienia                                 | seams, plural                                                                                    |
-| statyczne procedury                                                                                                     | statyczne handlery                                  | static handlers                                                                                  |
-| statycznych procedur                                                                                                    | statycznych handlerów                               | static handlers, genitive                                                                        |
-| przemierzona lokalizacja                                                                                                | lokalizacja wskazana przez ścieżkę                  | traversed location                                                                               |
-| chud                                                                                                                    | mały / drobny                                       | slim/lean file or document is `mały`, tiny is `drobny` - stem covers every inflection of `chudy` |
-| ustny                                                                                                                   | udokumentowany / nieudokumentowany                  | a verbal claim is not evidence - name the documentation state                                    |
-| w około                                                                                                                 | przez / dokładna liczba                             | ungrammatical hedge - an evidence count renders exact                                            |
-| niniejszy                                                                                                               | ten                                                 | report self-reference is `Ten raport`, never `Niniejszy raport`                                  |
-| migawka                                                                                                                 | zatwierdzenie / zmiana                              | a code snapshot is `przy zatwierdzeniu` or `przy zmianie`                                        |
-| dozwolonego użycia                                                                                                      | użycia                                              | `produkcyjny profil użycia`, never `profil dozwolonego użycia`                                   |
-| rejestr dowodów wykonanych                                                                                              | wykonane czynności                                  | section name                                                                                     |
-| ślady ścieżek funkcjonalnych                                                                                            | ścieżki funkcjonalne                                | section name                                                                                     |
-| zestawienie składników oprogramowania                                                                                   | składniki oprogramowania                            | section name and `SBOM` gloss                                                                    |
-| praktyka dostarczania i ciągłość zespołu                                                                                | dostarczanie i ciągłość                             | section name                                                                                     |
+| Instead of                                                                                                              | Use                                                 | Note                                                                                                                                                                                                 |
+|-------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| rozjazd                                                                                                                 | rozbieżność / niezgodność                           | calque of English drift/mismatch                                                                                                                                                                     |
+| dryf dokumentacji                                                                                                       | dezaktualizacja dokumentacji                        | drift is `narastająca rozbieżność` elsewhere                                                                                                                                                         |
+| dryf                                                                                                                    | narastająca rozbieżność / odchylenie                | context-dependent                                                                                                                                                                                    |
+| baseline                                                                                                                | wartość bazowa / lista zaakceptowanych odchyleń     | spell out or keep English only in tool output                                                                                                                                                        |
+| brama                                                                                                                   | warunek / kontrola blokująca                        | `gate`, `quality gate`, `lint gate`                                                                                                                                                                  |
+| bramka                                                                                                                  | warunek / kontrola blokująca                        | same calque, diminutive                                                                                                                                                                              |
+| martwa brama                                                                                                            | nieskuteczna kontrola                               | dead gate                                                                                                                                                                                            |
+| strażnik                                                                                                                | mechanizm ochronny                                  | guard                                                                                                                                                                                                |
+| triaż                                                                                                                   | przegląd i klasyfikacja                             | vulnerability triage                                                                                                                                                                                 |
+| parzystość                                                                                                              | zgodność / równoważność                             | parity is not parzystość                                                                                                                                                                             |
+| paritet                                                                                                                 | zgodność / równoważność                             | parity is not paritet                                                                                                                                                                                |
+| powierzchnia kodu                                                                                                       | zakres kodu                                         | surface area of code                                                                                                                                                                                 |
+| powierzchnia sieci                                                                                                      | powierzchnia ataku dostępna przez sieć              | network surface                                                                                                                                                                                      |
+| kontrola wykonawcza                                                                                                     | kontrola dynamiczna                                 | control execution                                                                                                                                                                                    |
+| zmaterializowane ryzyko                                                                                                 | ryzyko się zrealizowało                             | name the concrete effect where possible                                                                                                                                                              |
+| czynnik autobusowy                                                                                                      | bus factor (ryzyko koncentracji wiedzy)             | gloss at first use, then `bus factor`                                                                                                                                                                |
+| commit                                                                                                                  | zatwierdzenie                                       | not a loanword - Terminology entry, code spans and commands stay verbatim                                                                                                                            |
+| commitowany                                                                                                             | zatwierdzony / dodany do repozytorium               | jargon derivative - use the Terminology entry or a description                                                                                                                                       |
+| onboardowanie                                                                                                           | wdrażanie nowych osób / wprowadzenie                | onboarding                                                                                                                                                                                           |
+| progresywne ujawnianie                                                                                                  | stopniowe ujawnianie                                | progressive disclosure                                                                                                                                                                               |
+| wielorazowy                                                                                                             | wielokrotnego użytku                                | reusable                                                                                                                                                                                             |
+| linkowanych                                                                                                             | połączonych / powiązanych                           | linked                                                                                                                                                                                               |
+| multi-agentowy                                                                                                          | wieloagentowy                                       | multi-agent                                                                                                                                                                                          |
+| dostawczone                                                                                                             | dostarczone                                         | misspelling of dostarczone                                                                                                                                                                           |
+| wydawniczy                                                                                                              | wydaniowy                                           | release lifecycle, not publishing                                                                                                                                                                    |
+| siostrzana gałąź                                                                                                        | pozostała gałąź / gałąź równoległa                  | sibling branch                                                                                                                                                                                       |
+| siostrzany                                                                                                              | pozostały / równoległy                              | sibling                                                                                                                                                                                              |
+| konsumowana                                                                                                             | używana / pobierana                                 | consumed                                                                                                                                                                                             |
+| zaadresować                                                                                                             | rozwiązać / uwzględnić                              | address an issue                                                                                                                                                                                     |
+| celują w                                                                                                                | kierują do / dotyczą                                | aim at                                                                                                                                                                                               |
+| kosztują kontekst                                                                                                       | zajmują kontekst / zużywają kontekst                | cost context                                                                                                                                                                                         |
+| przypięty (wersja)                                                                                                      | zamrożony (wersja)                                  | `przypięcie` is reserved for host keys                                                                                                                                                               |
+| nieprzypięty toolchain                                                                                                  | nieustalona wersja środowiska                       | unpinned toolchain                                                                                                                                                                                   |
+| pod                                                                                                                     | poniżej / w ramach / zgodnie z                      | `under` calque: `pod nagłówkiem` -> `w sekcji`                                                                                                                                                       |
+| plus (spójnik)                                                                                                          | oraz / a także                                      | `plus` never joins Polish clauses                                                                                                                                                                    |
+| deweloper                                                                                                               | programista                                         | `deweloper` means a construction developer - a software developer is a `programista`                                                                                                                 |
+| deweloperski / deweloperska / deweloperskie                                                                             | programistyczny / programistyczna / programistyczne | the software adjective is `programistyczny`, never `deweloperski`                                                                                                                                    |
+| deweloperską / deweloperskiej                                                                                           | programistyczną / programistycznej                  | declined forms of the same calque                                                                                                                                                                    |
+| software engineer                                                                                                       | inżynier oprogramowania                             | a `software engineer` renders `inżynier oprogramowania`, not `deweloper`                                                                                                                             |
+| per (przyimek)                                                                                                          | dla każdego / na                                    | `per project` -> `dla każdego projektu`                                                                                                                                                              |
+| niesie (cecha, zawartość)                                                                                               | zawiera / ma / wnosi / powoduje                     | carrying is physical - contents take `zawiera`/`ma` (`rekord zawiera pola`, `obraz zawiera Chromium`), a burden takes `obarczony` (`obarczony niepewnością`), a carried-in effect `wnosi`/`powoduje` |
+| koniec API / końce API / końca API                                                                                      | punkt końcowy                                       | `endpoint` - `koniec` means the end of a thing                                                                                                                                                       |
+| członek / członka / członkowi / członkiem / członku / członkowie / członków / członkom / członkami / członkach          | składnik                                            | member of an instance or workspace - a person's team role stays `członek`                                                                                                                            |
+| członkostwo                                                                                                             | przynależność                                       | membership in an instance or workspace                                                                                                                                                               |
+| inwentarz                                                                                                               | wykaz                                               | a file or component census - `inwentarz` is livestock or physical stock                                                                                                                              |
+| zwolnienie / zwolniony                                                                                                  | pominięcie / pominięty                              | an exemption or suppressed item - `zwolnienie` reads as release from a duty                                                                                                                          |
+| wyciszenie / wyciszone / wyciszony                                                                                      | pominięcie / pominięte                              | advisory suppression - `wyciszenie` belongs to literal alert muting                                                                                                                                  |
+| warstwowość                                                                                                             | podział na warstwy                                  | layering                                                                                                                                                                                             |
+| dotyka                                                                                                                  | dotyczy / zmienia                                   | touches                                                                                                                                                                                              |
+| zyskuje                                                                                                                 | zostaje wzbogacony o / otrzymuje                    | gains                                                                                                                                                                                                |
+| właściciel dokumentu / właściciela dokumentu / właściciele dokumentów / właścicieli dokumentów / właścicielem dokumentu | dokument nadrzędny                                  | owner of a document - contract roles such as `Właściciel weryfikacji` stay untouched                                                                                                                 |
+| mieszkają                                                                                                               | znajdują się / są umieszczone                       | files do not live                                                                                                                                                                                    |
+| żyje (plik)                                                                                                             | znajduje się                                        | same personification                                                                                                                                                                                 |
+| lustro                                                                                                                  | kopia struktury / kopia                             | mirror                                                                                                                                                                                               |
+| ładunek                                                                                                                 | zawartość / blok danych                             | payload                                                                                                                                                                                              |
+| zakotwiczone                                                                                                            | osadzone / utrwalone                                | anchored                                                                                                                                                                                             |
+| wyposażenie                                                                                                             | zawartość / skład                                   | files are not equipped                                                                                                                                                                               |
+| rekursują                                                                                                               | przechodzą rekurencyjnie / schodzą rekurencyjnie    | recurse                                                                                                                                                                                              |
+| rozstrzygnięta lokalizacja                                                                                              | ustalona lokalizacja                                | calque of resolved location                                                                                                                                                                          |
+| zastany                                                                                                                 | istniejący wcześniej / odziedziczony                | pre-existing                                                                                                                                                                                         |
+| delta kodowa                                                                                                            | zakres zmian w kodzie                               | code delta                                                                                                                                                                                           |
+| rozdzielczy (rzeczownik)                                                                                                | plik kierujący                                      | router file                                                                                                                                                                                          |
+| paczka                                                                                                                  | pakiet                                              | package                                                                                                                                                                                              |
+| joiny                                                                                                                   | łączenia                                            | joins                                                                                                                                                                                                |
+| lookupy                                                                                                                 | wyszukiwania                                        | lookups                                                                                                                                                                                              |
+| tylko, gdy                                                                                                              | tylko wtedy, gdy                                    | syntax                                                                                                                                                                                               |
+| w. (skrót wierszy)                                                                                                      | wiersze / linie                                     | no `w.` abbreviation                                                                                                                                                                                 |
+| potok                                                                                                                   | proces / proces CI                                  | pipeline                                                                                                                                                                                             |
+| deployować                                                                                                              | wdrażać                                             | deploy                                                                                                                                                                                               |
+| requestować                                                                                                             | zgłaszać                                            | request                                                                                                                                                                                              |
+| fixować                                                                                                                 | poprawiać                                           | fix                                                                                                                                                                                                  |
+| kastomizacja                                                                                                            | dostosowanie                                        | customization                                                                                                                                                                                        |
+| stakeholderzy                                                                                                           | interesariusze                                      | stakeholders                                                                                                                                                                                         |
+| ownerzy biznesowi                                                                                                       | właściciele biznesowi                               | business owners                                                                                                                                                                                      |
+| status report                                                                                                           | raport o statusie                                   |                                                                                                                                                                                                      |
+| meeting minutes                                                                                                         | protokół zebrania                                   |                                                                                                                                                                                                      |
+| dane skrapane                                                                                                           | dane skrapowane                                     | scraped data                                                                                                                                                                                         |
+| usankcjonować                                                                                                           | sankcjonować / formalizować                         | misspelling                                                                                                                                                                                          |
+| prozatorski                                                                                                             | opisowy / narracyjny                                | prosaic                                                                                                                                                                                              |
+| tier                                                                                                                    | poziom                                              | exploitability tier                                                                                                                                                                                  |
+| drift                                                                                                                   | rozbieżność / dezaktualizacja                       | English word inside Polish prose                                                                                                                                                                     |
+| uplok                                                                                                                   | wgrywanie / przesyłanie                             | misspelled `upload`                                                                                                                                                                                  |
+| upload                                                                                                                  | wgrywanie / przesyłanie                             | upload to a remote store                                                                                                                                                                             |
+| seed                                                                                                                    | dane inicjalizacyjne / wpis inicjalizacyjny         | seed data, seeded account                                                                                                                                                                            |
+| fallback                                                                                                                | mechanizm awaryjny / obsługa zastępcza              | bare noun - `fallbackData` in code stays verbatim                                                                                                                                                    |
+| pipeline                                                                                                                | proces CI / proces                                  | bare noun - a job name in code stays verbatim                                                                                                                                                        |
+| konsumuj                                                                                                                | używają / pobierają                                 | consume                                                                                                                                                                                              |
+| skanery podatności                                                                                                      | skanowanie podatności                               | the unrun activity, not the tools                                                                                                                                                                    |
+| skanerów podatności                                                                                                     | skanowania podatności                               | same phrase, genitive                                                                                                                                                                                |
+| stem                                                                                                                    | podstawa nazwy pliku                                | filename stem, for example in the delivery prompt                                                                                                                                                    |
+| traversowanie                                                                                                           | manipulacja ścieżką                                 | path traversal                                                                                                                                                                                       |
+| traversowania                                                                                                           | manipulacji ścieżką                                 | path traversal, genitive                                                                                                                                                                             |
+| kanonikalizacja                                                                                                         | normalizacja ścieżek                                | path canonicalization                                                                                                                                                                                |
+| kanonikalizować                                                                                                         | normalizować                                        | canonicalize - `kanoniczny` stays as the adjective                                                                                                                                                   |
+| hartowanie                                                                                                              | zabezpieczenia                                      | hardening                                                                                                                                                                                            |
+| hartowania                                                                                                              | zabezpieczeń                                        | hardening, genitive                                                                                                                                                                                  |
+| utwardzenie                                                                                                             | zabezpieczenia                                      | hardening noun                                                                                                                                                                                       |
+| utwardzanie                                                                                                             | zabezpieczenia                                      | hardening noun                                                                                                                                                                                       |
+| utwardzony                                                                                                              | wzmocniony / wzmocniona / wzmocnione                | hardened adjective                                                                                                                                                                                   |
+| wzmocnienie                                                                                                             | zabezpieczenia                                      | hardening noun - the adjective is `wzmocniony/-a`                                                                                                                                                    |
+| szew podstawienia                                                                                                       | punkt podstawienia                                  | seam                                                                                                                                                                                                 |
+| szew                                                                                                                    | punkt podstawienia                                  | seam in the testability sense                                                                                                                                                                        |
+| szwy                                                                                                                    | punkty podstawienia                                 | seams, plural                                                                                                                                                                                        |
+| statyczne procedury                                                                                                     | statyczne handlery                                  | static handlers                                                                                                                                                                                      |
+| statycznych procedur                                                                                                    | statycznych handlerów                               | static handlers, genitive                                                                                                                                                                            |
+| przemierzona lokalizacja                                                                                                | lokalizacja wskazana przez ścieżkę                  | traversed location                                                                                                                                                                                   |
+| chud                                                                                                                    | mały / drobny                                       | slim/lean file or document is `mały`, tiny is `drobny` - stem covers every inflection of `chudy`                                                                                                     |
+| ustny                                                                                                                   | udokumentowany / nieudokumentowany                  | a verbal claim is not evidence - name the documentation state                                                                                                                                        |
+| w około                                                                                                                 | przez / dokładna liczba                             | ungrammatical hedge - an evidence count renders exact                                                                                                                                                |
+| niniejszy                                                                                                               | ten                                                 | report self-reference is `Ten raport`, never `Niniejszy raport`                                                                                                                                      |
+| migawka                                                                                                                 | zatwierdzenie / zmiana                              | a code snapshot is `przy zatwierdzeniu` or `przy zmianie`                                                                                                                                            |
+| dozwolonego użycia                                                                                                      | użycia                                              | `produkcyjny profil użycia`, never `profil dozwolonego użycia`                                                                                                                                       |
+| rejestr dowodów wykonanych                                                                                              | wykonane czynności                                  | section name                                                                                                                                                                                         |
+| ślady ścieżek funkcjonalnych                                                                                            | ścieżki funkcjonalne                                | section name                                                                                                                                                                                         |
+| zestawienie składników oprogramowania                                                                                   | składniki oprogramowania                            | section name and `SBOM` gloss                                                                                                                                                                        |
+| praktyka dostarczania i ciągłość zespołu                                                                                | dostarczanie i ciągłość                             | section name                                                                                                                                                                                         |
 
 ### Sanctioned Idioms
 
@@ -697,6 +719,8 @@ Apply these phrasing rules:
   `o wysokim prawdopodobieństwie oraz wpływie`.
 - The static-scope sentence reads `Nie uruchamiano aplikacji, testów, budowania ani skanowania podatności.` - `skanowanie` names the unrun activity, `skanery` would name tools.
 - In a multi-project report the project attribution lives in the finding block's `Komponent`/`Obiekty` field and the summary table's `Projekt` column - headings stay bare `### FND-SEC-001 Tytuł` and titles stay bare `Brak pliku LICENSE`, never a `(backend)` parenthetical or a `[backend]` prefix.
+- A register detail-block heading renders `### <ID> <Tytuł>` - the identifier, one space, then the title with its first letter capitalized and no colon after the identifier.
+  Polish applies the shape uniformly to `FND`, `RSK`, `REC`, and `TDR` blocks - the colon once shown in the English `### FND-` template never carries over.
 - `- **Field:**` bullet-list values start with an uppercase letter, for example `Podstawa: Kontrola dostępu bez uwierzytelnienia`.
   Values that start with a code span or link stay verbatim.
 - A code span holding a governed vocabulary token - a status, severity, confidence, maturity, or verdict word is translated like the unspanned form:
@@ -735,11 +759,12 @@ Apply these phrasing rules:
 - A term without a settled Polish equivalent takes a first-use gloss with the English word in parentheses - `punkt podstawienia (ang. seam)` - then the bare Polish form.
   The gloss stays out of headings and table titles, which must match verbatim.
 - Technical names keep canonical spelling - `Git`, `SemVer`, `Docker`, `Node.js` - and product names decline normally where grammar requires (`Dockera`). Filenames, commands, and identifiers never decline and take a generic noun instead:
-  `plik \` AGENTS.md\ ``, ` system GitLab `. Abbreviations expand at first use and enter the Słownik pojęć: ` MR `, ` SAST `. Do not abbreviate ` wierszy ` as ` w.`.
+  `plik \`AGENTS.md\``, `system GitLab`. Abbreviations expand at first use and enter the Słownik pojęć: `MR`, `SAST`. Do not abbreviate `wierszy` as `w.`.
 - Literal names of software, tools, packages, and special files render in code spans - `Node.js`, `Express`, `package-lock.json`, `nginx`, `LICENSE` - so a literal name stands apart from prose.
   Match case-sensitively and by context: a package name that collides with a Polish word is wrapped only where it names the artifact, never where the word itself is used - `jest` in a dependency list is the test runner, `jest` in `Token jest zapisywany` is the verb.
   Glossary acronyms keep their link instead of a code span - `[API](#słownik)`, never `` ` API ` ``.
 - A section or subsection name cited inside a sentence declines to the case the sentence requires - `w sekcji Szczegółowych ustaleń technicznych`, `sekcje oceny architektury` - the nominative heading form pasted into prose reads like a label, not a sentence part.
+- A mid-sentence reference to a report section stays lowercase declined prose - `znajduje się w [działaniach naprawczych](#działania-naprawcze)` - capitalization belongs to headings and the Spis treści.
 - A count or measurement drawn from evidence renders as an exact figure without an approximation hedge - `561 zatwierdzeń`, not `około 561 zatwierdzeń` - and `około` marks only a magnitude the evidence does not pin down.
 - An agreement or decision described as `ustny` renders by its documentation state - `Udokumentowane`, `Nieudokumentowane`, `Brak dokumentacji` - a verbal claim is not evidence and the word stays out of status cells.
 - Verbatim foreign-language quotations are marked as quotations and carry a Polish gloss beside them, and they are never woven into Polish grammar.
@@ -750,17 +775,35 @@ Apply these phrasing rules:
 - `referencja Git (ref)` at first use, then `ref`.
 - Finding titles in summary tables are copied verbatim from the `### FND-...` headings - never rephrased. The same verbatim-copy rule covers recommendation titles from the `### REC-...`
   headings and every later repetition of either title: risk registers, roadmaps, follow-up plans, and the Validation Protocol all cite the title exactly as the heading states it.
+- A Polish finding title orders its modifier first - `Nieaudytowalne okna 0.5.x`, not `Okna 0.5.x nieaudytowalne` - and an adverb precedes the phrase it modifies - `Ciasteczka sesji domyślnie bez flagi Secure`, not `Ciasteczka sesji bez flagi Secure domyślnie`.
+- A finding heading that states a condition keeps its copula - `Dostęp nie jest ograniczony`, never the headline-style elision `Dostęp nie ograniczony`.
 - A `Typ systemu` value, `Poziom dojrzałości`, `Cel audytu`, and readiness gates must not contradict one another:
   a `środowisko produkcyjne` claim alongside an `etap przedprodukcyjny` engagement context is a defect to fix before delivery.
 - Report self-reference uses `Ten raport`, never `Niniejszy raport`, and a code snapshot is `przy zmianie` or `przy zatwierdzeniu` - never `przy migawce`.
 - Severity, status, and readiness adjectives counted in running prose stay lowercase - `siedem ustaleń - jedno średnie, sześć niskich` - while governed cells and `- **Ważność:**`
   field values keep the title-case token forms `Średnia`, `Niska`.
 - An adjective agrees in gender, number, and case with its noun - `podwójni strażnicy`, never `podwójne strażnicy`.
+- An adjective keeps its idiomatic case frame - `czytelny` governs `dla` + genitive (`czytelny dla składników`), never a bare dative (`czytelny składnikom`).
 - A `Zaobserwowano:` line joins the finding description paragraph on a consecutive line - the description and its observation render as one paragraph.
 - The `skrót` verdict opens `Werdykt platformy brzmi **<token>**` and the `Usterki` readiness opens `Gotowość: **<token>**` - a plain word leads, the token carries the bold.
 - The verdict-support profile sentence reads `Produkcyjny profil użycia nie może zostać potwierdzony, dopóki istnieją usterki oraz luki bezpieczeństwa.` - the profile is `profil użycia`, never `profil dozwolonego użycia`, and a security exposure is `luki bezpieczeństwa`.
 - The `Usterki` report speaks of `audyt usterek` in prose - `polowanie` survives only inside the legacy style name `polowanie na usterki (legacy)`.
 - A sentence opens with a word, not a code span or an emphasis marker - `Plik \`server.ts\` nie rejestruje`, `Endpoint \`/render\` wiąże`.
+
+## Post-Translation Calque Sweep
+
+Run this sweep on the rendered Polish file before the validation pipeline.
+
+Each class is a systematic literal-translation defect a human reviewer rejected - check the whole file for the class, not only the flagged line.
+
+- **Wrong-sense nouns:** a polysemous English term rendered by its wrong Polish sense - `endpoint` is `punkt końcowy` or the loanword `endpoint`, never `koniec`. `exemption` or `suppressed` is `pominięcie` / `pominięte`, never `zwolnienie` / `wyciszenie`. `inventory` is `wykaz`, never `inwentarz`.
+- **Calque compounds:** `hardening` is `zabezpieczenia` (noun) and `wzmocniony / wzmocniona / wzmocnione` (adjective), never `utwardzenie` / `wzmocnienie`. `layering` is `podział na warstwy`, never `warstwowość`.
+- **Physical verbs on abstract content:** `carries`, `ships`, and `contains` render `zawiera` / `ma` - `obraz zawiera Chromium`, `rekord zawiera pola`, `wymiar jest obarczony niepewnością` - `niesie` is physical carrying.
+- **Instance nouns:** a `member` of an instance or workspace is `składnik` and `membership` is `przynależność`, never `członek` / `członkostwo`. `czytelny` governs `dla` + genitive (`czytelny dla składników`), never a bare dative.
+- **Register headings:** `### <ID> <Tytuł>` - no colon after the identifier, first letter capitalized.
+- **Title word order:** the modifier precedes the noun and an adverb precedes the phrase it modifies - `Nieaudytowalne okna`, `domyślnie bez flagi Secure`.
+- **Copula in finding headings:** the predicate keeps `jest` / `nie jest` - `Dostęp nie jest ograniczony`, never `Dostęp nie ograniczony`.
+- **Mid-sentence section references:** lowercase declined prose - `znajduje się w [działaniach naprawczych](#działania-naprawcze)`.
 
 ## Translation Pre-Flight Checklist
 
@@ -782,7 +825,7 @@ Fixing them here is cheaper than discovering them through validator output.
 - **Block field labels:** `***Label:**` fields inside `### FND-...`, `### RSK-...`, `### REC-...`, `### TDR-...` blocks come from that register's label table only - `Wpływ` on findings, never `Skutek` (which is `Effect` and belongs to risk narrative, not a field label at all).
   `check-translation.py` flags any out-of-set label.
 - **Register rows:** register tables translate one row per source row - an evidence ledger never drops `EVD-NNN` rows, and identifier numbering stays contiguous. `check-translation.py` flags counts that disagree with prose.
-- **Register titles:** summary-table title cells copy the `### ID:
+- **Register titles:** summary-table title cells copy the `### ID
   <title>` heading text verbatim - including the ` (project)` suffix
   on multi-project reports. Never rephrase a title between the summary and the detail block.
 - **Heading anchors:** after any `###` heading rename, re-derive its GitHub slug (lowercase, diacritics kept, spaces to hyphens) and update every `](#...)` link that targets it - `check-translation.py` flags unresolved anchors.
@@ -897,8 +940,6 @@ The `Stan prac` row is written only when the working tree is dirty.
 
 It is omitted when the tree is clean.
 
-
-
 It is omitted when the default sentence-separated layout applies.
 
 The `Descriptive Mode` row is omitted.
@@ -938,7 +979,7 @@ A Polish rendering produced in a later pass keeps that figure, and when it recor
 | Performance Audit                    | Audyt wydajności                     |
 | Cloud Infrastructure Audit           | Audyt infrastruktury chmurowej       |
 | AI Governance Audit                  | Audyt zarządzania AI                 |
-| Technical Due Diligence              | Techniczne due diligence             |
+| Technical Due Diligence              | Audyt techniczny (due diligence)     |
 | SBOM / Software Composition Analysis | SBOM / analiza składu oprogramowania |
 | ISO/IEC 27001 Certification          | Certyfikacja ISO/IEC 27001           |
 | SOC 2 Attestation Examination        | Badanie atestacyjne SOC 2            |
@@ -985,7 +1026,7 @@ A term cell is a markdown link only when the term carries a longer `###` descrip
 
 Acronym occurrences in the report body link to the description, or to the index table at `#słownik` when there is none.
 
-Register-identifier links resolve against the Polish file's own headings: a cited `FND`, `RSK`, `REC`, or `TDR` identifier links to its `### <ID>:` block heading rendered with the Polish title, and `EVD` / `PAR` identifiers link to their Polish register-section anchors - for example `#rejestr-dowodów-audytowych` and `#protokół-walidacji` - never to the English anchors.
+Register-identifier links resolve against the Polish file's own headings: a cited `FND`, `RSK`, `REC`, or `TDR` identifier links to its `### <ID>` block heading rendered with the Polish title, and `EVD` / `PAR` identifiers link to their Polish register-section anchors - for example `#rejestr-dowodów-audytowych` and `#protokół-walidacji` - never to the English anchors.
 
 The identifier text itself is never translated.
 
@@ -1023,7 +1064,7 @@ The entry names the class of the thing precisely - an organization, a standard, 
 - `CVE` is `identyfikator konkretnej podatności` - distinguished from `CWE`, which classifies weakness types.
 - `XSS` is `wstrzykiwanie skryptów` - script injection into rendered markup.
 - `ISO` is the organization `Międzynarodowa Organizacja Normalizacyjna` and `IEC` is `Międzynarodowa Komisja Elektrotechniczna` - separate entries, joint standards carry both marks as `ISO/IEC`.
-- `TDD` collides with `test-driven development` - spell out `due diligence techniczne` in full and never abbreviate it `TDD` in a Polish report.
+- `TDD` collides with `test-driven development` - spell out the form in full (`Audyt techniczny (due diligence)` for the coverage label, `due diligence` standalone) and never abbreviate it `TDD` in a Polish report.
 
 ## Technology Stack
 

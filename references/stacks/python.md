@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Checkable constraints for Python services, libraries, and scripts **Key items:** version floor, syntax-feature minimums, packaging metadata, style, testing, security lint rules
+> **Scope:** Checkable constraints for Python services, libraries, and scripts
+
+> **Key items:** version floor, syntax-feature minimums, packaging metadata, style, testing, security lint rules
 
 This file distills the Python documentation, PEPs, PyPA packaging guides, pytest, unittest, and Bandit sources listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 

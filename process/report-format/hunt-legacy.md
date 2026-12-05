@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** The `hunt (legacy)` report genre - the pre-redesign verdict-first, domain-organized defect-hunt report **Key items:** verdict block, domain register, journey traces, phase roadmap, ratings, operator handoff
+> **Scope:** The `hunt (legacy)` report genre - the pre-redesign verdict-first, domain-organized defect-hunt report
+
+> **Key items:** verdict block, domain register, journey traces, phase roadmap, ratings, operator handoff
 
 This file defines the report produced when `report-style: hunt (legacy)` is resolved during Parameter Configuration in `process/audit-workflow/parameter-phase.md` or recovered from a previous report whose Document Information records `Report Style: Hunt (legacy)`.
 

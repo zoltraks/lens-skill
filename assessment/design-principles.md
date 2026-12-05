@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:** SOLID principles, cohesion and coupling, DRY, separation of concerns **Key items:** SRP, OCP, LSP, ISP, DIP, high cohesion, low coupling, no needless duplication
+> **Scope:** SOLID principles, cohesion and coupling, DRY, separation of concerns
+
+> **Key items:** SRP, OCP, LSP, ISP, DIP, high cohesion, low coupling, no needless duplication
 
 This file guides assessment of object and module design quality against established design principles.
 

@@ -2,7 +2,9 @@
 
 ## Purpose
 
-> **Scope:**Checkable constraints for Dockerfiles and Compose deployments**Key items:** base-image pinning, USER instruction, .dockerignore, healthchecks, secret handling, Compose env model
+> **Scope:** Checkable constraints for Dockerfiles and Compose deployments
+
+> **Key items:** base-image pinning, USER instruction, .dockerignore, healthchecks, secret handling, Compose env model
 
 This file distills the Docker best-practices guide, the docker-node best practices, the OWASP Docker cheat sheet, and the Compose file reference listed in `references/source-catalog.md` into constraints an audit can verify from repository source.
 
