@@ -80,8 +80,44 @@ def manifest_version(sha: str) -> str | None:
     return max(found, key=vkey) if found else None
 
 
+def configured_eras(history: list[dict]) -> list[dict]:
+    """Explicit closing boundaries for version evidence outside package manifests.
+
+    `version_boundaries` entries name the commit whose tree completes each version.
+    The final version remains developing when commits follow its closing boundary.
+    """
+    index = {c["sha"]: i for i, c in enumerate(history)}
+    bounds = []
+    for entry in CONFIG.get("version_boundaries") or []:
+        version = entry.get("version") if isinstance(entry, dict) else None
+        ref = entry.get("sha") if isinstance(entry, dict) else None
+        if not version or not ref:
+            raise SystemExit("version_boundaries entries require `version` and `sha`")
+        try:
+            sha = git("rev-parse", ref).strip()
+        except subprocess.CalledProcessError:
+            raise SystemExit(f"version boundary {version} does not resolve: {ref}")
+        if sha not in index:
+            raise SystemExit(f"version boundary {version} is outside the gathered ref: {ref}")
+        bounds.append((index[sha], version, sha))
+    bounds.sort()
+    if len({position for position, _, _ in bounds}) != len(bounds):
+        raise SystemExit("version_boundaries carries duplicate boundary commits")
+    out, start = [], 0
+    for n, (position, version, sha) in enumerate(bounds):
+        last = len(history) - 1 if n == len(bounds) - 1 else position
+        if last < start:
+            raise SystemExit(f"version boundary {version} overlaps an earlier boundary")
+        kind = "developing" if n == len(bounds) - 1 and last > position else "release"
+        out.append({"version": version, "kind": kind, "first": start, "last": last})
+        start = position + 1
+    return out
+
+
 def eras(history: list[dict]) -> list[dict]:
     """Bump commits close the era they complete, strictly increasing versions only."""
+    if CONFIG.get("version_boundaries"):
+        return configured_eras(history)
     walk = git("log", REF, "--reverse", "--topo-order", "--full-history", "--format=%H",
                "--", *VERSION_MANIFESTS).split()
     index = {c["sha"]: i for i, c in enumerate(history)}

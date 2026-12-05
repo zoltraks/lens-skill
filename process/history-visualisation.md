@@ -18,19 +18,19 @@ It is not an audit and produces no report.
 |---------------------|------|----------------------------------------------------|
 | Activation Contract | 35   | When the operation runs and what it never does     |
 | Intake              | 43   | Parameters resolved before gathering               |
-| Ref Selection       | 89   | Fullest reachable history of the target branch     |
-| Era Discovery       | 100  | How commits group into eras - version or date mode |
-| Workspace Layout    | 114  | Workspace tree and its README contract             |
-| Scout Delegation    | 138  | Read-only scouts for the evidence surface          |
-| Gathering           | 145  | Source families and their collection order         |
-| Extraction Pipeline | 166  | Staged scripts, dating, enrichment, merge          |
-| Data Model          | 281  | Version kinds and their provenance                 |
-| Bundled Shim        | 298  | The file:// twin of history.json                   |
-| Prototype           | 309  | The commissioned interface contract                |
-| Verification        | 317  | Mechanical checks before delivery                  |
-| Incremental Reuse   | 337  | Ref-sha comparison and resume state                |
-| Continuation        | 344  | Reuse a prior visualisation, re-gather the tail    |
-| Boundaries          | 367  | Source-only limits of the operation                |
+| Ref Selection       | 90   | Fullest reachable history of the target branch     |
+| Era Discovery       | 101  | How commits group into eras - version or date mode |
+| Workspace Layout    | 115  | Workspace tree and its README contract             |
+| Scout Delegation    | 139  | Read-only scouts for the evidence surface          |
+| Gathering           | 146  | Source families and their collection order         |
+| Extraction Pipeline | 167  | Staged scripts, dating, enrichment, merge          |
+| Data Model          | 282  | Version kinds and their provenance                 |
+| Bundled Shim        | 299  | The file:// twin of history.json                   |
+| Prototype           | 310  | The commissioned interface contract                |
+| Verification        | 318  | Mechanical checks before delivery                  |
+| Incremental Reuse   | 339  | Ref-sha comparison and resume state                |
+| Continuation        | 346  | Reuse a prior visualisation, re-gather the tail    |
+| Boundaries          | 369  | Source-only limits of the operation                |
 
 ## Activation Contract
 
@@ -82,6 +82,7 @@ Notes on the parameters:
   Automated runs accept the first recommended proposal.
   `moderate` emits only direct or corroborated checkpoints, `broad` additionally infers objective checkpoints from explicit completion language, and `off` disables milestone synthesis while preserving explicit milestone records.
 - **Configuration** - the intake answers land in `gathering/config.json` inside the workspace: `repo`, `target_dir`, `ref`, `grouping`, `view`, `project` (`name`, `description`), and `milestone_inference`.
+  `version_boundaries` supplies explicit closing `{version, sha}` boundaries when project evidence outside package manifests establishes the version each closing commit completes - archived snapshots matched byte-for-byte to historical source trees are one evidence shape.
   Every script resolves its subject, landing, and mode from this file - a reusable script never hardcodes a repository path or consumer directory, and its header comment names the actual target.
 - **Prototype** - whether the request also commissions a visualisation prototype - resolves from the request text and, when a parameter question fires, is confirmed on the same surface.
   The dataset is always the primary deliverable.
@@ -332,6 +333,7 @@ Before delivery, confirm mechanically:
 - The `scripts/validate-history.py` tool runs clean on the produced dataset.
 - Reproducibility: a second run at the same ref emits a byte-identical dataset apart from `project.generated` and `manifest.generated`.
 - Script header comments name the actual target project - a comment left from an adapted pipeline misdocuments the run.
+- Script header checks inspect the opening comment region rather than a fixed line number - pipeline docstrings have different lead-in lengths.
 - When the run observes the consumer not rendering fields the dataset emits, record the consumption gaps under `plan/` for the consumer's own maintenance.
 
 ## Incremental Reuse

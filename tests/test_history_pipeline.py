@@ -49,7 +49,8 @@ def make_repo(root: Path) -> Path:
     commit(repo, {"server/package.json": json.dumps({"version": "1.1.0", "dependencies":
                                                      {"left-pad": "1.1.0"}})},
            "chore(release): bump the version to 1.1.0", "2025-01-10T10:00:00")
-    commit(repo, {"package.json": json.dumps({"version": "1.2.0"}),
+    commit(repo, {"package.json": json.dumps({"version": "1.2.0", "author": "Example Author",
+                                                     "license": "MIT"}),
                   "server/src/app.test.ts": "test('a', () => {});\n"},
            "chore(release): move the version to the root and bump to 1.2.0",
            "2025-02-01T10:00:00")
@@ -98,6 +99,17 @@ class HistoryPipelineTests(unittest.TestCase):
             data = run_pipeline(root, make_repo(root), "full")
             self.assertEqual([v["version"] for v in data["versions"]], ["1.0.0", "1.1.0", "1.2.0"])
             self.assertEqual(data["versions"][-1]["kind"], "developing")
+            self.assertEqual(data["project"]["authors"], ["Example Author"])
+            self.assertEqual(data["project"]["license"], "MIT")
+            first = data["versions"][0]
+            self.assertTrue(data["versions"][1]["summary"].startswith("1 commit over 0 days, "))
+            aspects = first["metrics"]["aspects"]
+            self.assertEqual(aspects["testability"]["summary"],
+                             "test/source ratio 0.0, no test files, no cases")
+            self.assertIn("no god files", aspects["maintainability"]["summary"])
+            self.assertEqual(aspects["problems"]["summary"], "no findings, 1 fix commit")
+            self.assertEqual(data["versions"][1]["metrics"]["aspects"]["problems"]["summary"],
+                             "no findings, no fix commits")
             refs = [e.get("ref") for v in data["versions"] for e in v["events"]]
             self.assertIn("docs/change/1.0.0/change-a.md", refs)
             change = next(e for e in data["versions"][0]["events"]
@@ -155,6 +167,24 @@ class HistoryPipelineTests(unittest.TestCase):
             milestones = [e for v in data["versions"] for e in v["events"]
                           if e["type"] == "milestone"]
             self.assertEqual([e["title"] for e in milestones], ["Milestone API Freeze Complete"])
+
+    def test_configured_boundaries_close_explicit_version_eras(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            repo = make_repo(root)
+            shas = subprocess.check_output(
+                ["git", "-C", str(repo), "log", "--reverse", "--format=%H"],
+                text=True).split()
+            boundaries = [{"version": "2.0.0", "sha": shas[0]},
+                          {"version": "2.1.0", "sha": shas[2]},
+                          {"version": "2.2.0", "sha": shas[3]}]
+            data = run_pipeline(root, repo, "configured", version_boundaries=boundaries)
+            self.assertEqual([v["version"] for v in data["versions"]],
+                             ["2.0.0", "2.1.0", "2.2.0"])
+            self.assertEqual([v["commit_span"] for v in data["versions"]],
+                             [[0, 0], [1, 2], [3, 4]])
+            self.assertEqual([v["kind"] for v in data["versions"]],
+                             ["release", "release", "developing"])
 
     def test_from_version_output_splices_onto_the_prior_dataset(self):
         with tempfile.TemporaryDirectory() as scratch:

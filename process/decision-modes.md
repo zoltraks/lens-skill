@@ -51,7 +51,7 @@ Every pending surface is presented - before a gate fires, the agent confirms no 
 
 Each decision is its own question with its own option set - flattening several decisions' options into one list lets an answer select conflicting options or none at all.
 
-In interactive mode, ask pending questions through the host's question mechanism, including when JSON or verbose output already lists the options.
+In interactive mode, ask pending questions through the host's question mechanism, including when a prose plan, summary report, JSON document, or verbose output already lists the options.
 Ask directly if the host cannot deliver a prompt.
 In non-interactive mode, present each pending decision and its choices in prose or JSON and wait for a reply without opening a host prompt.
 Include the recommendation in prose and give each option's rationale and consequences under `verbose`.

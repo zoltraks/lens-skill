@@ -566,7 +566,8 @@ def main():
     output = args.output
     if output is None:
         output = args.file.with_name(args.file.stem + "-en-mapped.tmp.md")
-    output.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    with output.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(lines))
     print("mapped %d contract phrase(s), wrote %s" % (len(pairs), output))
 
     # Coverage report: doc-info labels still in Polish.

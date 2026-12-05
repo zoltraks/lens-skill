@@ -25,17 +25,18 @@ They never write to the target repository.
 
 The scripts read `gathering/config.json`:
 
-| Key                   | Meaning                                                                                       |
-|-----------------------|-----------------------------------------------------------------------------------------------|
-| `repo`                | Target repository, absolute or relative to `gathering/`                                       |
-| `ref`                 | Ref to gather, `HEAD` by default                                                              |
-| `prior`               | Prior dataset whose view, project identity, and categories carry forward                      |
-| `view`, `project`     | Explicit presentation and identity values, winning over the prior dataset                     |
-| `from_version`        | Continuation scope - eras before this version are skipped                                     |
-| `version_manifests`   | Manifest paths to read, discovered from history when absent                                   |
-| `docs_families`       | `root`, `top`, and `dirs` maps from paths to record families                                  |
-| `milestone_inference` | `moderate` by default, `broad` for objective-completion inference, `off` to disable synthesis |
-| `categories`          | Registry to use when no prior dataset exists                                                  |
+| Key                   | Meaning                                                                                         |
+|-----------------------|-------------------------------------------------------------------------------------------------|
+| `repo`                | Target repository, absolute or relative to `gathering/`                                         |
+| `ref`                 | Ref to gather, `HEAD` by default                                                                |
+| `prior`               | Prior dataset whose view, project identity, and categories carry forward                        |
+| `view`, `project`     | Explicit presentation and identity values, winning over manifest metadata and the prior dataset |
+| `from_version`        | Continuation scope - eras before this version are skipped                                       |
+| `version_manifests`   | Manifest paths to read, discovered from history when absent                                     |
+| `version_boundaries`  | Explicit closing `{version, sha}` boundary commits, overriding manifest discovery               |
+| `docs_families`       | `root`, `top`, and `dirs` maps from paths to record families                                    |
+| `milestone_inference` | `moderate` by default, `broad` for objective-completion inference, `off` to disable synthesis   |
+| `categories`          | Registry to use when no prior dataset exists                                                    |
 
 ## Continuation
 

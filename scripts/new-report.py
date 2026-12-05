@@ -1671,7 +1671,8 @@ def main(argv: list[str]) -> int:
             body = populate_audit(body, model)
     if options["output"]:
         target = Path(options["output"])
-        target.write_text(body, encoding="utf-8", newline="\n")
+        with target.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(body)
         linker = find_tool("link-references")
         if linker is not None:
             subprocess.run([sys.executable, str(linker), str(target)], check=False)

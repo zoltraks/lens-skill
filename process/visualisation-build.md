@@ -79,6 +79,7 @@ A target-side run copies the script into the subject's workspace under a `.tmp.`
 Before delivery, confirm mechanically:
 
 - The output is one file: no `<link>` stylesheet references and no `<script src>` tags survive - the anchor is the only external reference the shell carried, and the file picker is a DOM element, not a script.
+- External-reference checks parse HTML tags rather than scanning raw text - viewer source comments may mention `<script src>` examples without producing external references.
 - The `window.HISTORY_DATA` parses and carries the identical dataset - `scripts/pack-visualisation.py --check` reports the anchor and the resolved view before any write.
 - The embedded `view` block equals the resolved intake values.
 - The emitted shim, when produced, assigns the identical object - twin of the same build, never a divergent copy.

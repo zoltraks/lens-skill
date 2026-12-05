@@ -9,6 +9,7 @@ Target: the repository named in gathering/config.json - edit this line to name i
 from __future__ import annotations
 
 import json
+import tomllib
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
@@ -26,6 +27,56 @@ CANONICAL_CATEGORIES = {"milestone": ("Milestones", "#fab005", 100),
 
 def iso_day(value: str) -> datetime:
     return datetime.fromisoformat(value[:10])
+
+
+def count_noun(count: int, one: str, many: str | None = None) -> str:
+    plural = many or one + "s"
+    return (f"no {plural}" if count == 0 else f"{count} {one if count == 1 else plural}")
+
+
+def manifest_project_metadata() -> dict:
+    """Conservatively collect declared project metadata from common manifests."""
+    out = {}
+    package = REPO / "package.json"
+    if package.exists():
+        try:
+            data = json.loads(package.read_text(encoding="utf-8"))
+            author = data.get("author")
+            if isinstance(author, dict):
+                author = author.get("name")
+            authors = [author] if isinstance(author, str) and author else []
+            for item in data.get("contributors") or []:
+                name = item.get("name") if isinstance(item, dict) else item
+                if isinstance(name, str) and name and name not in authors:
+                    authors.append(name)
+            if authors:
+                out["authors"] = authors
+            if isinstance(data.get("license"), str) and data["license"]:
+                out["license"] = data["license"]
+        except (OSError, json.JSONDecodeError):
+            pass
+    for name, section in (("pyproject.toml", "project"), ("Cargo.toml", "package")):
+        path = REPO / name
+        if not path.exists():
+            continue
+        try:
+            data = tomllib.loads(path.read_text(encoding="utf-8")).get(section, {})
+            people = data.get("authors") or []
+            authors = []
+            for item in people:
+                person = item.get("name") if isinstance(item, dict) else item
+                if isinstance(person, str) and person:
+                    authors.append(person)
+            if authors and "authors" not in out:
+                out["authors"] = authors
+            license_value = data.get("license")
+            if isinstance(license_value, dict):
+                license_value = license_value.get("text") or license_value.get("file")
+            if isinstance(license_value, str) and license_value and "license" not in out:
+                out["license"] = license_value
+        except (OSError, tomllib.TOMLDecodeError):
+            pass
+    return out
 
 
 def clean_record(r: dict) -> dict:
@@ -199,13 +250,13 @@ def aspects(stats, events, fixes, findings):
     out = {}
     ratio = round(s["loc"]["test"] / s["loc"]["src"], 3) if s["loc"]["src"] else 0
     out["testability"] = {"ratio": ratio, "files": s["test"]["files"], "cases": s["test"]["cases"],
-                          "summary": f"test/source ratio {ratio}; {s['test']['files']} test files; "
-                                     f"{s['test']['cases']} cases"}
+                          "summary": f"test/source ratio {ratio}, {count_noun(s['test']['files'], 'test file')}, "
+                                     f"{count_noun(s['test']['cases'], 'case')}"}
     sizes = s["all_sizes"]
     if sizes:
         avg, top, god = round(sum(sizes) / len(sizes)), max(sizes), sum(1 for n in sizes if n > GOD_FILE)
         out["maintainability"] = {"avgFile": avg, "maxFile": top, "godFiles": god,
-                                  "summary": f"avg file {avg} LOC, largest {top}, {god} god files"}
+                                  "summary": f"avg file {avg} LOC, largest {top}, {count_noun(god, 'god file')}"}
     if s["api"]:
         out["api"] = {"paths": s["api"]["paths"], "operations": s["api"]["operations"],
                       "summary": f"{s['api']['paths']} paths, {s['api']['operations']} operations"}
@@ -218,10 +269,10 @@ def aspects(stats, events, fixes, findings):
     if code:
         doc_ratio = round(s["loc"]["docs"] / code, 3)
         out["documentation"] = {"ratio": doc_ratio, "loc": s["loc"]["docs"], "records": records,
-                                "summary": f"docs {doc_ratio * 100:.1f}% of code LOC; "
-                                           f"{s['loc']['docs']} doc LOC; {records} records"}
+                                "summary": f"docs {doc_ratio * 100:.1f}% of code LOC, "
+                                           f"{s['loc']['docs']} doc LOC, {count_noun(records, 'record')}"}
     out["problems"] = {"findings": findings, "fixes": fixes,
-                       "summary": f"{findings} findings, {fixes} fix commits"}
+                       "summary": f"{count_noun(findings, 'finding')}, {count_noun(fixes, 'fix commit')}"}
     return out
 
 
@@ -291,13 +342,13 @@ def category_detail(order, events, era, churn, stats, items):
             continue
         parts = []
         if own or cat in ("log", "changelog"):
-            parts.append(f"{len(own)} events" if cat in CODE_CATS or cat == "dependency"
-                         else f"{len(own)} records" if own else f"{len(items)} log items")
+            parts.append(count_noun(len(own), "event") if cat in CODE_CATS or cat == "dependency"
+                         else count_noun(len(own), "record") if own else count_noun(len(items), "log item"))
         if "churn" in block:
             top = ", ".join(list(block["modules"])[:3])
             parts.append(f"+{block['churn']['ins']}/-{block['churn']['del']} across {top}")
         if cat == "test":
-            parts.append(f"{facts['cases']} cases in {facts['files']} files")
+            parts.append(f"{count_noun(facts['cases'], 'case')} in {count_noun(facts['files'], 'file')}")
         block["summary"] = "; ".join(parts)
         detail[cat] = block
     return detail
@@ -395,7 +446,8 @@ def main() -> None:
         }
         counts = Counter(e["type"] for e in evs)
         top = ", ".join(f"{k} {v}" for k, v in counts.most_common(3))
-        record["summary"] = (f"{len(span)} commits over {record['metrics']['days']} days, "
+        record["summary"] = (f"{count_noun(len(span), 'commit')} over {record['metrics']['days']} "
+                             f"{'day' if record['metrics']['days'] == 1 else 'days'}, "
                              f"+{total[0]}/-{total[1]} lines; most active: {top}.")
         if items:
             record["log_items"] = items
@@ -432,8 +484,10 @@ def main() -> None:
         categories.append({"id": cat, "label": label, "color": color, "order": order})
         used_orders.add(order)
         next_order = max(next_order, order + 10)
-    project = {k: prior["project"][k] for k in ("name", "description", "repository")
-               if k in prior.get("project", {})}
+    project = manifest_project_metadata()
+    project.update({k: prior["project"][k] for k in ("name", "description", "repository",
+                                                     "authors", "company", "license")
+                    if k in prior.get("project", {})})
     project.update(CONFIG.get("project", {}))
     project.setdefault("name", REPO.name)
     project.setdefault("repository", REPO.name)

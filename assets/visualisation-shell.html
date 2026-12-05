@@ -231,7 +231,7 @@ html.kiosk-pending #btn-full { animation: kiosk-pulse 1.1s ease-in-out infinite;
 
 #filters {
   min-height: 0;
-  overflow-y: scroll;
+  overflow-y: auto;
   background: var(--panel);
   border: 1px solid var(--panel-border);
   border-radius: 6px;
@@ -245,8 +245,10 @@ html.kiosk-pending #btn-full { animation: kiosk-pulse 1.1s ease-in-out infinite;
   font: 600 10px Consolas, monospace;
   letter-spacing: 0.2em;
   color: var(--dim);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
+
+#filters > .fx-head, #range > .fx-head { font-size: 12px; }
 
 .fx-chip {
   display: flex;
@@ -261,14 +263,14 @@ html.kiosk-pending #btn-full { animation: kiosk-pulse 1.1s ease-in-out infinite;
 
 .fx-chip input { accent-color: var(--neon); margin: 0; }
 
-.fx-gap { height: 4px; }
+.fx-gap { height: 8px; }
 
 #range {
   flex: none;
   margin-top: auto;   /* bottom of the rail - min gap stays the flex gap */
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
   background: var(--panel);
   border: 1px solid var(--panel-border);
   border-radius: 6px;
@@ -278,6 +280,8 @@ html.kiosk-pending #btn-full { animation: kiosk-pulse 1.1s ease-in-out infinite;
   pointer-events: auto;
 }
 
+#range > .fx-head { margin-bottom: 0; }
+
 .rng-grid {
   display: flex;
   gap: 18px;
@@ -286,7 +290,7 @@ html.kiosk-pending #btn-full { animation: kiosk-pulse 1.1s ease-in-out infinite;
 .rng-end, .rng-col {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -1037,18 +1041,23 @@ body.theme-day .sheet pre { background: rgba(255, 255, 255, 0.5); }
 }
 
 /* scrollbars */
-:root { scrollbar-color: #326391 #182b47;
-  scrollbar-color: color-mix(in srgb, var(--neon) 40%, #182b47) #182b47;
-  scrollbar-width: thin; }
-body.theme-day { scrollbar-color: #a2beec #eef2fb;
-  scrollbar-color: color-mix(in srgb, var(--neon) 40%, #eef2fb) #eef2fb; }
+body { color-scheme: dark; }
+body.theme-day { color-scheme: light; }
+@supports (-moz-appearance: none) {
+  :root { scrollbar-color: #326391 transparent;
+    scrollbar-color: color-mix(in srgb, var(--neon) 40%, #182b47) transparent;
+    scrollbar-width: thin; }
+  body.theme-day { scrollbar-color: #a2beec transparent;
+    scrollbar-color: color-mix(in srgb, var(--neon) 40%, #eef2fb) transparent; }
+}
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #182b47; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 ::-webkit-scrollbar-thumb { background: #326391; border-radius: 4px;
   background: color-mix(in srgb, var(--neon) 40%, #182b47); }
 ::-webkit-scrollbar-thumb:hover { background: #3c78ac;
   background: color-mix(in srgb, var(--neon) 55%, #182b47); }
-body.theme-day ::-webkit-scrollbar-track { background: #eef2fb; }
+body.theme-day ::-webkit-scrollbar-track { background: transparent; }
 body.theme-day ::-webkit-scrollbar-thumb { background: #a2beec;
   background: color-mix(in srgb, var(--neon) 40%, #eef2fb); }
 body.theme-day ::-webkit-scrollbar-thumb:hover { background: #86aee4;
@@ -1302,6 +1311,10 @@ var UI = (function () {
     return n == null ? "?" : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
 
+  function countNoun(n, one, many) {
+    return (n === 0 ? "no" : fmt(n)) + " " + (n === 1 ? one : (many || one + "s"));
+  }
+
   function titleCase(s) {
     return String(s == null ? "" : s).replace(/(^|\s)([a-z])/g, function (m, p, c) {
       return p + c.toUpperCase();
@@ -1389,11 +1402,19 @@ var UI = (function () {
   /* solo toggle shared by chip right-click/long-press and canvas picks:
    * already the single checked category restores all, anything else
    * leaves only it checked */
-  function soloInput(box, input) {
-    var inputs = box.querySelectorAll("input");
+  function soloStates(box, input) {
+    var inputs = Array.prototype.slice.call(box.querySelectorAll("input"));
     var solo = input.checked;
     inputs.forEach(function (i) { if (i !== input && i.checked) solo = false; });
-    inputs.forEach(function (i) { i.checked = solo || i === input; });
+    return inputs.map(function (i) { return [i, solo || i === input]; });
+  }
+
+  function applySoloStates(states) {
+    states.forEach(function (s) { s[0].checked = s[1]; });
+  }
+
+  function soloInput(box, input) {
+    applySoloStates(soloStates(box, input));
     fireFilter(box);
   }
 
@@ -1423,10 +1444,11 @@ var UI = (function () {
       return have[c.id];
     });
     var bi = 0;
+    var emitted = false;
     var emit = function (c) {
       var crossed = false;
       while (bi < bounds.length && c.order >= bounds[bi]) { crossed = true; bi++; }
-      if (crossed) {
+      if (crossed && emitted) {
         var gap = document.createElement("div");
         gap.className = "fx-gap";
         box.appendChild(gap);
@@ -1437,6 +1459,7 @@ var UI = (function () {
       lab.innerHTML = "<input type='checkbox' checked data-cat='" + c.id + "'>" +
         "<span class='dot' style='background:" + c.color + "'></span>" + esc(titleCase(c.label));
       box.appendChild(lab);
+      emitted = true;
     };
     cats.forEach(emit);
     /* kinds present in the data but absent from the registry - a broken or
@@ -1491,13 +1514,44 @@ var UI = (function () {
         chip.addEventListener(t, clear);
       });
     });
+    function swallowContextActivation(e) {
+      var pending = box._contextSolo;
+      if (!pending || e.target !== pending.input) return;
+      applySoloStates(pending.states);
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.type === "change") {
+        clearTimeout(pending.timer);
+        if (box._contextSolo === pending) box._contextSolo = null;
+      }
+    }
+    box.addEventListener("input", swallowContextActivation, true);
+    box.addEventListener("change", swallowContextActivation, true);
     box.onchange = function () { fireFilter(box); };
     box.oncontextmenu = function (e) {
       var chip = e.target && e.target.closest ? e.target.closest(".fx-chip") : null;
       if (!chip || chip.parentNode !== box) return;
       e.preventDefault();
-      soloChip(box, chip);
+      var input = chip.querySelector("input");
+      var states = soloStates(box, input);
+      applySoloStates(states);
+      fireFilter(box);
+      if (box._contextSolo) clearTimeout(box._contextSolo.timer);
+      var pending = { input: input, states: states, timer: null };
+      /* Safari toggles the checkbox itself after a right mouse release, without
+       * a click event. Keep the intended state only long enough to swallow and
+       * repair that input/change pair; a primary pointerdown clears it early. */
+      pending.timer = setTimeout(function () {
+        if (box._contextSolo === pending) box._contextSolo = null;
+      }, 250);
+      box._contextSolo = pending;
     };
+    box.addEventListener("pointerdown", function (e) {
+      if (e.button !== 2 && box._contextSolo) {
+        clearTimeout(box._contextSolo.timer);
+        box._contextSolo = null;
+      }
+    }, true);
   }
 
   /* ---------- range ---------- */
@@ -1560,8 +1614,8 @@ var UI = (function () {
     var grid = document.createElement("div");
     grid.className = "rng-grid";
     box.appendChild(grid);
-    ["From", "To"].forEach(function (tag) {
-      var id = tag.toLowerCase();
+    [["SINCE", "from"], ["UNTIL", "to"]].forEach(function (endpoint) {
+      var tag = endpoint[0], id = endpoint[1];
       var end = document.createElement("div");
       end.className = "rng-end";
       end.innerHTML = "<span class='rng-tag'>" + tag + "</span>" +
@@ -1716,7 +1770,7 @@ var UI = (function () {
     }
     var minS = spans.length ? spans[0][0] : "2000-01-01";
     var maxS = spans.length ? spans[spans.length - 1][1] : "2099-12-31";
-    /* empty field opens on its own end of history: FROM earliest, TO latest */
+    /* empty field opens on its own end of history: SINCE earliest, UNTIL latest */
     var base = input.value || (input.id === "rng-to-d" ? maxS : minS);
     var parts = base.split("-");
     var year = +parts[0], month = +parts[1] - 1;
@@ -1954,7 +2008,7 @@ var UI = (function () {
     (rec.events || []).forEach(function (e) { if (e.findings) findings += e.findings; });
     var fixes = mix.fix || 0;
     if (findings || fixes) rows += statRow("Problems",
-      fmt(findings) + " findings · " + fmt(fixes) + " fixes",
+      countNoun(findings, "finding") + " · " + countNoun(fixes, "fix"),
       "Findings recorded in reports plus fix commits in this era");
     if (!rows && !tot && !(m.modules && Object.keys(m.modules).length)) return "";
     var h = "<div class='va-head'>Assessment</div>";
@@ -2007,7 +2061,7 @@ var UI = (function () {
       h += "<div class='va-sub'>Hotspots</div>";
       hot.forEach(function (ho) {
         h += "<div class='va-mod'><span>" + esc(ho.file) + "</span><span>" +
-             fmt(ho.commits) + " commits</span></div>";
+             countNoun(ho.commits, "commit") + "</span></div>";
       });
     }
     var ASPECTS = { testability: "Testability", maintainability: "Maintainability",
@@ -2182,7 +2236,7 @@ var UI = (function () {
         if (e.ins != null || e.del != null) meta.push(deltaHtml(e.ins, e.del));
         if (e.score) meta.push(esc("score " + e.score));
         if (e.verdict) meta.push(esc(e.verdict));
-        if (e.findings) meta.push(esc(e.findings + " findings"));
+        if (e.findings) meta.push(esc(countNoun(e.findings, "finding")));
         if (e.requirements) meta.push(esc(e.requirements + " req"));
         if (e.revision) meta.push(esc("rev " + e.revision));
         if (e.subject_version) meta.push(esc("on " + e.subject_version));
@@ -2262,7 +2316,7 @@ var UI = (function () {
     var h = "<div class='v-head'><span class='v-num'>" + esc(r.from + " → " + r.to) + "</span>" +
             "<span class='v-kind'>" + r.days + "d</span></div>";
     h += "<div class='v-summary'>" + mdBlock(r.note ||
-         "Quiet period — " + r.days + " days without recorded activity.") + "</div>";
+         "Quiet period — " + countNoun(r.days, "day") + " without recorded activity.") + "</div>";
     body.innerHTML = h;
     p.classList.add("open");
   }
@@ -2307,10 +2361,21 @@ var UI = (function () {
 
   function fillAbout() {
     var pr = hist.project || {};
+    var authors = Array.isArray(pr.authors) ? pr.authors.filter(Boolean) :
+      (pr.authors ? [pr.authors] : []);
+    var meta = "";
+    if (authors.length) {
+      meta += "<p><b>" + (authors.length === 1 ? "Author" : "Authors") + "</b> - " +
+        esc(authors.join(", ")) + "</p>";
+    }
+    if (pr.company) meta += "<p><b>Company</b> - " + esc(pr.company) + "</p>";
+    if (pr.license) meta += "<p><b>License</b> - " + esc(pr.license) + "</p>";
     el("about-body").innerHTML =
-      "<p><b>" + esc(pr.name || "?") + "</b> — " + md(pr.description || "") + "</p>" +
-      "<p>" + fmt((hist.versions || []).length) + " districts · " + fmt(pr.commits) +
-      " commits · head <code>" + esc((pr.head || "").slice(0, 8)) + "</code>" +
+      "<p><b>" + esc(pr.name || "?") + "</b></p>" +
+      (pr.description ? "<p>" + md(pr.description) + "</p>" : "") +
+      meta +
+      "<p>" + countNoun((hist.versions || []).length, "district") + " · " +
+      countNoun(pr.commits, "commit") + " · head <code>" + esc((pr.head || "").slice(0, 8)) + "</code>" +
       " · generated " + esc((pr.generated || "").slice(0, 19).replace("T", " ")) + "</p>" +
       "<p class='hint'>history.json Schema " + esc(hist.schema) +
       (pr.repository ? " · <code>" + esc(pr.repository) + "</code>" : "") + "</p>";

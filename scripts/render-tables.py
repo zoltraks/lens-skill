@@ -712,7 +712,8 @@ def main(argv: list[str]) -> int:
     text = "\n\n".join(render() for render in selected) + "\n"
 
     if args.output:
-        Path(args.output).write_text(text, encoding="utf-8", newline="\n")
+        with Path(args.output).open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
     else:
         sys.stdout.write(text)
     return 0
