@@ -82,7 +82,9 @@ A finding never cites "the scout" as evidence - the `file:line` reference is the
 
 Without subagent capability the parent performs every scout role itself in the order the evidence demands - the role list becomes a reading checklist, not a skip list.
 
-A partially delegated run that loses a worker mid-flight continues sequentially for the remaining roles and records the mix in Auditing Methodology.
+An explicit user requirement to spawn scouts is different from parallelism chosen as the agent's own optimization. When that requirement fails because the host cannot delegate, the parent reports the blocker and asks whether to proceed sequentially, retry later, adjust, or stop before dependent work continues, unless the user already authorized the fallback.
+
+A partially delegated run that loses a worker mid-flight continues sequentially for the remaining roles and records the mix in Auditing Methodology when delegation was the agent's own optimization. When the user explicitly required scouts, the same worker loss follows the explicit-requirement gate above.
 
 ## Report Generation Delegation
 
