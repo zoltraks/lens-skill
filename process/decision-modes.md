@@ -54,6 +54,12 @@ Each decision is its own question with its own option set - flattening several d
 In interactive mode, ask pending questions through the host's question mechanism, including when a prose plan, summary report, JSON document, or verbose output already lists the options.
 Ask directly if the host cannot deliver a prompt.
 In non-interactive mode, present each pending decision and its choices in prose or JSON and wait for a reply without opening a host prompt.
+
+A response that ends on unapplied proposals, such as evaluation, audit, or review findings with recommended changes, is a pending decision.
+
+In interactive mode, close it through the host's question mechanism when available, or directly otherwise, by asking whether to proceed and with which part, never with a passive offer.
+
+In non-interactive mode, present the same proceed decision and choices in prose or JSON and wait for the reply.
 Include the recommendation in prose and give each option's rationale and consequences under `verbose`.
 Reissue the pending decision in the current mode when the user asks to see it again.
 

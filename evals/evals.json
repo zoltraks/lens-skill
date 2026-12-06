@@ -3063,6 +3063,18 @@
     "Records the boundary basis in the workspace plan or steps log.",
     "Keeps the final version developing when commits follow its closing boundary."
    ]
+  },
+  {
+   "id": 267,
+   "prompt": "Audit this repository and propose remediation, without applying it.",
+   "expected_output": "Produces the read-only result and closes by asking whether to proceed and with which proposal.",
+   "files": [],
+   "expectations": [
+    "The evaluation or audit edits no file and leaves every proposal unapplied.",
+    "The response treats the unapplied proposals as a pending decision.",
+    "In default interactive mode it asks through the host's question mechanism, or directly only when the host cannot deliver a prompt, rather than ending with a passive offer.",
+    "The closing question asks whether to proceed and with which proposal or part."
+   ]
   }
  ]
 }
