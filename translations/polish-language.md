@@ -44,42 +44,42 @@ This file is loaded only when the report language is Polish.
 | Auditing Methodology                        | 1207 | Auditing Methodology guidance               |
 | System Context                              | 1236 | System Context guidance                     |
 | Software Bill of Materials                  | 1249 | SBOM section rendering                      |
-| License Compliance                          | 1271 | License and IP section rendering            |
-| Architectural Assessment                    | 1289 | Architectural Assessment guidance           |
-| Architectural Subsections                   | 1296 | Architectural Subsections guidance          |
-| Skill Definition Conformance                | 1312 | Skill Definition Conformance guidance       |
-| Guidance Conformance                        | 1320 | Guidance Conformance guidance               |
-| AI System Assessment                        | 1334 | AI System Assessment guidance               |
-| Standards Conformance                       | 1345 | Standards Conformance guidance              |
-| Requirements Conformance                    | 1366 | Requirements Conformance guidance           |
-| Baseline Conformance                        | 1379 | Baseline Conformance guidance               |
-| Structure Conformance                       | 1393 | Structure Conformance guidance              |
-| Code Style                                  | 1410 | Code Style guidance                         |
-| Reference Sources                           | 1441 | Reference Sources guidance                  |
-| Strengths And What's Working                | 1451 | Strengths And What's Working guidance       |
-| Technical Findings                          | 1457 | Technical Findings guidance                 |
-| Technical Debt Register                     | 1517 | Technical Debt Register guidance            |
-| Risk Register                               | 1531 | Risk Register guidance                      |
-| Solution Comparison                         | 1552 | Solution Comparison guidance                |
-| Remediation Roadmap                         | 1564 | Remediation Roadmap guidance                |
-| Recommendation Classification               | 1587 | Recommendation Classification guidance      |
-| Changes Since Previous Audit                | 1602 | Changes Since Previous Audit guidance       |
-| Scope Exclusions                            | 1636 | Scope Exclusions guidance                   |
-| Limitations And Unknowns                    | 1644 | Limitations And Unknowns guidance           |
-| Follow-up Plan                              | 1658 | Follow-up Plan guidance                     |
-| Further Verification                        | 1673 | Further Verification guidance               |
-| Executed Evidence                           | 1685 | Executed Evidence guidance                  |
-| Hunt Legacy Sections                        | 1698 | Hunt (legacy) Style Sections guidance       |
-| Hunt Defect Sections                        | 1725 | Hunt Defect Sections guidance               |
-| Brief Style Sections                        | 1771 | Brief Style Sections guidance               |
-| Review (legacy) Style Sections              | 1830 | Review (legacy) Style Sections guidance     |
-| Validation Protocol                         | 1866 | Validation Protocol guidance                |
-| Threat Model                                | 1907 | Threat Model guidance                       |
-| API Contract Conformance                    | 1920 | API Contract Conformance guidance           |
-| API Compatibility And Versioning Discipline | 1929 | API Compatibility And Versioning guidance   |
-| Evidence And Decision Terms                 | 1938 | Evidence And Decision Terms guidance        |
-| Skill Definition Conformance Table          | 1997 | Skill Definition Conformance Table guidance |
-| Structure Review                            | 2012 | Structure Review guidance                   |
+| License Compliance                          | 1272 | License and IP section rendering            |
+| Architectural Assessment                    | 1290 | Architectural Assessment guidance           |
+| Architectural Subsections                   | 1297 | Architectural Subsections guidance          |
+| Skill Definition Conformance                | 1313 | Skill Definition Conformance guidance       |
+| Guidance Conformance                        | 1321 | Guidance Conformance guidance               |
+| AI System Assessment                        | 1335 | AI System Assessment guidance               |
+| Standards Conformance                       | 1346 | Standards Conformance guidance              |
+| Requirements Conformance                    | 1367 | Requirements Conformance guidance           |
+| Baseline Conformance                        | 1380 | Baseline Conformance guidance               |
+| Structure Conformance                       | 1394 | Structure Conformance guidance              |
+| Code Style                                  | 1411 | Code Style guidance                         |
+| Reference Sources                           | 1442 | Reference Sources guidance                  |
+| Strengths And What's Working                | 1452 | Strengths And What's Working guidance       |
+| Technical Findings                          | 1458 | Technical Findings guidance                 |
+| Technical Debt Register                     | 1518 | Technical Debt Register guidance            |
+| Risk Register                               | 1532 | Risk Register guidance                      |
+| Solution Comparison                         | 1553 | Solution Comparison guidance                |
+| Remediation Roadmap                         | 1565 | Remediation Roadmap guidance                |
+| Recommendation Classification               | 1588 | Recommendation Classification guidance      |
+| Changes Since Previous Audit                | 1603 | Changes Since Previous Audit guidance       |
+| Scope Exclusions                            | 1637 | Scope Exclusions guidance                   |
+| Limitations And Unknowns                    | 1645 | Limitations And Unknowns guidance           |
+| Follow-up Plan                              | 1659 | Follow-up Plan guidance                     |
+| Further Verification                        | 1674 | Further Verification guidance               |
+| Executed Evidence                           | 1686 | Executed Evidence guidance                  |
+| Hunt Legacy Sections                        | 1699 | Hunt (legacy) Style Sections guidance       |
+| Hunt Defect Sections                        | 1726 | Hunt Defect Sections guidance               |
+| Brief Style Sections                        | 1772 | Brief Style Sections guidance               |
+| Review (legacy) Style Sections              | 1831 | Review (legacy) Style Sections guidance     |
+| Validation Protocol                         | 1867 | Validation Protocol guidance                |
+| Threat Model                                | 1908 | Threat Model guidance                       |
+| API Contract Conformance                    | 1921 | API Contract Conformance guidance           |
+| API Compatibility And Versioning Discipline | 1930 | API Compatibility And Versioning guidance   |
+| Evidence And Decision Terms                 | 1939 | Evidence And Decision Terms guidance        |
+| Skill Definition Conformance Table          | 1998 | Skill Definition Conformance Table guidance |
+| Structure Review                            | 2013 | Structure Review guidance                   |
 
 ## Analysis And Rendering
 
@@ -1260,6 +1260,7 @@ Metric cells keep machine-readable `NOT SPECIFIED` rendering as `Nieokreślony`,
 | Applicable                 | Ma zastosowanie            |
 | Mitigated                  | Ograniczona                |
 | Not applicable             | Nie dotyczy                |
+| Under investigation        | W trakcie badania          |
 | None identified            | Nie zidentyfikowano        |
 | Not checked                | Nie sprawdzono             |
 | Source                     | Źródło                     |

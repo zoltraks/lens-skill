@@ -35,9 +35,9 @@ Statuses: `pending` (registered, not yet consolidated), `distilled` (consolidate
 | Section                            | Line | What it covers                                   |
 |------------------------------------|------|--------------------------------------------------|
 | Sources                            | 42   | Source registry grouped by consuming corpus file |
-| Session-Derived Files              | 608  | Corpus files built from session knowledge        |
-| Unresolved And Alternate Addresses | 624  | Fetch failures and working alternates            |
-| Maintenance                        | 643  | Row-addition and canonicalization rules          |
+| Session-Derived Files              | 624  | Corpus files built from session knowledge        |
+| Unresolved And Alternate Addresses | 640  | Fetch failures and working alternates            |
+| Maintenance                        | 659  | Row-addition and canonicalization rules          |
 
 ## Sources
 
@@ -338,6 +338,19 @@ Statuses: `pending` (registered, not yet consolidated), `distilled` (consolidate
 | OWASP SAMM                  | OWASP     | https://owaspsamm.org/                                                           | distilled |
 | OWASP Secure Headers        | OWASP     | https://owasp.org/www-project-secure-headers/                                    | distilled |
 
+### references/topics/false-positive-patterns.md
+
+| Source                                         | Publisher     | URL                                                                                                                    | Status     |
+|------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------|------------|
+| Trail of Bits fp-check false-positive patterns | Trail of Bits | https://github.com/trailofbits/skills/blob/main/plugins/fp-check/skills/fp-check/references/false-positive-patterns.md | restricted |
+
+### references/topics/sarif-interchange.md
+
+| Source                    | Publisher | URL                                                                                               | Status    |
+|---------------------------|-----------|---------------------------------------------------------------------------------------------------|-----------|
+| SARIF 2.1.0 specification | OASIS     | https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html | distilled |
+| GitHub SARIF support      | GitHub    | https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support        | distilled |
+
 ### references/methodology/risk-modeling.md
 
 | Source                    | Publisher | URL                                                                                   | Status    |
@@ -350,6 +363,9 @@ Statuses: `pending` (registered, not yet consolidated), `distilled` (consolidate
 | Threat modeling assurance | Microsoft | https://learn.microsoft.com/en-us/compliance/assurance/assurance-threat-modeling      | alternate |
 | CVSS v4 specification     | FIRST     | https://www.first.org/cvss/v4-0/specification-document                                | distilled |
 | CVSS v4 user guide        | FIRST     | https://www.first.org/cvss/v4.0/user-guide                                            | distilled |
+| CISA KEV catalog          | CISA      | https://www.cisa.gov/known-exploited-vulnerabilities-catalog                          | distilled |
+| FIRST EPSS                | FIRST     | https://www.first.org/epss/                                                           | distilled |
+| CISA SSVC guidance        | CISA      | https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc           | distilled |
 | CWE Top 25                | MITRE     | https://cwe.mitre.org/top25/                                                          | distilled |
 | CWE Top 25 2025 archive   | MITRE     | https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html                          | distilled |
 | CWE home                  | MITRE     | https://cwe.mitre.org/                                                                | distilled |

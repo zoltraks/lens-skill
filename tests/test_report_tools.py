@@ -1342,7 +1342,8 @@ class TestCheckModel(unittest.TestCase):
                  "unavailable": None},
                 {"id": "EVD-002", "kind": "INSPECTED", "collector": "x",
                  "method": "read", "timestamp": "...", "tool": None,
-                 "locator": {"path": "src/db.py", "lines": [1, 20]},
+                 "locator": {"path": "src/db.py", "lines": [1, 20],
+                             "excerpt": "db.execute(query % user_input)"},
                  "procedure": None, "result": "...",
                  "claims": ["SEC-INJ"], "limits": "...",
                  "sampling": "full", "counter": "...", "redaction": "none",
@@ -1404,6 +1405,25 @@ class TestCheckModel(unittest.TestCase):
 
     def test_valid_model_passes(self):
         self.assertEqual(self.check(self._valid_model()), [])
+
+    def test_optional_excerpt_is_verified_inside_line_range(self):
+        model = self._valid_model()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src").mkdir()
+            (root / "src" / "db.py").write_text(
+                "a = 1\r\ndb.execute(query % user_input)\r\n" + "# filler\r\n" * 18,
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                self.checker.check_model(model, self.catalogue, root),
+                [],
+            )
+            model["evidence"][1]["locator"]["excerpt"] = "db.execute(safe_query)"
+            self.assertIn(
+                "EVD-002: locator.excerpt does not occur inside the cited line range",
+                self.checker.check_model(model, self.catalogue, root),
+            )
 
     def _coverage_item(self, **extra):
         item = {
@@ -2212,7 +2232,9 @@ class TestModelConsistency(unittest.TestCase):
             ],
             "evidence": [
                 {"id": "EVD-001", "kind": "INSPECTED", "claims": ["SEC-AUTHZ"]},
-                {"id": "EVD-002", "kind": "INSPECTED", "claims": ["SEC-INJ"]},
+                {"id": "EVD-002", "kind": "INSPECTED", "claims": ["SEC-INJ"],
+                  "locator": {"path": "src/db.py", "lines": [1, 20],
+                              "excerpt": "db.execute(query % user_input)"}},
             ],
             "findings": [
                 {"id": "FND-SEC-001", "criteria": "SEC-INJ", "severity": "HIGH",
@@ -3069,7 +3091,8 @@ class TestCheckModelPolicy3(unittest.TestCase):
                  "unavailable": None},
                 {"id": "EVD-002", "kind": "INSPECTED", "collector": "x",
                  "method": "read", "timestamp": "...", "tool": None,
-                 "locator": {"path": "src/db.py", "lines": [1, 20]},
+                 "locator": {"path": "src/db.py", "lines": [1, 20],
+                             "excerpt": "db.execute(query % user_input)"},
                  "procedure": None, "result": "...",
                  "claims": ["SEC-INJ"], "limits": "...",
                  "sampling": "full", "counter": "...", "redaction": "none",
@@ -3909,7 +3932,8 @@ class TestCompareModels(unittest.TestCase):
                  "unavailable": None},
                 {"id": "EVD-002", "kind": "INSPECTED", "collector": "x",
                  "method": "read", "timestamp": "...", "tool": None,
-                 "locator": {"path": "src/db.py", "lines": [1, 20]},
+                 "locator": {"path": "src/db.py", "lines": [1, 20],
+                             "excerpt": "db.execute(query % user_input)"},
                  "procedure": None, "result": "...",
                  "claims": ["SEC-INJ"], "limits": "...",
                  "sampling": "full", "counter": "...", "redaction": "none",

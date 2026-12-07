@@ -72,11 +72,17 @@ record the tool, version, advisory database revision, exact command, exit code, 
 
 A repository policy file (`deny.toml`, `audit.toml`, Dependabot configuration, a recorded exception) establishes the intended check, never its result - treat it as `Reported` intent unless executed evidence exists.
 
-Every advisory-derived finding carries an applicability verdict: `applicable`, `conditional` with the enabling feature or configuration named, `inapplicable` with the disabling evidence cited, or `unverified`.
+Every advisory-derived finding carries an applicability verdict: `applicable`, `conditional` with the enabling feature or configuration named, `inapplicable` with the disabling evidence cited, or `unverified`. An actively investigated but undetermined verdict maps to `UNDER_INVESTIGATION` in advisory state vocabulary.
+
+For CVE-linked advisories, use KEV, EPSS, SSVC, or CVSS exploit-maturity signals only as dated prioritization evidence per `references/methodology/risk-modeling.md`.
+
+Record the signal source, value, snapshot or retrieval date, and coverage.
+
+A signal that was not consulted is `NOT_CHECKED`, never `none` or `not exploited`.
 
 Advisory presence in a lockfile is not exploitability.
 
-Map the triage result to the five Advisory states in `references/evidence-schema.md`, in this source precedence: a recorded scan or advisory artifact decides `KNOWN_*` and `NONE_IDENTIFIED_BY_RECORDED_SCAN`, a consulted advisory source that covers the component decides `KNOWN_APPLICABLE`, `KNOWN_MITIGATED`, or `KNOWN_NOT_APPLICABLE` with the deciding evidence named, and no consulted source renders `NOT_CHECKED`, never `None identified`.
+Map the triage result to the six Advisory states in `references/evidence-schema.md`, in this source precedence: a recorded scan or advisory artifact decides `KNOWN_*` and `NONE_IDENTIFIED_BY_RECORDED_SCAN`, a consulted advisory source that covers the component decides `KNOWN_APPLICABLE`, `KNOWN_MITIGATED`, or `KNOWN_NOT_APPLICABLE` with the deciding evidence named, and no consulted source renders `NOT_CHECKED`, never `None identified`.
 
 A `Mitigated` or `Not applicable` cell names the recorded control or disabling evidence that earns it.
 

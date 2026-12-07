@@ -64,7 +64,7 @@ An explicit `review (legacy)` or `legacy review` request selects the preserved e
 Bare "review this codebase" wording stays `audit`.
 The style is selected when the request names the report, not the activity.
 
-A request scoped to the project structure - "make a structure review", "review the structure" - resolves to `review` with `Review Scope: Structure` per `process/report-format/structure-review.md`, and a request scoped to a change set - a commit range, pull or merge request, or branch diff - produces a `brief` -style report scoped to that change set.
+A request scoped to the project structure - "make a structure review", "review the structure" - resolves to `review` with `Review Scope: Structure` per `process/report-format/structure-review.md`, and a request scoped to a change set - a commit range, pull or merge request, or branch diff - produces a `brief` -style report scoped to that change set and follows `process/audit-workflow/change-set-review.md`.
 
 A request naming more than one report type - an audit and a defect hunt, an audit and a review - resolves one style per named type, and the run follows the multiple-report contract in `process/audit-workflow/multi-project-audit.md`.
 

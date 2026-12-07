@@ -129,6 +129,8 @@ Consult the matching digest first - it records the snapshot date, the distilled 
 
 `references/source-catalog.md` maps every digest back to its authoritative URLs and records each source's consolidation status.
 
+For vulnerability-candidate verification, load `references/topics/false-positive-patterns.md` before accepting confirmed findings into the model.
+
 ## Cross-Cutting References
 
 These apply to every stack.

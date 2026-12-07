@@ -18,17 +18,17 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 ## Pipeline Stages
 
-| Stage                 | Inputs                                        | Required output                                                   | Publication condition                    |
-|-----------------------|-----------------------------------------------|-------------------------------------------------------------------|------------------------------------------|
-| Scope resolver        | User purpose, source availability, deployment | Audit contract and revision identity                              | Scope and evidence mode explicit         |
-| Inventory collector   | Repository files, manifests, module roots     | File inventory and exclusion record                               | Every in-scope source file accounted for |
-| Criteria planner      | Product context, criteria catalogue           | Applicability and method matrix                                   | `N/A` decisions justified                |
-| Evidence collectors   | Source, config, supplied artifacts, execution | Typed evidence records                                            | Provenance and limitations recorded      |
-| Architecture analyzer | File roles, modules, imports, history         | Organization model, responsibility inventory, dependency findings | Unresolved graph edges disclosed         |
-| Finding evaluator     | Criteria and evidence                         | Findings, counter-evidence, contextual risk                       | Each claim has an adequate basis         |
-| Scoring engine        | Criteria results and fixed policy             | Scores, intervals, coverage, caps, gates                          | Computation reproducible                 |
-| Report generator      | Validated structured records                  | Human-readable report                                             | No independent recalculation in prose    |
-| Validator             | Structured model and generated report         | Validation results                                                | Material errors block final publication  |
+| Stage                 | Inputs                                        | Required output                                                   | Publication condition                                               |
+|-----------------------|-----------------------------------------------|-------------------------------------------------------------------|---------------------------------------------------------------------|
+| Scope resolver        | User purpose, source availability, deployment | Audit contract and revision identity                              | Scope and evidence mode explicit                                    |
+| Inventory collector   | Repository files, manifests, module roots     | File inventory and exclusion record                               | Every in-scope source file accounted for                            |
+| Criteria planner      | Product context, criteria catalogue           | Applicability and method matrix                                   | `N/A` decisions justified                                           |
+| Evidence collectors   | Source, config, supplied artifacts, execution | Typed evidence records                                            | Provenance and limitations recorded                                 |
+| Architecture analyzer | File roles, modules, imports, history         | Organization model, responsibility inventory, dependency findings | Unresolved graph edges disclosed                                    |
+| Finding evaluator     | Criteria and evidence                         | Findings, counter-evidence, contextual risk                       | Each claim has an adequate basis and survives false-positive review |
+| Scoring engine        | Criteria results and fixed policy             | Scores, intervals, coverage, caps, gates                          | Computation reproducible                                            |
+| Report generator      | Validated structured records                  | Human-readable report                                             | No independent recalculation in prose                               |
+| Validator             | Structured model and generated report         | Validation results                                                | Material errors block final publication                             |
 
 Complete each stage before the next.
 
@@ -73,7 +73,8 @@ Top-level shape:
  ],
  "evidence": [
   {"id": "EVD-001", "kind": "INSPECTED", "collector": "...", "method": "...",
-   "timestamp": "...", "tool": null, "locator": {"path": "...", "lines": [1, 40]},
+   "timestamp": "...", "tool": null,
+   "locator": {"path": "...", "lines": [1, 40], "excerpt": "...", "content_sha256": "..."},
    "procedure": null, "result": "...", "claims": ["SEC-AUTHZ"],
    "limits": "...", "sampling": "full", "counter": "...", "redaction": "none",
    "unavailable": null}
@@ -233,8 +234,11 @@ For every `CRITICAL` / `HIGH` finding and every favorable `PASS` that gates a sc
 Retain disagreements and their disposition reasons in the model.
 A resolved disagreement is recorded, never erased.
 
-This pass is a second sequential evaluation by the same auditor.
-Parallel agents are not required.
+This pass is a second sequential evaluation by the same auditor unless the optional fresh-context `refuter` in `process/parallel-execution.md` is available and selected.
+
+Apply `references/topics/false-positive-patterns.md` to vulnerability candidates.
+
+A dismissed candidate remains in the coverage or candidate register with its dismissal reason and evidence. Filtering never silently deletes it.
 
 ## Publication Stops
 

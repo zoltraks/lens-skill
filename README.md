@@ -28,11 +28,11 @@
 | Report Format                      | 433  | Report structure, identifiers, and style            |
 | When To Use This Skill             | 464  | Supported requests and exclusions                   |
 | What's Inside                      | 488  | Documents, references, tools, and conditional files |
-| Document Style                     | 715  | Pointer to the style rules file                     |
-| Specification                      | 723  | Agent Skills specification conformance              |
-| Verification For Skill Maintenance | 740  | Maintenance checks and regression scenarios         |
-| License                            | 761  | License for the skill itself                        |
-| Credits                            | 767  | Authorship and attribution                          |
+| Document Style                     | 716  | Pointer to the style rules file                     |
+| Specification                      | 724  | Agent Skills specification conformance              |
+| Verification For Skill Maintenance | 741  | Maintenance checks and regression scenarios         |
+| License                            | 762  | License for the skill itself                        |
+| Credits                            | 768  | Authorship and attribution                          |
 
 ## Overview
 
@@ -519,6 +519,7 @@ lens-skill/
 │   │   ├── final-adjustments.md           # Final Adjustments phase: confirmation, corrections, delivery
 │   │   ├── re-audit.md                    # Conditional: audit-mode gate and re-audit procedure
 │   │   ├── multi-project-audit.md         # Conditional: several projects or several report types
+│   │   ├── change-set-review.md           # Conditional: read-only diff, caller, regression, and test-delta review
 │   │   └── regression-scenarios.md        # Skill-maintenance regression scenario table
 │   ├── audit-model.md                     # Evidence-to-finding pipeline and canonical audit-model.json
 │   ├── evidence-contract.md               # Evidence, execution, confidence, and decision rules

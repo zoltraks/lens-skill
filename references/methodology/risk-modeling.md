@@ -8,7 +8,7 @@
 
 This file distills the NIST, Microsoft, FIRST, and MITRE sources listed in `references/source-catalog.md` into the anchors an audit uses for risk and threat findings.
 
-Snapshot date: 2026-10-09.
+Snapshot date: 2026-12-07.
 
 Feeds `assessment/threat-model.md`, `synthesis/risk-register.md`, and `references/exploitability-narrative.md`.
 
@@ -39,6 +39,19 @@ From https://www.first.org/cvss/v4-0/specification-document and https://www.firs
 - Base score alone is not a rating of the deployed system - environmental and threat metrics adjust it. A report quoting only base scores notes that limitation.
 - CVSS measures severity of a vulnerability, not risk posture of a codebase.
   Findings get a severity tier, the register gets the priority decision.
+
+## Exploit Prioritization Signals
+
+From https://www.cisa.gov/known-exploited-vulnerabilities-catalog, https://www.first.org/epss/, https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc, and the CVSS v4 threat metric in the FIRST specification.
+
+- The CISA KEV catalog is authoritative evidence that a listed vulnerability has been exploited in the wild, and CISA recommends it as an input to vulnerability-management prioritization.
+- FIRST EPSS is a dated machine-learning estimate that a published CVE will be exploited in the wild in the next 30 days. Record score, percentile, model or data date, and retrieval date when used.
+- CISA's SSVC tree produces `Track`, `Track*`, `Attend`, or `Act` from exploitation status, technical impact, automatability, mission prevalence, and public well-being impact.
+  Lens does not infer a SSVC decision when those inputs were not assessed.
+- CVSS v4 threat metric `E` records exploit maturity separately from base severity: attacked, proof-of-concept, unreported, or not defined.
+- These signals inform prioritization and urgency.
+  They never prove reachability in the audited codebase, never replace evidence of the defect, and never convert absence of a signal into absence of exploitation.
+- When a signal was not consulted or a source was unavailable, record `NOT_CHECKED` with the source named, never `none`, `not exploited`, or `no exploitation`.
 
 ## CWE Anchors
 

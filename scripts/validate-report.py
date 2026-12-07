@@ -5333,7 +5333,7 @@ def check_register_prose(text: str, lines: list[str]) -> list[str]:
 SBOM_COLUMNS = ["Component", "Version", "License", "Risk", "Advisory", "Source"]
 SBOM_RISK_VALUES = ("None", "Review", "Conflict", "Unknown")
 SBOM_ADVISORY_VALUES = (
-    "Applicable", "Mitigated", "Not applicable", "None identified", "Not checked"
+    "Applicable", "Mitigated", "Not applicable", "Under investigation", "None identified", "Not checked"
 )
 
 
@@ -5382,7 +5382,7 @@ def check_sbom_table(text: str) -> list[str]:
         if advisory not in SBOM_ADVISORY_VALUES:
             failures.append(
                 f"SBOM row carries Advisory '{cells[advisory_idx][:40]}' - expected "
-                "Applicable/Mitigated/Not applicable/None identified/Not checked"
+                "Applicable/Mitigated/Not applicable/Under investigation/None identified/Not checked"
             )
     return failures
 

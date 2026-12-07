@@ -28,14 +28,14 @@ A lockfile entry proves resolution intent, not what a released binary or contain
 
 ## Table Schema
 
-| Column    | Content                                                                          |
-|-----------|----------------------------------------------------------------------------------|
-| Component | Package or component name as declared                                            |
-| Version   | Resolved or declared version, `UNKNOWN` when not derivable                       |
-| License   | Declared license from an inspected source, else `Unknown`                        |
-| Risk      | `None`, `Review`, `Conflict`, or `Unknown` per the license checklist             |
-| Advisory  | `Applicable`, `Mitigated`, `Not applicable`, `None identified`, or `Not checked` |
-| Source    | The manifest or lockfile the entry was read from                                 |
+| Column    | Content                                                                                                 |
+|-----------|---------------------------------------------------------------------------------------------------------|
+| Component | Package or component name as declared                                                                   |
+| Version   | Resolved or declared version, `UNKNOWN` when not derivable                                              |
+| License   | Declared license from an inspected source, else `Unknown`                                               |
+| Risk      | `None`, `Review`, `Conflict`, or `Unknown` per the license checklist                                    |
+| Advisory  | `Applicable`, `Mitigated`, `Not applicable`, `Under investigation`, `None identified`, or `Not checked` |
+| Source    | The manifest or lockfile the entry was read from                                                        |
 
 ## Rules
 

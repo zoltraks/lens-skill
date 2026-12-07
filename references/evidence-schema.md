@@ -73,34 +73,43 @@ Executed-procedure rows keep their own runner vocabulary (`PASS`, `FAIL`, `ERROR
 
 Every material observation or procedure in `audit-model.json` carries a record with these fields:
 
-| Field         | Required content                                                       |
-|---------------|------------------------------------------------------------------------|
-| `id`          | `EVD-NNN`, unique within the audit                                     |
-| `audit`       | The audit identity and report revision                                 |
-| `subject`     | Full subject revision or content identity                              |
-| `kind`        | One of the six evidence kinds                                          |
-| `collector`   | The stage or agent that produced the record                            |
-| `method`      | How the observation was produced                                       |
-| `timestamp`   | Collection time, ISO 8601                                              |
-| `tool`        | Tool and version where applicable, `null` for manual inspection        |
-| `locator`     | For `INSPECTED`: path, symbol, and line range plus a content digest    |
-| `procedure`   | For `EXECUTED`/`MEASURED`: the literal command or procedure exactly    |
-|               | as invoked, declared scope (suite selector, glob, directory argument), |
-|               | working directory, environment profile, features/target,               |
-|               | exit status, artifact digest, isolation root,                          |
-|               | and audit-created harness disclosure                                   |
-| `result`      | What was observed - for a failed `EXECUTED` result, the triage class   |
-|               | (`subject`, `harness`, `environment`, `inconclusive`) and its basis    |
-| `claims`      | Claim or criteria IDs the record supports                              |
-| `limits`      | What the record cannot establish                                       |
-| `sampling`    | Sampling depth and selection rule, `full` for complete review          |
-| `counter`     | Counter-evidence examined                                              |
-| `redaction`   | `none`, `redacted`, or `withheld` with reason                          |
-| `unavailable` | Reason when expected evidence could not be produced, `null` otherwise  |
+| Field         | Required content                                                        |
+|---------------|-------------------------------------------------------------------------|
+| `id`          | `EVD-NNN`, unique within the audit                                      |
+| `audit`       | The audit identity and report revision                                  |
+| `subject`     | Full subject revision or content identity                               |
+| `kind`        | One of the six evidence kinds                                           |
+| `collector`   | The stage or agent that produced the record                             |
+| `method`      | How the observation was produced                                        |
+| `timestamp`   | Collection time, ISO 8601                                               |
+| `tool`        | Tool and version where applicable, `null` for manual inspection         |
+| `locator`     | For `INSPECTED`: path, symbol, line range, optional concise or redacted |
+|               | excerpt, and optional content digest                                    |
+| `procedure`   | For `EXECUTED`/`MEASURED`: the literal command or procedure exactly     |
+|               | as invoked, declared scope (suite selector, glob, directory argument),  |
+|               | working directory, environment profile, features/target,                |
+|               | exit status, artifact digest, isolation root,                           |
+|               | and audit-created harness disclosure                                    |
+| `result`      | What was observed - for a failed `EXECUTED` result, the triage class    |
+|               | (`subject`, `harness`, `environment`, `inconclusive`) and its basis     |
+| `claims`      | Claim or criteria IDs the record supports                               |
+| `limits`      | What the record cannot establish                                        |
+| `sampling`    | Sampling depth and selection rule, `full` for complete review           |
+| `counter`     | Counter-evidence examined                                               |
+| `redaction`   | `none`, `redacted`, or `withheld` with reason                           |
+| `unavailable` | Reason when expected evidence could not be produced, `null` otherwise   |
 
 Method is recorded separately from outcome - a recorded command is not a passed check.
 
 A repository-relative path without an excerpt, symbol, or recorded observation is a locator, not sufficient evidence.
+
+Any evidence record may carry optional `locator.excerpt`, a short quoted symbol or snippet of at most 300 characters, redacted when necessary.
+
+When present, `scripts/check-model.py` verifies that the excerpt occurs inside the cited line range, with line endings normalized.
+
+`locator.content_sha256` may supplement the excerpt but never replaces it.
+
+Apply the candidate filter in `references/topics/false-positive-patterns.md` before accepting a vulnerability claim as confirmed.
 
 Favorable claims carry the same record discipline as unfavorable ones.
 
@@ -167,15 +176,22 @@ Formal acceptance changes a risk's disposition, not its technical effectiveness,
 
 Dependency-advisory cells and records use exactly these states:
 
-| State                              | Meaning                                                          |
-|------------------------------------|------------------------------------------------------------------|
-| `KNOWN_APPLICABLE`                 | An advisory covers the component and the vulnerable path applies |
-| `KNOWN_MITIGATED`                  | An advisory applies but a recorded control removes the exposure  |
-| `KNOWN_NOT_APPLICABLE`             | An advisory exists but the vulnerable path is disabled or absent |
-| `NONE_IDENTIFIED_BY_RECORDED_SCAN` | A recorded scan or check found no advisory for the component     |
-| `NOT_CHECKED`                      | No advisory source was consulted for the component               |
+| State                              | Meaning                                                              |
+|------------------------------------|----------------------------------------------------------------------|
+| `KNOWN_APPLICABLE`                 | An advisory covers the component and the vulnerable path applies     |
+| `KNOWN_MITIGATED`                  | An advisory applies but a recorded control removes the exposure      |
+| `KNOWN_NOT_APPLICABLE`             | An advisory exists but the vulnerable path is disabled or absent     |
+| `UNDER_INVESTIGATION`              | Advisory analysis has started but applicability remains undetermined |
+| `NONE_IDENTIFIED_BY_RECORDED_SCAN` | A recorded scan or check found no advisory for the component         |
+| `NOT_CHECKED`                      | No advisory source was consulted for the component                   |
 
-The SBOM `Advisory` column renders the compact forms `Applicable`, `Mitigated`, `Not applicable`, `None identified`, and `Not checked`.
+The SBOM `Advisory` column renders the compact forms `Applicable`, `Mitigated`, `Not applicable`, `Under investigation`, `None identified`, and `Not checked`.
+
+`UNDER_INVESTIGATION` corresponds to the OpenVEX `under_investigation` status and means the answer is not yet known.
+
+When VEX alignment is claimed, a `Not applicable` cell names the OpenVEX justification `component_not_present`, `vulnerable_code_not_present`, `vulnerable_code_not_in_execute_path`, or `vulnerable_code_cannot_be_controlled_by_adversary`.
+
+A `Mitigated` cell claiming OpenVEX `not_affected` semantics names `inline_mitigations_already_exist`. Other mitigations remain Lens-specific mitigation evidence rather than a VEX equivalence claim.
 
 Every non- `NOT_CHECKED` state records its provenance - which scan, advisory artifact, or inspection established it - and `KNOWN_MITIGATED` / `KNOWN_NOT_APPLICABLE` carry the mitigation or disabling evidence.
 

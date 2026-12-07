@@ -32,6 +32,8 @@ Load these during intake, assessment, and report writing when the stack or findi
 - **`references/delivery-practice.md`** - DORA proxies, bus-factor rubric.
 - **`references/domain-profiles.md`** - Project-nature classification and mandatory probes.
 - **`references/exploitability-narrative.md`** - Attack-path narrative format and tiers.
+- **`references/topics/false-positive-patterns.md`** - Vulnerability-candidate verification checklist and dismissal-record rule.
+- **`references/topics/sarif-interchange.md`** - Reading committed SARIF and optional model-to-SARIF export mapping.
 - **`references/agent-skills.md`** - Agent Skills spec corpus and live-check baseline.
 - **`references/agent-configuration.md`** - AGENTS.md, rules, plugin, MCP, guidance-set baselines.
 - **`references/source-catalog.md`** - Authoritative external-source registry and corpus index - grep the catalog row needed rather than loading it whole.

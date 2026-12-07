@@ -92,7 +92,8 @@ A structure-scoped request resolves by wording:
 
 Load these files only when their condition holds - a default single-project audit with no previous report skips both.
 
-| Condition                                                                | File                                            |
-|--------------------------------------------------------------------------|-------------------------------------------------|
-| A previous report is found, or the request asks for a re-audit           | `process/audit-workflow/re-audit.md`            |
-| More than one project stays in scope, or the request names several types | `process/audit-workflow/multi-project-audit.md` |
+| Condition                                                                          | File                                            |
+|------------------------------------------------------------------------------------|-------------------------------------------------|
+| A previous report is found, or the request asks for a re-audit                     | `process/audit-workflow/re-audit.md`            |
+| More than one project stays in scope, or the request names several types           | `process/audit-workflow/multi-project-audit.md` |
+| The request scopes review to a commit range, pull or merge request, or branch diff | `process/audit-workflow/change-set-review.md`   |

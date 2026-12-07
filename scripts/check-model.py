@@ -618,7 +618,11 @@ def fix_model(model: dict, catalogue: dict | None = None) -> list[str]:
     return changes
 
 
-def check_model(model: dict, catalogue: dict | None = None) -> list[str]:
+def check_model(
+    model: dict,
+    catalogue: dict | None = None,
+    base_dir: Path | None = None,
+) -> list[str]:
     failures: list[str] = []
     for key in TOP_LEVEL:
         if key not in model:
@@ -950,6 +954,41 @@ def check_model(model: dict, catalogue: dict | None = None) -> list[str]:
         eid = e.get("id", "<no id>")
         if e.get("kind") not in EVIDENCE_KINDS:
             failures.append(f"{eid}: kind {e.get('kind')!r} is not an evidence kind")
+        locator = e.get("locator")
+        if isinstance(locator, dict) and "excerpt" in locator:
+            excerpt = locator.get("excerpt")
+            if not isinstance(excerpt, str) or not excerpt.strip() or len(excerpt) > 300:
+                failures.append(
+                    f"{eid}: locator.excerpt must be a non-empty string of at most 300 characters"
+                )
+            elif base_dir is not None:
+                rel_path = locator.get("path")
+                line_range = locator.get("lines")
+                source_path = base_dir / rel_path if isinstance(rel_path, str) else None
+                if source_path is None or not source_path.is_file():
+                    failures.append(f"{eid}: locator.excerpt source file is unavailable")
+                elif not (
+                    isinstance(line_range, list) and len(line_range) == 2
+                    and all(isinstance(n, int) and n > 0 for n in line_range)
+                ):
+                    failures.append(f"{eid}: locator.excerpt requires a positive lines range")
+                else:
+                    start, end = line_range
+                    try:
+                        text = source_path.read_text(encoding="utf-8", errors="replace")
+                    except OSError:
+                        failures.append(f"{eid}: locator.excerpt source file is unavailable")
+                    else:
+                        lines = text.splitlines()
+                        if end < start or end > len(lines):
+                            failures.append(f"{eid}: locator.excerpt line range is outside the source")
+                        else:
+                            segment = "\n".join(lines[start - 1:end])
+                            normalized = "\n".join(excerpt.strip().splitlines())
+                            if normalized not in segment:
+                                failures.append(
+                                    f"{eid}: locator.excerpt does not occur inside the cited line range"
+                                )
         for claim in e.get("claims", []):
             if claim not in crit_ids:
                 failures.append(f"{eid}: claims unknown criteria {claim}")
@@ -1605,7 +1644,8 @@ def main(argv: list[str]) -> int:
         else:
             print("check-model --fix: model already consistent")
 
-    failures = check_model(model)
+    base_dir = path.parent.parent if path.parent.name == "work" else Path.cwd()
+    failures = check_model(model, base_dir=base_dir)
     if args.json:
         print(json.dumps({"failures": failures}, indent=1))
     elif failures:

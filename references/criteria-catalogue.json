@@ -921,8 +921,8 @@
       ],
       "na_rules": [],
       "applicability": "always applies",
-      "expected": "Every resolved component carries an established advisory state from the five-state vocabulary, and no unaddressed KNOWN_APPLICABLE advisory exists in the resolved set",
-      "method": "Per resolved component, assign an Advisory state per references/evidence-schema.md by source precedence: a recorded scan or advisory artifact decides KNOWN_* and NONE_IDENTIFIED_BY_RECORDED_SCAN, an inspected mitigation or disabling control decides KNOWN_MITIGATED or KNOWN_NOT_APPLICABLE, and no consulted source renders NOT_CHECKED; record suppressions with rationale, owner, and expiry",
+      "expected": "Every resolved component carries an established advisory state from the six-state vocabulary, and no unaddressed KNOWN_APPLICABLE advisory exists in the resolved set",
+      "method": "Per resolved component, assign an Advisory state per references/evidence-schema.md by source precedence: a recorded scan or advisory artifact decides KNOWN_* and NONE_IDENTIFIED_BY_RECORDED_SCAN, an inspected mitigation or disabling control decides KNOWN_MITIGATED or KNOWN_NOT_APPLICABLE, an undetermined active analysis renders UNDER_INVESTIGATION, and no consulted source renders NOT_CHECKED; record suppressions with rationale, owner, and expiry",
       "sufficiency": "Advisory status requires a recorded scan or advisory artifact covering the component. Under source-only with no committed scan output every component is NOT_CHECKED and the criteria entry resolves UNKNOWN; a policy file or scanner configuration is intent, never a result",
       "levels": {
         "PASS": "A recorded scan covering the resolved dependency set reports NONE_IDENTIFIED_BY_RECORDED_SCAN for every component, or every listed advisory carries KNOWN_MITIGATED or KNOWN_NOT_APPLICABLE with its deciding evidence named",
