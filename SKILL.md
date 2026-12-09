@@ -11,7 +11,7 @@ compatibility: >-
   Python 3.10+ is used for bundled tools. External sources and upstream checks require network
   access.
 metadata:
-  version: "3.3.3"
+  version: "3.3.4"
   author: Filip Golewski
 ---
 

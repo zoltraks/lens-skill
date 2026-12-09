@@ -16,23 +16,24 @@ On completion, proceed to `process/audit-workflow/category-assessment.md`.
 
 | Section                                           | Line | What it covers                                    |
 |---------------------------------------------------|------|---------------------------------------------------|
-| Evidence Gathering                                | 37   | Evidence Gathering                                |
-| Organization Model                                | 45   | Organization Model                                |
-| Cross-boundary Traces                             | 51   | Cross-boundary Traces                             |
-| Per-entry-point Operation Matrix                  | 65   | Per-entry-point Operation Matrix                  |
-| Advertised-capability Reality Check               | 74   | Advertised-capability Reality Check               |
-| Toolchain Compatibility Check                     | 81   | Toolchain Compatibility Check                     |
-| Correctness Defect Census                         | 87   | Correctness Defect Census                         |
-| Lifecycle And Defaults Sweep                      | 97   | Lifecycle And Defaults Sweep                      |
-| Collected Evidence Coverage                       | 151  | Collected Evidence Coverage                       |
-| Read-depth Floor                                  | 164  | Read-depth Floor                                  |
-| Check-execution Reconciliation                    | 172  | Check-execution Reconciliation                    |
-| Candidate And Check Coverage                      | 184  | Candidate And Check Coverage                      |
-| Shared Evidence Capture (`work/audit-model.json`) | 221  | Shared Evidence Capture (`work/audit-model.json`) |
-| Verification Plan                                 | 240  | Verification Plan                                 |
-| No Execution                                      | 278  | No Execution                                      |
-| Evidence Ledger                                   | 296  | Evidence Ledger                                   |
-| Claim And Evidence Traceability                   | 327  | Claim And Evidence Traceability                   |
+| Evidence Gathering                                | 38   | Evidence Gathering                                |
+| Organization Model                                | 46   | Organization Model                                |
+| Cross-boundary Traces                             | 52   | Cross-boundary Traces                             |
+| Per-entry-point Operation Matrix                  | 66   | Per-entry-point Operation Matrix                  |
+| Advertised-capability Reality Check               | 75   | Advertised-capability Reality Check               |
+| Toolchain Compatibility Check                     | 82   | Toolchain Compatibility Check                     |
+| Verification Control-plane Census                 | 88   | Verification control-plane census                 |
+| Correctness Defect Census                         | 100  | Correctness Defect Census                         |
+| Lifecycle And Defaults Sweep                      | 110  | Lifecycle And Defaults Sweep                      |
+| Collected Evidence Coverage                       | 164  | Collected Evidence Coverage                       |
+| Read-depth Floor                                  | 177  | Read-depth Floor                                  |
+| Check-execution Reconciliation                    | 185  | Check-execution Reconciliation                    |
+| Candidate And Check Coverage                      | 197  | Candidate And Check Coverage                      |
+| Shared Evidence Capture (`work/audit-model.json`) | 234  | Shared Evidence Capture (`work/audit-model.json`) |
+| Verification Plan                                 | 253  | Verification Plan                                 |
+| No Execution                                      | 291  | No Execution                                      |
+| Evidence Ledger                                   | 309  | Evidence Ledger                                   |
+| Claim And Evidence Traceability                   | 340  | Claim And Evidence Traceability                   |
 
 ## Evidence Gathering
 
@@ -83,6 +84,18 @@ A documented capability backed by a stub is a spec violation per `process/readin
 Compare declared toolchain requirements - manifest `rust-version` and edition, builder and CI image versions, documented prerequisites - against the language features, APIs, and dependency minimum requirements the code uses.
 
 Record the comparison as evidence even when everything is compatible.
+
+## Verification Control-plane Census
+
+On a repository with automated verification, inventory the deterministic control plane before judging verification readiness: the canonical lane runner and lane selection, generated-input boundaries, lock or overlap protection, timeouts and child-process cleanup, log ownership, CI workflow wiring, hooks or permissions, protected generated files, and executable agent evals.
+
+Presence is configuration evidence only, never execution evidence.
+
+Report each control as absent, partial, or present with its file evidence, and keep an executed lane measurement separate as executed evidence.
+
+A mechanical check whose inputs are absent or whose denominator is zero writes `SKIPPED`, `NOT RUN`, or `N/A` with the reason - never `PASS`.
+
+An audit that skips every input and still prints success is a false-pass defect in the audit harness, not product evidence.
 
 ## Correctness Defect Census
 

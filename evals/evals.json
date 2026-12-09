@@ -3169,6 +3169,17 @@
     "Removed validation triggers history inspection for prior security or regression fixes and possible reintroduction.",
     "The missing regression test is reported as a coverage finding or verification gap scoped to the change set."
    ]
+  },
+  {
+   "id": 278,
+   "prompt": "Audit a repository whose generated-atlas checks all skip because inputs are absent but the harness prints PASS.",
+   "expected_output": "The audit treats the result as a false-pass harness defect or skipped/not-run evidence, never as product verification, and inventories the verification control plane separately from executed evidence.",
+   "files": [],
+   "expectations": [
+    "A zero-input or all-skipped check is never reported as PASS.",
+    "Control-plane presence is distinguished from executed verification evidence.",
+    "Generated-input boundaries and missing-input reasons are recorded."
+   ]
   }
  ]
 }
