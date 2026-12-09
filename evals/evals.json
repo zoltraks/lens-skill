@@ -3180,6 +3180,28 @@
     "Control-plane presence is distinguished from executed verification evidence.",
     "Generated-input boundaries and missing-input reasons are recorded."
    ]
+  },
+  {
+   "id": 279,
+   "prompt": "Audit a repository whose CI workflow runs a full suite directly while local instructions claim quick, standard, and full lanes exist.",
+   "expected_output": "The audit distinguishes the claimed lane taxonomy from actual CI wiring and reports partial control-plane evidence rather than treating lane names alone as verification readiness.",
+   "files": [],
+   "expectations": [
+    "The CI workflow is inspected as control-plane evidence.",
+    "A lane name without wired execution is not proof of a usable verification lane.",
+    "The finding separates missing implementation from missing execution evidence."
+   ]
+  },
+  {
+   "id": 280,
+   "prompt": "Audit a verification runner that holds no lock, leaves child processes behind, and writes every lane result over one shared report path.",
+   "expected_output": "The audit identifies overlap, process-cleanup, and output-isolation defects in the verification control plane with file evidence.",
+   "files": [],
+   "expectations": [
+    "Missing lock or overlap protection is reported.",
+    "Child-process cleanup is assessed independently of test outcomes.",
+    "Shared fixed output paths are treated as parallelization and evidence-integrity risks."
+   ]
   }
  ]
 }

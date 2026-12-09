@@ -9,11 +9,63 @@ Target: the repository named in gathering/config.json - edit this line to name i
 from __future__ import annotations
 
 import json
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python < 3.11
+    tomllib = None
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 from common import CONFIG, NOTES, OUT, REPO, WORKSPACE, read, vkey, write
+
+
+
+def fallback_toml(text: str) -> dict:
+    """Tiny manifest subset parser used only when tomllib is unavailable."""
+    root, section = {}, None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1].strip()
+            root.setdefault(section, {})
+            continue
+        if section is None or "=" not in line:
+            continue
+        key, value = [part.strip() for part in line.split("=", 1)]
+        def scalar(v):
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] == '"':
+                return v[1:-1]
+            return v
+        def table(v):
+            body = v.strip()[1:-1].strip()
+            return {k.strip(): scalar(x) for k, x in
+                    (part.split("=", 1) for part in body.split(",") if "=" in part)}
+        if value.startswith("[") and value.endswith("]"):
+            body = value[1:-1].strip()
+            items = []
+            if body:
+                for part in body.split("},"):
+                    part = part.strip().rstrip(",").strip()
+                    if part.startswith("{"):
+                        items.append(table(part + ("" if part.endswith("}") else "}")))
+                    else:
+                        items.append(scalar(part))
+            value = items
+        elif value.startswith("{") and value.endswith("}"):
+            value = table(value)
+        else:
+            value = scalar(value)
+        root[section][key] = value
+    return root
+
+
+def load_toml(text: str) -> dict:
+    if tomllib is not None:
+        return tomllib.loads(text)
+    return fallback_toml(text)
 
 CODE_CATS = {"feature", "change", "fix", "refactor", "chore", "release"}
 REPORT_CATS = {"audit", "hunt", "review", "assessment", "proposal", "report", "comparison"}
@@ -60,7 +112,7 @@ def manifest_project_metadata() -> dict:
         if not path.exists():
             continue
         try:
-            data = tomllib.loads(path.read_text(encoding="utf-8")).get(section, {})
+            data = load_toml(path.read_text(encoding="utf-8")).get(section, {})
             people = data.get("authors") or []
             authors = []
             for item in people:
@@ -74,7 +126,7 @@ def manifest_project_metadata() -> dict:
                 license_value = license_value.get("text") or license_value.get("file")
             if isinstance(license_value, str) and license_value and "license" not in out:
                 out["license"] = license_value
-        except (OSError, tomllib.TOMLDecodeError):
+        except (OSError, ValueError, AttributeError):
             pass
     return out
 
