@@ -28,7 +28,7 @@ Distinguish between legitimate use of open-source libraries (with proper licensi
 
 **License headers and notices**
 
-- Presence of a `LICENSE` or `COPYING` file at the repository root.
+- Presence of a `LICENSE.md`, `LICENSE`, or `COPYING` file at the repository root.
 - Presence of license headers in individual source files.
 - Consistency between the root license and the licenses of included third-party code.
 - Missing license notices in files that contain third-party logic.
@@ -56,7 +56,7 @@ Distinguish between legitimate use of open-source libraries (with proper licensi
 
 **License documentation**
 
-- [ ] Is a `LICENSE` file present at the repository root?
+- [ ] Is a `LICENSE.md` or `LICENSE` file present at the repository root?
 - [ ] Does the license match the project's stated ownership?
 - [ ] Are license headers present in source files where required by the license?
 - [ ] Is there a `NOTICE` or `THIRD-PARTY-NOTICES` file documenting third-party components?

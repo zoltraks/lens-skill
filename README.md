@@ -761,7 +761,7 @@ Structural checks do not prove that future agents will follow the instructions, 
 
 ## License
 
-MIT - see [LICENSE](./LICENSE).
+MIT - see [LICENSE](./LICENSE.md).
 
 ---
 

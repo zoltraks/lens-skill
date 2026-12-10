@@ -39,7 +39,7 @@ A lockfile entry proves resolution intent, not what a released binary or contain
 
 ## Rules
 
-- Populate `License` only from inspected declarations: a `license` field in the manifest, a vendored `LICENSE` or `NOTICE` file inside the component, or a lockfile license field where the format carries one.
+- Populate `License` only from inspected declarations: a `license` field in the manifest, a vendored `LICENSE.md`, `LICENSE`, or `NOTICE` file inside the component, or a lockfile license field where the format carries one.
   Registry knowledge and typical-license guesses are not evidence, mark `Unknown` instead.
 - `Risk` follows `references/license-compliance.md`:
   `Conflict` for a copyleft-versus-distribution clash, `Review` for licenses needing legal attention, `Unknown` when the license itself is unknown, `None` otherwise.

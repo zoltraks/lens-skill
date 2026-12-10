@@ -30,7 +30,7 @@ From https://github.com/ossf/scorecard and https://github.com/ossf/scorecard/blo
 
 - Check names usable as audit vocabulary: `Binary-Artifacts`, `Branch-Protection`, `CI-Tests`, `Code-Review`, `Dangerous-Workflow`, `Dependency-Update-Tool`, `Fuzzing`, `License`, `Maintained`, `Packaging`, `Pinned-Dependencies`, `Security-Policy`, `Signed-Releases`, `Token-Permissions`, `Vulnerabilities`.
 - Source-inspectable equivalents the audit can verify without running Scorecard:
-  presence of `SECURITY.md`, `LICENSE`, branch-protection settings are NOT source-visible (record `NOT RUN` for API-gated checks), pinned CI actions (see `references/stacks/github-actions.md`), checked-in binaries, fuzz harness files.
+  presence of `SECURITY.md`, `LICENSE.md` or `LICENSE`, branch-protection settings are NOT source-visible (record `NOT RUN` for API-gated checks), pinned CI actions (see `references/stacks/github-actions.md`), checked-in binaries, fuzz harness files.
 - Scorecard results in a repo's README badge are `Reported` evidence unless the underlying artifact is present.
 
 ## Advisories

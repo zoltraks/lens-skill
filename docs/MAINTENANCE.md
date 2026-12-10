@@ -31,7 +31,7 @@ Use `SKILL.md` as the resource router and follow it when deciding which files to
 | `evals/`        | Behavioral regression prompts and expectations               |
 | `docs/`         | Repository-governance documents, indexed by `docs/README.md` |
 
-Root files govern the repository itself: `SKILL.md`, `README.md`, `AGENTS.md`, and `LICENSE`.
+Root files govern the repository itself: `SKILL.md`, `README.md`, `AGENTS.md`, and `LICENSE.md`.
 
 The `docs/` directory holds the governance documents (`README.md`, `STYLE.md`, `MAINTENANCE.md`, `VERSIONING.md`, `CONTRIBUTING.md`, `SECURITY.md`).
 
@@ -52,7 +52,7 @@ When a new resource directory is justified, register it in `SKILL.md` and mirror
 
 ## File Naming
 
-Authored filenames are lowercase kebab-case. Conventional uppercase names stay exempt - `README.md`, `AGENTS.md`, `LICENSE`, and the governance documents under `docs/`.
+Authored filenames are lowercase kebab-case. Conventional uppercase names stay exempt - `README.md`, `AGENTS.md`, `LICENSE.md`, and the governance documents under `docs/`.
 
 Procedure and rule documents carry at least two words in `<domain>-<role>` or `<verb>-<object>` form, keeping three or more words where meaningful - `assessment/`, `process/`, `principles/`, `references/` rule files, and `synthesis/` follow it: `audit-calibration.md`, `report-parity.md`.
 A file named for a single unambiguous thing may keep one word - a stack digest under `references/stacks/` named after a single technology such as `go.md` or `php.md`, a translation file, or a fixture.

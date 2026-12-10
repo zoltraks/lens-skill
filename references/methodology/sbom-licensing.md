@@ -28,7 +28,7 @@ From https://spdx.org/licenses/, https://spdx.github.io/spdx-spec/v3.0.1/, and h
 - SPDX License IDs are the canonical identifiers (`MIT`, `Apache-2.0`, `GPL-3.0-only`, `BSD-3-Clause`, `EUPL-1.2`). `-only` / `-or-later` split replaced the deprecated `+` operator.
 - `license` fields and `LicenseRef` comments should use SPDX IDs.
   Free-text license names are a normalization finding.
-- `LICENSE` / `COPYING` / `NOTICE` files plus package `license` fields form the evidence set.
+- `LICENSE.md` / `LICENSE` / `COPYING` / `NOTICE` files plus package `license` fields form the evidence set.
   `NOASSERTION` is the SPDX value for undetermined licenses, not `Unknown`.
 - SPDX 3.0 (current 3.0.1) reorganized the model around `Element` s with `creationInfo` (`createdBy` an Agent, `createdUsing` a Tool) and adds AI, Dataset, Build, and Lite profiles, while SPDX 2.x documents (`documentName`, `spdxVersion`, `packages[]` with `SPDXID`, `downloadLocation`, `licenseConcluded` / `licenseDeclared`, `copyrightText`) remain the common shipped shape. A 2.x document is not stale by itself - record the `spdxVersion`, never demand a 3.0 migration.
 

@@ -53,7 +53,7 @@ Component-specific evaluation rules:
 - **Applications and CLIs** must keep the entry point (`main`, `Program.cs`, `__main__.py`, `index.php`) as a thin composition root that wires configuration and dependencies without embedding business rules.
 - **Test suites** must mirror the component boundaries they verify and use the stack's discovery-compatible file naming (`test_*.py`, `*Test.java`, `*Tests.cs`, `*_test.go`, `*.test.ts`, `*Test.php`, `*_test.cpp`).
 - **Documentation projects** and `docs/` trees are audited against `references/topics/markdown-standards.md` and `assessment/agent-guidance.md`:
-  lowercase `kebab-case.md` topic files, uppercase root governance files (`README.md`, `AGENTS.md`, `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`), and clear separation between reference specs, how-to guides, and architecture decisions.
+  lowercase `kebab-case.md` topic files, uppercase root governance files (`README.md`, `AGENTS.md`, `LICENSE.md` or legacy `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`), and clear separation between reference specs, how-to guides, and architecture decisions.
 - **Agent packages** and skill collections follow the layout conventions distilled in `references/agent-skills.md` and `references/agent-configuration.md`: a root `SKILL.md` entry, conventional optional directories (`scripts/`, `references/`, `assets/`), and for a collection an index plus one separated directory per member.
 
 ## Polyglot Repositories

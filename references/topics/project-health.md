@@ -17,7 +17,7 @@ Feeds `assessment/documentation-review.md`, `assessment/operational-readiness.md
 From https://www.bestpractices.dev/en/criteria (bare `bestpractices.dev` URLs fold into this row).
 
 - The criteria levels (passing -> silver -> gold) map to a checklist of practices.
-  The source-verifiable subset: `LICENSE` file present and OSI-recognized, `README` present, versioning scheme used, public issue tracker implied by repo hosting, `SECURITY.md` or vulnerability-report channel, tests exist, CI exists, static/dynamic analysis configured.
+  The source-verifiable subset: `LICENSE.md` or `LICENSE` file present and OSI-recognized, `README` present, versioning scheme used, public issue tracker implied by repo hosting, `SECURITY.md` or vulnerability-report channel, tests exist, CI exists, static/dynamic analysis configured.
 - A `bestpractices.dev` badge in README is `Reported` evidence.
   The criteria file the badge claims is verifiable in-repo.
 

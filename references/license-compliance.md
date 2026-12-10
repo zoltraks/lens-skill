@@ -34,7 +34,7 @@ An SPDX expression resolves to the strictest class it contains:
 Checked in this order, first inspected declaration wins:
 
 1. A `license` or `licenses` field in the component's own manifest or package metadata committed to the repository.
-2. A `LICENSE`, `COPYING`, or `NOTICE` file inside the component's vendored or downloaded tree.
+2. A `LICENSE.md`, `LICENSE`, `COPYING`, or `NOTICE` file inside the component's vendored or downloaded tree.
 3. A lockfile license field, in the rare formats that carry one.
 4. Project-level license-policy documents that name the component's license explicitly.
 

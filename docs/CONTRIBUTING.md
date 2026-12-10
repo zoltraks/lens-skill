@@ -56,14 +56,19 @@ No git tags are used.
 
 ## Commit Messages
 
-Match the repository's own convention - read `git log -10 --format=%s` before proposing.
+Follow explicit instructions for the target repository, project, or skill first, then inspect up to twenty recent subjects with `git log -20 --format=%s` and inherit the local convention.
 
-The subject line is one short, general sentence with no type prefixes (`feat:`, `fix:`, `docs:`, `chore:`) and no trailing period.
+Where neither overrides the default, write the message in English and keep the subject short, ideally one sentence.
 
-Optional detail goes in the body, separated from the subject by one blank line.
-The message itself never ends with a blank line or a trailing newline.
+A single-sentence message has no trailing period.
 
-The message carries no author lines, sign-offs, AI attribution, or other metadata trailers.
+When the commit includes a version update, start the subject with `Version <version>`.
+
+When the message has more than one sentence, end every sentence with a period.
+
+Put longer detail in the body, separated from the subject by one blank line.
+
+Use no type prefixes (`feat:`, `fix:`, `docs:`, `chore:`), no author lines, sign-offs, AI attribution, co-author trailers, or other metadata trailers, and no trailing newline.
 
 ## Security Issues
 

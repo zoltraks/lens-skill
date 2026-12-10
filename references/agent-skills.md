@@ -134,7 +134,7 @@ Record it only when a committed or supplied result exists in the repository, and
 ## Astra Member Baseline
 
 A subject carrying the astra markers - `SKILL.md` with `name` / `description` / `metadata.version` frontmatter plus `AGENTS.md` and `scripts/check-update.py` - evaluates against the member contract:
-required files (`SKILL.md`, `AGENTS.md`, `README.md`, `LICENSE`, `docs/` governance set, `evals/`), the thirteen shared `process/` procedures (`skill-activation`, `json-exchange`, `operation-timing`, `context-usage`, `session-review`, `knowledge-transfer`, `operation-catalog`, `decision-modes`, `parallel-execution`, `skill-housekeeping`, `self-healing`, `skill-development`, `skill-update`), and the explicit upstream check.
+required files (`SKILL.md`, `AGENTS.md`, `README.md`, `LICENSE.md`, `docs/` governance set, `evals/`), the thirteen shared `process/` procedures (`skill-activation`, `json-exchange`, `operation-timing`, `context-usage`, `session-review`, `knowledge-transfer`, `operation-catalog`, `decision-modes`, `parallel-execution`, `skill-housekeeping`, `self-healing`, `skill-development`, `skill-update`), and the explicit upstream check.
 
 Member-owned variance is conformant when recorded - the member's own documents first, the owning collection's member contract when one resolves.
 
