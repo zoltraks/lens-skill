@@ -880,6 +880,12 @@ class TestMapReportTranslation(unittest.TestCase):
         "| Covered | Open |\n"
     )
 
+
+    def test_apply_map_leaves_inline_code_untouched(self):
+        mapper = load_script("map-translation.py")
+        pairs = {"Data": "Date", "Nadal otwarta": "Still Open"}
+        mapped = mapper.apply_map("| Data | `backend/src/db/data-source.ts:87-102` | Nadal otwarta |", pairs)
+        self.assertEqual(mapped, "| Date | `backend/src/db/data-source.ts:87-102` | Still Open |")
     def setUp(self):
         self.mapper = load_script("map-translation.py")
 

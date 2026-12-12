@@ -229,7 +229,13 @@ def apply_map(text, pairs):
             value = value[:1].upper() + value[1:]
         return value
 
-    return pattern.sub(substitute, text)
+    # Inline code spans hold paths, identifiers, and literals - `db/data-source.ts` must not
+    # become `db/Date-source.ts` because `Data` is a Polish label.
+    parts = re.split(r"(`[^`\n]*`)", text)
+    return "".join(
+        part if index % 2 else pattern.sub(substitute, part)
+        for index, part in enumerate(parts)
+    )
 
 
 def fixup(text):
