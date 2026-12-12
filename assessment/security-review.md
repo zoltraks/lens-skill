@@ -21,14 +21,14 @@ Do not perform credential harvesting or offensive actions, this is a defensive r
 | What To Evaluate                          | 33   | Assessment dimensions                      |
 | Evidence To Look For                      | 41   | Signal locations                           |
 | Control Verification                      | 52   | End-to-end tracing, scope and trust checks |
-| Weakness And Vulnerability Classification | 150  | CWE and CVSS mapping                       |
-| Analyzer Cross-Reference                  | 186  | Static-analyzer rule equivalents           |
-| Exploitability Narrative                  | 204  | Attack-path reasoning                      |
-| Standards Coverage                        | 216  | OWASP and ASVS baselines                   |
-| Tool Corroboration                        | 238  | Scanner corroboration rules                |
-| Status Criteria                           | 254  | PASS/PARTIAL/FAIL/UNKNOWN                  |
-| Common Risks                              | 261  | Recurring risk patterns                    |
-| What Raises Confidence                    | 269  | Positive signals                           |
+| Weakness And Vulnerability Classification | 172  | CWE and CVSS mapping                       |
+| Analyzer Cross-Reference                  | 208  | Static-analyzer rule equivalents           |
+| Exploitability Narrative                  | 226  | Attack-path reasoning                      |
+| Standards Coverage                        | 238  | OWASP and ASVS baselines                   |
+| Tool Corroboration                        | 260  | Scanner corroboration rules                |
+| Status Criteria                           | 276  | PASS/PARTIAL/FAIL/UNKNOWN                  |
+| Common Risks                              | 283  | Recurring risk patterns                    |
+| What Raises Confidence                    | 291  | Positive signals                           |
 
 ## What To Evaluate
 
@@ -74,6 +74,10 @@ Recommendations should preserve valid operations while constraining them to the 
 
 Verify relative and absolute paths, platform-specific prefixes, missing parents, links, and concurrent changes in an isolated fixture, not against real system files.
 
+A check-then-act sequence on shared mutable state - uniqueness, grants, revocation, quotas - is atomic only when the check and the write run inside one lock or transaction.
+
+Two writers interleaving between the check and the write is a race finding even when each step is individually correct.
+
 For local credential storage, evaluate file permissions or ACLs, inheritance, token lifetime, backup exposure, and the OS threat model before rating severity.
 
 Verify lifecycle completeness from source for identity, session, token, and credential objects:
@@ -91,12 +95,20 @@ A refresh token that satisfies the access-token filter, or any signed token acce
 
 Check the claims that distinguish the types (`typ`, `aud`, `scope`, custom claims) and whether the filter and the refresh or exchange endpoint each enforce them.
 
+**Output-path authorization**
+
+Authorization verified at the request boundary does not cover derived outputs.
+
+Each row of a search or list surface and each synthetic resource identifier - a computed path, a generated policy document, a virtual view - is authorized as its own resource before emission, because a gate that sees only the request cannot see what the response contains.
+
 **Public auth-surface abuse**
 
 Public authentication endpoints - login, token, registration, reset - get an abuse verdict:
 rate limiting, lockout, backoff, or captcha, and whether failed and successful attempts reach the audit trail.
 
 Distinguishable failure responses - "account disabled" versus "invalid credentials", differing statuses or timings for existing and nonexistent principals - are an enumeration-oracle finding.
+
+The comparison is of work performed, not only of the response: a fast-reject branch for an unknown principal or a legacy credential format against a slow-verification branch is a timing oracle even when status and body are identical - the fix equalizes the work, not the message.
 
 **Bounds and exposure of request parameters**
 
@@ -117,6 +129,16 @@ A response body that exposes raw exception messages, absolute filesystem paths, 
 Do not assert that process arguments or environment variables are readable by every user on every OS.
 
 Do not collect real credentials to demonstrate exposure.
+
+**Delegated calls and credential channels**
+
+Every outbound request and delegated tool or sub-operation a request triggers carries an explicit timeout.
+
+An unbounded delegated call is a resource-exhaustion finding, and a timeout that discards the result while leaving the work running is only partial mitigation - the caller must be released with a named error.
+
+Credential input channels each get an exposure verdict: command-line arguments leak to process listings and shell history, environment variables inherit into child processes, prompts and standard input are the safe interactive channel, and files carry a permission check.
+
+A CLI whose standard output is a machine-readable protocol channel must keep prompts, warnings, and diagnostics off it - a credential prompt or a warning printed there corrupts the protocol stream.
 
 **Scope and trust-boundary checks**
 
