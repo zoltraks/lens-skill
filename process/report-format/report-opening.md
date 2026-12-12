@@ -11,9 +11,9 @@
 | Section              | Line | What it covers                       |
 |----------------------|------|--------------------------------------|
 | Document Information | 18   | Report metadata and revisions        |
-| Contents             | 136  | Linked navigation of report sections |
-| Audit Coverage       | 150  | Coverage of canonical audit types    |
-| Glossary             | 198  | Abbreviation and acronym definitions |
+| Contents             | 140  | Linked navigation of report sections |
+| Audit Coverage       | 154  | Coverage of canonical audit types    |
+| Glossary             | 202  | Abbreviation and acronym definitions |
 
 ## Document Information
 
@@ -65,6 +65,10 @@ Rows appear in this order, each label in the first column and its value in the s
 - `Subject Revision` - the audited revision of the subject:
   the commit SHA with branch or detached state in parentheses when VCS metadata exists, or `unversioned working tree` with the capture timestamp when it does not.
   This row is never omitted - a report without a snapshot anchor cannot be reconciled against another audit.
+- `Subject Version` - the version of the audited software exactly as the subject itself reports it, resolved from the same source the running product uses - a version endpoint, a `--version` output, a build constant, or the project's own derivation rule from release tags.
+  A tree on a clean release tag records that tag.
+  A tree beyond it - commits after the tag, uncommitted changes, a local build - records the full derived string, such as `v1.4.0+local.6.1a2b3c4.dirty`, because it is a different build than the release, and never a guessed next version number.
+  Write the row whenever the subject has a version source and omit it only when none exists.
 - `Dirty-Tree State` - the working tree state at audit time, optional and written only when the tree is dirty and snapshot integrity matters to the operator.
   Omit the row otherwise - a dirty tree lists its paths in the evidence ledger regardless.
 - `Skill Version` - the version of the audit skill that produced the report, written as the bare version string (for example `2.0.2`), never prefixed with the skill name.

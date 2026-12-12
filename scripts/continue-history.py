@@ -42,7 +42,19 @@ MARKER = "window.HISTORY_DATA = "
 CARRIED_PROJECT = ("name", "description", "repository")
 
 
+OPEN_ERA = "current"
+
+
+def is_open_era(version: str) -> bool:
+    """An open era carries a label without digits - `current` by default."""
+    text = str(version or "").strip()
+    return bool(text) and not re.search(r"\d", text)
+
+
 def vkey(version: str) -> tuple:
+    """Sort key of a version label - an open-era label sorts after every numbered version."""
+    if is_open_era(version):
+        return (sys.maxsize,)
     numbers = re.findall(r"\d+", version or "")
     return tuple(int(n) for n in numbers[:3]) or (0,)
 
@@ -71,12 +83,26 @@ def load_dataset(path: Path) -> dict:
     return data
 
 
+def has_code_evidence(version: dict) -> bool:
+    return version.get("kind") not in ("planned", "changelog") and bool(version.get("range"))
+
+
 def anchor_of(prior: dict) -> int:
-    """Index of the last prior version with code evidence - the first one to re-gather."""
-    for index in range(len(prior["versions"]) - 1, -1, -1):
-        version = prior["versions"][index]
-        if version.get("kind") not in ("planned", "changelog") and version.get("range"):
-            return index
+    """Index of the last prior version with code evidence - the first one to re-gather.
+
+    The open era `current` has no stable name: the next release tag turns its commits into a
+    numbered era, so the anchor steps back to the version before it and the open era is
+    re-gathered together with it.
+    """
+    versions = prior["versions"]
+    for index in range(len(versions) - 1, -1, -1):
+        if not has_code_evidence(versions[index]):
+            continue
+        if is_open_era(versions[index].get("version")):
+            for earlier in range(index - 1, -1, -1):
+                if has_code_evidence(versions[earlier]):
+                    return earlier
+        return index
     raise SystemExit("continue-history: the prior dataset has no version with a commit range")
 
 

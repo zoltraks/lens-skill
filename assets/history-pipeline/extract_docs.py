@@ -15,7 +15,8 @@ from common import CONFIG, NOTES, OUT, REPO, classify, git, read, write
 
 REF = CONFIG.get("ref", "HEAD")
 SEP, REC = "\x1f", "\x1e"
-VERSION_DIR = re.compile(r"/(\d+\.\d+\.\d+)/")
+# version directories are `1.2.3` in older trees and `v1.2.3` (or `v1.2.3-rc.1`) in current ones
+VERSION_DIR = re.compile(r"/v?(\d+\.\d+\.\d+)(?:-rc\.\d+)?/")
 DATE_DIR = re.compile(r"(?:^|/)(\d{4}-\d{2}-\d{2})(?:/|[-_.])")
 COMMENT_DATE = re.compile(r"<!--[^>]*Date:\s*(\d{4}-\d{2}-\d{2})")
 FINDING = re.compile(r"\b(?:FND|AUD|HNT|BUG|ISS|RSK)(?:-[A-Z]{2,5})?-\d{2,4}\b")

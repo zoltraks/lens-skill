@@ -10,7 +10,7 @@ import re
 import subprocess
 from collections import Counter, defaultdict
 
-from common import (CONFIG, OUT, REPO, bucket, classify, counts_loc, git, module, ticket, vkey,
+from common import (CONFIG, OPEN_ERA, OUT, REPO, bucket, classify, counts_loc, git, module, ticket, vkey,
                     write)
 
 REF = CONFIG.get("ref", "HEAD")
@@ -83,8 +83,10 @@ def manifest_version(sha: str) -> str | None:
 def configured_eras(history: list[dict]) -> list[dict]:
     """Explicit closing boundaries for version evidence outside package manifests.
 
-    `version_boundaries` entries name the commit whose tree completes each version.
-    The final version remains developing when commits follow its closing boundary.
+    `version_boundaries` entries name the commit whose tree completes each version, so every
+    entry closes a release era. Commits after the last boundary form the open era, labelled
+    by `open_version` from the configuration and by `current` when it is absent - no release
+    has established the next version number, so the pipeline never guesses one.
     """
     index = {c["sha"]: i for i, c in enumerate(history)}
     bounds = []
@@ -104,13 +106,14 @@ def configured_eras(history: list[dict]) -> list[dict]:
     if len({position for position, _, _ in bounds}) != len(bounds):
         raise SystemExit("version_boundaries carries duplicate boundary commits")
     out, start = [], 0
-    for n, (position, version, sha) in enumerate(bounds):
-        last = len(history) - 1 if n == len(bounds) - 1 else position
-        if last < start:
+    for position, version, sha in bounds:
+        if position < start:
             raise SystemExit(f"version boundary {version} overlaps an earlier boundary")
-        kind = "developing" if n == len(bounds) - 1 and last > position else "release"
-        out.append({"version": version, "kind": kind, "first": start, "last": last})
+        out.append({"version": version, "kind": "release", "first": start, "last": position})
         start = position + 1
+    if start < len(history):
+        out.append({"version": CONFIG.get("open_version", OPEN_ERA), "kind": "developing",
+                    "first": start, "last": len(history) - 1})
     return out
 
 

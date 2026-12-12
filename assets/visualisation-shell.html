@@ -2974,6 +2974,12 @@ var City = (function () {
     return String(record.version).split(".").slice(0, 2).join(".");
   }
 
+  // the open era `current` has no number - it shares the island of the version before it
+  function islandOf(history, record, vi) {
+    return /\d/.test(String(record.version)) || vi === 0
+      ? eraOf(record) : eraOf(history.versions[vi - 1]);
+  }
+
   function eraColor(index) {
     return "hsl(" + ((190 + index * 37) % 360) + ",78%,62%)";
   }
@@ -2983,7 +2989,7 @@ var City = (function () {
   function buildIslands(history) {
     var groups = new Map();
     history.versions.forEach(function (record, vi) {
-      var era = eraOf(record);
+      var era = islandOf(history, record, vi);
       if (!groups.has(era)) groups.set(era, []);
       groups.get(era).push({ record: record, vi: vi });
     });

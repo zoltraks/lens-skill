@@ -34,6 +34,7 @@ The scripts read `gathering/config.json`:
 | `from_version`        | Continuation scope - eras before this version are skipped                                       |
 | `version_manifests`   | Manifest paths to read, discovered from history when absent                                     |
 | `version_boundaries`  | Explicit closing `{version, sha}` boundary commits, overriding manifest discovery               |
+| `open_version`        | Label of the open era after the last boundary, `current` by default                             |
 | `docs_families`       | `root`, `top`, and `dirs` maps from paths to record families                                    |
 | `milestone_inference` | `moderate` by default, `broad` for objective-completion inference, `off` to disable synthesis   |
 | `categories`          | Registry to use when no prior dataset exists                                                    |
@@ -41,6 +42,8 @@ The scripts read `gathering/config.json`:
 ## Continuation
 
 Set `from_version` to the anchor `scripts/continue-history.py plan` reports.
+
+When the prior dataset ends in the open era `current`, the plan reports the version before it as the anchor, because the next release tag renames the open era's commits.
 
 The output then starts at the anchor, and `scripts/continue-history.py merge` splices it onto the
 prior dataset.

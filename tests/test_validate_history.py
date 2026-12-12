@@ -50,6 +50,38 @@ class TestValidateHistory(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("OK:", result.stdout)
 
+    def _with_open_era(self, label="current", kind="developing"):
+        data = _dataset()
+        data["versions"].append({"version": label, "kind": kind,
+                                 "stats": {"loc": {"total": 12}}, "metrics": {"days": 1},
+                                 "events": [], "eventCounts": {}})
+        return data
+
+    def test_open_era_label_passes_on_the_last_developing_version(self):
+        result = self._run(self._with_open_era())
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_open_era_label_on_a_release_fails(self):
+        result = self._run(self._with_open_era(kind="release"))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("reserved for the open developing era", result.stdout)
+
+    def test_open_era_label_before_another_version_fails(self):
+        data = self._with_open_era()
+        data["versions"].append({"version": "1.1.0", "kind": "release",
+                                 "stats": {"loc": {"total": 13}}, "metrics": {"days": 1},
+                                 "events": [], "eventCounts": {}})
+        result = self._run(data)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("must be the last version before planned records", result.stdout)
+
+    def test_two_open_eras_fail(self):
+        data = self._with_open_era()
+        data["versions"].append(dict(data["versions"][-1]))
+        result = self._run(data)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("only one open era is allowed", result.stdout)
+
     def test_changelog_items_without_registry_entry_fail(self):
         data = _dataset()
         data["categories"] = [c for c in data["categories"] if c["id"] != "changelog"]

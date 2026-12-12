@@ -2548,8 +2548,10 @@ def check_reference_links(
     return failures
 
 
+# The revision is optional: a project may keep revision-free names such as `BRIEF-EN` and
+# rename them when the set is filed with a release - the Report Style row decides the contract.
 REVIEW_CANONICAL_STEM = re.compile(
-    r"^(?:REVIEW|PRZEGLĄD|PRZEGLAD|BRIEF|SKRÓT|SKROT)(?:-\d+(?:\.\d+)?)(?:-(?:EN|PL))?$"
+    r"^(?:REVIEW|PRZEGLĄD|PRZEGLAD|BRIEF|SKRÓT|SKROT)(?:-\d+(?:\.\d+)?)?(?:-(?:EN|PL))?$"
 )
 REVIEW_FAMILY_STEM = re.compile(
     r"(?:^|[-_])(?:REVIEW|PRZEGLĄD|PRZEGLAD|BRIEF|SKRÓT|SKROT)(?:-|$)"

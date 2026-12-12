@@ -84,7 +84,7 @@ Opens the report: the metadata table, then a one-paragraph executive summary.
 
 The metadata table keeps the empty-header two-column form and row vocabulary of `report-opening.md`, with these required rows: `Report Revision`, `Report Date`, `Report Style` (`Hunt`), `Detail Level`, `Language`, `Evidence Mode`, `Subject Revision`, `Skill Version`, `Time taken`.
 
-Optional rows: `Assessment Scope` (components covered), `Subject Version` (release or tag), `Project`, `Previous Report`, `Translations`, `Audit Purpose`, `Target Environment`, `Verification Scope`, `Evaluation Scale`, `Projects`, `Dirty-Tree State`.
+Optional rows: `Assessment Scope` (components covered), `Subject Version` (the version as the subject reports it, per `report-opening.md`), `Project`, `Previous Report`, `Translations`, `Audit Purpose`, `Target Environment`, `Verification Scope`, `Evaluation Scale`, `Projects`, `Dirty-Tree State`.
 
 The executive summary covers, in under a minute of reading: the overall condition, release readiness, the most important defects, whether known risks are accepted or deferred, and the recommended immediate actions.
 

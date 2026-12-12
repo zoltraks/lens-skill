@@ -25,12 +25,12 @@ On completion, proceed to `process/audit-workflow/parameter-phase.md`.
 | Development Standards Discovery           | 148  | Development Standards Discovery           |
 | Nested Repository And Working-tree Census | 168  | Nested Repository And Working-tree Census |
 | Snapshot Identity                         | 197  | Snapshot Identity                         |
-| External Report Discovery                 | 208  | External Report Discovery                 |
-| Agent-facing Artifact Discovery           | 215  | Agent-facing Artifact Discovery           |
-| Project Identification                    | 243  | Project Identification                    |
-| Automation Signal Census                  | 299  | Automation Signal Census                  |
-| Stack And Subject Classification          | 312  | Stack And Subject Classification          |
-| Audit Mode And Previous Reports           | 341  | Audit Mode And Previous Reports           |
+| External Report Discovery                 | 210  | External Report Discovery                 |
+| Agent-facing Artifact Discovery           | 217  | Agent-facing Artifact Discovery           |
+| Project Identification                    | 245  | Project Identification                    |
+| Automation Signal Census                  | 301  | Automation Signal Census                  |
+| Stack And Subject Classification          | 314  | Stack And Subject Classification          |
+| Audit Mode And Previous Reports           | 343  | Audit Mode And Previous Reports           |
 
 ## Intake
 
@@ -202,6 +202,8 @@ During intake, record the audited tree's identity so every claim can be anchored
 - For a submodule member, additionally record the pinned commit and whether the checkout sits at the pin or ahead of it, so member claims bind to the audited state, not the pin.
 - A dirty tree lists its dirty paths in the evidence ledger, not in Document Information.
 - When no VCS metadata exists, record `unversioned working tree` plus the capture timestamp.
+- Record the subject's own version string from the source the running product reports it - a version endpoint, a `--version` output, a build constant, or the project's derivation rule from release tags when no file carries it.
+  A tree beyond its latest release tag, dirty, or built locally records the full derived string and never a guessed next version, and the value renders in the `Subject Version` row.
 
 These values render in Document Information per `process/report-format/report-opening.md`, and every claim in the report binds to this snapshot.
 
@@ -361,7 +363,7 @@ A `brief` -family file serves as a baseline only when it carries `Report Style: 
 A `review` -family file serves as a baseline only when it carries `Report Style: review` in either form and the same `Review Scope` value - a structure-variant report baselines a structure-variant report, and a full-scope review baselines a full-scope review.
 A recovered full-scope `Review` baselines as the `review (legacy)` variant.
 
-A `REVIEW` -family file carrying a custom suffix is treated as a custom report and still appears as a baseline candidate.
+A `REVIEW` -family file carrying a custom suffix is treated as a custom report and still appears as a baseline candidate, while a revision-free canonical name such as `BRIEF-EN.md` is not custom - its revision lives in Document Information.
 
 A `REVIEW` -family file without the `Report Style` row is a legacy shape and never serves as a baseline, though its name still occupies the revision slot.
 

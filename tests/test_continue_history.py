@@ -52,12 +52,43 @@ def _update() -> dict:
             "versions": newer}
 
 
+def _prior_with_open_era() -> dict:
+    prior = _prior()
+    prior["versions"][1]["version"] = "current"
+    return prior
+
+
 def _run(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True,
                           timeout=60)
 
 
 class ContinueHistoryTests(unittest.TestCase):
+    def test_open_era_anchor_steps_back_to_the_numbered_version(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "prior.json").write_text(json.dumps(_prior_with_open_era()), encoding="utf-8")
+            result = _run("plan", "--prior", str(root / "prior.json"), "--repo", str(root))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            plan = json.loads(result.stdout)
+            self.assertEqual(plan["anchor"], "1.0.0")
+            self.assertEqual(plan["kept"], [])
+            self.assertEqual(plan["dropped"], ["1.0.0", "current"])
+
+    def test_merge_replaces_the_open_era_by_the_numbered_release_and_the_new_open_era(self):
+        update = _update()
+        update["versions"][0]["version"] = "1.0.0"
+        update["versions"][1]["version"] = "current"
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "prior.json").write_text(json.dumps(_prior_with_open_era()), encoding="utf-8")
+            (root / "update.json").write_text(json.dumps(update), encoding="utf-8")
+            result = _run("merge", "--prior", str(root / "prior.json"), "--update",
+                          str(root / "update.json"), "--out", str(root / "out.json"))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            data = json.loads((root / "out.json").read_text(encoding="utf-8"))
+            self.assertEqual([v["version"] for v in data["versions"]], ["1.0.0", "current"])
+
     def test_merge_keeps_prior_eras_and_settings(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)

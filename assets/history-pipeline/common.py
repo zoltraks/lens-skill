@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 WORKSPACE = Path(__file__).resolve().parents[2]
@@ -71,7 +72,20 @@ def read(name: str):
     return json.loads((OUT / name).read_text(encoding="utf-8"))
 
 
+OPEN_ERA = "current"
+
+
+def is_open_era(version: str) -> bool:
+    """An open era carries a label without digits - `current` by default - because no release
+    has established its number."""
+    text = str(version or "").strip()
+    return bool(text) and not re.search(r"\d", text)
+
+
 def vkey(version: str) -> tuple:
+    """Sort key of a version label - an open-era label sorts after every numbered version."""
+    if is_open_era(version):
+        return (sys.maxsize,)
     return tuple(int(x) for x in re.findall(r"\d+", version)[:3]) or (0,)
 
 

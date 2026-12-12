@@ -16,7 +16,7 @@ except ModuleNotFoundError:  # Python < 3.11
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from common import CONFIG, NOTES, OUT, REPO, WORKSPACE, read, vkey, write
+from common import CONFIG, NOTES, OUT, REPO, WORKSPACE, is_open_era, read, vkey, write
 
 
 
@@ -257,7 +257,9 @@ def prior_settings() -> dict:
 def assign_records(records, eras, commits) -> tuple[dict, list, list]:
     index = {c["sha"]: i for i, c in enumerate(commits)}
     by_version = {e["version"]: n for n, e in enumerate(eras)}
-    last = eras[-1]["version"]
+    # the open era `current` has no number, so future records compare against the last numbered era
+    last = next((e["version"] for e in reversed(eras) if not is_open_era(e["version"])),
+                eras[-1]["version"])
     assigned, planned, unassigned = defaultdict(list), defaultdict(list), []
     for r in records:
         version = r.get("version_dir")

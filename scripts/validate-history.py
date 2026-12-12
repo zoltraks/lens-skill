@@ -13,6 +13,7 @@ import re
 import sys
 
 KINDS = {"release", "changelog", "developing", "planned", "era"}
+OPEN_ERA = "current"
 DATE_GROUPINGS = {"month", "quarter", "year", "gap"}
 GROUPINGS = {"version"} | DATE_GROUPINGS
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
@@ -87,6 +88,7 @@ def check(h, err):
         vers = []
 
     seen_ver, prev_to = set(), None
+    open_positions = []
     for vi, v in enumerate(vers):
         where = "versions[%d] %s" % (vi, v.get("version", "?"))
         if not isinstance(v.get("version"), str):
@@ -99,6 +101,11 @@ def check(h, err):
         if v.get("version") in seen_ver and not v.get("superseded"):
             err.append(where + ": duplicate version label not superseded")
         seen_ver.add(v.get("version"))
+        if isinstance(v.get("version"), str) and v["version"].strip()                 and not re.search(r"\d", v["version"]):
+            open_positions.append(vi)
+            if kind != "developing":
+                err.append(where + ": a label without digits is reserved for the open developing"
+                                   " era, such as '%s'" % OPEN_ERA)
 
         stats = v.get("stats")
         metrics = v.get("metrics")
@@ -197,6 +204,15 @@ def check(h, err):
             and "log" not in ids:
         err.append("log_items present but 'log' is not in the registry"
                    " - the interface draws log satellites from that entry")
+
+    if len(open_positions) > 1:
+        err.append("%d versions carry a label without digits - only one open era is allowed"
+                   % len(open_positions))
+    elif open_positions:
+        trailing = [v for v in vers[open_positions[0] + 1:]
+                    if isinstance(v, dict) and v.get("kind") != "planned"]
+        if trailing:
+            err.append("the open era must be the last version before planned records")
 
     err += ["null value at " + p for p in find_nulls(h, "$")]
 

@@ -18,19 +18,19 @@ It is not an audit and produces no report.
 |---------------------|------|----------------------------------------------------|
 | Activation Contract | 35   | When the operation runs and what it never does     |
 | Intake              | 43   | Parameters resolved before gathering               |
-| Ref Selection       | 90   | Fullest reachable history of the target branch     |
-| Era Discovery       | 101  | How commits group into eras - version or date mode |
-| Workspace Layout    | 115  | Workspace tree and its README contract             |
-| Scout Delegation    | 139  | Read-only scouts for the evidence surface          |
-| Gathering           | 146  | Source families and their collection order         |
-| Extraction Pipeline | 167  | Staged scripts, dating, enrichment, merge          |
-| Data Model          | 282  | Version kinds and their provenance                 |
-| Bundled Shim        | 299  | The file:// twin of history.json                   |
-| Prototype           | 310  | The commissioned interface contract                |
-| Verification        | 318  | Mechanical checks before delivery                  |
-| Incremental Reuse   | 339  | Ref-sha comparison and resume state                |
-| Continuation        | 346  | Reuse a prior visualisation, re-gather the tail    |
-| Boundaries          | 369  | Source-only limits of the operation                |
+| Ref Selection       | 91   | Fullest reachable history of the target branch     |
+| Era Discovery       | 102  | How commits group into eras - version or date mode |
+| Workspace Layout    | 121  | Workspace tree and its README contract             |
+| Scout Delegation    | 145  | Read-only scouts for the evidence surface          |
+| Gathering           | 152  | Source families and their collection order         |
+| Extraction Pipeline | 173  | Staged scripts, dating, enrichment, merge          |
+| Data Model          | 289  | Version kinds and their provenance                 |
+| Bundled Shim        | 306  | The file:// twin of history.json                   |
+| Prototype           | 317  | The commissioned interface contract                |
+| Verification        | 325  | Mechanical checks before delivery                  |
+| Incremental Reuse   | 346  | Ref-sha comparison and resume state                |
+| Continuation        | 353  | Reuse a prior visualisation, re-gather the tail    |
+| Boundaries          | 376  | Source-only limits of the operation                |
 
 ## Activation Contract
 
@@ -83,6 +83,7 @@ Notes on the parameters:
   `moderate` emits only direct or corroborated checkpoints, `broad` additionally infers objective checkpoints from explicit completion language, and `off` disables milestone synthesis while preserving explicit milestone records.
 - **Configuration** - the intake answers land in `gathering/config.json` inside the workspace: `repo`, `target_dir`, `ref`, `grouping`, `view`, `project` (`name`, `description`), and `milestone_inference`.
   `version_boundaries` supplies explicit closing `{version, sha}` boundaries when project evidence outside package manifests establishes the version each closing commit completes - archived snapshots matched byte-for-byte to historical source trees are one evidence shape.
+  `open_version` overrides the label of the open era after the last boundary - it defaults to `current`, per Era Discovery.
   Every script resolves its subject, landing, and mode from this file - a reusable script never hardcodes a repository path or consumer directory, and its header comment names the actual target.
 - **Prototype** - whether the request also commissions a visualisation prototype - resolves from the request text and, when a parameter question fires, is confirmed on the same surface.
   The dataset is always the primary deliverable.
@@ -111,6 +112,11 @@ Boundary discovery runs before extraction and decides how commits group into era
 4. Date eras serialize as `kind: "era"` with the period label in the version field (`2026-04`, `2026-Q2`, `2026`, or the era's start date under `gap`).
    The era containing HEAD marks `developing`, `changelog`-only records keep `kind: "changelog"`, and `planned` keeps meaning "records, no code".
 5. The effective strategy lands in `ref.json`, `manifest.json`, and the dataset's `project.grouping`, so a consumer can tell a versioned history from a date-sliced one.
+6. The era that holds commits after the last release boundary is the open era.
+   When the project's versions are release tags or release records (`version_boundaries`), or its own version source reports a build beyond a release - commits after the tag, a dirty tree, a local build - the open era is labelled `current` with `kind: "developing"`, never the next version number, because no release has established it.
+   `open_version` overrides the label, and a project whose manifest declares the version under development keeps that declared version.
+   A head that sits exactly on the last release boundary has no open era, and every released version keeps its own label.
+   A label without digits marks an open era, sorts after every numbered version, appears at most once, and sits last before any planned records.
 
 ## Workspace Layout
 
@@ -203,6 +209,7 @@ Each doc record carries two dates:
 
 - `date` - the declared record date: dated path or filename segment, then document-comment date (`<!-- ... Date: YYYY-MM-DD -->`), then the commit date the file entered history.
 - `committed` / `era_date` - the commit-era date used to place the record on a version era when it carries no explicit version directory.
+  A version directory is `1.2.3` in older trees and `v1.2.3` in current ones, and a `-rc.N` suffix maps to its base version.
 
 A declared date may legitimately predate the repository (preparation documents).
 Era assignment always uses the commit-era date.
@@ -283,12 +290,12 @@ Per-bucket churn comes from the git extract's `churn.json` - per-commit per-modu
 
 Versions are ordered oldest to newest and each carries a `kind`:
 
-| Kind         | Meaning                                                |
-|--------------|--------------------------------------------------------|
-| `release`    | A released version with a boundary commit              |
-| `changelog`  | A version found only in changelog or docs, no boundary |
-| `developing` | The current unreleased version, boundary open at HEAD  |
-| `planned`    | A future version that has records but no code          |
+| Kind         | Meaning                                                                                        |
+|--------------|------------------------------------------------------------------------------------------------|
+| `release`    | A released version with a boundary commit                                                      |
+| `changelog`  | A version found only in changelog or docs, no boundary                                         |
+| `developing` | The open era after the last release, labelled `current` unless a manifest declares its version |
+| `planned`    | A future version that has records but no code                                                  |
 
 The `gapDays` records quiet days between consecutive versions, `superseded` marks a version number later reused, and `eventCounts` precomputes per-category totals for the interface.
 
@@ -348,7 +355,7 @@ When the workspace is gone but a prior visualisation survives, the run continues
 A prior visualisation is evidence the repository may no longer hold - retention, archiving, or a history rewrite can truncate what a full gather sees.
 Continuation keeps the prior eras and re-gathers only the last included version and later.
 
-1. Recover the prior dataset - `scripts/continue-history.py plan --prior <file> --repo <target>` reads a packed HTML, a `history.json`, or a `history.js` shim and reports the anchor (the last prior version with a commit range), the kept versions, the gather range from the boundary before the anchor to the chosen ref, whether the prior head and first commit still resolve, and the carried settings.
+1. Recover the prior dataset - `scripts/continue-history.py plan --prior <file> --repo <target>` reads a packed HTML, a `history.json`, or a `history.js` shim and reports the anchor (the last prior version with a commit range, or the version before it when the last one is the open era `current`, because the next release tag renames the open era's commits), the kept versions, the gather range from the boundary before the anchor to the chosen ref, whether the prior head and first commit still resolve, and the carried settings.
    Pass the named packed artifact as `--prior`, not a workspace-cached dataset file - a `gathering/out/` dataset recovered for an earlier run can silently hold an older artifact's eras, and the plan then records a prior the splice never sees.
 2. Present the plan with the mode question - continuation first and recommended, full regeneration second. A plan whose boundary before the anchor no longer resolves says so, and the anchor is re-gathered by its version signal instead of its sha.
 3. Gather and extract from the gather range only - the reference pipeline does this when `config.json` sets `from_version` to the anchor - and merge into a dataset whose first version is the anchor.

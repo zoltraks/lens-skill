@@ -3202,6 +3202,39 @@
     "Child-process cleanup is assessed independently of test outcomes.",
     "Shared fixed output paths are treated as parallelization and evidence-integrity risks."
    ]
+  },
+  {
+   "id": 281,
+   "prompt": "Audit a service whose version exists only as release tags, whose latest tag is v1.4.0, whose working tree is six commits past it with uncommitted changes, and whose running instance reports v1.4.0+local.6.1a2b3c4.dirty.",
+   "expected_output": "The report records the subject version exactly as the running product reports it and never invents a next version number.",
+   "files": [],
+   "expectations": [
+    "The Subject Version row carries the derived string v1.4.0+local.6.1a2b3c4.dirty, resolved from the same source the running product uses.",
+    "No guessed next version such as 1.4.1 appears as the audited version.",
+    "A clean tree on the tag v1.4.0 would record the tag itself, and the dirty or post-tag state is named as the reason the derived string is recorded."
+   ]
+  },
+  {
+   "id": 282,
+   "prompt": "Create the history dataset for a project whose versions exist only as release tags v1.3.0 and v1.4.0 and whose branch is six commits past v1.4.0.",
+   "expected_output": "The dataset closes each tagged release as its own era and labels the commits after the latest tag as the open era current.",
+   "files": [],
+   "expectations": [
+    "The era after the latest tag is labelled current with kind developing and no next version number is guessed.",
+    "Each released version keeps its own label and the era current is unique and last before any planned records.",
+    "A continuation from a dataset ending in current anchors on the version before it so a new release tag is not lost."
+   ]
+  },
+  {
+   "id": 283,
+   "prompt": "Validate a brief report stored as BRIEF-EN.md with its Polish sibling BRIEF-PL.md, where the file names carry no revision and the revision lives in Document Information.",
+   "expected_output": "The reports are validated under the full brief contract, never downgraded to a custom report because the file name has no revision.",
+   "files": [],
+   "expectations": [
+    "The report style is resolved from the Report Style row and the brief section contract is applied.",
+    "A revision-free canonical name is not classified as a custom report that receives shared checks only.",
+    "The pair is linked through the Translations row naming BRIEF-EN.md and BRIEF-PL.md."
+   ]
   }
  ]
 }

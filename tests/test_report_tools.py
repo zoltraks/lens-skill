@@ -187,6 +187,13 @@ class TestValidateReport(unittest.TestCase):
     def setUp(self):
         self.validator = load_script("validate-report.py")
 
+    def test_report_kind_treats_revision_free_canonical_names_as_audit_kind(self):
+        for name in ("BRIEF-EN.md", "BRIEF-PL.md", "BRIEF.md", "REVIEW.md", "BRIEF-2.3-EN.md",
+                     "BRIEF-2.3.md", "SKRÓT-PL.md", "PRZEGLĄD-1.0-PL.md"):
+            self.assertEqual(self.validator.report_kind(name, "# Title"), "audit", name)
+        for name in ("REVIEW-security.md", "BRIEF-EN-extra.md", "MY-BRIEF-EN.md"):
+            self.assertEqual(self.validator.report_kind(name, "# Title"), "custom", name)
+
     def test_finding_fields_cover_runtime_and_change(self):
         for field in ("Criteria:",):
             self.assertIn(field, self.validator.FINDING_REQUIRED)

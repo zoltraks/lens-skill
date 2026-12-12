@@ -159,7 +159,7 @@ A `review (legacy)` report carrying a `Review Scope: Structure` row in Document 
 A file matching the removed amendment-review shape - a `Review and Amendment Instructions` title, a `Findings and Corrections` subsection, or an `Action Proposals` section.
 Is classified `legacy` and fails with a pointer to the current contract.
 
-A `REVIEW` -family filename with a custom suffix is classified `custom` and receives the shared mechanical checks only, since a user-supplied template overrides the canonical section contract.
+A `REVIEW` -family filename with a custom suffix is classified `custom` and receives the shared mechanical checks only, since a user-supplied template overrides the canonical section contract - the canonical forms are `<STEM>`, `<STEM>-<LANG>`, `<STEM>-<revision>`, and `<STEM>-<revision>-<LANG>`, so a project that keeps revision-free names such as `BRIEF-EN.md` still gets the full brief contract.
 
 `link-glossary.py` applies to audit reports and to `brief` reports that carry the optional trailing glossary - `review (legacy)` and `hunt` reports carry no Glossary.
 

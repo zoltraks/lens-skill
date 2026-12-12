@@ -180,11 +180,43 @@ class HistoryPipelineTests(unittest.TestCase):
                           {"version": "2.2.0", "sha": shas[3]}]
             data = run_pipeline(root, repo, "configured", version_boundaries=boundaries)
             self.assertEqual([v["version"] for v in data["versions"]],
-                             ["2.0.0", "2.1.0", "2.2.0"])
+                             ["2.0.0", "2.1.0", "2.2.0", "current"])
             self.assertEqual([v["commit_span"] for v in data["versions"]],
-                             [[0, 0], [1, 2], [3, 4]])
+                             [[0, 0], [1, 2], [3, 3], [4, 4]])
             self.assertEqual([v["kind"] for v in data["versions"]],
-                             ["release", "release", "developing"])
+                             ["release", "release", "release", "developing"])
+            validate = subprocess.run([sys.executable, str(SCRIPTS / "validate-history.py"),
+                                       str(root / "configured" / "out" / "history.json")],
+                                      capture_output=True, text=True)
+            self.assertEqual(validate.returncode, 0, validate.stdout + validate.stderr)
+
+    def test_open_version_overrides_the_current_label(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            repo = make_repo(root)
+            shas = subprocess.check_output(
+                ["git", "-C", str(repo), "log", "--reverse", "--format=%H"],
+                text=True).split()
+            data = run_pipeline(root, repo, "override",
+                                version_boundaries=[{"version": "2.0.0", "sha": shas[0]},
+                                                    {"version": "2.1.0", "sha": shas[2]}],
+                                open_version="next")
+            self.assertEqual([v["version"] for v in data["versions"]],
+                             ["2.0.0", "2.1.0", "next"])
+            self.assertEqual(data["versions"][-1]["kind"], "developing")
+
+    def test_a_head_on_the_last_boundary_has_no_open_era(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            repo = make_repo(root)
+            shas = subprocess.check_output(
+                ["git", "-C", str(repo), "log", "--reverse", "--format=%H"],
+                text=True).split()
+            data = run_pipeline(root, repo, "tagged-head",
+                                version_boundaries=[{"version": "2.0.0", "sha": shas[0]},
+                                                    {"version": "2.1.0", "sha": shas[-1]}])
+            self.assertEqual([v["version"] for v in data["versions"]], ["2.0.0", "2.1.0"])
+            self.assertEqual([v["kind"] for v in data["versions"]], ["release", "release"])
 
     def test_from_version_output_splices_onto_the_prior_dataset(self):
         with tempfile.TemporaryDirectory() as scratch:

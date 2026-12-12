@@ -95,26 +95,26 @@ A consumer applies `view` only when the user has no stored preference - persiste
 
 ## Version Record
 
-| Field             | Type           | Contents                                                     |
-|-------------------|----------------|--------------------------------------------------------------|
-| `version`         | string         | Era label - a semantic version or a date-period label        |
-| `kind`            | enum           | `release` `changelog` `developing` `planned` `era`           |
-| `range`           | object, opt.   | `{"from": sha, "to": sha}` commit boundaries                 |
-| `dates`           | object, opt.   | `{"from": ISO, "to": ISO}` activity span                     |
-| `stats`           | object, opt.   | Measured at the boundary commit, see Stats                   |
-| `metrics`         | object, opt.   | Process-assessment measures, see Metrics                     |
-| `commit_span`     | int[], opt.    | `[first, last]` commit indices into the commit list          |
-| `events`          | object[]       | Development events inside the era, see Events                |
-| `summary`         | string, opt.   | Prose rollup of the era's work                               |
-| `changelog_items` | object[], opt. | Legacy `{"subject", "text"}` entries found in changelog docs |
-| `log_items`       | object[], opt. | Provenance-tagged change-log entries, see Log Items          |
-| `eventCounts`     | object         | `{category-id: count}` totals for interface rendering        |
-| `gapDays`         | int            | Quiet days between this version and the previous             |
-| `superseded`      | bool, optional | True when a later record reuses the same version number      |
-| `categoryDetail`  | object, opt.   | Per-category era evidence, see Category Detail               |
-| `planned`         | bool, optional | True on `planned` records                                    |
+| Field             | Type           | Contents                                                          |
+|-------------------|----------------|-------------------------------------------------------------------|
+| `version`         | string         | Era label - a semantic version, a date-period label, or `current` |
+| `kind`            | enum           | `release` `changelog` `developing` `planned` `era`                |
+| `range`           | object, opt.   | `{"from": sha, "to": sha}` commit boundaries                      |
+| `dates`           | object, opt.   | `{"from": ISO, "to": ISO}` activity span                          |
+| `stats`           | object, opt.   | Measured at the boundary commit, see Stats                        |
+| `metrics`         | object, opt.   | Process-assessment measures, see Metrics                          |
+| `commit_span`     | int[], opt.    | `[first, last]` commit indices into the commit list               |
+| `events`          | object[]       | Development events inside the era, see Events                     |
+| `summary`         | string, opt.   | Prose rollup of the era's work                                    |
+| `changelog_items` | object[], opt. | Legacy `{"subject", "text"}` entries found in changelog docs      |
+| `log_items`       | object[], opt. | Provenance-tagged change-log entries, see Log Items               |
+| `eventCounts`     | object         | `{category-id: count}` totals for interface rendering             |
+| `gapDays`         | int            | Quiet days between this version and the previous                  |
+| `superseded`      | bool, optional | True when a later record reuses the same version number           |
+| `categoryDetail`  | object, opt.   | Per-category era evidence, see Category Detail                    |
+| `planned`         | bool, optional | True on `planned` records                                         |
 
-Kinds differ by provenance: `release` has a manifest or tag boundary, `changelog` exists only in documents, `developing` is open at HEAD, `era` is a date-grouped activity period produced when the project has no version boundaries or a date strategy was asked for, and `planned` has records but no code.
+Kinds differ by provenance: `release` has a manifest or tag boundary, `changelog` exists only in documents, `developing` is open at HEAD and labelled `current` unless a manifest declares its version, `era` is a date-grouped activity period produced when the project has no version boundaries or a date strategy was asked for, and `planned` has records but no code.
 
 Date-era labels are `YYYY-MM` for `month`, `YYYY-Qn` for `quarter`, `YYYY` for `year`, and the era's first commit date `YYYY-MM-DD` for `gap`.
 
