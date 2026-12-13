@@ -23,6 +23,13 @@ class TestLinkGlossary(unittest.TestCase):
     def test_absence_is_a_field_value_label(self):
         self.assertIn("Absence", self.linker.FIELD_VALUE_LABELS)
 
+    def test_field_value_labels_match_validator(self):
+        validator = load_script("validate-report.py")
+        self.assertEqual(
+            self.linker.FIELD_VALUE_LABELS,
+            validator.FIELD_VALUE_LABELS,
+        )
+
     def test_crlf_preserved(self):
         raw = (
             b"# T\r\n\r\n## Glossary Index\r\n\r\n| Term | Definition |\r\n|---|---|\r\n"
@@ -199,6 +206,12 @@ class TestValidateReport(unittest.TestCase):
             self.assertIn(field, self.validator.FINDING_REQUIRED)
         for field in ("Confirmation:", "Verification:", "Status:", "Change:"):
             self.assertNotIn(field, self.validator.FINDING_REQUIRED)
+
+    def test_spaced_punctuation_ignores_code_spans(self):
+        lines = ["Run `tool .` now.", "word . tail"]
+        fails = self.validator.check_spaced_punctuation(lines, [False, False])
+        self.assertEqual(len(fails), 1)
+        self.assertIn("line 2", fails[0])
 
     def test_criteria_references(self):
         lines = [
@@ -2222,6 +2235,18 @@ class TestDocInfoFields(unittest.TestCase):
         rows = self.REQUIRED + [("System type", "Codebase under development")]
         fails = vr.check_doc_info_fields(self._report(rows))
         self.assertTrue(any("System type" in f for f in fails))
+
+    def test_evidence_mode_display_forms_normalize(self):
+        vr = load_script("validate-report.py")
+        for display, expected in (
+            ("Executed read-only", "executed-readonly"),
+            ("Executed readonly", "executed-readonly"),
+            ("Executed commands", "executed-commands"),
+            ("Source-only", "source-only"),
+        ):
+            text = f"| Evidence Mode | {display} |\n"
+            self.assertEqual(vr.evidence_mode(text), expected, display)
+        self.assertEqual(vr.evidence_mode("no table\n"), "source-only")
 
 
 class TestModelConsistency(unittest.TestCase):
@@ -4357,6 +4382,20 @@ class TestRegisterProse(unittest.TestCase):
         vr = load_script("validate-report.py")
         fails = vr.check_register_prose("a\n\n\nb", ["a", "", "", "b"])
         self.assertTrue(any("blank" in f for f in fails))
+
+    def test_link_slug_words_not_counted(self):
+        vr = load_script("validate-report.py")
+        slug = "-".join(
+            ["clone", "failure", "documentation", "drift", "in", "the",
+             "concept", "markdown", "file", "notes", "section", "copy"]
+        )
+        block = (
+            "### FND-A-001 t\n\n"
+            f"See [FND-A-001](#fnd-a-001-{slug}) for the surviving doc drift.\n\n"
+            "- **Pillar:** A\n"
+        )
+        fails = vr.check_register_prose(block, block.split("\n"))
+        self.assertFalse(any("20-word" in f for f in fails))
 
 
 class TestValuelessRows(unittest.TestCase):

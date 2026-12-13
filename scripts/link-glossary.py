@@ -117,18 +117,7 @@ FIELD_VALUE_LABELS = (
     "Status",
     "Change",
     "Absence",
-    "Verified",
     "Verification",
-    "Observation",
-    "Closure",
-    "Area",
-    "Blocks",
-    "Impact",
-    "Fix",
-    "Effort",
-    "Reason",
-    "Control",
-    "Review",
     "Confidence",
     "Class",
     "Result",
@@ -139,6 +128,9 @@ FIELD_VALUE_LABELS = (
     "Exploitability",
 )
 
+# Polish labels for the same token-valued fields FIELD_VALUE_LABELS masks -
+# translations per translations/polish-language.md, kept in sync with
+# validate-report.py's FIELD_VALUE_LABELS semantics.
 FIELD_VALUE_LABELS_PL = (
     "Filar",
     "Ważność",
@@ -147,8 +139,7 @@ FIELD_VALUE_LABELS_PL = (
     "Status",
     "Zmiana",
     "Charakter odstępstwa",
-    "Zweryfikowane",
-    "Uruchomienie",
+    "Weryfikacja",
     "Pewność oceny",
     "Klasa",
     "Wynik",
@@ -157,18 +148,6 @@ FIELD_VALUE_LABELS_PL = (
     "Ryzyko rezydualne",
     "Właściciel",
     "Wykorzystanie podatności",
-    "Środek ograniczający ryzyko",
-    "Obszar",
-    "Potwierdzenie",
-    "Blokuje",
-    "Obserwacja",
-    "Wpływ",
-    "Naprawa",
-    "Nakład",
-    "Warunek",
-    "Powód",
-    "Środek zastępczy",
-    "Termin przeglądu",
 )
 
 LANGUAGES = {

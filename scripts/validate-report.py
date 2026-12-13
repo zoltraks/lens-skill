@@ -395,7 +395,11 @@ def check_spaced_punctuation(lines: list[str], fences: list[bool]) -> list[str]:
     for index, (line, fenced) in enumerate(zip(lines, fences)):
         if fenced or line.startswith("|"):
             continue
-        if re.search(r"\S +[.,]", line):
+        # Code spans mask to a word char so `cmd .` stays invisible while a
+        # real `word .` still flags - blanking the span would leave `word ,`
+        # artifacts that read as spaced punctuation.
+        probe = re.sub(r"`[^`]*`", "x", line)
+        if re.search(r"\S +[.,]", probe):
             failures.append(
                 f"line {index + 1}: space before punctuation: {line[:80]}"
             )
@@ -4840,10 +4844,12 @@ def report_style(text: str) -> str:
 
 def evidence_mode(text: str) -> str:
     match = re.search(r"\|\s*Evidence Mode\s*\|\s*([^|]+)", text)
-    return (
-        match.group(1).strip().lower().replace(" ", "-")
-        if match else "source-only"
-    )
+    if not match:
+        return "source-only"
+    mode = match.group(1).strip().lower().replace(" ", "-")
+    # Display forms documented in report-opening.md ("Executed read-only")
+    # normalize to the canonical token `executed-readonly`.
+    return mode.replace("read-only", "readonly")
 
 
 def review_scope(text: str) -> str:
@@ -5316,8 +5322,9 @@ def check_register_prose(text: str, lines: list[str]) -> list[str]:
                     "write complete sentences, never ellipsis-truncate"
                 )
             for sentence in re.split(r"(?<=\.)\s+(?=[A-Z`0-9\[])", paragraph):
+                counted = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", sentence)
                 words = len(
-                    re.sub(r"[`()\[\];,:.-]", " ", sentence).split()
+                    re.sub(r"[`()\[\];,:.-]", " ", counted).split()
                 )
                 if words > 20:
                     failures.append(

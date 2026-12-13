@@ -15,9 +15,9 @@ Follow it after Synthesis.
 | Section                      | Line | What it covers               |
 |------------------------------|------|------------------------------|
 | Validation                   | 22   | Validation                   |
-| Typed Claim Verification     | 229  | Typed Claim Verification     |
-| Evidence And Decision Checks | 270  | Evidence And Decision Checks |
-| Double Verification          | 286  | Double Verification          |
+| Typed Claim Verification     | 230  | Typed Claim Verification     |
+| Evidence And Decision Checks | 271  | Evidence And Decision Checks |
+| Double Verification          | 287  | Double Verification          |
 
 ## Validation
 
@@ -197,7 +197,8 @@ Stage any validation working copies, `.tmp.` script copies, and intermediate rep
 
 Run the Mandatory Core Checklist and Consistency Gate in `process/report-parity.md`.
 
-Run the delivery gate as the last operation before the completion message - `finalize-report.py --gate --model work/audit-model.json --state work/audit-state.json` - and deliver only on `DELIVERY READY`.
+Run the delivery gate as the last operation before the completion message - `finalize-report.py --gate --model work/audit-model.json --state work/audit-state.json --skill-root <skill checkout>` - and deliver only on `DELIVERY READY`.
+The `--skill-root` flag (or `LENS_SKILL_ROOT`) lets the gate find `check-model.py`, which the `.tmp.` copy set never carries - without it the gate exits on a locate error instead of printing a verdict.
 
 A report that still carries open validator findings is never a deliverable:
 malformed tables, a broken Contents list, or an invalid SBOM are mechanical contract violations the validator exists to catch, and presenting such a report as finished is a workflow failure, not a formatting nit.

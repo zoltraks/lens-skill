@@ -55,9 +55,14 @@ def locate(directory: Path, base: str, skill_root: Path | None) -> Path:
                 return matches[0]
         fallback = f" or under {skill_root}"
     if len(matches) != 1:
+        hint = (
+            fallback
+            if fallback
+            else " - pass --skill-root <dir> or set LENS_SKILL_ROOT"
+        )
         raise SystemExit(
             f"expected exactly one *{base}*.py copy next to {Path(__file__).name}"
-            f"{fallback}, found {len(matches)}"
+            f"{hint}, found {len(matches)}"
         )
     return matches[0]
 
