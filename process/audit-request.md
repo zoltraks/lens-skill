@@ -10,7 +10,19 @@ This file defines the operation that writes an audit-request prompt for an exter
 
 Follow it when the request says "generate an audit prompt", "write an audit request", "prompt an external agent to audit this", "produce a delegation prompt", "create an agent prompt for an audit", or an equivalent that asks for the request itself rather than the audit.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                      | Line |
+|------------------------------|------|
+| When This Applies            | 27   |
+| Parameters                   | 36   |
+| Procedure                    | 50   |
+| The Canonical Prompt         | 57   |
+| Configured Parameters Clause | 121  |
+| Guardrails                   | 137  |
+| What Does Not Apply          | 145  |
+
+Read only the sections relevant to the task.
 
 ## When This Applies
 

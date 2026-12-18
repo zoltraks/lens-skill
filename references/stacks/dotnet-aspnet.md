@@ -12,7 +12,19 @@ Snapshot date: 2026-10-27.
 
 Feeds `assessment/best-practices.md`, `assessment/structure-review.md`, `assessment/security-review.md`, `assessment/api-compatibility.md`, and `assessment/baseline-conformance.md` for .NET subjects.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                               | Line |
+|---------------------------------------|------|
+| Design, Naming, And Project Structure | 29   |
+| Security Analyzers                    | 47   |
+| ASP.NET Core Security                 | 56   |
+| NuGet And Locking                     | 71   |
+| Build And Analysis Floor              | 82   |
+| Minimal API And Test Layout           | 97   |
+| Live Check                            | 107  |
+
+Read only the sections relevant to the task.
 
 ## Design, Naming, And Project Structure
 

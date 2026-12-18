@@ -12,6 +12,19 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Assess processes and artifacts, not the people who run them.
 
+## Contents
+
+| Section                                     | Line |
+|---------------------------------------------|------|
+| What To Evaluate                            | 28   |
+| Evidence To Look For                        | 38   |
+| Status Criteria                             | 55   |
+| Common Risks                                | 62   |
+| What Raises Confidence                      | 70   |
+| Architecture Decision Record Gap Assessment | 82   |
+
+Read only the sections relevant to the task.
+
 ## What To Evaluate
 
 - Feature flags: whether changes can be enabled and disabled without redeploying.

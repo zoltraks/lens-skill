@@ -18,6 +18,20 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Every debt item must trace to a concrete finding or a concrete observation in the code.
 
+## Contents
+
+| Section                   | Line |
+|---------------------------|------|
+| When This Applies         | 35   |
+| Table Format              | 44   |
+| What Belongs Here         | 64   |
+| What Does Not Belong Here | 75   |
+| Cost Model                | 81   |
+| Rules                     | 105  |
+| Example Row               | 113  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 Include the TDR when the assessment surfaces structural debt items that are not captured as risks:

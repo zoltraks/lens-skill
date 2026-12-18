@@ -12,7 +12,19 @@ Snapshot date: 2026-10-27.
 
 Feeds `assessment/best-practices.md`, `assessment/dependency-review.md`, `assessment/security-review.md`, `assessment/api-compatibility.md`, `assessment/testing-review.md`, `assessment/structure-review.md`, and `assessment/baseline-conformance.md` for Go subjects.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                                   | Line |
+|-------------------------------------------|------|
+| Module And Dependency Rules               | 29   |
+| Idiomatic Conventions, Naming, And Layout | 47   |
+| Code Quality                              | 65   |
+| Security                                  | 78   |
+| CLI Structure                             | 96   |
+| Testing                                   | 116  |
+| Live Check                                | 125  |
+
+Read only the sections relevant to the task.
 
 ## Module And Dependency Rules
 

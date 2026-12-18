@@ -8,7 +8,24 @@
 
 This file distills the [Agent Skills specification](https://agentskills.io/specification) into the constraints an audit can check mechanically.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                | Line |
+|------------------------|------|
+| Required Structure     | 40   |
+| Frontmatter Fields     | 46   |
+| Platform Constraints   | 59   |
+| Progressive Disclosure | 69   |
+| Directory Conventions  | 77   |
+| File References        | 89   |
+| Description Quality    | 97   |
+| Best-Practice Signals  | 105  |
+| Skill Security Surface | 121  |
+| Live Check             | 131  |
+| External Validation    | 143  |
+| Astra Member Baseline  | 151  |
+
+Read only the sections relevant to the task.
 
 The specification site is the authoritative source.
 

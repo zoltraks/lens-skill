@@ -12,8 +12,6 @@ The producer emits one `history.json` file plus an identical JavaScript shim - b
 
 Example values below use generic placeholder versions such as `2.1.0` and invented hashes.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
-
 ## Contents
 
 | Section           | Line | Description                              |
@@ -29,6 +27,8 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 | Events            | 199  | Event fields and traceability            |
 | Nullability       | 282  | The no-null contract                     |
 | Producer Contract | 290  | Producer obligations                     |
+
+Read only the sections relevant to the task.
 
 ## Top Level
 

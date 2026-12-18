@@ -17,6 +17,19 @@ Apply `principles/evaluation-rules.md` throughout.
 Owners and dates are placeholders to be filled by the user's organization:
 an owner cell stays empty where the input provides none, a date renders `Not specified`, rather than inventing names.
 
+## Contents
+
+| Section                            | Line |
+|------------------------------------|------|
+| When This Applies                  | 33   |
+| Table Format                       | 39   |
+| Sign-off Gates                     | 60   |
+| Verification And Sign-off Evidence | 68   |
+| Re-audit Schedule                  | 92   |
+| Rules                              | 111  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 Include this subsection whenever the report's Remediation Roadmap carries a P1 or P2 recommendation.

@@ -14,7 +14,20 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Evidence kinds and record fields live in `references/evidence-schema.md`, and criteria records live in `references/criteria-catalogue.md`.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                 | Line |
+|-------------------------|------|
+| Pipeline Stages         | 32   |
+| The Model Artifact      | 50   |
+| Derivation Rule         | 189  |
+| Generation Contract     | 200  |
+| Model Quality Checks    | 211  |
+| Authoring Traps         | 225  |
+| Counter-Evidence Review | 239  |
+| Publication Stops       | 256  |
+
+Read only the sections relevant to the task.
 
 ## Pipeline Stages
 

@@ -16,6 +16,20 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Do not issue absolute directives unless the user explicitly requests them.
 
+## Contents
+
+| Section                        | Line |
+|--------------------------------|------|
+| Prioritized Matrix             | 33   |
+| Priority Tiers                 | 58   |
+| Rules                          | 69   |
+| Cost To Reach Readiness        | 88   |
+| Verification Quality           | 110  |
+| Recommendation Classification  | 129  |
+| Relationship To Other Sections | 154  |
+
+Read only the sections relevant to the task.
+
 ## Prioritized Matrix
 
 Present recommendations as a table.

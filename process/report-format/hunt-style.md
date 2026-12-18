@@ -26,6 +26,8 @@ The pre-redesign layout - verdict block, domain ratings, journey traces, and rem
 | Detail Levels         | 231  | Compact, standard, and detailed forms           |
 | Output Filename       | 238  | Naming and stems                                |
 
+Read only the sections relevant to the task.
+
 A report under this contract records `Report Style: Hunt` in its metadata table, with no variant suffix.
 
 The `audit` style measures conformance against the governed contract.
@@ -34,8 +36,6 @@ The `audit` style measures conformance against the governed contract.
 All styles share one evidence base: the same evidence gathering, the same completeness rules, and the same readiness gates.
 
 Style changes presentation, never what must be found.
-
-Read the sections the task needs - grep the `## ` headings for the section map.
 
 ## Shared Contract
 

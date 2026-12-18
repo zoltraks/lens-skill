@@ -10,15 +10,17 @@
 
 | Section                                   | Line | What it covers                             |
 |-------------------------------------------|------|--------------------------------------------|
-| API Contract Conformance                  | 23   | API specification and security conformance |
-| Skill Definition Conformance              | 45   | Agent Skill and artifact spec conformance  |
-| Guidance Conformance                      | 96   | Guidance-set topology and ownership        |
-| AI System Assessment                      | 121  | AI model, dataset, and safety assessment   |
-| Standards Conformance                     | 135  | Project development standards conformance  |
-| Requirements Conformance                  | 188  | Declared requirements and criteria checks  |
-| Baseline Conformance                      | 225  | Bundled stack and purpose baseline floor   |
-| Structure Conformance                     | 246  | Directory, file, and code-division rules   |
-| API Compatibility & Versioning Discipline | 283  | Library API surface and SemVer discipline  |
+| API Contract Conformance                  | 25   | API specification and security conformance |
+| Skill Definition Conformance              | 47   | Agent Skill and artifact spec conformance  |
+| Guidance Conformance                      | 98   | Guidance-set topology and ownership        |
+| AI System Assessment                      | 123  | AI model, dataset, and safety assessment   |
+| Standards Conformance                     | 137  | Project development standards conformance  |
+| Requirements Conformance                  | 190  | Declared requirements and criteria checks  |
+| Baseline Conformance                      | 227  | Bundled stack and purpose baseline floor   |
+| Structure Conformance                     | 248  | Directory, file, and code-division rules   |
+| API Compatibility & Versioning Discipline | 285  | Library API surface and SemVer discipline  |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## API Contract Conformance
 

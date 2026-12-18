@@ -16,7 +16,21 @@ The recipes are distilled from session evidence.
 
 Feeds `references/census-commands.md` consumers and `process/audit-workflow/evidence-gathering.md` evidence gathering.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                              | Line |
+|--------------------------------------|------|
+| Dispatch Entry Enumeration           | 35   |
+| Stub And Simulated Surface Detection | 45   |
+| Shipped-Surface Completeness Census  | 53   |
+| Version Coherence Census             | 63   |
+| Tracked Artifact Sweeps              | 73   |
+| Secret Resolution Chain Tracing      | 82   |
+| Spec-Conformance Diff                | 93   |
+| NOT RUN Ledger Convention            | 102  |
+| Live Check                           | 111  |
+
+Read only the sections relevant to the task.
 
 ## Dispatch Entry Enumeration
 

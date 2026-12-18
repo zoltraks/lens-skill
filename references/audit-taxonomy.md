@@ -12,7 +12,17 @@ It also registers the external sources the skill's audit-type rules were derived
 
 Apply `principles/evaluation-rules.md` throughout.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section               | Line |
+|-----------------------|------|
+| Status Vocabulary     | 27   |
+| Canonical Audit Types | 48   |
+| Per-Type Rationale    | 74   |
+| Consistency Rules     | 132  |
+| Source Corpus         | 141  |
+
+Read only the sections relevant to the task.
 
 ## Status Vocabulary
 

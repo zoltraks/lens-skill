@@ -18,6 +18,18 @@ Apply `principles/evaluation-rules.md` throughout.
 | Source licensing   | `assessment/copyright-review.md`  |
 | Change governance  | `assessment/change-management.md` |
 
+## Contents
+
+| Section                      | Line |
+|------------------------------|------|
+| Establish Provenance         | 33   |
+| Evaluate Validation Controls | 66   |
+| Separate Origin From Quality | 79   |
+| Status Criteria              | 91   |
+| Process Frameworks           | 103  |
+
+Read only the sections relevant to the task.
+
 ## Establish Provenance
 
 Establish provenance from artifacts, never from style.

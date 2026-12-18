@@ -6,7 +6,15 @@
 
 > **Key items:** technology stack, SBOM, license classification
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                    | Line |
+|----------------------------|------|
+| System Context             | 19   |
+| Software Bill of Materials | 83   |
+| License Compliance         | 112  |
+
+Read only the sections relevant to the task.
 
 ## System Context
 

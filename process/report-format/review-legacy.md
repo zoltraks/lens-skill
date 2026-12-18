@@ -12,7 +12,28 @@ It is the preserved pre-redesign review layout - the default review-oriented for
 
 A report under this contract records `Report Style: Review (legacy)` in its metadata table, or `Report Style: Review` when reproducing the form of a recovered previous report.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                    | Line |
+|----------------------------|------|
+| Shared Contract            | 49   |
+| Evidence Mode              | 70   |
+| Section Order              | 81   |
+| Verdict                    | 106  |
+| System Context             | 122  |
+| Check Plan And Methodology | 126  |
+| Execution Register         | 135  |
+| Domain Findings            | 167  |
+| Risk Register              | 185  |
+| Improvement Plan           | 189  |
+| Retest Register            | 199  |
+| Metrics Snapshot           | 208  |
+| Artifact Manifest          | 214  |
+| Detail Levels              | 225  |
+| Output Filename            | 232  |
+| Structure Review Variant   | 242  |
+
+Read only the sections relevant to the task.
 
 The `audit` style measures conformance against the governed contract and `hunt` measures fitness for use.
 `review (legacy)` answers a narrower question: what do the commissioned checks actually show, and what do the findings drawn from them mean.

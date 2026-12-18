@@ -12,7 +12,20 @@ Snapshot date: 2026-10-27.
 
 Feeds `assessment/api-contract.md`, `assessment/best-practices.md`, and `assessment/baseline-conformance.md` for API subjects.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                   | Line |
+|---------------------------|------|
+| OpenAPI Structure         | 30   |
+| Naming And Layout         | 51   |
+| Error Contract            | 65   |
+| Lint Expectations         | 74   |
+| OWASP REST Hardening      | 85   |
+| Contract Discipline       | 99   |
+| Maintainer-Standard Floor | 109  |
+| Live Check                | 115  |
+
+Read only the sections relevant to the task.
 
 ## OpenAPI Structure
 

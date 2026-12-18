@@ -14,7 +14,20 @@ Feeds `assessment/best-practices.md`, `assessment/code-quality.md`, and `assessm
 
 `references/topics/offline-cache.md` covers service-worker caching strategy.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                                | Line |
+|----------------------------------------|------|
+| Rules Of Hooks                         | 32   |
+| Effect Discipline                      | 43   |
+| Rendering And State                    | 55   |
+| PWA And Service Workers                | 64   |
+| Naming And Layout                      | 75   |
+| Security Sinks And Toolchain Freshness | 90   |
+| Maintainer-Standard Floor              | 101  |
+| Live Check                             | 109  |
+
+Read only the sections relevant to the task.
 
 ## Rules Of Hooks
 

@@ -12,6 +12,21 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Reverting a release is assessed separately in `assessment/rollback-review.md`.
 
+## Contents
+
+| Section                   | Line |
+|---------------------------|------|
+| What To Evaluate          | 30   |
+| Evidence To Look For      | 38   |
+| Buildability And Defaults | 59   |
+| Absent Automation         | 69   |
+| Delivery Performance      | 100  |
+| Status Criteria           | 130  |
+| Common Risks              | 146  |
+| What Raises Confidence    | 153  |
+
+Read only the sections relevant to the task.
+
 ## What To Evaluate
 
 - Build pipeline: how artifacts are produced, and whether the build is reproducible and automated.

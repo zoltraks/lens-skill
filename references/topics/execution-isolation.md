@@ -8,7 +8,21 @@
 
 This file defines how commissioned checks run without touching the audited tree and how their results become reliable evidence.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                       | Line |
+|-------------------------------|------|
+| Pre-Flight Environment Census | 37   |
+| Isolation Recipe              | 48   |
+| Bounded Inputs                | 58   |
+| Proxy-Verification Labeling   | 66   |
+| Adaptation Harnesses          | 75   |
+| Failure-Output Mining         | 85   |
+| Result Triage                 | 93   |
+| Executed-Record Fidelity      | 109  |
+| Live Check                    | 119  |
+
+Read only the sections relevant to the task.
 
 Snapshot date: 2026-10-27.
 

@@ -8,7 +8,16 @@
 
 Provide an architectural critique against industry baselines.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                       | Line |
+|-------------------------------|------|
+| Design Principles             | 42   |
+| Data Flow Diagram             | 65   |
+| Design Patterns               | 162  |
+| Architecture Decision Records | 178  |
+
+Read only the sections relevant to the task.
 
 Evaluate coupling, cohesion, state management, separation of concerns, and pattern consistency against the stated constraints.
 

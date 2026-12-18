@@ -12,7 +12,19 @@ Snapshot date: 2026-10-09.
 
 Feeds `assessment/security-review.md`, `assessment/threat-model.md`, and `references/cwe-analyzer.md`.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                           | Line |
+|-----------------------------------|------|
+| OWASP Top 10 (2025 Edition)       | 29   |
+| OWASP API Security Top 10 (2023)  | 51   |
+| ASVS Structure                    | 71   |
+| LLM Top 10 And Other Vocabularies | 82   |
+| Agentic Vocabularies              | 91   |
+| Secure Headers                    | 131  |
+| Live Check                        | 138  |
+
+Read only the sections relevant to the task.
 
 ## OWASP Top 10 (2025 Edition)
 

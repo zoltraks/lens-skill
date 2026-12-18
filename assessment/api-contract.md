@@ -16,6 +16,22 @@ Assess only what the spec and code show.
 
 Treat a spec that contradicts the code as a drift finding.
 
+## Contents
+
+| Section                                    | Line |
+|--------------------------------------------|------|
+| When This Applies                          | 35   |
+| What To Evaluate                           | 53   |
+| Protocol-Specific Requirements             | 63   |
+| Contract Surfaces Beyond APIs              | 84   |
+| OWASP API Security Top 10 (2023) Reference | 123  |
+| Evidence To Look For                       | 140  |
+| Status Criteria                            | 150  |
+| How To Present                             | 158  |
+| Rules                                      | 164  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 This assessment applies when the system defines, exposes, or consumes an API contract: REST, GraphQL, gRPC, MCP, or a similar contract-driven interface.

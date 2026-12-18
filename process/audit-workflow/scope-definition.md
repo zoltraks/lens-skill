@@ -12,7 +12,17 @@ Follow it after Parameter Configuration.
 
 On completion, proceed to `process/audit-workflow/evidence-gathering.md`.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                              | Line |
+|--------------------------------------|------|
+| Scope Definition                     | 27   |
+| Domain Profile                       | 39   |
+| Audit Purpose And Verification Scope | 48   |
+| Inventory And Classification         | 88   |
+| Criteria Planning                    | 96   |
+
+Read only the sections relevant to the task.
 
 ## Scope Definition
 

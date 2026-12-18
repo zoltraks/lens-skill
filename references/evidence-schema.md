@@ -14,7 +14,21 @@ Apply `principles/evaluation-rules.md` throughout.
 
 The report-level `Basis` vocabulary (`inspected`, `reported`, `inferred`, `executed`) and the ledger `Observation` / `Concern` tags stay unchanged - the kinds below are the analytic layer recorded in the audit model and cited in finding `Evidence` fields, with the mapping defined here.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                          | Line |
+|----------------------------------|------|
+| Evidence Kinds                   | 33   |
+| Outcome States                   | 65   |
+| Evidence Records                 | 86   |
+| Supplied And Historical Evidence | 136  |
+| Coverage And Collection          | 144  |
+| Claim Sufficiency                | 158  |
+| Closure Rules                    | 177  |
+| Advisory States                  | 189  |
+| Coverage Labels                  | 214  |
+
+Read only the sections relevant to the task.
 
 ## Evidence Kinds
 

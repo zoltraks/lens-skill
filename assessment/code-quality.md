@@ -15,6 +15,22 @@ This category covers code-level health, architectural structure is assessed in `
 Identifier naming, naming quality, and style-convention conformance are assessed in `assessment/code-style.md` - this category keeps the tooling view:
 whether linters and formatters are configured, which rules they declare, and whether naming or style rules exist in configuration at all.
 
+## Contents
+
+| Section                            | Line |
+|------------------------------------|------|
+| What To Evaluate                   | 34   |
+| Evidence To Look For               | 43   |
+| Validate Static Claims             | 54   |
+| Complexity Measurement             | 77   |
+| Duplication Scan                   | 91   |
+| Dead-Code And Consistency Censuses | 100  |
+| Status Criteria                    | 110  |
+| Common Risks                       | 117  |
+| What Raises Confidence             | 125  |
+
+Read only the sections relevant to the task.
+
 ## What To Evaluate
 
 - Static analysis: whether linters or analyzers are configured and enforced, and which rules apply.

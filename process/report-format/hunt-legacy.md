@@ -21,7 +21,24 @@ Both styles share one evidence base: the same evidence gathering, the same findi
 
 Style changes presentation, never what must be found.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                  | Line |
+|--------------------------|------|
+| Shared Contract          | 43   |
+| Section Order            | 65   |
+| Verdict                  | 87   |
+| Domain Ratings           | 103  |
+| System Context           | 127  |
+| Methodology And Evidence | 134  |
+| Journey Traces           | 140  |
+| Domain Findings          | 159  |
+| Remediation Phases       | 172  |
+| Further Verification     | 186  |
+| Detail Levels            | 192  |
+| Output Filename          | 199  |
+
+Read only the sections relevant to the task.
 
 ## Shared Contract
 

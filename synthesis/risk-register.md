@@ -16,6 +16,20 @@ Every risk must trace to evidence or to a clearly marked gap.
 
 Every risk must reference its source finding.
 
+## Contents
+
+| Section                       | Line |
+|-------------------------------|------|
+| Table Format                  | 33   |
+| Rating Guidance               | 52   |
+| Severity Scale                | 79   |
+| Classification And Confidence | 94   |
+| Cross-Referencing Rules       | 118  |
+| Rules                         | 125  |
+| Example Row                   | 137  |
+
+Read only the sections relevant to the task.
+
 ## Table Format
 
 Use this fixed column order:

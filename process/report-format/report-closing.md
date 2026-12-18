@@ -10,13 +10,15 @@
 
 | Section              | Line | What it covers                                         |
 |----------------------|------|--------------------------------------------------------|
-| Scope Exclusions     | 21   | exclusion bullets, rationale, coverage alignment       |
-| Known Limitations    | 87   | unresolved limits, unknowns, evidence gaps             |
-| Further Verification | 111  | deferred checks, commands, pass criteria               |
-| Executed Evidence    | 131  | executed-mode checks, commands, results                |
-| Follow-up Plan       | 153  | roadmap-closing retest and re-audit plan               |
-| Validation Protocol  | 184  | PAR-1 through PAR-27 rows, evidence basis              |
-| Reference Sources    | 212  | external sources, link paragraphs, cached-source notes |
+| Scope Exclusions     | 23   | exclusion bullets, rationale, coverage alignment       |
+| Known Limitations    | 89   | unresolved limits, unknowns, evidence gaps             |
+| Further Verification | 113  | deferred checks, commands, pass criteria               |
+| Executed Evidence    | 133  | executed-mode checks, commands, results                |
+| Follow-up Plan       | 155  | roadmap-closing retest and re-audit plan               |
+| Validation Protocol  | 186  | PAR-1 through PAR-27 rows, evidence basis              |
+| Reference Sources    | 214  | external sources, link paragraphs, cached-source notes |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Scope Exclusions
 

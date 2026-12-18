@@ -12,7 +12,19 @@ It also defines how each report type's generation may run in a reporting subagen
 
 It applies inside `process/audit-workflow/` - the phase order, canonical model, and report contract are unchanged.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                      | Line |
+|------------------------------|------|
+| Applicability                | 29   |
+| Scout Roles                  | 40   |
+| Scout Contract               | 59   |
+| Merge Discipline             | 81   |
+| Provenance                   | 97   |
+| Sequential Fallback          | 103  |
+| Report Generation Delegation | 111  |
+
+Read only the sections relevant to the task.
 
 ## Applicability
 

@@ -20,14 +20,16 @@ A score is a summary of evidence, not an impression.
 
 | Section                          | Line | What it covers                           |
 |----------------------------------|------|------------------------------------------|
-| Table Format                     | 32   | Fixed dimension set and column order     |
-| Scoring Rubric                   | 88   | Band definitions and alternative scales  |
-| Handling Unknowns                | 191  | Unknown handling guidance                |
-| Handling Not Applicable          | 199  | N/A handling guidance                    |
-| Dimension To Category Mapping    | 211  | Dimension to assessment-category mapping |
-| ISO/IEC 25010:2023 Crosswalk     | 238  | Standards crosswalk mapping              |
-| Score Confidence And Aggregation | 274  | Confidence and aggregation rules         |
-| Rules                            | 302  | Scorecard rules                          |
+| Table Format                     | 34   | Fixed dimension set and column order     |
+| Scoring Rubric                   | 90   | Band definitions and alternative scales  |
+| Handling Unknowns                | 193  | Unknown handling guidance                |
+| Handling Not Applicable          | 201  | N/A handling guidance                    |
+| Dimension To Category Mapping    | 213  | Dimension to assessment-category mapping |
+| ISO/IEC 25010:2023 Crosswalk     | 240  | Standards crosswalk mapping              |
+| Score Confidence And Aggregation | 276  | Confidence and aggregation rules         |
+| Rules                            | 304  | Scorecard rules                          |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Table Format
 

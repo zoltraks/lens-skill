@@ -32,12 +32,62 @@ Statuses: `pending` (registered, not yet consolidated), `distilled` (consolidate
 
 ## Contents
 
-| Section                            | Line | What it covers                                   |
-|------------------------------------|------|--------------------------------------------------|
-| Sources                            | 42   | Source registry grouped by consuming corpus file |
-| Session-Derived Files              | 624  | Corpus files built from session knowledge        |
-| Unresolved And Alternate Addresses | 640  | Fetch failures and working alternates            |
-| Maintenance                        | 659  | Row-addition and canonicalization rules          |
+| Section                                      | Line | What it covers                                   |
+|----------------------------------------------|------|--------------------------------------------------|
+| Sources                                      | 92   | Source registry grouped by consuming corpus file |
+| references/stacks/nodejs.md                  | 94   | Stack sources                                    |
+| references/stacks/typescript.md              | 132  | Stack sources                                    |
+| references/stacks/python.md                  | 151  | Stack sources                                    |
+| references/stacks/php.md                     | 167  | Stack sources                                    |
+| references/stacks/go.md                      | 180  | Stack sources                                    |
+| references/stacks/java-spring.md             | 202  | Stack sources                                    |
+| references/stacks/dotnet-aspnet.md           | 223  | Stack sources                                    |
+| references/stacks/dotnet-app.md              | 241  | Stack sources                                    |
+| references/stacks/rust.md                    | 249  | Stack sources                                    |
+| references/stacks/c-cpp.md                   | 266  | Stack sources                                    |
+| references/stacks/shell.md                   | 275  | Stack sources                                    |
+| references/stacks/web.md                     | 284  | Stack sources                                    |
+| references/stacks/spa.md                     | 298  | Stack sources                                    |
+| references/stacks/electron-desktop.md        | 308  | Stack sources                                    |
+| references/stacks/docker.md                  | 319  | Stack sources                                    |
+| references/stacks/github-actions.md          | 330  | Stack sources                                    |
+| references/stacks/openapi-rest.md            | 341  | Stack sources                                    |
+| references/stacks/delphi.md                  | 352  | Stack sources                                    |
+| references/stacks/zig.md                     | 360  | Stack sources                                    |
+| references/stacks/assembly.md                | 367  | Stack sources                                    |
+| references/methodology/owasp-baselines.md    | 375  | Methodology sources                              |
+| references/topics/false-positive-patterns.md | 391  | Topic sources                                    |
+| references/topics/sarif-interchange.md       | 397  | Topic sources                                    |
+| references/methodology/risk-modeling.md      | 404  | Methodology sources                              |
+| references/methodology/quality-models.md     | 424  | Methodology sources                              |
+| references/methodology/delivery-metrics.md   | 438  | Methodology sources                              |
+| references/methodology/supply-chain.md       | 448  | Methodology sources                              |
+| references/methodology/versioning-release.md | 459  | Methodology sources                              |
+| references/methodology/sbom-licensing.md     | 469  | Methodology sources                              |
+| references/methodology/crypto-auth.md        | 483  | Methodology sources                              |
+| references/topics/accessibility-baseline.md  | 498  | Topic sources                                    |
+| references/topics/frontend-security.md       | 507  | Topic sources                                    |
+| references/topics/offline-cache.md           | 519  | Topic sources                                    |
+| references/topics/project-health.md          | 528  | Topic sources                                    |
+| references/topics/git-integrity.md           | 537  | Topic sources                                    |
+| references/topics/markdown-standards.md      | 546  | Topic sources                                    |
+| references/topics/cli-contract.md            | 553  | Topic sources                                    |
+| references/topics/mcp-server.md              | 561  | Topic sources                                    |
+| references/topics/ui-automation.md           | 569  | Topic sources                                    |
+| references/topics/performance-budgets.md     | 580  | Topic sources                                    |
+| references/topics/inline-scripting.md        | 589  | Topic sources                                    |
+| references/topics/data-persistence.md        | 598  | Topic sources                                    |
+| references/topics/async-runtime.md           | 607  | Topic sources                                    |
+| references/topics/service-surface.md         | 616  | Topic sources                                    |
+| references/topics/durable-writes.md          | 625  | Topic sources                                    |
+| Agent-facing refresh                         | 635  | Cross-cutting sources                            |
+| references/methodology/ai-provenance.md      | 647  | Methodology sources                              |
+| Advisory and tooling context                 | 666  | Cross-cutting sources                            |
+| Session-Derived Files                        | 674  | Corpus files built from session knowledge        |
+| Unresolved And Alternate Addresses           | 690  | Fetch failures and working alternates            |
+| Maintenance                                  | 709  | Row-addition and canonicalization rules          |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Sources
 

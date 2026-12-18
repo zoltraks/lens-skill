@@ -12,7 +12,19 @@ Snapshot date: 2026-10-27.
 
 Feeds `assessment/best-practices.md`, `assessment/api-compatibility.md`, `assessment/dependency-review.md`, `assessment/security-review.md`, and `assessment/baseline-conformance.md` for Rust subjects.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                                           | Line |
+|---------------------------------------------------|------|
+| API Guidelines, Naming, And Layout                | 29   |
+| Clippy Posture                                    | 50   |
+| Async And Concurrency                             | 60   |
+| Dependencies And Advisories                       | 72   |
+| Maintainer-Standard Floor                         | 86   |
+| Supply Chain, Testing, And Benchmarking Toolchain | 94   |
+| Live Check                                        | 107  |
+
+Read only the sections relevant to the task.
 
 ## API Guidelines, Naming, And Layout
 

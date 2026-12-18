@@ -16,6 +16,19 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Proxy figures are derived evidence about the repository, not measurements of a production pipeline.
 
+## Contents
+
+| Section                                | Line |
+|----------------------------------------|------|
+| DORA Metrics Under A Source-Only Audit | 32   |
+| Computing The Proxies                  | 51   |
+| Bus-Factor Rubric                      | 61   |
+| History Hygiene                        | 83   |
+| Boundary With Deployment Review        | 97   |
+| Rules                                  | 108  |
+
+Read only the sections relevant to the task.
+
 ## DORA Metrics Under A Source-Only Audit
 
 The distilled DORA model, SLO definitions, and NIST SSDF practice anchors live in `references/methodology/delivery-metrics.md`.

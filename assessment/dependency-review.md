@@ -14,6 +14,22 @@ Assess manifests, lockfiles, committed scan reports, and generated inventories b
 
 The audit never runs audit or generation tools.
 
+## Contents
+
+| Section                          | Line |
+|----------------------------------|------|
+| What To Evaluate                 | 33   |
+| Evidence To Look For             | 43   |
+| Verification And Advisory Triage | 54   |
+| SBOM And License Evidence        | 109  |
+| Container And Maintainer Risk    | 161  |
+| Target And Dependency Lifecycle  | 177  |
+| Status Criteria                  | 187  |
+| Common Risks                     | 194  |
+| What Raises Confidence           | 202  |
+
+Read only the sections relevant to the task.
+
 ## What To Evaluate
 
 - Dependency freshness: whether dependencies are current or significantly outdated.

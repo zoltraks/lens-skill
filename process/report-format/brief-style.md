@@ -22,8 +22,6 @@ All styles share one evidence base: the same evidence gathering, the same comple
 
 Style changes presentation, never what must be found.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
-
 ## Contents
 
 | Section                       | Line | What it covers                                  |
@@ -41,6 +39,8 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 | Detail Levels                 | 248  | Standard, detailed, and brief depth             |
 | Polish Edition                | 254  | Polish rendering notes                          |
 | Output Filename               | 258  | Brief filename convention                       |
+
+Read only the sections relevant to the task.
 
 ## Shared Contract
 

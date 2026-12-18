@@ -33,13 +33,15 @@ A present-but-empty section signals a gap, a missing section hides it.
 
 | Section                                     | Line | What it covers                              |
 |---------------------------------------------|------|---------------------------------------------|
-| Formatting Rules                            | 44   | Formatting Rules guidance                   |
-| Report Delivery And Parameter Configuration | 318  | Report delivery and output configuration    |
-| Detail Level Configuration                  | 356  | Standard, detailed, and brief reports       |
-| Conditional Sections                        | 450  | Inclusion criteria for conditional sections |
-| Section Order                               | 503  | Single-project and multi-project order      |
-| Specification Files                         | 587  | Per-section specification file index        |
-| Pre-Delivery Mechanical Checklist           | 630  | Final mechanical checks                     |
+| Formatting Rules                            | 46   | Formatting Rules guidance                   |
+| Report Delivery And Parameter Configuration | 320  | Report delivery and output configuration    |
+| Detail Level Configuration                  | 358  | Standard, detailed, and brief reports       |
+| Conditional Sections                        | 452  | Inclusion criteria for conditional sections |
+| Section Order                               | 505  | Single-project and multi-project order      |
+| Specification Files                         | 589  | Per-section specification file index        |
+| Pre-Delivery Mechanical Checklist           | 632  | Final mechanical checks                     |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Formatting Rules
 

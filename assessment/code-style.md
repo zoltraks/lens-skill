@@ -18,21 +18,23 @@ A subject with no source code marks the category `N/A` and records the omission 
 
 | Section                          | Line | What it covers                                 |
 |----------------------------------|------|------------------------------------------------|
-| Boundary                         | 37   | Owned versus delegated concerns                |
-| Convention Resolution            | 51   | Tier ordering and the winning-yardstick rule   |
-| Consistency And Correctness      | 69   | Status matrix for shape and idiom combinations |
-| Ecosystem Anti-Patterns          | 97   | Cross-language style smells                    |
-| Assessment Procedure             | 109  | Step-by-step pass order                        |
-| What To Evaluate: Lenses         | 126  | SL-1 through SL-8 lens definitions             |
-| Naming-Quality Heuristics (SL-3) | 141  | Semantic naming smells and evidence rules      |
-| Evidence And Ledger Conventions  | 159  | EVD row requirements and census anchoring      |
-| Severity And Confidence          | 167  | Severity guide and naming-confidence cap       |
-| Scoring And Dimension            | 183  | Code Style scorecard dimension feeding         |
-| Status Criteria                  | 191  | PASS through FAIL verdict definitions          |
-| Common Risks                     | 199  | Typical failure modes                          |
-| What Raises Confidence           | 207  | Positive evidence signals                      |
-| Remediation Ladder               | 216  | Escalation order for style fixes               |
-| Craft Notes                      | 228  | Suggestion handling outside findings           |
+| Boundary                         | 39   | Owned versus delegated concerns                |
+| Convention Resolution            | 53   | Tier ordering and the winning-yardstick rule   |
+| Consistency And Correctness      | 71   | Status matrix for shape and idiom combinations |
+| Ecosystem Anti-Patterns          | 99   | Cross-language style smells                    |
+| Assessment Procedure             | 111  | Step-by-step pass order                        |
+| What To Evaluate: Lenses         | 128  | SL-1 through SL-8 lens definitions             |
+| Naming-Quality Heuristics (SL-3) | 143  | Semantic naming smells and evidence rules      |
+| Evidence And Ledger Conventions  | 161  | EVD row requirements and census anchoring      |
+| Severity And Confidence          | 169  | Severity guide and naming-confidence cap       |
+| Scoring And Dimension            | 185  | Code Style scorecard dimension feeding         |
+| Status Criteria                  | 193  | PASS through FAIL verdict definitions          |
+| Common Risks                     | 201  | Typical failure modes                          |
+| What Raises Confidence           | 209  | Positive evidence signals                      |
+| Remediation Ladder               | 218  | Escalation order for style fixes               |
+| Craft Notes                      | 230  | Suggestion handling outside findings           |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Boundary
 

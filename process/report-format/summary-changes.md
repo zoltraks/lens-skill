@@ -6,7 +6,14 @@
 
 > **Key items:** readiness threshold, changes since previous audit
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                      | Line |
+|------------------------------|------|
+| Executive Summary            | 18   |
+| Changes Since Previous Audit | 160  |
+
+Read only the sections relevant to the task.
 
 ## Executive Summary
 

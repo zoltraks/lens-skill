@@ -13,15 +13,17 @@ Audit deliverables follow the selected report style and the report contract in `
 
 | Section                     | Line | What it covers                                  |
 |-----------------------------|------|-------------------------------------------------|
-| Document Structure          | 26   | Titles, purpose blocks, and contents tables     |
-| Paragraphs And Wrapping     | 96   | Sentence structure and line width               |
-| Headings And Lists          | 138  | Heading depth, lists, and spacing               |
-| Code And Inline Formatting  | 192  | Fences, code spans, and special characters      |
-| Tables                      | 269  | Source-width alignment and automated formatting |
-| Characters And Language     | 437  | Box-drawing, emoji, and per-language rules      |
-| File References             | 461  | Relative paths and backticked file paths        |
-| Skill Document Requirements | 475  | Frontmatter and progressive disclosure          |
-| Maintenance                 | 531  | File naming, encoding, and registration         |
+| Document Structure          | 28   | Titles, purpose blocks, and contents tables     |
+| Paragraphs And Wrapping     | 98   | Sentence structure and line width               |
+| Headings And Lists          | 140  | Heading depth, lists, and spacing               |
+| Code And Inline Formatting  | 194  | Fences, code spans, and special characters      |
+| Tables                      | 271  | Source-width alignment and automated formatting |
+| Characters And Language     | 439  | Box-drawing, emoji, and per-language rules      |
+| File References             | 463  | Relative paths and backticked file paths        |
+| Skill Document Requirements | 477  | Frontmatter and progressive disclosure          |
+| Maintenance                 | 533  | File naming, encoding, and registration         |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Document Structure
 

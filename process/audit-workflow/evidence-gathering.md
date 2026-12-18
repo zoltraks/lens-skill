@@ -16,24 +16,26 @@ On completion, proceed to `process/audit-workflow/category-assessment.md`.
 
 | Section                                           | Line | What it covers                                    |
 |---------------------------------------------------|------|---------------------------------------------------|
-| Evidence Gathering                                | 38   | Evidence Gathering                                |
-| Organization Model                                | 46   | Organization Model                                |
-| Cross-boundary Traces                             | 52   | Cross-boundary Traces                             |
-| Per-entry-point Operation Matrix                  | 66   | Per-entry-point Operation Matrix                  |
-| Advertised-capability Reality Check               | 75   | Advertised-capability Reality Check               |
-| Toolchain Compatibility Check                     | 82   | Toolchain Compatibility Check                     |
-| Verification Control-plane Census                 | 88   | Verification control-plane census                 |
-| Correctness Defect Census                         | 100  | Correctness Defect Census                         |
-| Lifecycle And Defaults Sweep                      | 110  | Lifecycle And Defaults Sweep                      |
-| Collected Evidence Coverage                       | 164  | Collected Evidence Coverage                       |
-| Read-depth Floor                                  | 177  | Read-depth Floor                                  |
-| Check-execution Reconciliation                    | 185  | Check-execution Reconciliation                    |
-| Candidate And Check Coverage                      | 197  | Candidate And Check Coverage                      |
-| Shared Evidence Capture (`work/audit-model.json`) | 234  | Shared Evidence Capture (`work/audit-model.json`) |
-| Verification Plan                                 | 253  | Verification Plan                                 |
-| No Execution                                      | 291  | No Execution                                      |
-| Evidence Ledger                                   | 309  | Evidence Ledger                                   |
-| Claim And Evidence Traceability                   | 340  | Claim And Evidence Traceability                   |
+| Evidence Gathering                                | 40   | Evidence Gathering                                |
+| Organization Model                                | 48   | Organization Model                                |
+| Cross-boundary Traces                             | 54   | Cross-boundary Traces                             |
+| Per-entry-point Operation Matrix                  | 68   | Per-entry-point Operation Matrix                  |
+| Advertised-capability Reality Check               | 77   | Advertised-capability Reality Check               |
+| Toolchain Compatibility Check                     | 84   | Toolchain Compatibility Check                     |
+| Verification Control-plane Census                 | 90   | Verification control-plane census                 |
+| Correctness Defect Census                         | 102  | Correctness Defect Census                         |
+| Lifecycle And Defaults Sweep                      | 112  | Lifecycle And Defaults Sweep                      |
+| Collected Evidence Coverage                       | 166  | Collected Evidence Coverage                       |
+| Read-depth Floor                                  | 179  | Read-depth Floor                                  |
+| Check-execution Reconciliation                    | 187  | Check-execution Reconciliation                    |
+| Candidate And Check Coverage                      | 199  | Candidate And Check Coverage                      |
+| Shared Evidence Capture (`work/audit-model.json`) | 236  | Shared Evidence Capture (`work/audit-model.json`) |
+| Verification Plan                                 | 255  | Verification Plan                                 |
+| No Execution                                      | 293  | No Execution                                      |
+| Evidence Ledger                                   | 311  | Evidence Ledger                                   |
+| Claim And Evidence Traceability                   | 342  | Claim And Evidence Traceability                   |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Evidence Gathering
 

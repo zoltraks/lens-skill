@@ -17,6 +17,21 @@ This is a defensive analysis.
 
 Enumerate threats from observable structure, do not perform offensive actions or credential harvesting.
 
+## Contents
+
+| Section                | Line |
+|------------------------|------|
+| When This Applies      | 35   |
+| Framework              | 45   |
+| Method                 | 62   |
+| Evidence To Look For   | 86   |
+| How To Present         | 97   |
+| Common Threat Examples | 103  |
+| Status Criteria        | 114  |
+| Rules                  | 122  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 This assessment applies when the system has a security-relevant attack surface: a network service, an API, an authentication or authorization boundary, multi-tenant data, or any flow that crosses a trust boundary.

@@ -18,17 +18,19 @@ Do not perform credential harvesting or offensive actions, this is a defensive r
 
 | Section                                   | Line | What it covers                             |
 |-------------------------------------------|------|--------------------------------------------|
-| What To Evaluate                          | 33   | Assessment dimensions                      |
-| Evidence To Look For                      | 41   | Signal locations                           |
-| Control Verification                      | 52   | End-to-end tracing, scope and trust checks |
-| Weakness And Vulnerability Classification | 172  | CWE and CVSS mapping                       |
-| Analyzer Cross-Reference                  | 208  | Static-analyzer rule equivalents           |
-| Exploitability Narrative                  | 226  | Attack-path reasoning                      |
-| Standards Coverage                        | 238  | OWASP and ASVS baselines                   |
-| Tool Corroboration                        | 260  | Scanner corroboration rules                |
-| Status Criteria                           | 276  | PASS/PARTIAL/FAIL/UNKNOWN                  |
-| Common Risks                              | 283  | Recurring risk patterns                    |
-| What Raises Confidence                    | 291  | Positive signals                           |
+| What To Evaluate                          | 35   | Assessment dimensions                      |
+| Evidence To Look For                      | 43   | Signal locations                           |
+| Control Verification                      | 54   | End-to-end tracing, scope and trust checks |
+| Weakness And Vulnerability Classification | 174  | CWE and CVSS mapping                       |
+| Analyzer Cross-Reference                  | 210  | Static-analyzer rule equivalents           |
+| Exploitability Narrative                  | 228  | Attack-path reasoning                      |
+| Standards Coverage                        | 240  | OWASP and ASVS baselines                   |
+| Tool Corroboration                        | 262  | Scanner corroboration rules                |
+| Status Criteria                           | 278  | PASS/PARTIAL/FAIL/UNKNOWN                  |
+| Common Risks                              | 285  | Recurring risk patterns                    |
+| What Raises Confidence                    | 293  | Positive signals                           |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## What To Evaluate
 

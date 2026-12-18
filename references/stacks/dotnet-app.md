@@ -14,7 +14,19 @@ Feeds `assessment/structure-review.md`, `assessment/code-style.md`, `assessment/
 
 `references/stacks/dotnet-aspnet.md` covers the web-service surface and its security baseline - this file carries the shared .NET naming floor plus the non-web project shapes.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                         | Line |
+|---------------------------------|------|
+| Naming And Layout               | 31   |
+| Identifier Naming               | 48   |
+| Code Quality And Error Handling | 56   |
+| CLI Surface Contract            | 71   |
+| Platform And API Hazards        | 85   |
+| Testing And Build Discipline    | 103  |
+| Live Check                      | 117  |
+
+Read only the sections relevant to the task.
 
 ## Naming And Layout
 

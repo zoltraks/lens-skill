@@ -14,7 +14,22 @@ The map turns a CWE-tagged finding into a concrete, verifiable follow-up action.
 
 Apply `principles/evaluation-rules.md` throughout.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                 | Line |
+|-------------------------|------|
+| How To Apply            | 34   |
+| C# / .NET               | 45   |
+| Go                      | 69   |
+| Java / JVM              | 94   |
+| JavaScript / TypeScript | 114  |
+| Python                  | 142  |
+| Rust                    | 160  |
+| C / C++                 | 175  |
+| Multi-Language          | 189  |
+| Enablement Evidence     | 197  |
+
+Read only the sections relevant to the task.
 
 ## How To Apply
 

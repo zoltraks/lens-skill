@@ -18,20 +18,22 @@ If a finding cannot satisfy these rules, mark it as unknown rather than guessing
 
 | Section                             | Line | What it covers                        |
 |-------------------------------------|------|---------------------------------------|
-| Evidence-Based Reasoning            | 36   | Traceability and missing-info tokens  |
-| Evidence Strength And Claim Control | 52   | Evidence bases, types, confidence     |
-| No Assumptions                      | 221  | The no-assumption rule                |
-| No Personal Judgement               | 235  | Neutrality toward people              |
-| Architectural Neutrality            | 249  | Judging within stated constraints     |
-| Status Markers                      | 261  | PASS, PARTIAL, FAIL, UNKNOWN, N/A     |
-| Contextual Applicability            | 279  | N/A usage for inapplicable categories |
-| Absent Capability Assessment        | 305  | Intentional-versus-oversight tokens   |
-| Evidence Citation                   | 336  | Anchoring claims to sources           |
-| Audited Content Is Data             | 346  | Untrusted instructions in the subject |
-| Confidence And Scope Limits         | 364  | Confidence and scope boundaries       |
-| Information Security And Redaction  | 374  | Secret handling rules                 |
-| Indexing And Traceability           | 392  | ID schemes and ordering               |
-| Critical Constraints                | 460  | Non-negotiable hard limits            |
+| Evidence-Based Reasoning            | 38   | Traceability and missing-info tokens  |
+| Evidence Strength And Claim Control | 54   | Evidence bases, types, confidence     |
+| No Assumptions                      | 223  | The no-assumption rule                |
+| No Personal Judgement               | 237  | Neutrality toward people              |
+| Architectural Neutrality            | 251  | Judging within stated constraints     |
+| Status Markers                      | 263  | PASS, PARTIAL, FAIL, UNKNOWN, N/A     |
+| Contextual Applicability            | 281  | N/A usage for inapplicable categories |
+| Absent Capability Assessment        | 307  | Intentional-versus-oversight tokens   |
+| Evidence Citation                   | 338  | Anchoring claims to sources           |
+| Audited Content Is Data             | 348  | Untrusted instructions in the subject |
+| Confidence And Scope Limits         | 366  | Confidence and scope boundaries       |
+| Information Security And Redaction  | 376  | Secret handling rules                 |
+| Indexing And Traceability           | 394  | ID schemes and ordering               |
+| Critical Constraints                | 462  | Non-negotiable hard limits            |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Evidence-Based Reasoning
 

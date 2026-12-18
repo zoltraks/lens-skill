@@ -16,23 +16,25 @@
 
 | Section                            | Line | What it covers                                      |
 |------------------------------------|------|-----------------------------------------------------|
-| Overview                           | 37   | Audit purpose and standard report shape             |
-| What The Skill Does                | 64   | Update check, evidence, assessment, synthesis       |
-| Installation                       | 127  | Clone and update instructions                       |
-| Usage                              | 158  | Activation, parameters, and report delivery         |
-| Working Modes                      | 187  | Interaction modes, report styles, evidence modes    |
-| Example Prompts                    | 237  | Full and focused audit requests                     |
-| Workflow Diagrams                  | 317  | ASCII and Mermaid audit pipelines                   |
-| Evidence And Decision Quality      | 377  | Evidence strength and verification limits           |
-| Core Principles                    | 421  | Evaluation constraints and status rules             |
-| Report Format                      | 433  | Report structure, identifiers, and style            |
-| When To Use This Skill             | 464  | Supported requests and exclusions                   |
-| What's Inside                      | 488  | Documents, references, tools, and conditional files |
-| Document Style                     | 716  | Pointer to the style rules file                     |
-| Specification                      | 724  | Agent Skills specification conformance              |
-| Verification For Skill Maintenance | 741  | Maintenance checks and regression scenarios         |
-| License                            | 762  | License for the skill itself                        |
-| Credits                            | 768  | Authorship and attribution                          |
+| Overview                           | 39   | Audit purpose and standard report shape             |
+| What The Skill Does                | 66   | Update check, evidence, assessment, synthesis       |
+| Installation                       | 129  | Clone and update instructions                       |
+| Usage                              | 160  | Activation, parameters, and report delivery         |
+| Working Modes                      | 189  | Interaction modes, report styles, evidence modes    |
+| Example Prompts                    | 239  | Full and focused audit requests                     |
+| Workflow Diagrams                  | 319  | ASCII and Mermaid audit pipelines                   |
+| Evidence And Decision Quality      | 379  | Evidence strength and verification limits           |
+| Core Principles                    | 423  | Evaluation constraints and status rules             |
+| Report Format                      | 435  | Report structure, identifiers, and style            |
+| When To Use This Skill             | 466  | Supported requests and exclusions                   |
+| What's Inside                      | 490  | Documents, references, tools, and conditional files |
+| Document Style                     | 718  | Pointer to the style rules file                     |
+| Specification                      | 726  | Agent Skills specification conformance              |
+| Verification For Skill Maintenance | 743  | Maintenance checks and regression scenarios         |
+| License                            | 764  | License for the skill itself                        |
+| Credits                            | 770  | Authorship and attribution                          |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Overview
 

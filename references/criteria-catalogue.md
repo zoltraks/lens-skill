@@ -16,6 +16,18 @@ The catalogue is per-audit: the criteria planner stage of `process/audit-model.m
 
 Under scoring policy 3 the planner starts from the fixed catalogue in `references/criteria-catalogue.json` - the canonical dimension order and tiers, fixed criteria ids, weights, criticality, declared level anchors, `na_rules`, and severity anchors - and the model's completeness, membership, level, and census/history decisions are checked mechanically against it per `process/readiness-scoring.md`.
 
+## Contents
+
+| Section                | Line |
+|------------------------|------|
+| Criteria Records       | 31   |
+| Applicability Freeze   | 60   |
+| Criteria Families      | 70   |
+| Criticality And Weight | 115  |
+| Crosswalk Integrity    | 123  |
+
+Read only the sections relevant to the task.
+
 ## Criteria Records
 
 Every criteria entry in `audit-model.json` `criteria[]` carries these fields:

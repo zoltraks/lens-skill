@@ -20,14 +20,16 @@ Two audits of similar systems should produce reports of similar shape, vocabular
 
 | Section                        | Line | What it covers                   |
 |--------------------------------|------|----------------------------------|
-| Tone And Register              | 32   | Neutral, precise report voice    |
-| Structure Preferences          | 46   | Tables over paragraphs, ordering |
-| Fixed Vocabularies             | 80   | Status and severity word lists   |
-| Consistency Rules              | 176  | Same input, same output shape    |
-| Plain-Text Friendly Formatting | 190  | Terminal and diff readability    |
-| Information Security In Output | 294  | Redaction and disclosure limits  |
-| Report Termination             | 306  | End-of-report rules              |
-| Determinism                    | 322  | Repeatability guarantees         |
+| Tone And Register              | 34   | Neutral, precise report voice    |
+| Structure Preferences          | 48   | Tables over paragraphs, ordering |
+| Fixed Vocabularies             | 82   | Status and severity word lists   |
+| Consistency Rules              | 178  | Same input, same output shape    |
+| Plain-Text Friendly Formatting | 192  | Terminal and diff readability    |
+| Information Security In Output | 296  | Redaction and disclosure limits  |
+| Report Termination             | 308  | End-of-report rules              |
+| Determinism                    | 324  | Repeatability guarantees         |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Tone And Register
 

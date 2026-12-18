@@ -13,7 +13,17 @@ every audit names the authoritative guidance for the subject's actual stack, not
 
 Apply `principles/evaluation-rules.md` throughout.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                  | Line |
+|--------------------------|------|
+| How To Use               | 28   |
+| Stack Map                | 43   |
+| Corpus Digests           | 85   |
+| Cross-Cutting References | 144  |
+| Extension Rules          | 171  |
+
+Read only the sections relevant to the task.
 
 ## How To Use
 

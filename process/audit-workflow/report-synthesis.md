@@ -12,7 +12,18 @@ Follow it after Category Assessment.
 
 On completion, proceed to `process/audit-workflow/report-validation.md`.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                           | Line |
+|-----------------------------------|------|
+| Synthesis                         | 28   |
+| Report Part Assembly              | 101  |
+| Register-and-block Reconciliation | 167  |
+| Forced-compression Disclosure     | 173  |
+| Inherited-ledger Reconciliation   | 179  |
+| Counter-evidence Review           | 196  |
+
+Read only the sections relevant to the task.
 
 ## Synthesis
 

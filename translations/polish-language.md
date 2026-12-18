@@ -18,68 +18,70 @@ This file is loaded only when the report language is Polish.
 
 | Section                                     | Line | What it covers                              |
 |---------------------------------------------|------|---------------------------------------------|
-| Analysis And Rendering                      | 84   | Analysis model and terminology precedence   |
-| Pair Skeleton                               | 103  | English-skeleton pair convention            |
-| Status And Severity Vocabulary              | 136  | Status And Severity Vocabulary guidance     |
-| Fixed Vocabulary Values                     | 270  | Polish renderings of descriptive values     |
-| Terminology                                 | 329  | English to Polish technical dictionary      |
-| Calque And Style Replacements               | 497  | Forbidden calques and their replacements    |
-| Parameter Prompts                           | 651  | Polish phrasing for configuration questions |
-| Style Rules                                 | 685  | Style Rules guidance                        |
-| Post-Translation Calque Sweep               | 793  | Literal-translation defect classes to sweep |
-| Translation Pre-Flight Checklist            | 808  | Defect classes to fix before the pipeline   |
-| Diacritics Frequently Misspelled            | 844  | Diacritics Frequently Misspelled guidance   |
-| Output Filename                             | 879  | Output Filename guidance                    |
-| Document Information                        | 905  | Document Information guidance               |
-| Audit Coverage                              | 967  | Coverage rendering                          |
-| Project Inventory                           | 1002 | Project Inventory guidance                  |
-| Glossary                                    | 1012 | Glossary guidance                           |
-| Technology Stack                            | 1070 | Technology Stack guidance                   |
-| Executive Summary                           | 1087 | Executive Summary guidance                  |
-| Health Dashboard                            | 1111 | Health Dashboard guidance                   |
-| Scorecard                                   | 1126 | Scorecard guidance                          |
-| Scoring Rubrics                             | 1154 | Scoring Rubrics guidance                    |
-| Delivery Practice                           | 1178 | Delivery and continuity rendering           |
-| High-Level Observations                     | 1201 | High-Level Observations guidance            |
-| Auditing Methodology                        | 1208 | Auditing Methodology guidance               |
-| System Context                              | 1237 | System Context guidance                     |
-| Software Bill of Materials                  | 1250 | SBOM section rendering                      |
-| License Compliance                          | 1273 | License and IP section rendering            |
-| Architectural Assessment                    | 1291 | Architectural Assessment guidance           |
-| Architectural Subsections                   | 1298 | Architectural Subsections guidance          |
-| Skill Definition Conformance                | 1314 | Skill Definition Conformance guidance       |
-| Guidance Conformance                        | 1322 | Guidance Conformance guidance               |
-| AI System Assessment                        | 1336 | AI System Assessment guidance               |
-| Standards Conformance                       | 1347 | Standards Conformance guidance              |
-| Requirements Conformance                    | 1368 | Requirements Conformance guidance           |
-| Baseline Conformance                        | 1381 | Baseline Conformance guidance               |
-| Structure Conformance                       | 1395 | Structure Conformance guidance              |
-| Code Style                                  | 1412 | Code Style guidance                         |
-| Reference Sources                           | 1443 | Reference Sources guidance                  |
-| Strengths And What's Working                | 1453 | Strengths And What's Working guidance       |
-| Technical Findings                          | 1459 | Technical Findings guidance                 |
-| Technical Debt Register                     | 1519 | Technical Debt Register guidance            |
-| Risk Register                               | 1533 | Risk Register guidance                      |
-| Solution Comparison                         | 1554 | Solution Comparison guidance                |
-| Remediation Roadmap                         | 1566 | Remediation Roadmap guidance                |
-| Recommendation Classification               | 1589 | Recommendation Classification guidance      |
-| Changes Since Previous Audit                | 1604 | Changes Since Previous Audit guidance       |
-| Scope Exclusions                            | 1638 | Scope Exclusions guidance                   |
-| Limitations And Unknowns                    | 1646 | Limitations And Unknowns guidance           |
-| Follow-up Plan                              | 1660 | Follow-up Plan guidance                     |
-| Further Verification                        | 1675 | Further Verification guidance               |
-| Executed Evidence                           | 1687 | Executed Evidence guidance                  |
-| Hunt Legacy Sections                        | 1700 | Hunt (legacy) Style Sections guidance       |
-| Hunt Defect Sections                        | 1727 | Hunt Defect Sections guidance               |
-| Brief Style Sections                        | 1773 | Brief Style Sections guidance               |
-| Review (legacy) Style Sections              | 1832 | Review (legacy) Style Sections guidance     |
-| Validation Protocol                         | 1868 | Validation Protocol guidance                |
-| Threat Model                                | 1909 | Threat Model guidance                       |
-| API Contract Conformance                    | 1922 | API Contract Conformance guidance           |
-| API Compatibility And Versioning Discipline | 1931 | API Compatibility And Versioning guidance   |
-| Evidence And Decision Terms                 | 1940 | Evidence And Decision Terms guidance        |
-| Skill Definition Conformance Table          | 1999 | Skill Definition Conformance Table guidance |
-| Structure Review                            | 2014 | Structure Review guidance                   |
+| Analysis And Rendering                      | 86   | Analysis model and terminology precedence   |
+| Pair Skeleton                               | 105  | English-skeleton pair convention            |
+| Status And Severity Vocabulary              | 138  | Status And Severity Vocabulary guidance     |
+| Fixed Vocabulary Values                     | 272  | Polish renderings of descriptive values     |
+| Terminology                                 | 331  | English to Polish technical dictionary      |
+| Calque And Style Replacements               | 499  | Forbidden calques and their replacements    |
+| Parameter Prompts                           | 653  | Polish phrasing for configuration questions |
+| Style Rules                                 | 687  | Style Rules guidance                        |
+| Post-Translation Calque Sweep               | 795  | Literal-translation defect classes to sweep |
+| Translation Pre-Flight Checklist            | 810  | Defect classes to fix before the pipeline   |
+| Diacritics Frequently Misspelled            | 846  | Diacritics Frequently Misspelled guidance   |
+| Output Filename                             | 881  | Output Filename guidance                    |
+| Document Information                        | 907  | Document Information guidance               |
+| Audit Coverage                              | 969  | Coverage rendering                          |
+| Project Inventory                           | 1004 | Project Inventory guidance                  |
+| Glossary                                    | 1014 | Glossary guidance                           |
+| Technology Stack                            | 1072 | Technology Stack guidance                   |
+| Executive Summary                           | 1089 | Executive Summary guidance                  |
+| Health Dashboard                            | 1113 | Health Dashboard guidance                   |
+| Scorecard                                   | 1128 | Scorecard guidance                          |
+| Scoring Rubrics                             | 1156 | Scoring Rubrics guidance                    |
+| Delivery Practice                           | 1180 | Delivery and continuity rendering           |
+| High-Level Observations                     | 1203 | High-Level Observations guidance            |
+| Auditing Methodology                        | 1210 | Auditing Methodology guidance               |
+| System Context                              | 1239 | System Context guidance                     |
+| Software Bill of Materials                  | 1252 | SBOM section rendering                      |
+| License Compliance                          | 1275 | License and IP section rendering            |
+| Architectural Assessment                    | 1293 | Architectural Assessment guidance           |
+| Architectural Subsections                   | 1300 | Architectural Subsections guidance          |
+| Skill Definition Conformance                | 1316 | Skill Definition Conformance guidance       |
+| Guidance Conformance                        | 1324 | Guidance Conformance guidance               |
+| AI System Assessment                        | 1338 | AI System Assessment guidance               |
+| Standards Conformance                       | 1349 | Standards Conformance guidance              |
+| Requirements Conformance                    | 1370 | Requirements Conformance guidance           |
+| Baseline Conformance                        | 1383 | Baseline Conformance guidance               |
+| Structure Conformance                       | 1397 | Structure Conformance guidance              |
+| Code Style                                  | 1414 | Code Style guidance                         |
+| Reference Sources                           | 1445 | Reference Sources guidance                  |
+| Strengths And What's Working                | 1455 | Strengths And What's Working guidance       |
+| Technical Findings                          | 1461 | Technical Findings guidance                 |
+| Technical Debt Register                     | 1521 | Technical Debt Register guidance            |
+| Risk Register                               | 1535 | Risk Register guidance                      |
+| Solution Comparison                         | 1556 | Solution Comparison guidance                |
+| Remediation Roadmap                         | 1568 | Remediation Roadmap guidance                |
+| Recommendation Classification               | 1591 | Recommendation Classification guidance      |
+| Changes Since Previous Audit                | 1606 | Changes Since Previous Audit guidance       |
+| Scope Exclusions                            | 1640 | Scope Exclusions guidance                   |
+| Limitations And Unknowns                    | 1648 | Limitations And Unknowns guidance           |
+| Follow-up Plan                              | 1662 | Follow-up Plan guidance                     |
+| Further Verification                        | 1677 | Further Verification guidance               |
+| Executed Evidence                           | 1689 | Executed Evidence guidance                  |
+| Hunt Legacy Sections                        | 1702 | Hunt (legacy) Style Sections guidance       |
+| Hunt Defect Sections                        | 1729 | Hunt Defect Sections guidance               |
+| Brief Style Sections                        | 1775 | Brief Style Sections guidance               |
+| Review (legacy) Style Sections              | 1834 | Review (legacy) Style Sections guidance     |
+| Validation Protocol                         | 1870 | Validation Protocol guidance                |
+| Threat Model                                | 1911 | Threat Model guidance                       |
+| API Contract Conformance                    | 1924 | API Contract Conformance guidance           |
+| API Compatibility And Versioning Discipline | 1933 | API Compatibility And Versioning guidance   |
+| Evidence And Decision Terms                 | 1942 | Evidence And Decision Terms guidance        |
+| Skill Definition Conformance Table          | 2001 | Skill Definition Conformance Table guidance |
+| Structure Review                            | 2016 | Structure Review guidance                   |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Analysis And Rendering
 

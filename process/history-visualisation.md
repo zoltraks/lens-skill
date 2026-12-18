@@ -16,21 +16,23 @@ It is not an audit and produces no report.
 
 | Section             | Line | Description                                        |
 |---------------------|------|----------------------------------------------------|
-| Activation Contract | 35   | When the operation runs and what it never does     |
-| Intake              | 43   | Parameters resolved before gathering               |
-| Ref Selection       | 91   | Fullest reachable history of the target branch     |
-| Era Discovery       | 102  | How commits group into eras - version or date mode |
-| Workspace Layout    | 121  | Workspace tree and its README contract             |
-| Scout Delegation    | 145  | Read-only scouts for the evidence surface          |
-| Gathering           | 152  | Source families and their collection order         |
-| Extraction Pipeline | 173  | Staged scripts, dating, enrichment, merge          |
-| Data Model          | 289  | Version kinds and their provenance                 |
-| Bundled Shim        | 306  | The file:// twin of history.json                   |
-| Prototype           | 317  | The commissioned interface contract                |
-| Verification        | 325  | Mechanical checks before delivery                  |
-| Incremental Reuse   | 346  | Ref-sha comparison and resume state                |
-| Continuation        | 353  | Reuse a prior visualisation, re-gather the tail    |
-| Boundaries          | 376  | Source-only limits of the operation                |
+| Activation Contract | 37   | When the operation runs and what it never does     |
+| Intake              | 45   | Parameters resolved before gathering               |
+| Ref Selection       | 93   | Fullest reachable history of the target branch     |
+| Era Discovery       | 104  | How commits group into eras - version or date mode |
+| Workspace Layout    | 123  | Workspace tree and its README contract             |
+| Scout Delegation    | 147  | Read-only scouts for the evidence surface          |
+| Gathering           | 154  | Source families and their collection order         |
+| Extraction Pipeline | 175  | Staged scripts, dating, enrichment, merge          |
+| Data Model          | 291  | Version kinds and their provenance                 |
+| Bundled Shim        | 308  | The file:// twin of history.json                   |
+| Prototype           | 319  | The commissioned interface contract                |
+| Verification        | 327  | Mechanical checks before delivery                  |
+| Incremental Reuse   | 348  | Ref-sha comparison and resume state                |
+| Continuation        | 355  | Reuse a prior visualisation, re-gather the tail    |
+| Boundaries          | 378  | Source-only limits of the operation                |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Activation Contract
 

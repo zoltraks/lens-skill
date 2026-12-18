@@ -20,6 +20,19 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Assess only what the files show.
 
+## Contents
+
+| Section                | Line |
+|------------------------|------|
+| When This Applies      | 36   |
+| What To Evaluate       | 48   |
+| Evidence To Look For   | 68   |
+| Status Criteria        | 84   |
+| Common Risks           | 93   |
+| What Raises Confidence | 104  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 This assessment applies when the subject carries a structured agent-guidance set:

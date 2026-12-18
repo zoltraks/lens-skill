@@ -18,19 +18,21 @@ A status transition is asserted only from evidence in the current audit, never a
 
 | Section                          | Line | What it covers                             |
 |----------------------------------|------|--------------------------------------------|
-| When This Applies                | 35   | Baseline discovery and confirmation        |
-| Fresh Audit                      | 95   | What does and does not carry over          |
-| Cross-Subject Parity Baseline    | 114  | Any-subject baseline for the parity gate   |
-| Report Revision                  | 122  | Revision numbering                         |
-| Output Filename                  | 140  | Revisioned filename rules                  |
-| Comparison Content               | 181  | What the Changes section compares          |
-| Re-Audit With Changed Params     | 208  | Parameter-change comparison                |
-| Evidence Transitions             | 222  | Finding, evidence, and capability deltas   |
-| Observation Folding              | 234  | Attaching new defects to existing findings |
-| Identifier Continuity            | 242  | FND/RSK/REC sequence rules                 |
-| Status, Change, And Verification | 262  | Status/Change vocabulary for re-audits     |
-| Legacy Field Names               | 289  | Old-schema-to-current name mapping         |
-| Rules                            | 324  | Comparison constraints                     |
+| When This Applies                | 37   | Baseline discovery and confirmation        |
+| Fresh Audit                      | 97   | What does and does not carry over          |
+| Cross-Subject Parity Baseline    | 116  | Any-subject baseline for the parity gate   |
+| Report Revision                  | 124  | Revision numbering                         |
+| Output Filename                  | 142  | Revisioned filename rules                  |
+| Comparison Content               | 183  | What the Changes section compares          |
+| Re-Audit With Changed Params     | 210  | Parameter-change comparison                |
+| Evidence Transitions             | 224  | Finding, evidence, and capability deltas   |
+| Observation Folding              | 236  | Attaching new defects to existing findings |
+| Identifier Continuity            | 244  | FND/RSK/REC sequence rules                 |
+| Status, Change, And Verification | 264  | Status/Change vocabulary for re-audits     |
+| Legacy Field Names               | 291  | Old-schema-to-current name mapping         |
+| Rules                            | 326  | Comparison constraints                     |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## When This Applies
 

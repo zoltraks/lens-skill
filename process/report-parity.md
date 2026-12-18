@@ -16,7 +16,18 @@ Check the list explicitly before finalizing any report.
 
 Do not rely on per-run memory of what a previous report happened to include.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                         | Line |
+|---------------------------------|------|
+| Mandatory Core Checklist        | 32   |
+| Capability Set                  | 86   |
+| Consistency Gate                | 96   |
+| Applicability And Justification | 120  |
+| Discovery Scope                 | 130  |
+| Rules                           | 145  |
+
+Read only the sections relevant to the task.
 
 ## Mandatory Core Checklist
 

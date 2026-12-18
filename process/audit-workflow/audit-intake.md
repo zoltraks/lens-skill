@@ -17,20 +17,22 @@ On completion, proceed to `process/audit-workflow/parameter-phase.md`.
 
 | Section                                   | Line | What it covers                            |
 |-------------------------------------------|------|-------------------------------------------|
-| Intake                                    | 35   | Intake                                    |
-| Deliverable Classification                | 45   | Deliverable Classification                |
-| Automated Run                             | 96   | Automated Run                             |
-| Report Parity Discovery                   | 119  | Report Parity Discovery                   |
-| Output Location Discovery                 | 127  | Output Location Discovery                 |
-| Development Standards Discovery           | 148  | Development Standards Discovery           |
-| Nested Repository And Working-tree Census | 168  | Nested Repository And Working-tree Census |
-| Snapshot Identity                         | 197  | Snapshot Identity                         |
-| External Report Discovery                 | 210  | External Report Discovery                 |
-| Agent-facing Artifact Discovery           | 217  | Agent-facing Artifact Discovery           |
-| Project Identification                    | 245  | Project Identification                    |
-| Automation Signal Census                  | 301  | Automation Signal Census                  |
-| Stack And Subject Classification          | 314  | Stack And Subject Classification          |
-| Audit Mode And Previous Reports           | 343  | Audit Mode And Previous Reports           |
+| Intake                                    | 37   | Intake                                    |
+| Deliverable Classification                | 47   | Deliverable Classification                |
+| Automated Run                             | 98   | Automated Run                             |
+| Report Parity Discovery                   | 121  | Report Parity Discovery                   |
+| Output Location Discovery                 | 129  | Output Location Discovery                 |
+| Development Standards Discovery           | 150  | Development Standards Discovery           |
+| Nested Repository And Working-tree Census | 170  | Nested Repository And Working-tree Census |
+| Snapshot Identity                         | 199  | Snapshot Identity                         |
+| External Report Discovery                 | 212  | External Report Discovery                 |
+| Agent-facing Artifact Discovery           | 219  | Agent-facing Artifact Discovery           |
+| Project Identification                    | 247  | Project Identification                    |
+| Automation Signal Census                  | 303  | Automation Signal Census                  |
+| Stack And Subject Classification          | 316  | Stack And Subject Classification          |
+| Audit Mode And Previous Reports           | 345  | Audit Mode And Previous Reports           |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Intake
 

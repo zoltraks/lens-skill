@@ -12,6 +12,24 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Assess whether documentation exists and matches the code, not its prose style.
 
+## Contents
+
+| Section                             | Line |
+|-------------------------------------|------|
+| What To Evaluate                    | 33   |
+| Evidence To Look For                | 44   |
+| Architecture Documentation Coverage | 59   |
+| Support Continuity                  | 77   |
+| Community Health Files              | 99   |
+| Documented-Claim Verification       | 107  |
+| Duplicate-Document Drift            | 128  |
+| Agent-Facing Documentation          | 136  |
+| Status Criteria                     | 143  |
+| Common Risks                        | 150  |
+| What Raises Confidence              | 157  |
+
+Read only the sections relevant to the task.
+
 ## What To Evaluate
 
 - Entry documentation: whether a README or equivalent explains purpose, setup, and usage.

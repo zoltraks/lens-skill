@@ -8,7 +8,17 @@
 
 This file specifies the `Code Style` report section produced by `assessment/code-style.md`.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                | Line |
+|------------------------|------|
+| Inclusion And Position | 23   |
+| Section Contents       | 31   |
+| Finding Conventions    | 91   |
+| Detail Levels          | 107  |
+| Evidence Rows          | 113  |
+
+Read only the sections relevant to the task.
 
 ## Inclusion And Position
 

@@ -10,12 +10,14 @@
 
 | Section                       | Line | What it covers                      |
 |-------------------------------|------|-------------------------------------|
-| Strengths and What's Working  | 20   | Evidence-based positive baselines   |
-| Technical Findings            | 55   | Finding summary and detail blocks   |
-| Technical Debt Register       | 323  | Distinct accumulated debt           |
-| Risk Register                 | 365  | Cross-referenced risks              |
-| Remediation Roadmap           | 464  | Prioritized recommendations, once   |
-| Recommendation Classification | 550  | Roadmap-closing disposition classes |
+| Strengths and What's Working  | 22   | Evidence-based positive baselines   |
+| Technical Findings            | 57   | Finding summary and detail blocks   |
+| Technical Debt Register       | 325  | Distinct accumulated debt           |
+| Risk Register                 | 367  | Cross-referenced risks              |
+| Remediation Roadmap           | 466  | Prioritized recommendations, once   |
+| Recommendation Classification | 552  | Roadmap-closing disposition classes |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Strengths and What's Working
 

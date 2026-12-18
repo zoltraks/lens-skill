@@ -14,16 +14,18 @@ Apply `principles/evaluation-rules.md` throughout.
 
 | Section                   | Line | What it covers                     |
 |---------------------------|------|------------------------------------|
-| Separate Decision Outputs | 28   | Category status vs dimension score |
-| Criteria Inputs           | 46   | Criteria Inputs guidance           |
-| Dimension Scoring         | 67   | Dimension Scoring guidance         |
-| Scoring Policy 3          | 155  | Scoring Policy 3 guidance          |
-| Overall Score             | 178  | Overall Score guidance             |
-| Confidence                | 202  | Confidence guidance                |
-| Maturity Levels           | 220  | Maturity Levels guidance           |
-| Readiness Gates           | 238  | Readiness Gates guidance           |
-| Required Summary Fields   | 288  | Required Summary Fields guidance   |
-| Multi-Project Rules       | 301  | Multi-Project Rules guidance       |
+| Separate Decision Outputs | 30   | Category status vs dimension score |
+| Criteria Inputs           | 48   | Criteria Inputs guidance           |
+| Dimension Scoring         | 69   | Dimension Scoring guidance         |
+| Scoring Policy 3          | 157  | Scoring Policy 3 guidance          |
+| Overall Score             | 180  | Overall Score guidance             |
+| Confidence                | 204  | Confidence guidance                |
+| Maturity Levels           | 222  | Maturity Levels guidance           |
+| Readiness Gates           | 240  | Readiness Gates guidance           |
+| Required Summary Fields   | 290  | Required Summary Fields guidance   |
+| Multi-Project Rules       | 303  | Multi-Project Rules guidance       |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Separate Decision Outputs
 

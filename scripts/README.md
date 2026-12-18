@@ -15,6 +15,18 @@ They do not build, test, scan, install dependencies for, or execute the audited 
 
 All scripts require Python 3.8 or later (the walrus operator is used in `check-contents.py`).
 
+## Contents
+
+| Section                   | Line |
+|---------------------------|------|
+| Tool Classes              | 30   |
+| Commands                  | 271  |
+| Validation Order          | 310  |
+| Limitations               | 321  |
+| Document-Formatting Tools | 333  |
+
+Read only the sections relevant to the task.
+
 ## Tool Classes
 
 ### Report-Production Tools

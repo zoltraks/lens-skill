@@ -14,6 +14,19 @@ Presence of a test directory is not evidence of effective testing, inspect conte
 
 Design-level testability overlaps with the Dependency Inversion principle in `assessment/design-principles.md`.
 
+## Contents
+
+| Section                        | Line |
+|--------------------------------|------|
+| What To Evaluate               | 30   |
+| Evidence To Look For           | 42   |
+| Evidence Of Test Effectiveness | 57   |
+| Status Criteria                | 169  |
+| Common Risks                   | 176  |
+| What Raises Confidence         | 186  |
+
+Read only the sections relevant to the task.
+
 ## What To Evaluate
 
 - Unit tests: isolated tests of functions, classes, or modules.

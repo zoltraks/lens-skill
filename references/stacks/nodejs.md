@@ -12,7 +12,22 @@ Snapshot date: 2026-10-27.
 
 Feeds `assessment/best-practices.md`, `assessment/security-review.md`, `assessment/dependency-review.md`, `assessment/testing-review.md`, and `assessment/baseline-conformance.md` for JavaScript backends.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                                | Line |
+|----------------------------------------|------|
+| Runtime Floor                          | 32   |
+| Manifest And Lockfile                  | 45   |
+| Node.js Security Baseline              | 61   |
+| Express                                | 92   |
+| Fastify And CLIs                       | 109  |
+| Package Surface, Layout, And Naming    | 119  |
+| Testing And Analysis Expectations      | 134  |
+| Dependency Provenance And Test Reality | 142  |
+| Maintainer-Standard Floor              | 150  |
+| Live Check                             | 157  |
+
+Read only the sections relevant to the task.
 
 ## Runtime Floor
 

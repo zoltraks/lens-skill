@@ -12,6 +12,22 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Evaluate the structure against the project's actual language, framework, application type, architecture, and scale - never against a universal directory template.
 
+## Contents
+
+| Section                | Line |
+|------------------------|------|
+| Boundary               | 31   |
+| Context First          | 41   |
+| What To Evaluate       | 57   |
+| Evidence To Look For   | 77   |
+| Baseline Resolution    | 97   |
+| Convention Tiers       | 108  |
+| Status Criteria        | 119  |
+| Common Risks           | 127  |
+| What Raises Confidence | 135  |
+
+Read only the sections relevant to the task.
+
 ## Boundary
 
 This assessment owns physical organization and naming: directory layout, file and component placement, language-idiomatic code division across files, directory/file/identifier naming conventions, and supporting-artifact placement.

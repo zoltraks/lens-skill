@@ -12,7 +12,25 @@ Apply the method named here and record the counting rule beside the figure in th
 
 A census figure without its counting rule is not comparable across reports.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                 | Line |
+|-------------------------|------|
+| Recording Rule          | 35   |
+| Snapshot Identity       | 41   |
+| Git History             | 54   |
+| Conditional Directives  | 76   |
+| Catch Clauses           | 89   |
+| Test Inventory          | 106  |
+| Declaration Census      | 116  |
+| Marker Census           | 124  |
+| Identifier Shape Census | 130  |
+| Tracked Artifacts       | 148  |
+| Source Probes           | 158  |
+| Attribution Census      | 191  |
+| Anchor Precision        | 205  |
+
+Read only the sections relevant to the task.
 
 ## Recording Rule
 

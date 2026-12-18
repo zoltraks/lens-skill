@@ -16,7 +16,25 @@ Apply `principles/evaluation-rules.md` throughout.
 
 The derived inventory is `Inspected` evidence about the source, not a report from a generation tool.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                          | Line |
+|----------------------------------|------|
+| Output Contract                  | 39   |
+| Reading Rules                    | 57   |
+| Rust                             | 69   |
+| .NET / NuGet                     | 76   |
+| Node / npm                       | 86   |
+| Python                           | 95   |
+| Go                               | 109  |
+| Java / JVM                       | 116  |
+| PHP / Ruby / Dart / Elixir / Zig | 129  |
+| C / C++ And Vendored Code        | 139  |
+| Delphi And Unmanaged Stacks      | 147  |
+| Lockfile Conventions             | 155  |
+| Using The Inventory              | 163  |
+
+Read only the sections relevant to the task.
 
 ## Output Contract
 

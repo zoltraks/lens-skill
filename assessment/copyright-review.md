@@ -16,6 +16,18 @@ A finding of copied code is a copyright issue, not a code quality issue.
 
 Distinguish between legitimate use of open-source libraries (with proper licensing) and unauthorized copying of code snippets or assets.
 
+## Contents
+
+| Section                | Line |
+|------------------------|------|
+| What To Look For       | 31   |
+| Checklist              | 67   |
+| Status Markers         | 93   |
+| Limits Of Verification | 101  |
+| Rules                  | 123  |
+
+Read only the sections relevant to the task.
+
 ## What To Look For
 
 **Originality of source code**

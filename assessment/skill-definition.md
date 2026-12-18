@@ -30,16 +30,18 @@ Treat a frontmatter field that contradicts the spec as a conformance finding.
 
 | Section                              | Line | What it covers                                |
 |--------------------------------------|------|-----------------------------------------------|
-| Agent-Facing Artifact Discovery      | 44   | Locating skills and agent configuration files |
-| Authored Versus Installed            | 81   | Classification signals and exclusion handling |
-| When This Applies                    | 115  | Applicability and N/A conditions              |
-| What To Evaluate                     | 127  | Per-skill conformance dimensions              |
-| Collection-Level Checks              | 160  | Multi-skill consistency and inventory         |
-| Agent Skills Specification Reference | 171  | Field-constraint table and clause citations   |
-| Evidence To Look For                 | 188  | Source signals per dimension                  |
-| Status Criteria                      | 207  | PASS through N/A verdict definitions          |
-| Common Risks                         | 227  | Typical failure modes                         |
-| What Raises Confidence               | 244  | Positive evidence signals                     |
+| Agent-Facing Artifact Discovery      | 46   | Locating skills and agent configuration files |
+| Authored Versus Installed            | 83   | Classification signals and exclusion handling |
+| When This Applies                    | 117  | Applicability and N/A conditions              |
+| What To Evaluate                     | 129  | Per-skill conformance dimensions              |
+| Collection-Level Checks              | 162  | Multi-skill consistency and inventory         |
+| Agent Skills Specification Reference | 173  | Field-constraint table and clause citations   |
+| Evidence To Look For                 | 190  | Source signals per dimension                  |
+| Status Criteria                      | 209  | PASS through N/A verdict definitions          |
+| Common Risks                         | 229  | Typical failure modes                         |
+| What Raises Confidence               | 246  | Positive evidence signals                     |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Agent-Facing Artifact Discovery
 

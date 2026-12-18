@@ -12,7 +12,21 @@ Snapshot date: 2026-10-27.
 
 Feeds `assessment/best-practices.md`, `assessment/security-review.md`, `assessment/nfr-review.md`, `assessment/baseline-conformance.md`, and `references/topics/accessibility-baseline.md` consumers for vanilla-web subjects.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                   | Line |
+|---------------------------|------|
+| HTML Structure            | 31   |
+| DOM Contracts             | 45   |
+| Storage And Media         | 56   |
+| Security Categories       | 70   |
+| CSS Discipline            | 80   |
+| Application Surface       | 90   |
+| Naming And Layout         | 99   |
+| Maintainer-Standard Floor | 112  |
+| Live Check                | 120  |
+
+Read only the sections relevant to the task.
 
 ## HTML Structure
 

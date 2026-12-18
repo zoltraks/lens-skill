@@ -10,10 +10,12 @@
 
 | Section              | Line | What it covers                       |
 |----------------------|------|--------------------------------------|
-| Document Information | 18   | Report metadata and revisions        |
-| Contents             | 140  | Linked navigation of report sections |
-| Audit Coverage       | 154  | Coverage of canonical audit types    |
-| Glossary             | 202  | Abbreviation and acronym definitions |
+| Document Information | 20   | Report metadata and revisions        |
+| Contents             | 142  | Linked navigation of report sections |
+| Audit Coverage       | 156  | Coverage of canonical audit types    |
+| Glossary             | 204  | Abbreviation and acronym definitions |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Document Information
 

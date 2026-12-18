@@ -10,8 +10,10 @@
 
 | Section              | Line | What it covers                             |
 |----------------------|------|--------------------------------------------|
-| Auditing Methodology | 16   | Method, standards, criteria matrix, ledger |
-| Scoring Rubrics      | 247  | Score bands, grouping, ISO crosswalk       |
+| Auditing Methodology | 18   | Method, standards, criteria matrix, ledger |
+| Scoring Rubrics      | 249  | Score bands, grouping, ISO crosswalk       |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Auditing Methodology
 

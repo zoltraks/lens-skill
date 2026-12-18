@@ -14,7 +14,18 @@ The `work/audit-state.json` file holds run progress - phases, gate resolutions, 
 
 Apply this file inside `process/audit-workflow/` - phases, gates, and the report contract are unchanged.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section            | Line |
+|--------------------|------|
+| The State Artifact | 30   |
+| Lifecycle          | 72   |
+| Timestamps         | 87   |
+| Resume Protocol    | 95   |
+| Malformed State    | 108  |
+| Reconciliation     | 118  |
+
+Read only the sections relevant to the task.
 
 ## The State Artifact
 

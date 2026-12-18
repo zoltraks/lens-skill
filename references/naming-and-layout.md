@@ -18,15 +18,17 @@ Snapshot date: 2026-10-27.
 
 | Section                            | Line | What it covers                                              |
 |------------------------------------|------|-------------------------------------------------------------|
-| Component-Purpose Layout Rules     | 31   | How libraries, services, apps, CLIs, and docs differ        |
-| Polyglot Repositories              | 59   | Per-partition baseline resolution for multi-stack repos     |
-| Directory Naming Principles        | 74   | Full-word discipline, singular/plural, and catch-all bans   |
-| Cross-Language Naming Matrices     | 86   | File, package, type, member, variable, and test conventions |
-| Framework And Tooling Overrides    | 136  | Framework-imposed names that supersede language defaults    |
-| Language-Idiomatic Code Division   | 159  | Type-to-file rules, interfaces, abstracts, and DI wiring    |
-| Layout Convention Catalog          | 182  | Selectable layout shapes and the toolchain-binding rule     |
-| Canonical Stack Fixtures           | 211  | Reference layouts and idioms across 11 languages/stacks     |
-| Fallback For Unlisted Technologies | 598  | Auditing languages, frameworks, and docs not in the tables  |
+| Component-Purpose Layout Rules     | 33   | How libraries, services, apps, CLIs, and docs differ        |
+| Polyglot Repositories              | 61   | Per-partition baseline resolution for multi-stack repos     |
+| Directory Naming Principles        | 76   | Full-word discipline, singular/plural, and catch-all bans   |
+| Cross-Language Naming Matrices     | 88   | File, package, type, member, variable, and test conventions |
+| Framework And Tooling Overrides    | 138  | Framework-imposed names that supersede language defaults    |
+| Language-Idiomatic Code Division   | 161  | Type-to-file rules, interfaces, abstracts, and DI wiring    |
+| Layout Convention Catalog          | 184  | Selectable layout shapes and the toolchain-binding rule     |
+| Canonical Stack Fixtures           | 213  | Reference layouts and idioms across 11 languages/stacks     |
+| Fallback For Unlisted Technologies | 600  | Auditing languages, frameworks, and docs not in the tables  |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Component-Purpose Layout Rules
 

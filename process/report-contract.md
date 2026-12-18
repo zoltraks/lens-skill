@@ -12,8 +12,6 @@ The same contract is available as JSON through `python3 scripts/validate-report.
 
 Rationale and detail live in the section specs under `process/report-format/` and `synthesis/` - this page is the fast check, not the specification.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
-
 ## Contents
 
 | Section                     | Line | What it covers                                 |
@@ -27,6 +25,8 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 | Hunt Style                  | 138  | Hunt defect and hunt legacy variant rules      |
 | Review Style                | 175  | Review variant rules                           |
 | Generated Contract          | 187  | Machine-rendered constants block               |
+
+Read only the sections relevant to the task.
 
 ## Every Report
 

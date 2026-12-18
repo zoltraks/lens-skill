@@ -16,7 +16,23 @@ This file covers every other format discovered during agent-facing artifact disc
 
 `assessment/agent-guidance.md` consumes the Guidance Set Baselines section.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                     | Line |
+|-----------------------------|------|
+| Sources And Baselines       | 37   |
+| AGENTS.md                   | 52   |
+| CLAUDE.md And Memory Files  | 67   |
+| Cursor Rules                | 81   |
+| Windsurf And Devin Rules    | 99   |
+| Claude Plugin Manifests     | 116  |
+| Claude Subagent Definitions | 131  |
+| Copilot Instructions        | 145  |
+| MCP Server Configuration    | 158  |
+| Best-Practice Signals       | 170  |
+| Guidance Set Baselines      | 179  |
+
+Read only the sections relevant to the task.
 
 ## Sources And Baselines
 

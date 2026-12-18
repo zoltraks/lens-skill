@@ -21,7 +21,20 @@ the same evidence gathering, the same finding schema, the same completeness rule
 
 Style changes presentation, never what must be found.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section             | Line |
+|---------------------|------|
+| Shared Contract     | 39   |
+| Report Opening      | 54   |
+| Section Order       | 60   |
+| Health Dashboard    | 124  |
+| Technical Findings  | 132  |
+| Remediation Roadmap | 138  |
+| Detail Levels       | 144  |
+| Output Filename     | 150  |
+
+Read only the sections relevant to the task.
 
 ## Shared Contract
 

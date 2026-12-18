@@ -6,7 +6,15 @@
 
 > **Key items:** risk map, scorecard, continuity proxies, observation blocks
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                 | Line |
+|-------------------------|------|
+| Health Dashboard        | 19   |
+| Delivery Practice       | 158  |
+| High-Level Observations | 201  |
+
+Read only the sections relevant to the task.
 
 ## Health Dashboard
 

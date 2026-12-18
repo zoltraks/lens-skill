@@ -12,7 +12,21 @@ Snapshot date: 2026-10-27.
 
 Feeds `assessment/security-review.md`, `assessment/dependency-review.md`, `assessment/api-compatibility.md`, `assessment/best-practices.md`, and `assessment/baseline-conformance.md` for JVM subjects.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                             | Line |
+|-------------------------------------|------|
+| Spring Security                     | 31   |
+| Observability                       | 45   |
+| Build And Dependency Verification   | 53   |
+| Secure Coding And Analysis          | 62   |
+| Compatibility, Layout, And Naming   | 71   |
+| Persistence And Transactions        | 88   |
+| Client Trust And Request Boundaries | 101  |
+| Maintainer-Standard Floor           | 112  |
+| Live Check                          | 126  |
+
+Read only the sections relevant to the task.
 
 ## Spring Security
 

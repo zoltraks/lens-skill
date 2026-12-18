@@ -12,6 +12,20 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Observability signals are assessed in `assessment/observability-review.md`, here the focus is the operational practices that consume them.
 
+## Contents
+
+| Section                         | Line |
+|---------------------------------|------|
+| What To Evaluate                | 29   |
+| Evidence To Look For            | 37   |
+| Recovery And Ownership Evidence | 48   |
+| Technical Due Diligence         | 66   |
+| Status Criteria                 | 95   |
+| Common Risks                    | 102  |
+| What Raises Confidence          | 110  |
+
+Read only the sections relevant to the task.
+
 ## What To Evaluate
 
 - Runbooks: documented procedures for common operational tasks and failures.

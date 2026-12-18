@@ -12,7 +12,19 @@ Every procedure resolves its question surfaces through this matrix.
 
 The session review applies these decision modes and the shared `verbose` reporting flag per `process/session-review.md`.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section               | Line |
+|-----------------------|------|
+| Mode Selection        | 29   |
+| The Matrix            | 42   |
+| Gate Semantics        | 52   |
+| Resolution Precedence | 96   |
+| Autonomous Recording  | 108  |
+| Reporting Flags       | 114  |
+| Permission Boundary   | 122  |
+
+Read only the sections relevant to the task.
 
 ## Mode Selection
 

@@ -8,7 +8,20 @@
 
 This file defines how Lens exposes its intake questions as JSON and how it consumes JSON answers.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section             | Line |
+|---------------------|------|
+| When To Emit        | 26   |
+| JSON Mode Output    | 35   |
+| Emitted Document    | 55   |
+| Parameter Catalog   | 145  |
+| Returned Document   | 178  |
+| Autonomous Surfaces | 242  |
+| Authority           | 250  |
+| What Does Not Apply | 260  |
+
+Read only the sections relevant to the task.
 
 ## When To Emit
 

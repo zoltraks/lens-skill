@@ -18,6 +18,20 @@ When no such documents exist, omit this category and note the omission in Scope 
 
 Naming and style rules discovered here feed `assessment/code-style.md` as its T1 declared tier - this assessment judges whether the standards exist, conform, and are well formed, and the style assessment applies them as the yardstick.
 
+## Contents
+
+| Section                    | Line |
+|----------------------------|------|
+| What To Evaluate           | 35   |
+| Evidence To Look For       | 48   |
+| Status Criteria            | 64   |
+| Common Risks               | 73   |
+| What Raises Confidence     | 82   |
+| Requirement Interpretation | 99   |
+| External References        | 131  |
+
+Read only the sections relevant to the task.
+
 ## What To Evaluate
 
 - **Standards discovery**: whether the project contains development standard documents that prescribe how source code should be written, which frameworks to use, which library functions are preferred, naming conventions, project structure, or technology-stack rules.

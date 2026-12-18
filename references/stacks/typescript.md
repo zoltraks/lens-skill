@@ -12,7 +12,21 @@ Snapshot date: 2026-10-27.
 
 Feeds `assessment/code-quality.md`, `assessment/testing-review.md`, `assessment/best-practices.md`, and `assessment/baseline-conformance.md` for TypeScript and browser-toolchain subjects.
 
-Read the sections the task needs - grep the `## ` headings for the section map.
+## Contents
+
+| Section                        | Line |
+|--------------------------------|------|
+| Compiler Strictness            | 31   |
+| Lint Tiers, Naming, And Layout | 47   |
+| Vitest                         | 68   |
+| Playwright And Testing Library | 79   |
+| Vite                           | 90   |
+| Zustand And Jest               | 100  |
+| Boundary Validation            | 112  |
+| Maintainer-Standard Floor      | 121  |
+| Live Check                     | 128  |
+
+Read only the sections relevant to the task.
 
 ## Compiler Strictness
 

@@ -17,6 +17,24 @@ Apply `principles/evaluation-rules.md` throughout.
 | Personal-data obligations    | `assessment/compliance-review.md` |
 | Dependency inventory         | `assessment/dependency-review.md` |
 
+## Contents
+
+| Section                               | Line |
+|---------------------------------------|------|
+| When This Applies                     | 38   |
+| What To Evaluate                      | 46   |
+| Evidence To Look For                  | 56   |
+| Provenance And Reproducibility        | 70   |
+| Evaluation And Safety                 | 82   |
+| Security And Authorization Boundaries | 96   |
+| Operations And Change Management      | 108  |
+| Framework References                  | 118  |
+| Status Criteria                       | 128  |
+| What Raises Confidence                | 136  |
+| How To Present                        | 144  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 Include this assessment when the repository contains model weights, training or fine-tuning code, model-serving code, prompt or agent orchestration, retrieval-augmented generation, AI evaluation harnesses, or documentation that makes AI behavior a material system function.
