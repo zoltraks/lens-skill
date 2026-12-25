@@ -45,16 +45,29 @@ Answer with the operations table below, reproduced inline and re-aligned to sour
 | skill audit           | Skill       | Agent Skill spec and agent-guidance conformance                                 |
 | inline analysis       | Descriptive | evidence-based description, no report artifact                                  |
 | audit request         | Generate    | generalized prompt commissioning an external-agent audit                        |
+| instruction list      | Enable      | on-demand inventory of the ready-to-use agent instruction sets                  |
 | history visualisation | Generate    | development-history `history.json` dataset for lifecycle interfaces, named-only |
 | visualisation build   | Generate    | single-file HTML visualisation packing the dataset into the bundled viewer      |
 | enablement            | Enable      | bare-activation standby with version and operations table                       |
 | self-update check     | Enable      | upstream check on working modes or explicit request                             |
 | operations catalog    | Enable      | this table                                                                      |
 | skill maintenance     | Maintain    | changes to this skill repository                                                |
-| session review        | Maintain    | session lessons harvested into the rule corpus                                  |
+| session review        | Maintain    | session or completed-engagement lessons harvested into the rule corpus          |
 | report benchmark      | Maintain    | external-report comparison feeding skill improvement                            |
 | knowledge transfer    | Maintain    | bounded external-source extraction, verification, and adoption into owned files |
 | stack feed            | Maintain    | external standards-source intake extending the corpus                           |
+
+## The Families
+
+An operation takes exactly one family, chosen by its primary deliverable:
+
+- **Report** - a full or revisioned audit report artifact over the shared evidence base.
+- **Focused** - report-grade assessment narrowed to one dimension or concern.
+- **Skill** - conformance review of an Agent Skills package.
+- **Descriptive** - an evidence-based inline answer with no report artifact.
+- **Generate** - a standalone artifact other than a report: a prompt, a dataset, a visualisation.
+- **Enable** - information about the skill itself: capabilities, inventories, update status, activation.
+- **Maintain** - changes to this skill's own repository or rule corpus, including comparisons and intake that feed improvement.
 
 ## Response
 

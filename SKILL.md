@@ -11,7 +11,7 @@ compatibility: >-
   Python 3.10+ is used for bundled tools. External sources and upstream checks require network
   access.
 metadata:
-  version: "3.4.2"
+  version: "3.4.3"
   author: Filip Golewski
 ---
 
@@ -60,8 +60,10 @@ Resolve and present pending questions under [decision modes](process/decision-mo
 | Prepare an audit prompt for another agent                            | [Audit request](process/audit-request.md)                                                          |
 | Produce a project history dataset                                    | [History visualisation](process/history-visualisation.md)                                          |
 | Update a prior history visualisation from its last version           | [History visualisation](process/history-visualisation.md), Continuation section                    |
-| Compile a dataset into a single-file history visualisation           | [Visualisation build](process/visualisation-build.md)                                              |
+| Compile a dataset into a history visualisation                       | [Visualisation build](process/visualisation-build.md)                                              |
 | Feed external standards into this skill                              | [Stack feed](process/stack-feed.md)                                                                |
+| List available agent instruction sets                                | [Instructions index](instructions/README.md)                                                       |
+| Apply a named agent instruction set                                  | [Instructions index](instructions/README.md), then the named document                              |
 
 For an audit, use the workflow's intake and parameter phase before assessing the subject.
 Honor supplied parameters and the documented defaults bypass.
@@ -72,17 +74,18 @@ From the report contract read `Every Report`, `Field Blocks`, `Token Casing`, `S
 
 Each listed directory carries a `README.md` index naming its files with their load triggers - open the index when a phase needs a file the routed procedure does not name, never bulk-read a directory.
 
-| Directory       | Role                         | Load                                                                                                               |
-|-----------------|------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| `principles/`   | Rules of evaluation          | Every audit, hunt, or review - `principles/README.md`                                                              |
-| `process/`      | Audit process                | The routed procedure and the phase files it names - `process/README.md`                                            |
-| `assessment/`   | Assessment categories        | Only files matching the system under audit, conditional files on their inclusion criteria - `assessment/README.md` |
-| `synthesis/`    | Findings and report assembly | Report assembly - `synthesis/README.md`                                                                            |
-| `translations/` | Report languages             | Only when the report language is not English - `translations/README.md`                                            |
-| `references/`   | Lookup tables                | Intake, assessment, and report writing when the stack or finding type requires - `references/README.md`            |
-| `assets/`       | Bundled applications         | `assets/visualisation-shell.html` for the visualisation build, `assets/history-pipeline/` for the dataset run      |
-| `scripts/`      | Report-production tooling    | `scripts/README.md` for tool classes, usage, and validation order                                                  |
-| `tests/`        | Tool contract tests          | Skill maintenance only                                                                                             |
+| Directory       | Role                            | Load                                                                                                                     |
+|-----------------|---------------------------------|--------------------------------------------------------------------------------------------------------------------------|
+| `principles/`   | Rules of evaluation             | Every audit, hunt, or review - `principles/README.md`                                                                    |
+| `process/`      | Audit process                   | The routed procedure and the phase files it names - `process/README.md`                                                  |
+| `assessment/`   | Assessment categories           | Only files matching the system under audit, conditional files on their inclusion criteria - `assessment/README.md`       |
+| `synthesis/`    | Findings and report assembly    | Report assembly - `synthesis/README.md`                                                                                  |
+| `translations/` | Report languages                | Only when the report language is not English - `translations/README.md`                                                  |
+| `references/`   | Lookup tables                   | Intake, assessment, and report writing when the stack or finding type requires - `references/README.md`                  |
+| `instructions/` | Ready-to-use agent instructions | Only on demand - the list operation or a named instruction set, never during audit operations - `instructions/README.md` |
+| `assets/`       | Bundled applications            | `assets/visualisation-shell.html` for the visualisation build, `assets/history-pipeline/` for the dataset run            |
+| `scripts/`      | Report-production tooling       | `scripts/README.md` for tool classes, usage, and validation order                                                        |
+| `tests/`        | Tool contract tests             | Skill maintenance only                                                                                                   |
 
 Timing is armed by default on every operation - close the response with a separate paragraph carrying `<description> operation took <m:ss>`. Naming `no timing` or an equivalent opt-out disarms it for that request only.
 

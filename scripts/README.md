@@ -20,10 +20,10 @@ All scripts require Python 3.8 or later (the walrus operator is used in `check-c
 | Section                   | Line |
 |---------------------------|------|
 | Tool Classes              | 30   |
-| Commands                  | 271  |
-| Validation Order          | 310  |
-| Limitations               | 321  |
-| Document-Formatting Tools | 333  |
+| Commands                  | 273  |
+| Validation Order          | 313  |
+| Limitations               | 324  |
+| Document-Formatting Tools | 336  |
 
 Read only the sections relevant to the task.
 
@@ -247,6 +247,8 @@ It reads the dataset as data and exits non-zero listing every violation found.
 
 `pack-visualisation.py` compiles a `history.json` dataset into one self-contained HTML visualisation - it reads the bundled viewer shell (`assets/visualisation-shell.html`), replaces the dataset anchor with a `window.HISTORY_DATA` payload built from the dataset, and writes a single file that opens over `file://` with no server and no siblings.
 
+With `--split <directory>` it instead writes the split arrangement - the shell copied verbatim as `index.html` with its dataset anchor intact, plus `history.js` and `history.json` siblings - so later rebuilds refresh only the data files in place, and the mode combines with neither `--out` nor `--shim`.
+
 The tool runs the sibling `validate-history.py` as its entry gate and refuses a dataset that fails the registry contract, pointing at `repair-history.py` - a missing validator warns and proceeds because `.tmp.` workspace copies run without siblings.
 
 `--layout`, `--theme`, and `--palette` stamp resolved view overrides into the embedded copy only - the source dataset stays untouched.
@@ -294,6 +296,7 @@ python scripts/map-translation.py path/to/AUDYT.md --rules translations/polish-l
 python scripts/check-translation.py path/to/AUDYT.md [--max-words 40] [--rules translations/polish-language.md]
 python scripts/finalize-report.py [--polish] [--skill-root path/to/lens-skill] path/to/AUDIT.md
 python scripts/pack-visualisation.py --history path/to/history.json [--out path/to/out.html] [--layout id] [--theme id] [--palette id] [--shim path/to/history.js] [--check]
+python scripts/pack-visualisation.py --history path/to/history.json --split path/to/docs/history [--layout id] [--theme id] [--palette id] [--check]
 python scripts/extract-visualisation.py --html path/to/city.html [--out path/to/history.json] [--check]
 python scripts/repair-history.py path/to/history.json [--out path/to/fixed.json] [--check]
 python scripts/continue-history.py plan --prior path/to/old.html --repo path/to/repo [--ref HEAD] [--out plan.json]

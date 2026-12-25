@@ -242,6 +242,6 @@ Every Health Dashboard section carries: `Risk Map`, `Scorecard Summary`, `Team &
 
 ### Validation Protocol
 
-Rows `PAR-1` through `PAR-33` in fixed order.
+Rows `PAR-1` through `PAR-36` in fixed order.
 
 <!-- contract:end -->

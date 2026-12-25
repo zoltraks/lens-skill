@@ -35,6 +35,9 @@ Each census entry records the literal command, the manifest line that declares i
 
 Under `executed-readonly` or `executed-commands` the census becomes the proposed commission set.
 
+The census also captures the subject's documented execution constraints - a testing document that demands serial compiler invocations, a provisioning order, or an environment variable the suite requires.
+Those constraints bind the audit's own commissioned runs exactly as they bind the project - recording them at census time is what keeps the constraint from being read and then violated anyway.
+
 The free-text commission follow-up presents the enumerated set with the readiness-relevant entries marked, and the user confirms, narrows, or replaces it.
 
 An answer of "all" or an empty answer commissions the proposed set - the auditor never silently narrows a commissioned executed-commands mode back to a default loop.

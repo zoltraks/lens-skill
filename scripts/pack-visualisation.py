@@ -16,6 +16,7 @@ Usage:
   python scripts/pack-visualisation.py --history h.json --out build/city.html
   python scripts/pack-visualisation.py --history h.json --layout islands --theme dark --palette green
   python scripts/pack-visualisation.py --history h.json --shim js/history.js
+  python scripts/pack-visualisation.py --history h.json --split docs/history
   python scripts/pack-visualisation.py --history h.json --shell alt.html --check
 """
 import argparse
@@ -127,6 +128,9 @@ def main() -> None:
     ap.add_argument("--palette", default=None, help="view palette override")
     ap.add_argument("--shim", default=None,
                     help="also emit the file:// JavaScript twin at this path")
+    ap.add_argument("--split", default=None,
+                    help="write the split arrangement into this directory - index.html"
+                    " shell copy, history.js, and history.json - instead of packing")
     ap.add_argument("--check", action="store_true",
                     help="verify shell anchor and dataset without writing")
     a = ap.parse_args()
@@ -147,6 +151,30 @@ def main() -> None:
         raise SystemExit(
             "pack-visualisation: shell carries no " + DATA_TAG
             + " anchor - the bundled viewer asset is stale or not a shell build")
+
+    if a.split and (a.out or a.shim):
+        raise SystemExit(
+            "pack-visualisation: --split carries its own history.js and index.html"
+            " - it combines with neither --out nor --shim")
+
+    if a.split:
+        target = Path(a.split)
+        view = data.get("view") or {}
+        note = "view layout=%s theme=%s palette=%s" % (
+            view.get("layout", "-"), view.get("theme", "-"), view.get("palette", "-"))
+        if a.check:
+            print("pack-visualisation: shell anchor present, dataset valid - split into",
+                  target, "-", len(data["versions"]), "versions -", note)
+            return
+        text = json.dumps(data, ensure_ascii=False, indent=1)
+        target.mkdir(parents=True, exist_ok=True)
+        (target / "index.html").write_text(html, encoding="utf-8")
+        (target / "history.json").write_text(text + "\n", encoding="utf-8", newline="\n")
+        (target / "history.js").write_text(
+            "window.HISTORY_DATA = " + text + ";\n", encoding="utf-8", newline="\n")
+        print("split -> %s (index.html shell copy, history.js, history.json - %s)"
+              % (target, note))
+        return
 
     out = Path(a.out) if a.out else Path(output_name(data))
     view = data.get("view") or {}

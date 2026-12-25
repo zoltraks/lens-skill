@@ -106,6 +106,21 @@ A finding marked `Closed` requires inspected evidence that the remediation lande
 
 A claimed fix without current evidence keeps `Open` and records the unverified claim.
 
+**Fresh-defect hunting is additive, never displaced**
+
+A re-audit is a full audit plus a comparison, not a verification pass over the prior register.
+
+The prior-finding mapping dispositions what the baseline found.
+It never frames what the current audit looks for - fresh-defect hunting, the censuses, the seam sweep, and the control-verification probes run at fresh-audit depth regardless of whether the source tree changed.
+
+Anchoring hazards to refuse:
+
+- Probing only the mechanisms the baseline's findings name - the neighboring mechanism one question away stays unprobed, and a defect class the baseline never suspected remains structurally invisible revision after revision.
+- Reading the baseline's strengths or passed criteria as established fact - they are re-derived claims, and a control the baseline credited without a probe gets probed now.
+- Treating a small or empty source delta as evidence of stasis: an unchanged tree carries every defect the previous method could not see, so a narrow delta narrows only the comparison work, never the hunting depth.
+
+When the running skill version adds assessment machinery the baseline predates - a new census, sweep, probe, or grading rule - that machinery runs in full on the current tree even when nothing else changed, and the capability-delta record names it.
+
 Every evidence anchor is re-derived from the current tree.
 
 When a previous report's anchor does not resolve and the tree is unchanged, record the correct anchor and flag the prior citation as an evidence correction per `synthesis/report-comparison.md`, never silently substitute it.
@@ -127,4 +142,4 @@ Write the new report to a revision-numbered file such as `AUDIT-1.1.md` and reco
 
 When `git diff` or the file inventory shows no source delta since the previous report, the mandatory reading narrows: format, comparison, parity, style, and evaluation files plus the synthesis files for sections the report carries.
 
-Category assessment files load only for categories with new or changed findings.
+Category assessment files load only for categories with new or changed findings - the narrowing governs document loading, never assessment depth: the fresh-defect hunting rule above still runs the censuses, the seam sweep, and the control-verification probes at full depth, because an unchanged tree carries every defect the previous method could not see.

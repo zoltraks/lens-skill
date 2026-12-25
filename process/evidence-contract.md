@@ -6,7 +6,7 @@
 
 > **Key items:** lazy resource resolution
 
-Use the verification plan and evidence ledger in `process/audit-workflow/evidence-gathering.md` for every audit and every review - the audit never builds, tests, or executes the project, while under the `executed-readonly` evidence mode it may additionally run commissioned non-mutating analyzers, and under `executed-commands` commissioned non-mutating commands run per `references/topics/execution-isolation.md` and are recorded in the Executed Evidence.
+Use the verification plan and evidence ledger in `process/audit-workflow/evidence-gathering.md` for every audit and every review - the audit never builds, tests, or executes the project, while under the `executed-readonly` evidence mode it may additionally run commissioned non-mutating analyzers, and under `executed-commands` commissioned non-mutating commands run per `references/topics/execution-isolation.md` - reproduction harnesses per `references/topics/controlled-reproduction.md` - and are recorded in the Executed Evidence.
 
 All evidence comes from inspected repository contents: source, configuration, build scripts, documentation, and committed artifacts.
 

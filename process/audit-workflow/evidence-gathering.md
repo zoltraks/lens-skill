@@ -16,24 +16,25 @@ On completion, proceed to `process/audit-workflow/category-assessment.md`.
 
 | Section                                           | Line | What it covers                                    |
 |---------------------------------------------------|------|---------------------------------------------------|
-| Evidence Gathering                                | 40   | Evidence Gathering                                |
-| Organization Model                                | 48   | Organization Model                                |
-| Cross-boundary Traces                             | 54   | Cross-boundary Traces                             |
-| Per-entry-point Operation Matrix                  | 68   | Per-entry-point Operation Matrix                  |
-| Advertised-capability Reality Check               | 77   | Advertised-capability Reality Check               |
-| Toolchain Compatibility Check                     | 84   | Toolchain Compatibility Check                     |
-| Verification Control-plane Census                 | 90   | Verification control-plane census                 |
-| Correctness Defect Census                         | 102  | Correctness Defect Census                         |
-| Lifecycle And Defaults Sweep                      | 112  | Lifecycle And Defaults Sweep                      |
-| Collected Evidence Coverage                       | 166  | Collected Evidence Coverage                       |
-| Read-depth Floor                                  | 179  | Read-depth Floor                                  |
-| Check-execution Reconciliation                    | 187  | Check-execution Reconciliation                    |
-| Candidate And Check Coverage                      | 199  | Candidate And Check Coverage                      |
-| Shared Evidence Capture (`work/audit-model.json`) | 236  | Shared Evidence Capture (`work/audit-model.json`) |
-| Verification Plan                                 | 255  | Verification Plan                                 |
-| No Execution                                      | 293  | No Execution                                      |
-| Evidence Ledger                                   | 311  | Evidence Ledger                                   |
-| Claim And Evidence Traceability                   | 342  | Claim And Evidence Traceability                   |
+| Evidence Gathering                                | 41   | Evidence Gathering                                |
+| Organization Model                                | 49   | Organization Model                                |
+| Cross-boundary Traces                             | 55   | Cross-boundary Traces                             |
+| Seam-composition Sweep                            | 69   | Seam grading per hazard class                     |
+| Per-entry-point Operation Matrix                  | 82   | Per-entry-point Operation Matrix                  |
+| Advertised-capability Reality Check               | 91   | Advertised-capability Reality Check               |
+| Toolchain Compatibility Check                     | 98   | Toolchain Compatibility Check                     |
+| Verification Control-plane Census                 | 104  | Verification control-plane census                 |
+| Correctness Defect Census                         | 116  | Correctness Defect Census                         |
+| Lifecycle And Defaults Sweep                      | 126  | Lifecycle And Defaults Sweep                      |
+| Collected Evidence Coverage                       | 180  | Collected Evidence Coverage                       |
+| Read-depth Floor                                  | 193  | Read-depth Floor                                  |
+| Check-execution Reconciliation                    | 201  | Check-execution Reconciliation                    |
+| Candidate And Check Coverage                      | 213  | Candidate And Check Coverage                      |
+| Shared Evidence Capture (`work/audit-model.json`) | 250  | Shared Evidence Capture (`work/audit-model.json`) |
+| Verification Plan                                 | 269  | Verification Plan                                 |
+| No Execution                                      | 307  | No Execution                                      |
+| Evidence Ledger                                   | 325  | Evidence Ledger                                   |
+| Claim And Evidence Traceability                   | 356  | Claim And Evidence Traceability                   |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -64,6 +65,19 @@ Record the trace itself as evidence so conformance or absence claims cite traced
 For each advertised workflow named by the domain profile, trace the declared path through its producer and consumer hops and record conforming and failing hops.
 
 Advertised workflows come from the documentation and the profile, not only from observed code.
+
+## Seam-composition Sweep
+
+Representation tracing covers what crosses a boundary.
+It does not cover what the composition does.
+
+On a code-bearing subject of more than one component, run the seam census and grading per `references/topics/seam-composition.md`: enumerate the component pairs where one side triggers the other's mutating, destructive, security-relevant, or lifecycle action, grade each mandatory row against its hazard classes, and record every seam verdict in the evidence ledger.
+
+A `DEFEATED` verdict is a finding whose severity grades by what the composition destroys or exposes, and it disqualifies every criterion that credited the composition.
+
+A mechanism belonging to an ungraded seam never enters the strengths register - the strength-inversion rule in `references/topics/seam-composition.md` applies.
+
+Seam rows the evidence budget leaves unexamined are recorded limitations naming the seam, never silent omissions.
 
 ## Per-entry-point Operation Matrix
 

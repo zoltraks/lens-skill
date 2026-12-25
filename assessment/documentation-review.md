@@ -22,11 +22,11 @@ Assess whether documentation exists and matches the code, not its prose style.
 | Support Continuity                  | 77   |
 | Community Health Files              | 99   |
 | Documented-Claim Verification       | 107  |
-| Duplicate-Document Drift            | 128  |
-| Agent-Facing Documentation          | 136  |
-| Status Criteria                     | 143  |
-| Common Risks                        | 150  |
-| What Raises Confidence              | 157  |
+| Duplicate-Document Drift            | 144  |
+| Agent-Facing Documentation          | 152  |
+| Status Criteria                     | 159  |
+| Common Risks                        | 166  |
+| What Raises Confidence              | 173  |
 
 Read only the sections relevant to the task.
 
@@ -125,6 +125,22 @@ The embedded-code check diffs normative and reference code blocks inside documen
 Classify each passage as normative design, illustrative pseudocode, or a current-implementation excerpt before proposing correction:
 an excerpt that drifted is a documentation defect, while a normative requirement the code violates is an implementation defect.
 
+**Contradiction Escalation**
+
+A contradiction between a normative document and the code has two sides, and the audit grades both before classifying anything.
+
+The document side is drift: the text no longer describes the system.
+
+The behavior side is the operative question: measured against the documented intent, what does the actual behavior cost - a startup that continues degraded where the document says it halts, a default that weakens isolation where the document promises containment, a lifecycle the document orders one way and the code orders another.
+
+A contradiction never closes as documentation drift alone until the behavior side is graded:
+
+- When the behavior matches the documented intent and only the text is wrong, the finding is documentation drift graded as a documentation defect.
+- When the behavior violates the documented intent, the finding is an implementation defect whose severity derives from what the behavior costs - the spec-violation severity rule in `process/readiness-scoring.md` applies, and the finding cites both the document clause and the behavioral evidence.
+- When which side is wrong is undetermined, the finding records both readings and grades severity by the worse one - an unresolved contradiction is never defaulted to the cheaper side.
+
+Normative documents for this rule include requirements documents, design and concept documents that state behavioral guarantees, documented invariants, and operator-facing behavior contracts - not marketing prose or aspirational roadmaps, whose overreach is a documentation-quality observation instead.
+
 ## Duplicate-Document Drift
 
 When two documents carry the same name or the same purpose in different locations, diff their content.
@@ -163,4 +179,4 @@ When those assessments report drift in agent-facing documents, record it there a
 
 Mark each missing signal explicitly rather than inferring its presence.
 
-Treat documentation that contradicts the code as a drift finding, not as present documentation.
+Treat documentation that contradicts the code through the Contradiction Escalation above - the drift classification is the residue after the behavior side is graded, never the first stop.

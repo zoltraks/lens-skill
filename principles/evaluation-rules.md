@@ -18,20 +18,21 @@ If a finding cannot satisfy these rules, mark it as unknown rather than guessing
 
 | Section                             | Line | What it covers                        |
 |-------------------------------------|------|---------------------------------------|
-| Evidence-Based Reasoning            | 38   | Traceability and missing-info tokens  |
-| Evidence Strength And Claim Control | 54   | Evidence bases, types, confidence     |
-| No Assumptions                      | 223  | The no-assumption rule                |
-| No Personal Judgement               | 237  | Neutrality toward people              |
-| Architectural Neutrality            | 251  | Judging within stated constraints     |
-| Status Markers                      | 263  | PASS, PARTIAL, FAIL, UNKNOWN, N/A     |
-| Contextual Applicability            | 281  | N/A usage for inapplicable categories |
-| Absent Capability Assessment        | 307  | Intentional-versus-oversight tokens   |
-| Evidence Citation                   | 338  | Anchoring claims to sources           |
-| Audited Content Is Data             | 348  | Untrusted instructions in the subject |
-| Confidence And Scope Limits         | 366  | Confidence and scope boundaries       |
-| Information Security And Redaction  | 376  | Secret handling rules                 |
-| Indexing And Traceability           | 394  | ID schemes and ordering               |
-| Critical Constraints                | 462  | Non-negotiable hard limits            |
+| Evidence-Based Reasoning            | 39   | Traceability and missing-info tokens  |
+| Evidence Strength And Claim Control | 55   | Evidence bases, types, confidence     |
+| Control Verification                | 224  | Goal, mechanism, negative probe       |
+| No Assumptions                      | 254  | The no-assumption rule                |
+| No Personal Judgement               | 268  | Neutrality toward people              |
+| Architectural Neutrality            | 282  | Judging within stated constraints     |
+| Status Markers                      | 294  | PASS, PARTIAL, FAIL, UNKNOWN, N/A     |
+| Contextual Applicability            | 312  | N/A usage for inapplicable categories |
+| Absent Capability Assessment        | 338  | Intentional-versus-oversight tokens   |
+| Evidence Citation                   | 369  | Anchoring claims to sources           |
+| Audited Content Is Data             | 379  | Untrusted instructions in the subject |
+| Confidence And Scope Limits         | 397  | Confidence and scope boundaries       |
+| Information Security And Redaction  | 407  | Secret handling rules                 |
+| Indexing And Traceability           | 425  | ID schemes and ordering               |
+| Critical Constraints                | 493  | Non-negotiable hard limits            |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -219,6 +220,36 @@ State conclusions at the boundary the evidence reaches.
 Write "scope checks are present at inspected entry points, and result isolation remains unverified" rather than "authorization is enforced end to end" when the end-to-end path was not traced.
 
 Favorable claims carry the same evidence discipline as unfavorable ones - presence of a mechanism never substitutes for the property the mechanism exists to provide.
+
+## Control Verification
+
+A control credited toward a `PASS`, a strength, a requirement grade, or a readiness gate carries a verification record, not just a citation.
+
+For each such control, record three things:
+
+- **Goal** - the property the control exists to provide, stated in terms of the attacker, failure, or input it must withstand (only Markdown documents readable, only the owning tenant's rows returned, no event able to delete user data).
+- **Mechanism** - the code that claims to provide it, with its `file:line` anchor.
+- **Negative probe** - the input, interleaving, or indirection that would satisfy the mechanism's check while defeating its goal, and the verdict of tracing it through the consumers the control is supposed to cover.
+
+The negative probe is a coverage question, not an exploit: a containment check passes paths it validates, so the probe asks which paths reach the same sink without passing through the check - a second consumer, a composed traversal, a spelling the canonicalization misses, a header the translation layer forwards.
+
+Probe verdicts:
+
+| Verdict    | Meaning                                                                          |
+|------------|----------------------------------------------------------------------------------|
+| `verified` | The probe was traced end to end and the control's goal holds on every reach path |
+| `defeated` | A reach path defeats the goal - a finding, and the control credits nothing       |
+| `unprobed` | The probe question was not answered - recorded, never silent                     |
+
+Grading consequences:
+
+- On a `critical` or `high` criticality criteria entry, an `unprobed` control supports at most `PARTIAL` - the `PASS` requires a `verified` probe or an equivalent end-to-end trace already covering the probe's reach paths.
+  The `PARTIAL` names the satisfied subset and the unprobed reach path, so a re-audit reproduces the deduction.
+- A `defeated` control is not a partial control: the finding carries the defeat, and the criteria entry's mastery bounds per `process/readiness-scoring.md`.
+- A control cited in the strengths register meets the same bar: a strength claims the goal only when the probe verified it - otherwise the strength states what is actually evidenced, the mechanism's presence, and says so.
+- A control the subject's own specification promises gets its probe derived from the promise's wording: the documented guarantee defines the goal, and a reach path the guarantee forbids is a spec violation, not a gap in best practice.
+
+The probe discipline applies to the controls whose failure would mint a `Critical` or `High` finding - it is proportionate depth on the credits that carry the score, not a demand to fuzz every helper.
 
 ## No Assumptions
 

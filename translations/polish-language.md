@@ -1886,7 +1886,7 @@ A `Podstawa pochodzenia` field takes `Wskazana`, never `Wskazane` - the governed
 
 `Zastosowany` is the only governed PAR result token - the impersonal `Zastosowano` never appears.
 
-The `Protokół walidacji` carries rows `PAR-1` through `PAR-20` in fixed order.
+The `Protokół walidacji` carries rows `PAR-1` through `PAR-36` in fixed order.
 
 `PAR-18` renders `N/D` under `Styl raportu: Usterki` or `przegląd` - neither style carries a `Klasyfikacja zaleceń` section, and `PAR-20` renders `N/D` under `Usterki`, which never runs the structure assessment.
 

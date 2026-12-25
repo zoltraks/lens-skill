@@ -17,13 +17,13 @@ Apply `principles/evaluation-rules.md` throughout.
 | Separate Decision Outputs | 30   | Category status vs dimension score |
 | Criteria Inputs           | 48   | Criteria Inputs guidance           |
 | Dimension Scoring         | 69   | Dimension Scoring guidance         |
-| Scoring Policy 3          | 157  | Scoring Policy 3 guidance          |
-| Overall Score             | 180  | Overall Score guidance             |
-| Confidence                | 204  | Confidence guidance                |
-| Maturity Levels           | 222  | Maturity Levels guidance           |
-| Readiness Gates           | 240  | Readiness Gates guidance           |
-| Required Summary Fields   | 290  | Required Summary Fields guidance   |
-| Multi-Project Rules       | 303  | Multi-Project Rules guidance       |
+| Scoring Policy 3          | 171  | Scoring Policy 3 guidance          |
+| Overall Score             | 194  | Overall Score guidance             |
+| Confidence                | 218  | Confidence guidance                |
+| Maturity Levels           | 236  | Maturity Levels guidance           |
+| Readiness Gates           | 254  | Readiness Gates guidance           |
+| Required Summary Fields   | 304  | Required Summary Fields guidance   |
+| Multi-Project Rules       | 317  | Multi-Project Rules guidance       |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -142,9 +142,23 @@ Severity and conformance anchor two further rules:
 - A control the subject's own documentation, specification, or contract promises but the code does not implement is a spec violation - its severity grades against the documented promise, not against generic best practice.
 - A deviation from the subject's own development standards is a conformance finding even when the deviation is otherwise defensible - governance evidence weighs on its own.
 
+**Severity floors**
+
+Some defect classes grade by what they destroy or expose, never by mechanism size or by how local the defective code looks:
+
+- An automated path that can destroy, overwrite, or corrupt user data or shared state without detection - a watcher, synchronizer, scheduler, migration, or cleanup job whose defect deletes or silently alters content - grades at least `High`.
+  When the destruction violates the system's documented core guarantee - the promise that a given store, file tree, or record set is the source of truth, or that synchronization preserves content - the floor is `Critical`.
+- A reach path that exposes credentials, secrets, or another tenant's data to a lesser-privileged principal grades at least `High` even when the exposure requires a crafted request - the crafted request is the attacker's normal operating mode, not a mitigating condition.
+- A defect that converts a diagnostic or operational toggle into behavior change - verbosity flags, tracing, or maintenance modes altering request outcomes - grades by the worst outcome it can produce, not by the toggle's obscurity.
+- Severity grading asks what the defect costs the operator who did everything right: a defect reachable only through a documented, default, or encouraged workflow carries no likelihood discount.
+
+The floor is a minimum, not a ceiling - reachability, blast radius, and recoverability grade upward from it.
+
 **Functional-defect gates**
 
 A documented or advertised capability that the code does not implement - a supported workflow that fails end to end, a stub behind an advertised feature, a builder image that cannot compile the code is a spec violation and a hard readiness gate.
+
+The gate extends to documented core invariants: a guarantee the specification makes about data integrity, isolation, or lifecycle behavior that the implementation violates gates readiness the same way an unimplemented capability does, because the operator's trust decision rests on the guarantee, not on the feature list.
 
 While such a gate stays open the readiness state is `Not ready` or `Pending evidence` regardless of dimension scores, and its dimension is capped per the finding's severity.
 

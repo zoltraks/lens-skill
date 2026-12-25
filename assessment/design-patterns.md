@@ -15,7 +15,9 @@ Apply `principles/evaluation-rules.md` throughout.
 
 Name patterns from observable code, not from intent.
 
-A pattern that fits the stated context is a strength, a pattern applied inconsistently or where it adds no value is an anti-pattern.
+A pattern that fits the stated context is a strength only when its contract holds: the benefit a pattern exists to provide - decoupling, coalescing, substitutability, controlled access - is claimed only after the composition that uses it is verified, per the control-verification discipline in `principles/evaluation-rules.md` and the seam-grading rule in `references/topics/seam-composition.md`.
+A mechanism matched by name alone - a debounce that does not coalesce, a circuit breaker nothing can trip, a filter with an unfiltered sibling path - is a pattern-shaped mechanism, not the pattern's benefit, and never scores as a strength.
+A pattern applied inconsistently or where it adds no value is an anti-pattern.
 
 ## When This Applies
 
@@ -38,6 +40,7 @@ For each pattern in use, assess:
 - **Presence**: where the pattern appears, anchored to a file or type.
 - **Fitness**: whether the pattern fits the problem and the stated constraints.
 - **Consistency**: whether the pattern is applied uniformly or only in some places.
+- **Contract**: the property the pattern exists to provide, and whether the composition using it actually holds that property - matched mechanism shape is not contract conformance.
 - **Injectability**: for behavioral patterns such as Strategy, whether the variant is injected or hardcoded.
 
 ## Evidence To Look For

@@ -20,7 +20,7 @@ On completion, proceed to `process/audit-workflow/evidence-gathering.md`.
 | Domain Profile                       | 39   |
 | Audit Purpose And Verification Scope | 48   |
 | Inventory And Classification         | 88   |
-| Criteria Planning                    | 96   |
+| Criteria Planning                    | 101  |
 
 Read only the sections relevant to the task.
 
@@ -67,7 +67,7 @@ Under `executed-readonly` evidence mode the agent may additionally run the non-m
 
 Under `executed-commands` evidence mode the agent may additionally run the commissioned non-mutating commands the user named - tests, builds, lint, typecheck, coverage, isolated reproduction harnesses - while the subject is still never deployed, mutated, or connected to live systems.
 
-Commissioned commands follow `references/topics/execution-isolation.md`: the environment census, isolation recipe, bounded inputs, proxy labeling, harness disclosure, failure-output mining, and result triage apply to every executed record.
+Commissioned commands follow `references/topics/execution-isolation.md`: the environment census, isolation recipe, bounded inputs, proxy labeling, harness disclosure, failure-output mining, result triage, run orchestration, and interference invalidation apply to every executed record, and commissioned reproduction harnesses follow the scenario, timing, counter-hypothesis, and synthetic-data methodology in `references/topics/controlled-reproduction.md`.
 
 The project itself is still never run outside the commissioned set, no tool is installed or upgraded for the audit unless commissioned, and every executed command lands in the Executed Evidence - or the Execution Register under `Report Style: Review` - per `process/report-format/report-closing.md`.
 
@@ -86,6 +86,11 @@ For readiness audits, identify required evidence before judging readiness:
 documented build and test results, dependency manifests and lockfiles, committed scan reports, and operational recovery documentation.
 
 ## Inventory And Classification
+
+Treat the working tree as volatile evidence: other actors - parallel agent sessions, the requester, automation - can modify it during the audit.
+At intake, check for concurrent activity (process listings for builds or verification running in the target tree, modification timestamps against the session start) and record what is found.
+When commissioned execution or intensive reading is planned, freeze the assessed state as an export of the committed tree (`git archive` at the recorded commit) into the audit scratch area instead of reading the volatile working tree, and run every later read, build, and test against that frozen copy.
+At the end of the audit re-check the original tree for drift, report any delta as a scope limitation, and name whether files material to findings changed.
 
 Enumerate every in-scope source file into the model's `inventory[]` before sampling.
 

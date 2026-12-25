@@ -84,8 +84,8 @@ Statuses: `pending` (registered, not yet consolidated), `distilled` (consolidate
 | references/methodology/ai-provenance.md      | 647  | Methodology sources                              |
 | Advisory and tooling context                 | 666  | Cross-cutting sources                            |
 | Session-Derived Files                        | 674  | Corpus files built from session knowledge        |
-| Unresolved And Alternate Addresses           | 690  | Fetch failures and working alternates            |
-| Maintenance                                  | 709  | Row-addition and canonicalization rules          |
+| Unresolved And Alternate Addresses           | 692  | Fetch failures and working alternates            |
+| Maintenance                                  | 711  | Row-addition and canonicalization rules          |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -679,6 +679,8 @@ These corpus files consolidate session knowledge rather than fetched sources.
 |-------------------------------------------------|-----------------------------------------------------------------------------|-----------|
 | `references/topics/evidence-recipes.md`         | Audit-session mechanical evidence patterns                                  | distilled |
 | `references/topics/execution-isolation.md`      | Audit-session commissioned-execution procedure                              | distilled |
+| `references/topics/controlled-reproduction.md`  | Audit-session reproduction-harness methodology                              | distilled |
+| `references/topics/seam-composition.md`         | Audit-session component-seam assessment methodology                         | distilled |
 | `references/topics/deployment-ssh.md`           | Audit-session SSH/SCP deployment knowledge                                  | distilled |
 | `references/topics/license-evidence.md`         | Per-ecosystem license evidence locations                                    | distilled |
 | `references/topics/standards-anatomy.md`        | Maintainer-supplied engineering-standard corpora anatomy                    | distilled |

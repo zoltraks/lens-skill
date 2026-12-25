@@ -139,6 +139,57 @@ class TestPackVisualisation(unittest.TestCase):
             self.assertTrue(twin.startswith("window.HISTORY_DATA = {"))
             self.assertEqual(len(twin.strip().splitlines()), 1)
 
+    def test_split_writes_three_file_arrangement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            history = root / "history.json"
+            history.write_text(json.dumps(_dataset(
+                view={"layout": "square", "theme": "dark", "palette": "blue"})), encoding="utf-8")
+            target = root / "docs" / "history"
+            result = subprocess.run(
+                [sys.executable, str(SCRIPTS / "pack-visualisation.py"),
+                 "--history", str(history), "--split", str(target),
+                 "--layout", "islands"],
+                capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            index = (target / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<script src="history.js"></script>', index)
+            self.assertNotIn("embedded dataset", index)
+            raw = (target / "history.js").read_text(encoding="utf-8")
+            self.assertTrue(raw.startswith("window.HISTORY_DATA = {"))
+            payload = raw[len("window.HISTORY_DATA = "):].rstrip().rstrip(";")
+            twin = json.loads(payload)
+            canon = json.loads((target / "history.json").read_text(encoding="utf-8"))
+            self.assertEqual(twin, canon)
+            self.assertEqual(canon["view"]["layout"], "islands")
+            source = json.loads(history.read_text(encoding="utf-8"))
+            self.assertEqual(source["view"]["layout"], "square")
+
+    def test_split_refuses_out_and_shim(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            history = Path(tmp) / "history.json"
+            history.write_text(json.dumps(_dataset()), encoding="utf-8")
+            for extra in (["--out", "x.html"], ["--shim", "x.js"]):
+                result = subprocess.run(
+                    [sys.executable, str(SCRIPTS / "pack-visualisation.py"),
+                     "--history", str(history), "--split", str(Path(tmp) / "s")] + extra,
+                    capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("combines with neither", result.stderr)
+
+    def test_split_check_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            history = Path(tmp) / "history.json"
+            history.write_text(json.dumps(_dataset()), encoding="utf-8")
+            target = Path(tmp) / "split-out"
+            result = subprocess.run(
+                [sys.executable, str(SCRIPTS / "pack-visualisation.py"),
+                 "--history", str(history), "--split", str(target), "--check"],
+                capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("split into", result.stdout)
+            self.assertFalse(target.exists())
+
     def test_registry_gate_refuses_violating_dataset(self):
         data = _dataset()
         data["versions"][0]["changelog_items"] = [{"sha": "abc"}]

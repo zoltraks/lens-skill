@@ -26,6 +26,7 @@ Use `SKILL.md` as the resource router and follow it when deciding which files to
 | `synthesis/`    | Report sections for findings, risks, scoring, and actions    |
 | `references/`   | Taxonomies, schemas, and lookup guidance                     |
 | `translations/` | Per-language report rendering and terminology                |
+| `instructions/` | Ready-to-use standalone agent instruction documents          |
 | `scripts/`      | Report-production and skill-maintenance scripts              |
 | `tests/`        | Focused `unittest` contract tests for the scripts            |
 | `evals/`        | Behavioral regression prompts and expectations               |
@@ -85,6 +86,8 @@ Each router entry states what the file covers and when to load it.
 A resource counts as registered in a document when its filename appears there, or when an ancestor directory appears as a backticked `path/` token, and `scripts/validate-skill.py` enforces both cases.
 
 Files inside a directory registered by token, such as the corpus directories, are indexed by `references/source-catalog.md` rather than listed individually in `SKILL.md`.
+
+A new or renamed operation registers in the same change set across every operation surface: the operations table in `SKILL.md`, the canonical operations table in `process/operation-catalog.md` with its family assigned per that file's definitions, and `evals/evals.json` when the operation's behavior is observable.
 
 Mirror root-level and resource-layout changes in the `README.md` directory tree.
 

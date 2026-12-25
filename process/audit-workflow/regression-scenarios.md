@@ -135,3 +135,15 @@ These are reasoning checks, not proof of improvement from an independent model b
 | `brief` report validated with `--model`         | Summary registers cannot reconcile; `--state` alone applies                      |
 | Re-hunt closes a numbered finding               | Numbering gap maps to a `Resolved`/`Retired` row, not a defect                   |
 | Mapped copy writes a change token in lower case | Case-insensitive match accepts it, vocabulary stays canonical                    |
+| Overlapping verification runs detected          | Results voided, clean serial re-run, interference recorded                       |
+| Timing candidate negative at one window         | Window varied, trials repeated, negative never a refutation                      |
+| Offline build fails at link time                | Provisioning census, cache exposed, targeted clean, rebuild                      |
+| Permission scenario inside a user namespace     | Capability retention invalidates it, run outside the wrapper                     |
+| Reproduction harness ships with the report      | Harness plus raw logs in the evidence bundle, context recorded                   |
+| Watcher or sync triggers a delete path          | Mandatory seam row, echo-versus-perform probe, no strength credit pre-verdict    |
+| Control present, probe unasked on critical      | At most PARTIAL on the criterion, unprobed reach path named                      |
+| Green suite, doubles at every boundary          | Composition negative space named, no correctness upgrade from green alone        |
+| Spec says halt, code continues degraded         | Contradiction escalation: behavior side graded, never closed as drift alone      |
+| Automated path can silently destroy user data   | Severity floor High, Critical when a documented core guarantee breaks            |
+| Re-audit, no source delta since baseline        | Hunting depth unchanged, seam sweep and probes still run in full                 |
+| Debounce or throttle mechanism observed         | Composition participant, never a strength before the seam verdict RESISTS        |

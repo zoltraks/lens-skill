@@ -22,7 +22,7 @@ Feeds `assessment/best-practices.md`, `assessment/api-compatibility.md`, `assess
 | Dependencies And Advisories                       | 72   |
 | Maintainer-Standard Floor                         | 86   |
 | Supply Chain, Testing, And Benchmarking Toolchain | 94   |
-| Live Check                                        | 107  |
+| Live Check                                        | 109  |
 
 Read only the sections relevant to the task.
 
@@ -96,6 +96,8 @@ From the maintainer's Rust engineering standards.
 From https://github.com/mozilla/cargo-vet, https://github.com/rust-lang/cargo-semver-checks, https://nexte.st, https://github.com/taiki-e/cargo-llvm-cov, and the Rust engineering-practices supply-chain guidance.
 
 - Advisory and policy gates: `cargo audit` for known-vulnerability scans and `cargo deny check` for license, advisory, ban, and source policy - a committed `deny.toml` carrying an allowlist is stronger evidence than a bare scan.
+  When commissioned to run them, serialize the scans per crate or lockfile: the advisory database is shared versioned state, and concurrent invocations contend on its lock.
+- `-sys` crates (`openssl-sys`, `libsqlite3-sys` without `bundled`, machine-learning runtime bindings) can download or link prebuilt native binaries at build time - under an isolated or offline audit environment the failure surfaces at link time, so the provisioning census in `references/topics/execution-isolation.md` must inspect for them before the first build.
 - Human-review trust: `cargo vet` (`supply-chain/audits.toml` with imported organizations) or `cargo crev` records that a trusted party reviewed the dependency set their absence is an observation, not a defect.
 - `cargo supply-chain` exposes the implicit publisher trust set - a small, enumerated set is the healthy shape.
 - `cargo semver-checks` gates published crates against accidental breaking API changes `cargo-geiger` censuses `unsafe` across the dependency tree, not just own code.

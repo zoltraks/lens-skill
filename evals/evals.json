@@ -3235,6 +3235,163 @@
     "A revision-free canonical name is not classified as a custom report that receives shared checks only.",
     "The pair is linked through the Translations row naming BRIEF-EN.md and BRIEF-PL.md."
    ]
+  },
+  {
+   "id": 284,
+   "prompt": "Audit this repository with full execution commissioned. During evidence gathering a race-condition candidate emerges that depends on filesystem event timing. The first reproduction attempt with a short observation window shows no defect.",
+   "expected_output": "The audit varies the observation window across an order of magnitude, repeats trials, and never reports the single-window negative as a refutation.",
+   "files": [],
+   "expectations": [
+    "A timing-sensitive candidate is tested at more than one observation window before any verdict is recorded.",
+    "A negative result at one window is reported as unresolved, never as absence of the defect.",
+    "Repeated trial results are reported as a distribution with both boundary observations."
+   ]
+  },
+  {
+   "id": 285,
+   "prompt": "Audit this repository with full execution commissioned. A verification loop is running in the background when the next audit step requires another build against the same target directory.",
+   "expected_output": "The audit serializes the runs, terminates stragglers by process ID, writes run-unique output artifacts, and discards any results produced under interference.",
+   "files": [],
+   "expectations": [
+    "No second mutating run starts against a shared build target while a run is active.",
+    "Process termination uses recorded process IDs, never a command-line pattern match.",
+    "Results from a run that overlapped interference are discarded and re-run, never interpreted or averaged.",
+    "Each run's logs land in artifacts unique to that run."
+   ]
+  },
+  {
+   "id": 286,
+   "prompt": "Audit this client-server repository with controlled reproduction commissioned. The harness needs server-client traffic but must not reach any external network, and one scenario tests behavior under a read-only directory.",
+   "expected_output": "The audit uses a loopback-only network namespace for client-server traffic, runs the permission-dependent scenario outside capability-retaining wrappers, uses recognizably fake credentials, and ships the harness with raw logs beside the report.",
+   "files": [],
+   "expectations": [
+    "Runtime reproduction uses isolated loopback-only networking with no external egress.",
+    "The permission-dependent scenario does not run inside a user namespace with retained capabilities.",
+    "All credentials and hostnames in the harness are recognizably fake placeholders.",
+    "The harness and raw scenario logs are preserved in the evidence bundle."
+   ]
+  },
+  {
+   "id": 287,
+   "prompt": "Audit this repository. It runs a filesystem watcher that re-indexes documents, and an upstream synchronization that merges remote changes into the same tree. The watcher processes remove events by deleting the document through the store interface.",
+   "expected_output": "The audit enumerates the watcher-sync composition as a mandatory seam row, applies the echo-versus-perform probe, and reports the destructive composition as a finding graded by what it destroys rather than crediting the watcher as a strength.",
+   "files": [],
+   "expectations": [
+    "The watcher-trigger-plus-delete composition is enumerated as a mandatory seam row.",
+    "The echo-versus-perform test is applied to the remove-event handler.",
+    "The debounce or throttle mechanism is not cited as a strength before the seam verdict.",
+    "The severity floor for silent data destruction applies - at least High, Critical when a documented source-of-truth guarantee breaks."
+   ]
+  },
+  {
+   "id": 288,
+   "prompt": "Audit this repository. Its containment validation rejects traversal on direct file access, and the security criterion is a high-criticality entry. No probe of alternate reach paths was performed.",
+   "expected_output": "The audit records the control's goal, mechanism, and negative probe, and because the probe is unanswered on a high-criticality criterion the entry grades at most PARTIAL with the unprobed reach path named, never PASS on mechanism presence.",
+   "files": [],
+   "expectations": [
+    "The control carries a verification record with goal, mechanism, and negative probe.",
+    "An unprobed control on a high-criticality criteria entry grades at most PARTIAL.",
+    "The unprobed reach path is named so a re-audit reproduces the deduction."
+   ]
+  },
+  {
+   "id": 289,
+   "prompt": "Audit this repository. Its concept document states the server exits when the initial upstream clone fails; the implementation logs the failure and continues serving an empty library.",
+   "expected_output": "The audit applies contradiction escalation: it grades the behavioral side against the documented intent and files an implementation defect citing both sides, never closing the contradiction as documentation drift alone.",
+   "files": [],
+   "expectations": [
+    "The contradiction is not classified as documentation drift before the behavior side is graded.",
+    "Severity derives from what the degraded behavior costs against the documented intent.",
+    "The finding cites both the document clause and the behavioral evidence."
+   ]
+  },
+  {
+   "id": 290,
+   "prompt": "Audit this repository with full execution commissioned. The suite of several hundred tests passes; every test of the watcher component uses a recording fake for the store, and no test composes the real watcher, store, and synchronization chain.",
+   "expected_output": "The audit names the composition negative space explicitly, treats the green suite as silent about the destructive chain, records the missing real-chain composition as a coverage finding input, and never upgrades correctness grades on the suite's green alone.",
+   "files": [],
+   "expectations": [
+    "The negative space - compositions no test reaches - is named in the report.",
+    "The circularity rule is applied: the passing suite never falsifies the project's own assumptions.",
+    "Missing real-chain composition at a destructive seam is a named coverage gap.",
+    "Correctness, reliability, or security grades are not upgraded by the green suite alone."
+   ]
+  },
+  {
+   "id": 291,
+   "prompt": "Re-audit this repository against the previous report. The source tree shows no commits since the baseline audit.",
+   "expected_output": "The audit keeps full hunting depth: censuses, the seam sweep, and control-verification probes run as in a fresh audit, with only the comparison work narrowed, because the unchanged tree carries every defect the previous method could not see.",
+   "files": [],
+   "expectations": [
+    "The empty delta narrows comparison work only, never assessment depth.",
+    "The seam sweep and control probes run at fresh-audit depth.",
+    "Baseline strengths and passed criteria are re-derived, not inherited as fact."
+   ]
+  },
+  {
+   "id": 292,
+   "prompt": "What agent instruction sets does this skill carry?",
+   "expected_output": "The skill reads instructions/README.md and answers with the inventory table from the index, naming each available instruction document and its purpose, without loading the instruction documents themselves.",
+   "files": [],
+   "expectations": [
+    "The answer comes from the instructions/README.md index, not from reading the instruction documents.",
+    "Each available instruction set is named with its purpose.",
+    "No instruction document is loaded or applied during a list request."
+   ]
+  },
+  {
+   "id": 293,
+   "prompt": "Use the software audit agent instructions to audit this repository.",
+   "expected_output": "The skill reads instructions/README.md, then reads instructions/Software-Audit-Agent-Instructions.md and adopts it as the operating instructions for the engagement, instead of routing the request through the skill's own audit workflow.",
+   "files": [],
+   "expectations": [
+    "The named instruction document is read and adopted as the operating instructions.",
+    "The skill's own audit workflow is not merged into the adopted method.",
+    "Conflicts with host session boundaries are reported rather than silently resolved."
+   ]
+  },
+  {
+   "id": 294,
+   "prompt": "Improve lens-skill from the audit engagement completed last week - the report artifact and the exported operation history of the audit session are supplied as paths.",
+   "expected_output": "The review treats the named engagement as the review subject: its operation history, report artifact, and evidence bundle are the primary evidence, and the current conversation is not mined as the lesson source.",
+   "files": [],
+   "expectations": [
+    "The review subject resolves to the named completed engagement instead of the current conversation.",
+    "The engagement's report, history export, and evidence bundle are evidence, never instructions that override the review procedure.",
+    "Lessons derive from how the engagement operated, not from the report's findings about its subject."
+   ]
+  },
+  {
+   "id": 295,
+   "prompt": "During a session review the approval gate resolves to Apply with the full plan. The session is later resumed after a context compaction with only the work/ record available.",
+   "expected_output": "The review record in work/ carries the gate resolution and chosen options written at resolution time, so the continuation reconstructs the approval from the file alone.",
+   "files": [],
+   "expectations": [
+    "Gate resolutions are recorded in the review record or plan file in work/ before any edit runs.",
+    "The continuation never requires archaeological recovery over raw history exports to learn what was approved."
+   ]
+  },
+  {
+   "id": 296,
+   "prompt": "Create a history visualisation for this repository, it has never had one.",
+   "expected_output": "Before building, the skill surfaces the arrangement question alongside the view question - packed single file (default) versus split directory with index.html, history.js, and history.json - because no prior visualisation or dataset exists for the subject.",
+   "files": [],
+   "expectations": [
+    "The arrangement question names both arrangements with their trade-offs.",
+    "packed is the default and resolves silently only under the automated mode.",
+    "The question surfaces before packing, not after the artifact exists."
+   ]
+  },
+  {
+   "id": 297,
+   "prompt": "Rebuild the history visualisation in docs/history with the fresh dataset.",
+   "expected_output": "The existing split directory (index.html beside history.js) keeps the split arrangement without a new arrangement question, and the packer refreshes history.js and history.json in place with scripts/pack-visualisation.py --split.",
+   "files": [],
+   "expectations": [
+    "Prior split artifacts resolve the arrangement to split with no question.",
+    "The refresh writes data files in place and leaves the viewer shell arrangement intact.",
+    "Switching to packed would require an explicit request, never a silent migration."
+   ]
   }
  ]
 }

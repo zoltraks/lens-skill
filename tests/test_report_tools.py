@@ -316,14 +316,14 @@ class TestValidateReport(unittest.TestCase):
             self.validator.check_section_structure(project, fences), []
         )
 
-    def test_par_bound_is_thirty_three(self):
-        rows = "## Validation Protocol\n\n" + "".join(f"| PAR-{n} | Pass | x |\n" for n in range(1, 34))
+    def test_par_bound_is_thirty_six(self):
+        rows = "## Validation Protocol\n\n" + "".join(f"| PAR-{n} | Pass | x |\n" for n in range(1, 37))
         self.assertEqual(self.validator.check_par_rows(rows), [])
-        missing_30 = "## Validation Protocol\n\n" + "".join(f"| PAR-{n} | Pass | x |\n" for n in range(1, 33))
-        self.assertTrue(any("PAR-33" in f for f in self.validator.check_par_rows(missing_30)))
+        missing_30 = "## Validation Protocol\n\n" + "".join(f"| PAR-{n} | Pass | x |\n" for n in range(1, 36))
+        self.assertTrue(any("PAR-36" in f for f in self.validator.check_par_rows(missing_30)))
 
     def test_par_result_cells_render_check_vocabulary(self):
-        rows = "## Validation Protocol\n\n" + "".join(f"| PAR-{n} | Pass | x |\n" for n in range(1, 34))
+        rows = "## Validation Protocol\n\n" + "".join(f"| PAR-{n} | Pass | x |\n" for n in range(1, 37))
         bad = rows.replace("| PAR-3 | Pass |", "| PAR-3 | PASS |").replace(
             "| PAR-9 | Pass |", "| PAR-9 | Skipped |"
         )
@@ -633,9 +633,9 @@ class TestNewReport(unittest.TestCase):
     def setUp(self):
         self.generator = load_script("new-report.py")
 
-    def test_par_rows_cover_thirty_three(self):
-        self.assertEqual(len(self.generator.PAR_ROWS), 33)
-        self.assertIn("PAR-33", self.generator.PAR_ROWS[-1])
+    def test_par_rows_cover_thirty_six(self):
+        self.assertEqual(len(self.generator.PAR_ROWS), 36)
+        self.assertIn("PAR-36", self.generator.PAR_ROWS[-1])
 
     def test_references_scaffold(self):
         for skeleton in (
@@ -2761,7 +2761,7 @@ class TestRenderContract(unittest.TestCase):
             "run_state", "par_rows",
         ):
             self.assertIn(key, contract)
-        self.assertEqual(contract["par_rows"], 33)
+        self.assertEqual(contract["par_rows"], 36)
         self.assertNotIn("Audit Purpose", contract["doc_info"]["required"])
         self.assertIn("Audit Purpose", contract["doc_info"]["allowed"])
 

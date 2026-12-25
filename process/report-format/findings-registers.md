@@ -11,11 +11,11 @@
 | Section                       | Line | What it covers                      |
 |-------------------------------|------|-------------------------------------|
 | Strengths and What's Working  | 22   | Evidence-based positive baselines   |
-| Technical Findings            | 57   | Finding summary and detail blocks   |
-| Technical Debt Register       | 325  | Distinct accumulated debt           |
-| Risk Register                 | 367  | Cross-referenced risks              |
-| Remediation Roadmap           | 466  | Prioritized recommendations, once   |
-| Recommendation Classification | 552  | Roadmap-closing disposition classes |
+| Technical Findings            | 61   | Finding summary and detail blocks   |
+| Technical Debt Register       | 329  | Distinct accumulated debt           |
+| Risk Register                 | 371  | Cross-referenced risks              |
+| Remediation Roadmap           | 470  | Prioritized recommendations, once   |
+| Recommendation Classification | 556  | Roadmap-closing disposition classes |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -51,6 +51,10 @@ For single-sentence strengths, keep them as plain bullets:
 Do not invent strengths.
 
 Only list what is evidenced in the provided files.
+
+A strength that credits a control or a pattern claims the property the control exists to provide, so the control-verification discipline in `principles/evaluation-rules.md` applies before listing it: an unprobed control is presented as what it is - the mechanism's presence - never as the property achieved.
+
+A mechanism that belongs to an ungraded seam per `references/topics/seam-composition.md` is never a strength at all: debounce, throttle, retry, cache, and watcher mechanisms are composition participants whose benefit the seam verdict decides.
 
 Use fewer than the suggested count when evidence is thin and state the limitation.
 

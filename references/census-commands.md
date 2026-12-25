@@ -27,8 +27,8 @@ A census figure without its counting rule is not comparable across reports.
 | Identifier Shape Census | 130  |
 | Tracked Artifacts       | 148  |
 | Source Probes           | 158  |
-| Attribution Census      | 191  |
-| Anchor Precision        | 205  |
+| Attribution Census      | 195  |
+| Anchor Precision        | 209  |
 
 Read only the sections relevant to the task.
 
@@ -183,6 +183,10 @@ Each is a search pattern or file enumeration, never an executed build or test.
 | Storage-vs-writes diff | Diff the repository's `findById`-style read accessors against entities carrying tombstone flags                                                                                           | Read paths that can serve deleted rows                                                  |
 
 Count what the probe counts and record the pattern beside the figure.
+
+A probe pattern that matches tests, comments, or documentation of the pattern itself produces a meaningless total.
+Count production, test, and documentation regions separately - the file classes in the inventory already separate them - and refine the pattern before citing the figure.
+Where the subject's own lint or compiler configuration enforces the property (a denied lint, a compiler error level, a banned-API list), that enforcement configuration is stronger control evidence than any occurrence count - record it first, and let the probe confirm rather than establish.
 
 The secret-shape scan sweeps the whole tracked tree regardless of which projects the inclusion gate selected - exposure in an excluded example, test, or docs directory is still a finding in the audited tree.
 

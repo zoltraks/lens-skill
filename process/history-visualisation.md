@@ -322,7 +322,7 @@ When a prototype is commissioned it is a static multi-file application (`index.h
 
 The prototype visual language, layout, and interaction model belong to the commissioning request, not to this operation.
 
-A request to compile the produced dataset into one self-contained HTML visualisation routes to `process/visualisation-build.md`, which packs the dataset into the bundled viewer shell.
+A request to compile the produced dataset into an HTML visualisation routes to `process/visualisation-build.md`, which packs the dataset into the bundled viewer shell or writes the split arrangement.
 
 ## Verification
 

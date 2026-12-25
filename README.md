@@ -28,11 +28,11 @@
 | Report Format                      | 435  | Report structure, identifiers, and style            |
 | When To Use This Skill             | 466  | Supported requests and exclusions                   |
 | What's Inside                      | 490  | Documents, references, tools, and conditional files |
-| Document Style                     | 718  | Pointer to the style rules file                     |
-| Specification                      | 726  | Agent Skills specification conformance              |
-| Verification For Skill Maintenance | 743  | Maintenance checks and regression scenarios         |
-| License                            | 764  | License for the skill itself                        |
-| Credits                            | 770  | Authorship and attribution                          |
+| Document Style                     | 721  | Pointer to the style rules file                     |
+| Specification                      | 729  | Agent Skills specification conformance              |
+| Verification For Skill Maintenance | 746  | Maintenance checks and regression scenarios         |
+| License                            | 767  | License for the skill itself                        |
+| Credits                            | 773  | Authorship and attribution                          |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -648,6 +648,9 @@ lens-skill/
 │   ├── stacks/                            # Per-stack offline baselines, indexed in source-catalog.md
 │   ├── methodology/                       # Methodology digests, indexed in source-catalog.md
 │   └── topics/                            # Domain digests, indexed in source-catalog.md
+├── instructions/
+│   ├── README.md                          # Instruction-set index, availability and application contract
+│   └── Software-Audit-Agent-Instructions.md  # Independent blind software-engineering audit instructions
 ├── assets/
 │   ├── history-pipeline/                  # Reference dataset pipeline copied into history workspaces
 │   │   ├── README.md                      # Stages, configuration, continuation, adaptation

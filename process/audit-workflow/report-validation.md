@@ -17,7 +17,7 @@ Follow it after Synthesis.
 | Validation                   | 24   | Validation                   |
 | Typed Claim Verification     | 232  | Typed Claim Verification     |
 | Evidence And Decision Checks | 273  | Evidence And Decision Checks |
-| Double Verification          | 289  | Double Verification          |
+| Double Verification          | 290  | Double Verification          |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -272,6 +272,7 @@ Full prose-to-claim extraction is deferred because Lens report fields do not yet
 
 ## Evidence And Decision Checks
 
+- Verify every `file:line` locator mechanically against the assessed snapshot in one batched pass before the report is written, not after - a locator verified only in post-write review is a predictable correction cycle, and a wrong line number in a delivered report misroutes the engineer the finding is assigned to.
 - Reconcile all counts with their source and scope, including tests, findings, risks, and scores.
 - Ensure every `Critical` and `High` finding records a counter-check and verification limit.
 - Keep build, test, scanner, and runtime claims consistent with the evidence ledger.

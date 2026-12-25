@@ -59,6 +59,7 @@ Run the skill-maintenance checklist from `docs/CONTRIBUTING.md` before proposing
 python3 scripts/validate-skill.py .
 python3 scripts/check-references.py .
 python3 scripts/check-contents.py .
+python3 scripts/format-table.py . --check
 python3 scripts/align-comments.py <file> --check
 python3 -m unittest discover -s tests -v
 git diff --check

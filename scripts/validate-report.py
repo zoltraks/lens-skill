@@ -2018,7 +2018,7 @@ def check_type_tags(lines: list[str], fences: list[bool]) -> list[str]:
 
 
 PAR_RESULTS = ("Applied", "Pass", "N/A")
-PAR_COUNT = 33
+PAR_COUNT = 36
 
 
 def check_par_rows(text: str) -> list[str]:

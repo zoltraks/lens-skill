@@ -21,9 +21,9 @@ Design-level testability overlaps with the Dependency Inversion principle in `as
 | What To Evaluate               | 30   |
 | Evidence To Look For           | 42   |
 | Evidence Of Test Effectiveness | 57   |
-| Status Criteria                | 169  |
-| Common Risks                   | 176  |
-| What Raises Confidence         | 186  |
+| Status Criteria                | 181  |
+| Common Risks                   | 188  |
+| What Raises Confidence         | 198  |
 
 Read only the sections relevant to the task.
 
@@ -151,6 +151,18 @@ A journey whose tests exercise only doubles never saw production behavior:
 record which advertised workflows from `references/domain-profiles.md` have real-backend coverage versus double-only coverage, and which components no test touches.
 
 Test quantity is a census figure, not an adequacy statement.
+
+**Composition Verdict**
+
+A passing suite is positive evidence for exactly the compositions it exercises, and the assessment states the negative space explicitly: which production compositions no test reaches.
+
+Derive the negative space from the double map - each boundary replaced by a double everywhere it appears in tests is a composition the suite cannot detect defects in, and the report names it rather than letting a green suite imply it.
+
+The circularity rule: a project's own suite is written from the project's own assumptions, so its passing can never falsify those assumptions - executed green corroborates what inspection established, and never upgrades a correctness, reliability, or security grade by itself.
+
+For destructive or irreversible compositions - an automated trigger that can delete, overwrite, corrupt, or publish user data or shared state - check whether any test composes the real chain end to end (the real event source, the real store or transport, the real backend).
+
+Where no test composes the real destructive chain, record the gap as a named coverage finding input, feed the composition to the seam census in `process/audit-workflow/evidence-gathering.md`, and never grade the operation's safety criteria on the suite's green - the green is silent about exactly the path that destroys.
 
 **Design versus count**
 

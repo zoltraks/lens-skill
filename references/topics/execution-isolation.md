@@ -4,7 +4,7 @@
 
 > **Scope:** Session-proven procedure for commissioned non-mutating execution under the `executed-readonly` and `executed-commands` evidence modes
 
-> **Key items:** environment census, isolation recipe, bounded inputs, proxy labeling, adaptation harnesses, failure-output mining, result triage
+> **Key items:** environment census, isolation recipe, isolation semantics, loopback network recipe, run orchestration, interference invalidation, artifact existence, bounded inputs, proxy labeling, adaptation harnesses, failure-output mining, result triage
 
 This file defines how commissioned checks run without touching the audited tree and how their results become reliable evidence.
 
@@ -12,19 +12,24 @@ This file defines how commissioned checks run without touching the audited tree 
 
 | Section                       | Line |
 |-------------------------------|------|
-| Pre-Flight Environment Census | 37   |
-| Isolation Recipe              | 48   |
-| Bounded Inputs                | 58   |
-| Proxy-Verification Labeling   | 66   |
-| Adaptation Harnesses          | 75   |
-| Failure-Output Mining         | 85   |
-| Result Triage                 | 93   |
-| Executed-Record Fidelity      | 109  |
-| Live Check                    | 119  |
+| Pre-Flight Environment Census | 42   |
+| Isolation Recipe              | 58   |
+| Isolation Semantics           | 68   |
+| Loopback Network Recipe       | 76   |
+| Run Orchestration             | 85   |
+| Interference Invalidation     | 98   |
+| Artifact Existence Checks     | 106  |
+| Bounded Inputs                | 113  |
+| Proxy-Verification Labeling   | 121  |
+| Adaptation Harnesses          | 130  |
+| Failure-Output Mining         | 140  |
+| Result Triage                 | 148  |
+| Executed-Record Fidelity      | 166  |
+| Live Check                    | 176  |
 
 Read only the sections relevant to the task.
 
-Snapshot date: 2026-10-27.
+Snapshot date: 2026-12-24.
 
 No external sources.
 
@@ -44,6 +49,11 @@ Before the verification matrix is built, record what the environment can actuall
 - Record the host platform when it differs from the subject's declared targets, since platform differences shape which results are meaningful.
 - Measure capacity headroom before commissioning:
   free disk against the expected build and test footprint (a compiled `target/` tree runs to several gigabytes on a compiled-language subject), memory, and writable cache space - a run the host cannot complete is recorded before it starts, not after it dies.
+- Inspect the dependency set for build-time input fetching before the first isolated build.
+  `-sys` crates, build scripts, code generators, and embedded-archive packages that download prebuilt binaries into a user cache fail under an isolated `HOME` or offline sandbox, and the failure surfaces only at link or codegen time - late enough to cost a full build cycle per attempt.
+- Provision each discovered input deliberately: expose the specific cache directory into the isolation, prefetch the input into the copy, or set the dependency's documented path variable.
+  A targeted package clean may be required before the build picks up the newly visible input.
+- Record every provisioned input on the evidence record's `procedure` block - a build that links because a cache was shared is harness-shaped evidence, not a hermetic build.
 
 ## Isolation Recipe
 
@@ -54,6 +64,51 @@ Commissioned commands run against a copy, never against the audited tree.
 - Redirect tool caches, package downloads, build output, and test artifacts into the copy so nothing writes back into the audited tree.
 - Record the isolation root in the evidence record's `procedure` block.
 - When the audit finishes, the audited tree's `git status --porcelain` output must match the intake snapshot - any delta beyond audit artifacts is reported.
+
+## Isolation Semantics
+
+An isolation wrapper can invalidate the property a scenario tests.
+
+- Capabilities retained inside a user namespace override file permission bits - a scenario that tests read-only-directory behavior, permission enforcement, or ownership checks must run outside such a wrapper, or its result is meaningless.
+- Record the required execution context per scenario on the evidence record: which wrapper, which capabilities, and why the result is valid there.
+- When a scenario errors inside the wrapper in a way the subject's semantics cannot explain, suspect the wrapper before suspecting the subject, and re-run the scenario outside it before classifying the result.
+
+## Loopback Network Recipe
+
+Client-server subjects can be exercised without any network egress.
+
+- A user namespace with a private network namespace and loopback brought up (`unshare -U --map-current-user -n` with `ip link set lo up` inside) isolates the run from every external network while local client-server traffic still works.
+- Builds that need no network run in the same recipe without loopback.
+  Tests, servers, and reproduction harnesses need loopback up.
+- Where the host forbids user namespaces, record the limitation - do not silently substitute an unisolated run.
+
+## Run Orchestration
+
+Long commissioned commands run one at a time per shared build target, under a single tracked run identity.
+
+- Before starting a run, enumerate live processes for stragglers from earlier runs.
+  Two runs sharing one build target or one output artifact corrupt each other's results, and the corruption is invisible in the output.
+- Terminate stragglers by recorded process ID, never by a command-line pattern: a pattern match can hit the killing command's own shell, which ends the new run before it starts.
+- Write every run's logs and summaries to artifacts unique to that run - a shared summary file written by two runs is evidence for neither.
+- Serialize ecosystem tools that share versioned state - advisory-database scanners, package-manager caches, lockfile writers - fetching the shared input once up front and running one manifest at a time.
+- A background run may overlap independent reading or analysis work.
+  It never overlaps a second mutating run, and the operator tracks exactly one active run identity at a time.
+- Honor the subject's own documented execution constraints - a testing document that demands serial compiler invocations or a provisioning order binds the audit's own runs exactly as it binds the project's.
+
+## Interference Invalidation
+
+When a run overlapped another process writing to the same target directory or output artifact, the run's results are void.
+
+- Discard the entire run - never interpret it, partially reuse it, or average it with a later clean run.
+- Re-run clean after the interference source is gone, and record the invalidation in the tool execution log.
+- A failure observed only inside the interference window is unresolved evidence, not a subject defect and not a pass.
+
+## Artifact Existence Checks
+
+A step that consumes a build product verifies the artifact before running.
+
+- Check existence and freshness of the expected binary, archive, or generated file before invoking the dependent step - a harness that starts against a missing artifact fails mid-scenario and costs the cycle.
+- Copy long-lived artifacts to a stable path outside the build tree when later steps reference them, so an incremental rebuild cannot remove them mid-scenario.
 
 ## Bounded Inputs
 
@@ -93,6 +148,8 @@ A non-zero exit status still produces evidence.
 ## Result Triage
 
 Every failing executed result is classified before it becomes a finding or a limitation.
+
+A result from a run invalidated through interference is never triaged - see Interference Invalidation.
 
 | Class                    | Meaning                                                                                               | Lands as                                |
 |--------------------------|-------------------------------------------------------------------------------------------------------|-----------------------------------------|
