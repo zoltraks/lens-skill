@@ -81,7 +81,7 @@ On approval, edit the named rule files per `docs/MAINTENANCE.md` and `docs/STYLE
 
 Treat the skill tree as shared mutable state.
 Before editing - and again after any long gap such as a gate wait, a compaction boundary, or a resumed session - re-check `git status` and the target files against the state the findings were compiled from.
-Parallel sessions and manual edits change the member tree mid-review; when the state diverged, recompile the affected findings against the current tree instead of editing on stale assumptions.
+Parallel sessions and manual edits change the member tree mid-review. When the state diverged, recompile the affected findings against the current tree instead of editing on stale assumptions.
 
 Apply the registration contract when the change adds, removes, or renames a resource - `SKILL.md`, the `README.md` directory tree, `## Contents` tables, and `evals/evals.json` move together.
 

@@ -16,6 +16,12 @@ Use `SKILL.md` as the resource router and follow it when deciding which files to
 
 `scripts/README.md` governs tool usage, safety, and validation order.
 
+## Change Coverage
+
+Before applying a requested change, adjustment, improvement, or extension, check whether the need is already covered - fully or partially - by an existing rule, procedure, template, script, or registry entry elsewhere in the repository.
+
+Extend or adjust the existing coverage rather than adding a parallel rule, and when more than one placement could hold the change, choose the one that keeps the corpus deduplicated and cheapest for the consuming agent to load.
+
 ## Directory Roles
 
 | Directory       | Role                                                         |

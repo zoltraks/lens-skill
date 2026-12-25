@@ -20,11 +20,12 @@ Under scoring policy 3 the planner starts from the fixed catalogue in `reference
 
 | Section                | Line |
 |------------------------|------|
-| Criteria Records       | 31   |
-| Applicability Freeze   | 60   |
-| Criteria Families      | 70   |
-| Criticality And Weight | 115  |
-| Crosswalk Integrity    | 123  |
+| Criteria Records       | 32   |
+| Applicability Freeze   | 61   |
+| Criteria Families      | 81   |
+| Criticality And Weight | 126  |
+| Catalogue Cardinality  | 134  |
+| Crosswalk Integrity    | 142  |
 
 Read only the sections relevant to the task.
 
@@ -66,6 +67,16 @@ Deciding a criteria entry is inapplicable after its evidence turned out unfavora
 Every post-freeze applicability change carries a recorded reason in `audit-model.json` and a visible justification in the report.
 
 `NOT_APPLICABLE` means the criteria entry cannot apply to the deployment model, with the contextual-applicability justification from `principles/evaluation-rules.md` - never "not checked" or "evidence was missing".
+
+## Grading Against Anchors
+
+A criteria entry's `level` comes only from the anchor set its catalogue record declares - never from a graduated intuition about how well the subject did.
+Read the entry's anchors in `references/criteria-catalogue.json` before assigning the level; `scripts/check-model.py --anchors <id>` prints one entry's declared set.
+Coarse anchor sets force honest binary grading: when the underlying reality sits between two anchors, grade the lower one and carry the nuance in the entry's notes rather than inventing a level the catalogue does not declare.
+
+Some anchor sets assume a team topology the subject does not have - a review-practice criterion whose anchors presuppose merge commits or committed review artifacts has no anchor whose precondition fires on a trunk-only single-author history, even when that history is strictly worse than the worst anchored case.
+When no anchor's precondition fires, grade against the nearest anchor by direction - a case worse than the `FAIL` anchor's precondition still grades `FAIL` - and record the topology mismatch in the entry's notes: the absent artifacts are usually a continuity or bus-factor signal, and it belongs to the criteria that measure those rather than to an invented anchor here.
+A recurring topology mismatch across audits is catalogue-gap evidence - report it through the skill's session review instead of adapting anchors mid-audit, because anchor changes are scoring-policy changes.
 
 ## Criteria Families
 
@@ -119,6 +130,14 @@ A `critical` criteria entry is one whose `FAIL` state prevents safe release, ope
 Weight reflects the criteria entry's contribution inside its dimension and is frozen with the catalogue.
 
 New weights, criteria, or applicability decisions after publication require a scoring-policy version bump recorded in the audit model.
+
+## Catalogue Cardinality
+
+The canonical catalogue in `references/criteria-catalogue.json` is frozen at 99 criteria entries.
+
+A change that adds a criteria entry must remove or merge an existing entry in the same change set, so the count stays 99 - the catalogue grows by replacement, never by accretion.
+
+Every cardinality change bumps `catalogue_version` and is recorded like any other catalogue change.
 
 ## Crosswalk Integrity
 

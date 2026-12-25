@@ -1605,7 +1605,13 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(
         description="Model-quality checker for work/audit-model.json"
     )
-    parser.add_argument("model", help="path to the audit-model.json file")
+    parser.add_argument("model", nargs="?", default=None,
+                        help="path to the audit-model.json file")
+    parser.add_argument("--anchors", default=None, metavar="CRITERION-ID",
+                        help="print the declared level anchors of one catalogue"
+                        " criterion and exit; no model is required")
+    parser.add_argument("--base-dir", default=None, help="root for resolving excerpt locator paths;"
+                        " defaults to the repository root derived from the model location")
     parser.add_argument(
         "--json", action="store_true", help="emit failures as JSON instead of text"
     )
@@ -1619,6 +1625,21 @@ def main(argv: list[str]) -> int:
     )
     args = parser.parse_args(argv)
 
+    if args.anchors:
+        catalogue = load_catalogue()
+        entries = {e.get("id"): e for e in (catalogue or {}).get("criteria", [])}
+        entry = entries.get(args.anchors)
+        if entry is None:
+            print(f"check-model: no catalogue criterion {args.anchors}",
+                  file=sys.stderr)
+            return 2
+        print(f"{entry['id']} anchors:")
+        for level, text in (entry.get("levels") or {}).items():
+            print(f"  {level}: {text}")
+        return 0
+
+    if not args.model:
+        parser.error("model is required unless --anchors is given")
     path = Path(args.model)
     if not path.is_file():
         print(f"check-model: no such file: {args.model}", file=sys.stderr)
@@ -1644,7 +1665,7 @@ def main(argv: list[str]) -> int:
         else:
             print("check-model --fix: model already consistent")
 
-    base_dir = path.parent.parent if path.parent.name == "work" else Path.cwd()
+    base_dir = Path(args.base_dir) if args.base_dir else (path.parent.parent if path.parent.name == "work" else Path.cwd())
     failures = check_model(model, base_dir=base_dir)
     if args.json:
         print(json.dumps({"failures": failures}, indent=1))

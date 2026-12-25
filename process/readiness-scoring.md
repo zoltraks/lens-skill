@@ -17,13 +17,13 @@ Apply `principles/evaluation-rules.md` throughout.
 | Separate Decision Outputs | 30   | Category status vs dimension score |
 | Criteria Inputs           | 48   | Criteria Inputs guidance           |
 | Dimension Scoring         | 69   | Dimension Scoring guidance         |
-| Scoring Policy 3          | 171  | Scoring Policy 3 guidance          |
-| Overall Score             | 194  | Overall Score guidance             |
-| Confidence                | 218  | Confidence guidance                |
-| Maturity Levels           | 236  | Maturity Levels guidance           |
-| Readiness Gates           | 254  | Readiness Gates guidance           |
-| Required Summary Fields   | 304  | Required Summary Fields guidance   |
-| Multi-Project Rules       | 317  | Multi-Project Rules guidance       |
+| Scoring Policy 3          | 175  | Scoring Policy 3 guidance          |
+| Overall Score             | 198  | Overall Score guidance             |
+| Confidence                | 222  | Confidence guidance                |
+| Maturity Levels           | 240  | Maturity Levels guidance           |
+| Readiness Gates           | 258  | Readiness Gates guidance           |
+| Required Summary Fields   | 308  | Required Summary Fields guidance   |
+| Multi-Project Rules       | 321  | Multi-Project Rules guidance       |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -151,6 +151,10 @@ Some defect classes grade by what they destroy or expose, never by mechanism siz
 - A reach path that exposes credentials, secrets, or another tenant's data to a lesser-privileged principal grades at least `High` even when the exposure requires a crafted request - the crafted request is the attacker's normal operating mode, not a mitigating condition.
 - A defect that converts a diagnostic or operational toggle into behavior change - verbosity flags, tracing, or maintenance modes altering request outcomes - grades by the worst outcome it can produce, not by the toggle's obscurity.
 - Severity grading asks what the defect costs the operator who did everything right: a defect reachable only through a documented, default, or encouraged workflow carries no likelihood discount.
+
+A defect reachable only by a principal who already holds some privilege - repository write access, upstream control, an operator position, a valid low-privilege account - still grades at the floor when that position is inside the subject's threat model: the privilege is the attacker's starting point, not a mitigating condition, and insiders, compromised upstreams, and credential holders are standard threat-model actors for any system that ingests shared or synchronized content.
+The position modulates severity upward grading instead: a precondition the operator population rarely holds, or one the deployment model excludes by design, argues against grading above the floor, while a position every consumer of the system necessarily trusts - the upstream every deployment pulls from - argues for grading upward because the precondition is always satisfied in practice.
+Record the adjudication explicitly: the precondition, the threat-model reading, and the direction it pushed.
 
 The floor is a minimum, not a ceiling - reachability, blast radius, and recoverability grade upward from it.
 

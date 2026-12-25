@@ -24,8 +24,8 @@ Evidence kinds and record fields live in `references/evidence-schema.md`, and cr
 | Generation Contract     | 200  |
 | Model Quality Checks    | 211  |
 | Authoring Traps         | 225  |
-| Counter-Evidence Review | 239  |
-| Publication Stops       | 256  |
+| Counter-Evidence Review | 248  |
+| Publication Stops       | 265  |
 
 Read only the sections relevant to the task.
 
@@ -235,6 +235,15 @@ Modeling rules the checks enforce indirectly, surfaced early:
 - `PARTIAL` and `FAIL` criteria carry an open finding or a `shortfall` record, and a shortfall needs an evidence row that `claims` the criterion.
 - Executed evidence locators use `command` and `cwd`, inspected evidence uses `path` and `lines` - an empty locator segment never renders.
 - An executed evidence `result` leads with its verdict (`PASS` or `FAIL`), so the generated Result column classifies correctly.
+
+Closed vocabularies the checker enforces - consult them while authoring, not after validation fails:
+
+- Finding `severity` is one of `CRITICAL`, `HIGH`, `MEDIUM`, `LOW` - there is no informational severity, because strengths and positive observations are never findings.
+  Positive evidence supports criteria outcomes and the report's strengths section; it never enters `findings[]`.
+- Finding `claim_class` is one of `confirmed defect`, `confirmed structural weakness`, `configuration risk`, `plausible hypothesis`, `evidence gap` - `positive evidence` is not a class for the same reason.
+- Coverage item `kind` is `candidate` (prefix `CND-`), `probe` (`PRB-`), or `check` (`CHK-`), and the id prefix must match the kind.
+- Coverage item `disposition` is one of `investigated`, `no-change`, `needs-evidence`, `not-investigated` - `dismissed` is not a disposition; a candidate assessed as not-a-defect closes as `investigated` or `no-change` with the reasoning in its resolution.
+- `NOT_APPLICABLE` `na_basis` is one of `deployment-model`, `census-none`, `history-out-of-scope`.
 
 ## Counter-Evidence Review
 

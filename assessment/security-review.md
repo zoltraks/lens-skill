@@ -21,14 +21,14 @@ Do not perform credential harvesting or offensive actions, this is a defensive r
 | What To Evaluate                          | 35   | Assessment dimensions                      |
 | Evidence To Look For                      | 43   | Signal locations                           |
 | Control Verification                      | 54   | End-to-end tracing, scope and trust checks |
-| Weakness And Vulnerability Classification | 174  | CWE and CVSS mapping                       |
-| Analyzer Cross-Reference                  | 210  | Static-analyzer rule equivalents           |
-| Exploitability Narrative                  | 228  | Attack-path reasoning                      |
-| Standards Coverage                        | 240  | OWASP and ASVS baselines                   |
-| Tool Corroboration                        | 262  | Scanner corroboration rules                |
-| Status Criteria                           | 278  | PASS/PARTIAL/FAIL/UNKNOWN                  |
-| Common Risks                              | 285  | Recurring risk patterns                    |
-| What Raises Confidence                    | 293  | Positive signals                           |
+| Weakness And Vulnerability Classification | 181  | CWE and CVSS mapping                       |
+| Analyzer Cross-Reference                  | 217  | Static-analyzer rule equivalents           |
+| Exploitability Narrative                  | 235  | Attack-path reasoning                      |
+| Standards Coverage                        | 247  | OWASP and ASVS baselines                   |
+| Tool Corroboration                        | 269  | Scanner corroboration rules                |
+| Status Criteria                           | 285  | PASS/PARTIAL/FAIL/UNKNOWN                  |
+| Common Risks                              | 292  | Recurring risk patterns                    |
+| What Raises Confidence                    | 300  | Positive signals                           |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -67,6 +67,13 @@ A `normalize()` plus `startsWith(base)` guard on one path never generalizes to s
 A policy function or middleware name does not prove the caller uses its result.
 
 Check REST, MCP, background work, and direct library calls separately where applicable.
+
+When the evidence mode permits execution, the per-transport check extends to probes: the same defeat payload runs against every transport exposing the control, and a pass on one transport never credits another.
+Transports diverge in the path forms, normalization order, and filter placement they feed the same policy function, so the probe - not the shared implementation - decides whether the control holds everywhere.
+A control-verification pair that probes one transport and passes is half a verdict; record the unprobed transports as limitations or probe them.
+
+Indirection aliasing is a mandatory payload class for path-scoped controls: a symlink, junction, or alias that reaches a protected target tests whether the scope check evaluates the canonical target path or the lexical alias the caller supplied.
+A filter that matches the lexical form passes the probe input past containment logic that the canonical form would defeat - the correct behavior on one form never evidences the other.
 
 For filesystem operations, distinguish reading an existing path from creating a new destination.
 

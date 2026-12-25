@@ -20,7 +20,7 @@ On completion, proceed to `process/audit-workflow/evidence-gathering.md`.
 | Domain Profile                       | 39   |
 | Audit Purpose And Verification Scope | 48   |
 | Inventory And Classification         | 88   |
-| Criteria Planning                    | 101  |
+| Criteria Planning                    | 107  |
 
 Read only the sections relevant to the task.
 
@@ -91,6 +91,12 @@ Treat the working tree as volatile evidence: other actors - parallel agent sessi
 At intake, check for concurrent activity (process listings for builds or verification running in the target tree, modification timestamps against the session start) and record what is found.
 When commissioned execution or intensive reading is planned, freeze the assessed state as an export of the committed tree (`git archive` at the recorded commit) into the audit scratch area instead of reading the volatile working tree, and run every later read, build, and test against that frozen copy.
 At the end of the audit re-check the original tree for drift, report any delta as a scope limitation, and name whether files material to findings changed.
+
+When the commissioned subject is the dirty working tree itself, `git archive` cannot represent it - copy the working tree instead, and treat copy fidelity as evidence-critical:
+
+- Reconcile the frozen copy against the source before any evidence cites it: compare file counts and spot-check content hashes per area, because a copy recipe that silently drops paths invalidates every later verdict wholesale rather than piecemeal.
+- Exclusion patterns name explicit paths, never bare filenames - a bare name such as `index/` or `data` matches at every depth and can drop subject content that happens to share the name.
+- Record a freeze manifest in the audit workspace: the source revision and dirty state, the copy command, the reconciliation result, and the timestamp - censuses and history-dependent evidence that need version-control metadata take it from the live repository read-only, never assuming the copy carries it.
 
 Enumerate every in-scope source file into the model's `inventory[]` before sampling.
 
