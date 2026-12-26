@@ -71,7 +71,7 @@ Every post-freeze applicability change carries a recorded reason in `audit-model
 ## Grading Against Anchors
 
 A criteria entry's `level` comes only from the anchor set its catalogue record declares - never from a graduated intuition about how well the subject did.
-Read the entry's anchors in `references/criteria-catalogue.json` before assigning the level; `scripts/check-model.py --anchors <id>` prints one entry's declared set.
+Read the entry's anchors in `references/criteria-catalogue.json` before assigning the level - `scripts/check-model.py --anchors <id>` prints one entry's declared set.
 Coarse anchor sets force honest binary grading: when the underlying reality sits between two anchors, grade the lower one and carry the nuance in the entry's notes rather than inventing a level the catalogue does not declare.
 
 Some anchor sets assume a team topology the subject does not have - a review-practice criterion whose anchors presuppose merge commits or committed review artifacts has no anchor whose precondition fires on a trunk-only single-author history, even when that history is strictly worse than the worst anchored case.

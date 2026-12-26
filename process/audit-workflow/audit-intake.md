@@ -102,7 +102,7 @@ For an explicit `non-interactive` run, present pending decisions and wait withou
 
 An automated run asks no questions: every blocking gate and routine prompt resolves to its discovered or default answer, and the report writes to the resolved location without a confirmation prompt.
 
-- The skill update check applies its merge without asking when the reported state allows it, and the run continues with a brief note when it does not.
+- The skill update check reports an available update and continues with the installed files - a merge applies only after user approval, per `process/skill-update.md`.
 - `audit-mode` resolves to re-audit against the highest-revision previous report found, or to a fresh audit at revision `1.0` when none exists - explicit re-audit or fresh-audit wording in the request still wins.
 - `skills-scope` resolves to `Assess skills as components of the project`.
 - `project-inclusion` resolves to the recommended set:

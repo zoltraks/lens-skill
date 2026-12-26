@@ -19,19 +19,13 @@ If the maintainer is unavailable for an extended period, repository continuity d
 ## Before Submitting
 
 - Follow `STYLE.md` for prose, tables, and file handling.
-- Follow `MAINTENANCE.md` for directory roles, naming, and the registration contract - every new or renamed resource is registered in `SKILL.md` and mirrored in the `README.md` tree.
+- Follow `MAINTENANCE.md` for directory roles, naming, and the registration contract - every new or renamed resource is registered in `SKILL.md` and mirrored in the `README.md` directory-role table.
 - Keep `evals/evals.json` in sync when a change alters skill behavior.
 
-Run the skill-maintenance validators and the script test suite before requesting review:
+Run the canonical skill-maintenance suite before requesting review:
 
 ```
-python3 scripts/validate-skill.py .
-python3 scripts/check-references.py .
-python3 scripts/check-contents.py .
-python3 scripts/format-table.py . --check
-python3 scripts/align-comments.py <file> --check
-python3 -m unittest discover -s tests -v
-git diff --check
+python3 scripts/check-all.py
 ```
 
 The repository runs no CI workflow by deliberate choice:

@@ -11,7 +11,7 @@ compatibility: >-
   Python 3.10+ is used for bundled tools. External sources and upstream checks require network
   access.
 metadata:
-  version: "3.4.4"
+  version: "3.4.5"
   author: Filip Golewski
 ---
 
@@ -74,18 +74,18 @@ From the report contract read `Every Report`, `Field Blocks`, `Token Casing`, `S
 
 Each listed directory carries a `README.md` index naming its files with their load triggers - open the index when a phase needs a file the routed procedure does not name, never bulk-read a directory.
 
-| Directory       | Role                            | Load                                                                                                                     |
-|-----------------|---------------------------------|--------------------------------------------------------------------------------------------------------------------------|
-| `principles/`   | Rules of evaluation             | Every audit, hunt, or review - `principles/README.md`                                                                    |
-| `process/`      | Audit process                   | The routed procedure and the phase files it names - `process/README.md`                                                  |
-| `assessment/`   | Assessment categories           | Only files matching the system under audit, conditional files on their inclusion criteria - `assessment/README.md`       |
-| `synthesis/`    | Findings and report assembly    | Report assembly - `synthesis/README.md`                                                                                  |
-| `translations/` | Report languages                | Only when the report language is not English - `translations/README.md`                                                  |
-| `references/`   | Lookup tables                   | Intake, assessment, and report writing when the stack or finding type requires - `references/README.md`                  |
-| `instructions/` | Ready-to-use agent instructions | Only on demand - the list operation or a named instruction set, never during audit operations - `instructions/README.md` |
-| `assets/`       | Bundled applications            | `assets/visualisation-shell.html` for the visualisation build, `assets/history-pipeline/` for the dataset run            |
-| `scripts/`      | Report-production tooling       | `scripts/README.md` for tool classes, usage, and validation order                                                        |
-| `tests/`        | Tool contract tests             | Skill maintenance only                                                                                                   |
+| Directory       | Role                            | Load                                                                                                          |
+|-----------------|---------------------------------|---------------------------------------------------------------------------------------------------------------|
+| `principles/`   | Rules of evaluation             | Every audit, hunt, or review                                                                                  |
+| `process/`      | Audit process                   | The routed procedure and the phase files it names                                                             |
+| `assessment/`   | Assessment categories           | Only files matching the system under audit, conditional files on their inclusion criteria                     |
+| `synthesis/`    | Findings and report assembly    | Report assembly                                                                                               |
+| `translations/` | Report languages                | Only when the report language is not English                                                                  |
+| `references/`   | Lookup tables                   | Intake, assessment, and report writing when the stack or finding type requires                                |
+| `instructions/` | Ready-to-use agent instructions | Only on demand - the list operation or a named instruction set, never during audit operations                 |
+| `assets/`       | Bundled applications            | `assets/visualisation-shell.html` for the visualisation build, `assets/history-pipeline/` for the dataset run |
+| `scripts/`      | Report-production tooling       | `scripts/README.md` for tool classes, usage, and validation order                                             |
+| `tests/`        | Tool contract tests             | Skill maintenance only                                                                                        |
 
 Timing is armed by default on every operation - close the response with a separate paragraph carrying `<description> operation took <m:ss>`. Naming `no timing` or an equivalent opt-out disarms it for that request only.
 
@@ -99,15 +99,7 @@ Scripts are report-production tooling, not analysis of the audited project - run
 
 ## Repository Files
 
-These files govern the skill repository itself rather than audit production:
-
-- **`AGENTS.md`** - Agent-facing entry point for repository authoring and maintenance.
-- **`README.md`** - Human-facing overview, usage examples, and verification commands.
-- **`docs/STYLE.md`** - Style rules for the skill's own documents.
-- **`docs/MAINTENANCE.md`** - Repository structure, registration, and validation rules.
-- **`docs/VERSIONING.md`** - Version numbering and release conventions.
-- **`docs/CONTRIBUTING.md`** - Maintainer model and pre-merge validation expectations.
-- **`docs/SECURITY.md`** - Private vulnerability reporting path and covered risks.
+These files govern the skill repository itself rather than audit production: `AGENTS.md` (authoring entry point, indexes the `docs/` governance files) and `README.md` (human-facing overview).
 
 ## Evidence And Decision Contract
 

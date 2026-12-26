@@ -13,7 +13,7 @@ These scripts support deterministic maintenance of Lens and production of audit 
 
 They do not build, test, scan, install dependencies for, or execute the audited project.
 
-All scripts require Python 3.8 or later (the walrus operator is used in `check-contents.py`).
+All scripts require Python 3.10 or later.
 
 ## Contents
 
@@ -22,8 +22,8 @@ All scripts require Python 3.8 or later (the walrus operator is used in `check-c
 | Tool Classes              | 30   |
 | Commands                  | 273  |
 | Validation Order          | 313  |
-| Limitations               | 324  |
-| Document-Formatting Tools | 336  |
+| Limitations               | 326  |
+| Document-Formatting Tools | 337  |
 
 Read only the sections relevant to the task.
 
@@ -312,7 +312,9 @@ Exit code `2` from `validate-report.py` means the report declares a non-English 
 
 ## Validation Order
 
-Run maintenance checks in this order:
+`python3 scripts/check-all.py` is the canonical skill-maintenance validation command.
+
+Run individual checks in this order:
 
 1. Validate skill metadata and file references.
 2. Check Contents tables with `check-contents.py` when document sections moved.
@@ -326,7 +328,6 @@ Run maintenance checks in this order:
 The format and report validators are mechanical checks, not behavioral verification.
 
 A passing validator does not prove that a report's technical findings are correct.
-
 A passing skill validator does not prove that an agent will follow the skill instructions.
 
 Use the evaluation prompts in `evals/evals.json` for behavioral regression checks.

@@ -55,7 +55,7 @@ they hold distilled external-source digests indexed by `references/source-catalo
 `process/report-format/` and `process/audit-workflow/` are registered index-and-subdirectory pairs:
 the index file carries the routing contract and the subdirectory holds the per-section or per-phase files.
 
-When a new resource directory is justified, register it in `SKILL.md` and mirror it in the `README.md` tree.
+When a new resource directory is justified, register it in `SKILL.md` and mirror it in the `README.md` directory-role table.
 
 ## File Naming
 
@@ -89,13 +89,13 @@ Register every new or renamed resource in `SKILL.md` under the section for its d
 
 Each router entry states what the file covers and when to load it.
 
-A resource counts as registered in a document when its filename appears there, or when an ancestor directory appears as a backticked `path/` token, and `scripts/validate-skill.py` enforces both cases.
+A resource counts as registered in a document when its filename appears there, or when an ancestor directory appears as a backticked `path/` token.
 
 Files inside a directory registered by token, such as the corpus directories, are indexed by `references/source-catalog.md` rather than listed individually in `SKILL.md`.
 
 A new or renamed operation registers in the same change set across every operation surface: the operations table in `SKILL.md`, the canonical operations table in `process/operation-catalog.md` with its family assigned per that file's definitions, and `evals/evals.json` when the operation's behavior is observable.
 
-Mirror root-level and resource-layout changes in the `README.md` directory tree.
+Mirror root-level and resource-layout changes in the `README.md` directory-role table.
 
 Update `## Contents` line numbers in `SKILL.md` and `README.md` when section locations change, or run `python3 scripts/check-contents.py --fix .` to re-anchor them mechanically.
 
@@ -125,7 +125,7 @@ Create the new guide in `assessment/` and follow the structure and evidence requ
 
 State whether the category is mandatory or conditional and define the evidence that makes it applicable.
 
-Register the guide in the matching `SKILL.md` section and update the `README.md` tree.
+Register the guide in the matching `SKILL.md` section and update the `README.md` directory-role table.
 
 For a conditional report section, add its inclusion criteria and position to `process/report-format.md`.
 
@@ -205,7 +205,7 @@ Create `translations/<language>-language.md` following the structure of the exis
 
 Define report terminology, translated section labels, prompt phrasing, style requirements, and expected diacritics or encoding requirements as applicable.
 
-Register the translation in `SKILL.md` and update the `README.md` tree.
+Register the translation in `SKILL.md` and update the `README.md` directory-role table.
 
 Add or update regression prompts that exercise the translated report output.
 
@@ -231,16 +231,13 @@ Update or add evaluation prompts when a change alters activation, assessment, re
 
 ## Validation After Changes
 
-Run the skill-maintenance validators and script tests after structural changes:
+Run the canonical skill-maintenance suite after changes and before delivery:
 
 ```
-python3 scripts/validate-skill.py .
-python3 scripts/check-references.py .
-python3 scripts/check-contents.py .
-python3 -m unittest discover -s tests
+python3 scripts/check-all.py
 ```
 
-Run `git diff --check` before delivery.
+It runs the table, document, skill, reference, contents, unit-test, update-check, and `git diff --check` steps declared in `scripts/check-all.json`.
 
 Format tables in edited skill documents with a temporary source-width formatter per `STYLE.md`.
 

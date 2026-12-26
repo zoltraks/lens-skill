@@ -17,20 +17,20 @@ On completion, proceed to `process/audit-workflow/scope-definition.md`.
 | Section                                    | Line | What it covers                             |
 |--------------------------------------------|------|--------------------------------------------|
 | Parameter Configuration                    | 37   | Parameter Configuration                    |
-| Saved Parameters (`work/lens-params.json`) | 129  | Saved Parameters (`work/lens-params.json`) |
-| Parameter Prompts                          | 146  | Parameter Prompts                          |
-| Delivery And Output File                   | 167  | Delivery And Output File                   |
-| Previous Report Files                      | 276  | Previous Report Files                      |
-| Report Language                            | 292  | Report Language                            |
-| Report Style                               | 306  | Report Style                               |
-| Project Layout                             | 344  | Project Layout                             |
-| Evidence Mode                              | 353  | Evidence Mode                              |
-| Detail Level                               | 380  | Detail Level                               |
-| Evaluation Scale                           | 392  | Evaluation Scale                           |
-| Improvement Suggestions                    | 418  | Improvement Suggestions                    |
-| Trade-off Analysis                         | 430  | Trade-off Analysis                         |
-| Descriptive Mode                           | 442  | Descriptive Mode                           |
-| Bypass Rule                                | 453  | Bypass Rule                                |
+| Saved Parameters (`work/lens-params.json`) | 125  | Saved Parameters (`work/lens-params.json`) |
+| Parameter Prompts                          | 142  | Parameter Prompts                          |
+| Delivery And Output File                   | 163  | Delivery And Output File                   |
+| Previous Report Files                      | 272  | Previous Report Files                      |
+| Report Language                            | 288  | Report Language                            |
+| Report Style                               | 302  | Report Style                               |
+| Project Layout                             | 340  | Project Layout                             |
+| Evidence Mode                              | 349  | Evidence Mode                              |
+| Detail Level                               | 376  | Detail Level                               |
+| Evaluation Scale                           | 388  | Evaluation Scale                           |
+| Improvement Suggestions                    | 414  | Improvement Suggestions                    |
+| Trade-off Analysis                         | 426  | Trade-off Analysis                         |
+| Descriptive Mode                           | 438  | Descriptive Mode                           |
+| Bypass Rule                                | 449  | Bypass Rule                                |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -42,21 +42,21 @@ Present the defaults in a compact summary.
 
 Default parameters:
 
-| Parameter               | Default                                                                                                                                                                                                                                                                                                                                                                                       |
-|-------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Report style            | a style named in the request, then the recovered previous style on re-audit - `audit` reorganized governance contract (`audit (legacy)` for the preserved metadata-first layout), `hunt` defect-hunt genre (`hunt (legacy)` for the preserved verdict/domain layout), `brief` decision brief (`review (legacy)` for the preserved execution-register layout); `audit` is the fallback default |
-| Report delivery         | File if `audit/` or `report/` exists under `docs/`, `document/`, or `doc/` - `review/` or `reviews/` for a brief or review report - else Inline                                                                                                                                                                                                                                               |
-| Output filename         | `AUDIT-1.0.md` or language-specific revisioned name, `AUDIT-<revision>.md` on re-audit - `HUNT.md` for a first hunt, `BRIEF.md` for a first brief, `REVIEW.md` for a first review (legacy)                                                                                                                                                                                                    |
-| Known horizon           | `Next milestone` - the `Known` review-by horizon under `report-style: brief`, `90-day cap` or a project-set value via follow-up                                                                                                                                                                                                                                                               |
-| Report language         | Match the language of the user's request                                                                                                                                                                                                                                                                                                                                                      |
-| Language output         | `pair` when the report language is not English, or when the previous report was a language pair, the English report plus its translation - the pair convention survives a report-style switch, `single` when the request scopes to one language and no pair convention applies                                                                                                                |
-| Detail level            | Detailed                                                                                                                                                                                                                                                                                                                                                                                      |
-| Evaluation scale        | 1-10 (options: 1-5, 1-3, Stars - count via follow-up)                                                                                                                                                                                                                                                                                                                                         |
-| Improvement suggestions | Include with priorities (P1-P4 roadmap)                                                                                                                                                                                                                                                                                                                                                       |
-| Trade-off analysis      | Standalone section + embedded into relevant findings                                                                                                                                                                                                                                                                                                                                          |
-| Project layout          | `combined` (default) - groups every register into shared tables with a `Project` column; `separate` gives each project its own `##` block (multi-project only)                                                                                                                                                                                                                                |
-| Descriptive mode        | Enabled - a Glossary section defines every acronym used and body occurrences link to it                                                                                                                                                                                                                                                                                                       |
-| Evidence mode           | `Source only` (default, `source-only`) - `Basic execution` (`executed-readonly`) runs commissioned non-mutating analyzers, `Full execution` (`executed-commands`) adds commissioned non-mutating commands such as tests and builds                                                                                                                                                            |
+| Parameter               | Default                                                                                                                                                                                                                                                                        |
+|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Report style            | a style named in the request, then the recovered previous style on re-audit - `audit` is the fallback default - styles are defined under Report Style below                                                                                                                    |
+| Report delivery         | File if `audit/` or `report/` exists under `docs/`, `document/`, or `doc/` - `review/` or `reviews/` for a brief or review report - else Inline                                                                                                                                |
+| Output filename         | `AUDIT-1.0.md` or language-specific revisioned name, `AUDIT-<revision>.md` on re-audit - `HUNT.md` for a first hunt, `BRIEF.md` for a first brief, `REVIEW.md` for a first review (legacy)                                                                                     |
+| Known horizon           | `Next milestone` - the `Known` review-by horizon under `report-style: brief`, `90-day cap` or a project-set value via follow-up                                                                                                                                                |
+| Report language         | Match the language of the user's request                                                                                                                                                                                                                                       |
+| Language output         | `pair` when the report language is not English, or when the previous report was a language pair, the English report plus its translation - the pair convention survives a report-style switch, `single` when the request scopes to one language and no pair convention applies |
+| Detail level            | Detailed                                                                                                                                                                                                                                                                       |
+| Evaluation scale        | 1-10 (options: 1-5, 1-3, Stars - count via follow-up)                                                                                                                                                                                                                          |
+| Improvement suggestions | Include with priorities (P1-P4 roadmap)                                                                                                                                                                                                                                        |
+| Trade-off analysis      | Standalone section + embedded into relevant findings                                                                                                                                                                                                                           |
+| Project layout          | `combined` (default) - groups every register into shared tables with a `Project` column; `separate` gives each project its own `##` block (multi-project only)                                                                                                                 |
+| Descriptive mode        | Enabled - a Glossary section defines every acronym used and body occurrences link to it                                                                                                                                                                                        |
+| Evidence mode           | `Source only` (default, `source-only`) - `Basic execution` (`executed-readonly`) runs commissioned non-mutating analyzers, `Full execution` (`executed-commands`) adds commissioned non-mutating commands such as tests and builds                                             |
 
 When intake detected a runnable suite or build - test directories, CI configuration, or test scripts - the presented summary annotates the `Evidence mode` row with a note such as `a runnable suite exists at <path>; Full execution could run it`.
 
@@ -98,10 +98,6 @@ For the `hunt` report style the stem is `HUNT` - or the language-specific stem s
 For `review` the stem is `REVIEW` - or the language-specific stem such as `PRZEGLĄD` - under the same bare-first default.
 
 When a previous report exists, the filename carries the new revision - the last decimal component increments and carries on nine: `1.0` becomes `1.1`, `1.9` becomes `2.0`, `9.9` becomes `10.0` - per `synthesis/report-comparison.md`.
-
-When the previous report is a bare `<stem>.md` file in the resolved output directory, it is renamed to `<stem>-<revision>.md` before the new report is written, per `synthesis/report-comparison.md`.
-
-Plain `AUDIT.md` or the language-specific filename without the revision number remains an offered alternative.
 
 Used only when delivery is File.
 
@@ -157,7 +153,7 @@ Every routine prompt carries three kinds of choices:
 2. A fixed trailing option `Use default: <value>` that accepts the default for this question and continues to the next prompt.
 3. A fixed trailing option `Use defaults for all remaining questions` that accepts remaining routine defaults and proceeds to Scope Definition when no required approval remains.
 
-Routine prompts are limited to delivery and output file, report style, detail level, evaluation scale, and evidence mode.
+Routine prompts are limited to delivery and output file, report style, project layout (multi-project only), detail level, evaluation scale, and evidence mode.
 
 Report language follows the request language unless the user explicitly specifies another language.
 `Language output` resolves to `pair` when the request language is not English or the previous report was a language pair, unless the request scopes to a single language - it is resolved from the request and the discovered pair convention, not asked.

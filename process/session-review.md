@@ -17,18 +17,9 @@ Read the sections the task needs - grep the `## ` headings for the section map.
 
 ## Modes
 
-The review uses the decision modes in `process/decision-modes.md` and supports the `verbose` reporting flag.
-
-- **Interactive (default)** - Ask pending questions through the host's question mechanism when available.
-- **Non-interactive** - Present pending decisions in prose or JSON and await an explicit reply without opening a host prompt.
-- **Autonomous** - `autonomous`, `automatic`, or `unattended`.
-  Every gate in this procedure resolves to its recommended option without waiting, and the completion report carries a `Decisions:` list naming each resolved surface and the option taken.
-- **Verbose** - `verbose`. Every surface additionally reports the full option list and the rationale for the recommended choice, whether the surface was asked or auto-resolved.
-
-The reporting flag can accompany any decision mode.
-Autonomous plus verbose resolves every gate and reports all options.
-
-Autonomous mode resolves only this procedure's own gates: it never commits, and a session that yields no findings still reports and stops rather than inventing changes.
+The review uses `process/decision-modes.md`, including `verbose`.
+Autonomous mode resolves only this procedure's own gates and lists each resolved surface and option under `Decisions:`.
+It never commits, and a review with no findings reports and stops rather than inventing changes.
 
 ## Procedure
 
@@ -61,19 +52,12 @@ findings describe the lesson with skill-owned examples, never with names or path
 
 ### Approval
 
-Report the findings and the proposed changes per rule file.
+Report the findings and proposed changes per rule file, then ask: `Apply` (recommended), `Adjust` (a free-text correction, then re-present), or `Cancel`.
+Interactive and non-interactive modes wait for an explicit answer before editing, and autonomous mode resolves to `Apply`.
+Under JSON exchange the gate is the `session-review-approval` `choice` parameter.
 
-Present the approval in the current decision mode and wait for an explicit answer before editing in interactive or non-interactive mode.
-Under JSON exchange the gate emits as the `session-review-approval` `choice` parameter per `process/json-exchange.md`.
-
-The gate offers `Apply` (recommended), `Adjust`, and `Cancel`.
-
-The `Adjust` accepts a free-text correction to the findings or the proposal and re-presents the report.
-
-Under autonomous mode the gate resolves to `Apply` without asking and the resolution is recorded in the decisions list, per Modes above.
-
-Record every gate resolution in the review record or plan file in `work/` the moment the gate resolves, before any edit runs.
-The record is the session's recovery anchor: a continuation after context compaction or a thread split must be able to reconstruct what was approved and which options were taken from the file alone, never from archaeological recovery over raw history exports.
+Record every gate resolution in the review record or plan file in `work/` the moment it resolves, before any edit.
+After context compaction or a thread split, that file alone must show what was approved and which options were taken, without recovery from raw history exports.
 
 ### Apply
 
@@ -91,15 +75,12 @@ Run the skill-maintenance suite from `docs/CONTRIBUTING.md` after the edits and 
 
 ## What Does Not Apply
 
-- A request naming `improvement` or `training` as a mode does not route here - the mode applies adjustments during the work itself, this procedure runs only when the `improve` operation is named, and a mode request reviews no history that precedes it.
-- No audit machinery runs. Parameter resolution, evidence modes, and report contracts do not apply to the skill's own files.
-- No separate findings log is kept - findings land directly in the rule files they correct, except structural proposals recorded as `work/` plans.
-- The session's audit output is not part of the review - the review extracts transferable rules, not a report of the audit itself.
+- An `improvement` or `training` mode request does not route here: the mode adjusts during the work, this procedure runs only when the `improve` operation is named, and a mode request reviews no preceding history.
+- No audit machinery runs: parameter resolution, evidence modes, and report contracts do not apply to the skill's own files.
+- No separate findings log: findings land in the rule files they correct, except structural proposals recorded as `work/` plans.
+- The session's audit output is not reviewed as such - extract transferable rules, not a report of the audit.
 
 ## Relation To Maintenance
 
-This file is the session-review path inside skill maintenance.
-
-The `Maintain the skill` operation routes to it when the request asks to improve the skill from the session, and `docs/MAINTENANCE.md` governs the edits it produces.
-
-External-report comparisons follow `process/report-benchmark.md` - confirmed mechanics gaps from a benchmark land through this file's Apply path, never through edits to the compared reports.
+`Maintain the skill` routes here for session improvement, and `docs/MAINTENANCE.md` governs the edits.
+Confirmed mechanics gaps from a `process/report-benchmark.md` comparison land through this file's Apply path, never through edits to the compared reports.

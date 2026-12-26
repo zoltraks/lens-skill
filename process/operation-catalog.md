@@ -6,21 +6,14 @@
 
 > **Key items:** catalog triggers, partial questions, canonical operations table, inline delivery
 
-This file defines the answer produced when the request asks what operations the skill performs or assists with.
-
-Follow it when the request says "list all operations", "show all capabilities", "what operations can this skill perform", "list everything this skill can do", or an equivalent.
+Follow this file for "list all operations", "show all capabilities", "what operations can this skill perform", "list everything this skill can do", or an equivalent.
 
 ## When This Applies
 
 The request names the skill and asks for the complete list of its operations.
-
-A partial question - "can lens audit dependencies" - is not a catalog request.
-
-Answer it per Partial Questions below instead of reproducing the table.
-
-The catalog is a query surface, not an audit - no intake classification, parameter resolution, or subject discovery runs.
-
-When it follows an activation or another task, the check is not repeated.
+A partial question is not a catalog request: answer it per Partial Questions, without the table.
+The catalog is a query surface, not an audit - no intake classification, parameter resolution, or subject discovery runs, no file is written, and no target is surveyed.
+When it follows an activation or another task, the update check is not repeated.
 
 ## The Catalog
 
@@ -71,31 +64,20 @@ An operation takes exactly one family, chosen by its primary deliverable:
 
 ## Response
 
-Deliver the catalog inline.
-
-Write the response in the language of the request - family and operation names render in that language while the `Family` column keeps its canonical grouping.
-
+Deliver the catalog inline in the language of the request - family and operation names render in that language while the `Family` column keeps its canonical grouping.
+The table is canonical: no rule files beyond the router and this file load, and it is not rebuilt by rescanning the repository.
 Close with one line inviting a task request.
 
 ## Partial Questions
 
-A partial capability question asks about one slice of the skill rather than the complete operation list - "can lens audit dependencies", "what report types does lens produce".
-
-Answer it from the loaded router and this file with no further rule-file loads.
-
+A partial question asks about one slice of the skill - "can lens audit dependencies", "what report types does lens produce".
+Answer it briefly, in the language of the request, from the loaded router and this file with no further rule-file loads.
 Open with a one- or two-sentence summary.
-
-When the answer enumerates a fixed set - report styles, detail levels, or operation families - render it as a compact table, one row per item, aligned by source width.
-
-A shared parameter that applies to every item, such as a detail-level or language list, follows the table in one line rather than repeating inside cells.
-
-Keep the answer brief - no audit framing, no section walkthrough, and no prose restatement of the table.
-
-Write the answer in the language of the request.
+When the answer enumerates a fixed set - report styles, detail levels, or operation families - render it as a compact source-width-aligned table, one row per item.
+A parameter shared by every item, such as a detail-level or language list, follows the table in one line.
+Add no audit framing, section walkthrough, or prose restatement of the table.
 
 ## What Does Not Apply
 
-- No intake classification, parameter resolution, or subject discovery runs - the request named a query.
-- No rule files beyond the router and this file load.
-  The catalog table is canonical and is not rebuilt by rescanning the repository.
-- No file is written and no target is surveyed.
+- No task execution - the catalog answers the query and writes nothing.
+- No rescan of the repository - the table above is canonical.

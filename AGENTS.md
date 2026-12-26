@@ -29,10 +29,10 @@ Keep each rule in its owning document and link to it instead of duplicating it.
 
 - The skill is a routed instruction set: Markdown content becomes agent instructions, so content integrity issues are security issues - follow `docs/SECURITY.md` for them.
 - Audits are source-only by default: never add instructions that build, test, or execute the audited project without an opt-in evidence mode.
-  `executed-readonly` permits only non-mutating, read-only analyzers (such as dependency advisory or policy scanners) the user explicitly commissions - the project itself is still never built, tested, or run.
-  `executed-commands` additionally permits explicitly commissioned non-mutating commands such as test suites, builds, and isolated reproduction harnesses. The subject is still never deployed, mutated, or connected to live systems.
+  `executed-readonly` permits only explicitly user-commissioned non-mutating, read-only analyzers (the project is still never built, tested, or run), and `executed-commands` additionally permits explicitly commissioned non-mutating commands.
+  The subject is still never deployed, mutated, or connected to live systems - details in `process/evidence-contract.md`.
 - Keep `SKILL.md` lean: it routes to resources and must stay below 500 lines.
-- Register every new or renamed resource in `SKILL.md` and mirror it in the `README.md` tree, per `docs/MAINTENANCE.md`.
+- Register every new or renamed resource in `SKILL.md` and mirror it in the `README.md` directory-role table, per `docs/MAINTENANCE.md`.
 - Follow `docs/STYLE.md` for every shipped document: H1 plus Purpose, one sentence per paragraph, unwrapped logical prose lines, tables aligned by source width.
 - Never embed real names, paths, or identifiers of audited projects in shipped files - generalize examples per `docs/MAINTENANCE.md`.
 - Keep `evals/evals.json` in sync when a change alters skill behavior.
@@ -53,16 +53,10 @@ infix and are removed after use, per `README.md`.
 
 ## Validation
 
-Run the skill-maintenance checklist from `docs/CONTRIBUTING.md` before proposing a change:
+Run the canonical suite before proposing a change:
 
 ```
-python3 scripts/validate-skill.py .
-python3 scripts/check-references.py .
-python3 scripts/check-contents.py .
-python3 scripts/format-table.py . --check
-python3 scripts/align-comments.py <file> --check
-python3 -m unittest discover -s tests -v
-git diff --check
+python3 scripts/check-all.py
 ```
 
 Format edited tables with an automated source-width formatter and re-anchor Contents tables with `python3 scripts/check-contents.py --fix .` when headings move, per `scripts/README.md`.

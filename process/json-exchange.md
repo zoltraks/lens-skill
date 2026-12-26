@@ -1,92 +1,60 @@
-# JSON Parameter Exchange
+# JSON Exchange
 
 ## Purpose
 
-> **Scope:** Emit and consume machine-readable parameter documents in place of, or alongside, the question surfaces in `process/audit-workflow/`
+> **Scope:** The machine-readable parameter document for Lens pending questions, and how a returned document is consumed.
 
-> **Key items:** emission trigger, JSON mode output, emitted document, parameter catalog, returned document, authority
-
-This file defines how Lens exposes its intake questions as JSON and how it consumes JSON answers.
+> **Key items:** when to emit, document shape, parameter catalog, returned document, autonomous surfaces, authority.
 
 ## Contents
 
 | Section             | Line |
 |---------------------|------|
-| When To Emit        | 26   |
-| JSON Mode Output    | 35   |
-| Emitted Document    | 55   |
-| Parameter Catalog   | 145  |
-| Returned Document   | 178  |
-| Autonomous Surfaces | 242  |
-| Authority           | 250  |
-| What Does Not Apply | 260  |
+| When To Emit        | 24   |
+| JSON Mode Output    | 29   |
+| Emitted Document    | 36   |
+| Parameter Catalog   | 113  |
+| Returned Document   | 146  |
+| Autonomous Surfaces | 157  |
+| Authority           | 163  |
+| What Does Not Apply | 170  |
 
 Read only the sections relevant to the task.
 
 ## When To Emit
 
-When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document for the pending decisions.
-
-Repository discovery and the blocking-gate conditions still run first:
-the document contains only the questions pending in this session.
-
-Emit the document where the request directs - inline in the response by default.
+Emit only for `json` mode ("json", "JSON mode", "work in json mode"), `diagnostic` or `debugging` mode (`verbose` plus this document), or an explicit request for the questions, settings, or parameters as JSON or another machine-readable format. `verbose`, `timing`, `context usage`, and `informational` never trigger it.
+Detection and default resolution run first. The document covers only pending surfaces and never creates one. With no pending surface, nothing emits.
 
 ## JSON Mode Output
 
-When the request names `json` mode - "json", "JSON mode", "work in json mode", or an equivalent - or `diagnostic` mode, also `debugging`, emit the parameter document alongside the question menus.
-
-Diagnostic mode is `verbose` plus this document.
-
-JSON mode, diagnostic mode, and an explicit request for the questions in JSON are the only triggers of the document.
-
-The `verbose`, `timing`, `context usage`, and `informational` modes never trigger this emission - they arm only their own reporting surfaces in `process/operation-timing.md` and `process/context-usage.md`.
-
-Emit the JSON document first, then describe the pending decisions and deliver them in the current decision mode.
-
-In interactive mode, the host question menus still run for pending questions.
-Ask directly if the host cannot deliver a prompt.
-In non-interactive mode, present the pending decisions and choices without opening a host prompt and wait for a reply.
-
-Answers may still arrive as menu selections, natural-language responses, or a returned document.
-
-While the exchange is in use, a malformed returned document, an unresolved parameter conflict, or an intake validation failure re-emits the parameter document with the failure named in a text note, then presents the pending decision in the current mode.
+Order: the fenced `json` document (inline unless the request says where), a short text description of the pending decisions, then the questions themselves per `process/decision-modes.md`.
+The document never replaces the question flow or changes the decision mode: interactive mode still asks, and a required approval still needs its own answer. No closing element suppresses a pending question.
+Answers may arrive as menu selections, natural language, or a returned document.
+While the exchange is in use, a malformed returned document, an unresolved parameter conflict, or an intake validation failure re-emits the document with the failure named in a text note, then presents the pending decision in the current mode.
 
 ## Emitted Document
 
-The document carries a `description`, context fields (`target`, `task`, `date`, `time`), and an `intake` array.
+Top level: `description`, `target` (the audited subject or directory name), `task` (`audit`, `hunt`, or `review`, per the report style resolved at intake), `date` (`YYYY-MM-DD`, the current day), `time` (local `hh:mm:ss` plus timezone offset, for example `13:45:21 GMT+2`), and `intake`, an array of parameters.
+A key without a value is omitted, never emitted empty, `null`, or as a placeholder. The one exception is `answer`.
 
-- `target` - the audited subject or directory name.
-- `task` - `audit`, `hunt`, or `review`, per the report style resolved at intake.
-- `date` - the current day in `YYYY-MM-DD` format.
-- `time` - the local time in `hh:mm:ss` followed by the timezone offset, for example `13:45:21 GMT+2`.
+Parameter keys, in this order, `default` always last:
 
-A key without a value is omitted - never emitted as an empty string, `null`, or a placeholder such as an unread clock, so an unclassified `task` or an unavailable `time` drops out.
+| Key           | Meaning                                                                                                                                                  |
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `id`          | Stable kebab-case identifier                                                                                                                             |
+| `question`    | The literal question wording                                                                                                                             |
+| `answer`      | Empty reply slot: `""`, or `[]` for `selection`                                                                                                          |
+| `description` | What the parameter controls and the evidence behind its default                                                                                          |
+| `when`        | Optional condition over earlier parameters (`a is X`, `and`, `or`, parentheses). Unsatisfied: not asked, no default, returned answer ignored             |
+| `type`        | `choice`, `selection`, or `text`                                                                                                                         |
+| `menu`        | Letter-keyed options for `choice` and `selection`, recommended one marked `(recommended)`, every candidate listed, cancel entry last; omitted for `text` |
+| `open`        | Whether free text is accepted beyond the menu                                                                                                            |
+| `default`     | Letter or text applied when the answer is empty (array of pre-checked letters for `selection`), never the cancel entry                                   |
 
-The one exception is `answer`, the reply placeholder described below.
-
-Each parameter object keeps a fixed key order: `id`, `question`, `answer`, `description`, optional `when`, `type`, `menu`, `open`, `default` - the `default` key is always the last key of the object.
-
-- `id` - a stable kebab-case identifier for the parameter.
-- `question` - the literal question wording presented to the answering side.
-- `answer` - the reply placeholder, always present and empty right after `question` - an empty string, or an empty array for `selection` - so the whole document can return with it filled.
-  The answering side may strip the returned document down to `id` and `answer` pairs.
-- `description` - what the parameter controls and the discovery evidence behind its default.
-- `type` - `choice` for a single-option answer, `selection` when multiple options may be chosen, or `text` for free input.
-- `menu` - required for `choice` and `selection` types and omitted for `text`, letter-keyed (`A`, `B`, `C`, ...), and the recommended option label carries "(recommended)".
-  `Cancel - abort the operation` is the last entry of every `choice` and `selection` menu, and `Cancel` is never the `default`.
-- `open` - whether the answer is open to free text beyond the listed options.
-- `default` - the recommended option letter or suggested text. An unanswered routine parameter can use it, and a `selection` uses an array of pre-checked letters. Required approvals still need an explicit answer in modes that await replies.
-
-Routine prompts' trailing `Use default: <value>` and `Use defaults for all remaining questions` options do not become `menu` entries - the `default` key and the returned document's "use defaults" semantics cover them.
-
-The same menu rules apply to the emitted document and to interactive questions asked without JSON:
-
-- A question lists at most four entries, ending with a cancel-class entry - `Cancel` or a member-owned label such as `Pause`, `Skip`, or `Stop`.
-  A cancel-class answer means no answer - the operation pauses for the next user prompt, and a later `repeat` re-asks the last question and continues.
-- Five or more candidates page the question - a non-final page ends with a `Next` continuation entry, the final page carries the cancel entry, and a page asks only after `Next` was selected.
-  The emitted document still carries the full menu - paging is a prompt-side mechanism only.
-- A `Proceed` entry may replace the cancel entry where skipping is meaningful. It accepts routine recommendations and leaves required approvals pending.
+The question limits in `process/decision-modes.md` (candidate limit, paging, `Proceed`) govern prompts - the document always carries the full menu.
+The cancel entry of every `choice` and `selection` menu is `Cancel - abort the operation`.
+Routine prompts' trailing `Use default: <value>` and `Use defaults for all remaining questions` options are not `menu` entries - the `default` key and the returned document's "use defaults" cover them.
 
 ```json
 {
@@ -177,87 +145,29 @@ Thin-input clarifications emit as `text` or `choice` parameters as they arise, w
 
 ## Returned Document
 
-A returned JSON document answers the pending surfaces by `id`, in either of two forms.
-
-The first form is the emitted document itself with `answer` fields filled.
-
-The second form keeps a `response` key - either an array of entry objects or a condensed object keyed by parameter `id`.
-
-Each array entry requires only `id` and `answer` - an option letter for `choice`, an array of letters for `selection`, or free text for `text`.
-
-Other keys may be echoed or omitted.
-
-Interoperating tools may emit a catalog form of the parameter document - the full parameter surface with a `pending` marker and a prefilled `answer` per entry rather than pending questions only.
-
-A returned document carrying those keys is tolerated, not malformed.
-
-Lens itself keeps emitting pending questions with empty `answer` fields only.
-
-In the condensed form, each key is a parameter `id` and each value is its `answer`.
-
-An empty or missing `answer`, including an `id` absent from the condensed object, applies the default for a routine parameter when that parameter allows an empty answer.
-
-Entries or keys with an unknown `id` are ignored.
-
-Answering "use defaults" applies routine defaults. In interactive and non-interactive modes, an empty or omitted answer, "use defaults", and `Proceed` leave required approvals pending.
-
-A returned document is accepted whenever it appears - on any question surface, on its own or embedded inside a natural-language reply.
-
-Answers are applied from the `response` value.
-Natural language surrounding the document is treated as supplementary context, not as part of the answers.
-
-A `selection` answer that mixes a no-answer entry (`None` or the cancel entry) with content entries warns and re-asks rather than resolving the mix, and an empty `selection` answer never advances the surface.
-
-```json
-{
-    "response": [
-        {
-            "id": "audit-mode",
-            "answer": "A"
-        },
-        {
-            "id": "project-inclusion",
-            "answer": ["A", "B"]
-        },
-        {
-            "id": "detail-level",
-            "answer": "C"
-        }
-    ]
-}
-```
-
-The same answers in the condensed form:
-
-```json
-{
-    "response": {
-        "audit-mode": "A",
-        "project-inclusion": ["A", "B"],
-        "detail-level": "C"
-    }
-}
-```
+Accept either the emitted document with `answer` filled, or a `response` key holding an array of `{id, answer}` entries or an object keyed by `id`, standalone or inside a natural-language reply. Surrounding prose is context, not an answer.
+The document is accepted whenever it appears, on any question surface.
+Array entries require only `id` and `answer`, and other keys may be echoed or omitted.
+A catalog form from an interoperating tool - the full parameter surface with a `pending` marker and prefilled `answer` per entry - is tolerated, not malformed. Lens itself emits only pending questions with empty `answer` fields, except under Autonomous Surfaces.
+A `choice` answer is a menu letter, `selection` an array of letters, `text` literal text.
+An empty or missing answer, or "use defaults", applies routine defaults. A required approval stays pending until explicitly answered or resolved by a governing autonomous procedure.
+Unknown ids and answers to unsatisfied `when` parameters are ignored. An empty `selection` never advances the surface, and one mixing a no-answer entry with content entries is re-asked.
+A document resolving every pending surface is applied without re-asking.
 
 ## Autonomous Surfaces
 
-A procedure that defines an autonomous mode - such as the session review's autonomous flag in `process/session-review.md` - resolves each of its pending surfaces to the recommended option without waiting.
-
-The document emits with the resolved value in `answer` instead of the empty string, and the resolution is reported in the reply like an answered question.
-
-A verbose flag additionally reports the full `menu` and the rationale behind each resolved default.
+In an autonomous run the document carries each resolved value in `answer`, and the reply reports the resolution like an answered question. `verbose` adds the full menu and rationale.
+This applies to a procedure that defines its own autonomous mode, such as the session review.
+An automated audit run per `process/audit-workflow/audit-intake.md` neither emits nor asks its surfaces - each resolves to its discovered or `default` answer directly.
 
 ## Authority
 
-JSON formats the question surface. The governing decision mode and required approvals still apply.
-
-Every gate still follows `process/audit-workflow/`: blocking gates still wait for an answer, and returned documents answer the same questions the menus would have asked.
-
+The document is the run's single intake surface: a parameter shown in it is not asked again in prose, and a parameter not yet pending does not appear.
+Answers override defaults but never the governing rule files. Answering in prose instead is always valid.
+JSON only formats the question surface: the decision mode, required approvals, and the gates of `process/audit-workflow/` still apply.
 An orchestrating agent may emit and consume these documents without human interaction, and every automated decision is still recorded as answered through the exchange.
-
-Under an automated run per `process/audit-workflow/audit-intake.md` the pending surfaces are not emitted or asked at all - each resolves to its discovered or `default` answer directly.
 
 ## What Does Not Apply
 
-- No parameter document emits while no question surface is pending.
-- The catalog is not a parameter surface - `process/operation-catalog.md` answers inline and never emits JSON.
+- No document without a pending surface.
+- The operation catalog (`process/operation-catalog.md`) is not a parameter surface: it answers inline and never emits JSON.

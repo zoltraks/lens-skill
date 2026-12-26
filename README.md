@@ -18,21 +18,21 @@
 |------------------------------------|------|-----------------------------------------------------|
 | Overview                           | 39   | Audit purpose and standard report shape             |
 | What The Skill Does                | 66   | Update check, evidence, assessment, synthesis       |
-| Installation                       | 129  | Clone and update instructions                       |
-| Usage                              | 160  | Activation, parameters, and report delivery         |
-| Working Modes                      | 189  | Interaction modes, report styles, evidence modes    |
-| Example Prompts                    | 239  | Full and focused audit requests                     |
-| Workflow Diagrams                  | 319  | ASCII and Mermaid audit pipelines                   |
-| Evidence And Decision Quality      | 379  | Evidence strength and verification limits           |
-| Core Principles                    | 423  | Evaluation constraints and status rules             |
-| Report Format                      | 435  | Report structure, identifiers, and style            |
-| When To Use This Skill             | 466  | Supported requests and exclusions                   |
-| What's Inside                      | 490  | Documents, references, tools, and conditional files |
-| Document Style                     | 721  | Pointer to the style rules file                     |
-| Specification                      | 729  | Agent Skills specification conformance              |
-| Verification For Skill Maintenance | 746  | Maintenance checks and regression scenarios         |
-| License                            | 767  | License for the skill itself                        |
-| Credits                            | 773  | Authorship and attribution                          |
+| Installation                       | 81   | Clone and update instructions                       |
+| Usage                              | 112  | Activation, parameters, and report delivery         |
+| Working Modes                      | 141  | Interaction modes, report styles, evidence modes    |
+| Example Prompts                    | 177  | Full and focused audit requests                     |
+| Workflow Diagrams                  | 257  | ASCII audit pipeline                                |
+| Evidence And Decision Quality      | 299  | Evidence strength and verification limits           |
+| Core Principles                    | 343  | Evaluation constraints and status rules             |
+| Report Format                      | 355  | Report structure, identifiers, and style            |
+| When To Use This Skill             | 386  | Supported requests and exclusions                   |
+| What's Inside                      | 410  | Documents, references, tools, and conditional files |
+| Document Style                     | 450  | Pointer to the style rules file                     |
+| Specification                      | 458  | Agent Skills specification conformance              |
+| Verification For Skill Maintenance | 475  | Maintenance checks and regression scenarios         |
+| License                            | 495  | License for the skill itself                        |
+| Credits                            | 501  | Authorship and attribution                          |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -65,64 +65,16 @@ A request scoped to the project structure - "make a structure review" - produces
 
 ## What The Skill Does
 
-When you ask for an audit, the agent loads the skill and performs the following:
+When you ask for an audit, the agent loads the skill and runs the fixed workflow:
 
-**Checks for updates**
-
-On request, the agent checks the skill's own Git upstream and offers to merge incoming commits before starting, when the skill lives in a git clone.
-
-**Reads everything you supplied**
-
-Code, configuration, documentation, logs, and prior reports.
-
-It identifies the artifact type (prototype, codebase, production system, or proposal) and records the source format.
-
-**Configures parameters**
-
-Asks whether to accept default parameters or configure the core report parameters.
-
-An automated or unattended request resolves it to discovered or default answers.
-A non-interactive request presents the choices and waits for a reply without opening a host prompt.
-
-Detail level defaults to `Detailed`, improvement suggestions default to a prioritized roadmap, trade-off analysis defaults to a standalone section with embedded reasoning, and descriptive mode defaults to enabled, adding a `Glossary` section that indexes every abbreviation used, describes selected terms in depth, and is linked from every acronym occurrence in the report.
-
-Advanced parameters can still be changed when explicitly specified.
-
-When the request asks for machine-readable parameters, every pending intake question emits as a JSON parameter document per `process/json-exchange.md` - under a `json` or `diagnostic` request the document is emitted first, then the question menus still run, and `verbose` alone never emits it.
-
-**Defines scope explicitly**
-
-Lists what is in scope and what is excluded.
-
-When several projects are found, intake asks a confirmation question listing every project, with authored work checked by default and externally installed directories such as vendored skills listed unchecked.
-
-Marks unstated constraints as `NOT SPECIFIED` rather than assuming industry norms.
-
-**Gathers evidence before judging**
-
-Collects concrete anchors - file paths, config keys, documented commands, pipeline steps - before forming conclusions.
-
-Separates collection from judgment to avoid confirmation bias.
-
-The analysis never builds, tests, or executes the project.
-
-**Assesses across 19 categories**
-
-Testing, design principles, code quality, stack best practices, dependencies, deployment, rollback, maintainability, structure and organization, change management, documentation, non-functional requirements, security, compliance, observability, error handling, operational readiness, AI-generated code detection and provenance, and copyrights and originality.
-
-Each category receives one of five statuses: `PASS`, `PARTIAL`, `FAIL`, `UNKNOWN`, or `N/A`.
-
-A conditional eighth pillar, API Compatibility & Versioning Discipline, applies when the subject is a reusable library or package.
-
-**Synthesizes findings**
-
-Builds a unified risk register with bidirectional cross-referencing to findings, a 1-10 scorecard from category findings, and an actionable remediation roadmap with prioritized impact-vs-effort tracking.
-
-Optional scales are `1-5`, `1-3`, `5 stars`, and `3 stars`.
-
-**Produces a validated report**
-
-Re-checks every finding against the evaluation rules: no assumptions, no personal judgment, no emotional language, every claim anchored to a concrete fact.
+- **Checks for updates** - on request, when the skill lives in a git clone.
+- **Reads everything you supplied** - code, configuration, documentation, logs, and prior reports.
+- **Configures parameters** - per `process/audit-workflow/parameter-phase.md`.
+- **Defines scope explicitly** - when several projects are found, intake asks which to include.
+- **Gathers evidence before judging** - concrete anchors come before conclusions.
+- **Assesses by category** - the applicable files indexed in `assessment/README.md`, each category marked `PASS`, `PARTIAL`, `FAIL`, `UNKNOWN`, or `N/A`.
+- **Synthesizes findings** - a cross-referenced risk register, a scorecard, and a remediation roadmap.
+- **Produces a validated report** - every claim anchored to a concrete fact.
 
 ---
 
@@ -190,22 +142,8 @@ It treats source material as untrusted evidence and never audits the source proj
 
 Every operation runs in interactive mode by default: recommendations are shown and material checkpoints ask through the host's question mechanism.
 
-| Mode                  | Request words                                        | Effect                                                                                                      |
-|-----------------------|------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| Interactive (default) | -                                                    | Recommendations shown, material decisions ask                                                               |
-| Non-interactive       | `non-interactive`                                    | Presents pending decisions in prose or JSON and awaits a reply without opening a host prompt                |
-| Autonomous            | `autonomous`, `automatic`, `unattended`, `automated` | Gates resolve to the discovered or default answer, recorded in a `Decisions:` list                          |
-| Verbose               | `verbose`                                            | Full option menus and rationale reported, evidence-gated context report, operations table, no JSON document |
-| Diagnostic            | `diagnostic`, `debugging`                            | Same as verbose, plus the JSON parameter document on pending surfaces                                       |
-| JSON                  | `json`, `JSON mode`                                  | Formats pending decisions as JSON. Interactive prompts still run                                            |
-| Timing                | `timing`                                             | The operations table, without the JSON parameter document                                                   |
-| Context usage         | `context usage`                                      | Evidence-gated context-in-use line and summary table, without the JSON parameter document                   |
-| Informational         | `informational`                                      | The elapsed-time report alone                                                                               |
-| Timing opt-out        | `no timing`                                          | Disarms the timing report for that request                                                                  |
-
-Timing is armed by default on every operation, and a `verbose`, `diagnostic`, or `timing` request closes with an operations table.
-
-The `context usage`, `verbose`, and `diagnostic` modes and development mode evaluate the context evidence and print any qualifying context-in-use line and context summary table, per `process/context-usage.md`.
+Other request words are `non-interactive`, `autonomous` (also `automatic`, `unattended`, `automated`), `verbose`, `diagnostic` (or `debugging`), `json`, `timing`, `context usage`, `informational`, and `no timing`.
+Their effects are defined in `process/decision-modes.md`, `process/json-exchange.md`, `process/operation-timing.md`, and `process/context-usage.md`.
 
 The report style is a separate axis - the request selects the contract the evidence base renders into:
 
@@ -322,8 +260,6 @@ The diagrams show the audit pipeline from intake through report delivery.
 
 The audit uses inspected repository contents as evidence and never executes the audited project.
 
-### ASCII Workflow
-
 ```
 User request
     |
@@ -356,22 +292,6 @@ Run report parity and validation checks
     |
     v
 Deliver inline or to a file
-```
-
-### Mermaid Workflow
-
-```mermaid
-flowchart TD
-    A[User request] --> B[Use the installed skill]
-    B --> C[Intake: classify report style, subject, boundaries, and prior reports]
-    C --> D[Resolve prior-report mode or baseline when applicable]
-    D --> E[Configure parameters or reuse confirmed re-audit settings]
-    E --> F[Define scope]
-    F --> G[Gather source-only evidence]
-    G --> H[Assess applicable categories]
-    H --> I[Synthesize findings, risks, scorecard, and roadmap]
-    I --> J[Run report parity and validation checks]
-    J --> K[Deliver inline or to a file]
 ```
 
 ---
@@ -489,213 +409,22 @@ Review reports follow the execution-register contract in `process/report-format/
 
 ## What's Inside
 
-```
-lens-skill/
-├── SKILL.md                                  # Root router - load this first
-├── AGENTS.md                                 # Agent-facing entry point for repository authoring
-├── docs/
-│   ├── README.md                             # Index of the repository-governance documents
-│   ├── STYLE.md                              # Document style rules for all files in this skill
-│   ├── MAINTENANCE.md                        # Repository structure, registration, and validation policy
-│   ├── VERSIONING.md                         # Skill versioning policy
-│   ├── CONTRIBUTING.md                       # Maintainer model and pre-merge validation expectations
-│   └── SECURITY.md                           # Private vulnerability reporting path
-├── evals/
-│   └── evals.json                            # Skill-creator behavioral regression prompts
-├── principles/
-│   ├── README.md                             # Evaluation-rules index
-│   ├── evaluation-rules.md                   # Evidence-only, no assumptions, neutrality, status markers, constraints
-│   ├── multilingual-output.md                # Non-English reports and language pairs, loaded only when needed
-│   └── output-style.md                       # Tone, fixed vocabularies, consistency, determinism
-├── process/
-│   ├── README.md                             # Process index: procedures, contracts, lifecycle operations
-│   ├── audit-workflow.md                     # Workflow index: phase order, checklists, variants
-│   ├── audit-workflow/                       # Per-phase audit workflow files
-│   │   ├── audit-intake.md                   # Intake phase: input reading, project census, audit mode
-│   │   ├── parameter-phase.md                # Parameter Configuration phase: gates, delivery, modes
-│   │   ├── scope-definition.md               # Scope Definition phase: scope, domain profile, criteria
-│   │   ├── evidence-gathering.md             # Evidence Gathering phase: sweeps, Verification Plan, ledger
-│   │   ├── category-assessment.md            # Category Assessment phase: per-category checklists
-│   │   ├── report-synthesis.md               # Synthesis phase: drafting, assembly, counter-evidence
-│   │   ├── report-validation.md              # Validation phase: mechanical gates, decision checks
-│   │   ├── final-adjustments.md              # Final Adjustments phase: confirmation, corrections, delivery
-│   │   ├── re-audit.md                       # Conditional: audit-mode gate and re-audit procedure
-│   │   ├── multi-project-audit.md            # Conditional: several projects or several report types
-│   │   ├── change-set-review.md              # Conditional: read-only diff, caller, regression, and test-delta review
-│   │   └── regression-scenarios.md           # Skill-maintenance regression scenario table
-│   ├── audit-model.md                        # Evidence-to-finding pipeline and canonical audit-model.json
-│   ├── evidence-contract.md                  # Evidence, execution, confidence, and decision rules
-│   ├── audit-request.md                      # External-agent audit-request prompt generation
-│   ├── audit-calibration.md                  # Paired-run reproducibility procedure and tolerances
-│   ├── decision-modes.md                     # Interactive, non-interactive, and autonomous decision modes
-│   ├── skill-development.md                  # Standby-for-specification development mode
-│   ├── skill-update.md                       # Once-per-session upstream check and update
-│   ├── skill-housekeeping.md                 # Self-repository upkeep routine
-│   ├── history-visualisation.md              # Named lifecycle operation producing history.json
-│   ├── visualisation-build.md                # Named build operation packing the dataset into one HTML file
-│   ├── json-exchange.md                      # Machine-readable parameter documents for intake questions
-│   ├── navigation-rules.md                   # File-selection and section-placement rules for every report
-│   ├── operation-timing.md                   # Elapsed-time report for named operations
-│   ├── context-usage.md                      # Evidence-gated context line and context summary table
-│   ├── agent-common.md                       # Executing-agent profile selection
-│   ├── agent-portable.md                     # Portable fallback executing-agent behavior
-│   ├── agent-codex.md                        # Codex executing-agent mechanics
-│   ├── agent-claude.md                       # Claude Code executing-agent mechanics
-│   ├── agent-devin.md                        # Devin executing-agent mechanics
-│   ├── operation-catalog.md                  # Canonical operations table for "list all operations"
-│   ├── parallel-execution.md                 # Delegated scout and reporter model for evidence and reports
-│   ├── parameter-configuration.md            # Parameter surfaces, defaults, and resolution rules
-│   ├── report-format.md                      # Audit report format index: rules, section order, spec map
-│   ├── report-format/                        # Per-section report specifications
-│   │   ├── report-opening.md                 # Document Information, coverage matrix, Glossary
-│   │   ├── multi-project.md                  # Combined multi-project report structure
-│   │   ├── summary-changes.md                # Executive Summary, Changes Since Previous Audit
-│   │   ├── context-compliance.md             # System Context, SBOM, License Compliance review
-│   │   ├── dashboard-observations.md         # Health Dashboard, delivery, observations
-│   │   ├── methodology-scoring.md            # Auditing Methodology, Scoring Rubrics
-│   │   ├── architectural-assessment.md       # Architectural Assessment and subsections
-│   │   ├── report-analysis.md                # Solution Comparison, Threat Model
-│   │   ├── conditional-conformance.md        # Conditional conformance sections
-│   │   ├── code-style.md                     # Code Style section spec
-│   │   ├── findings-registers.md             # Findings, debt, risk, roadmap, and classification
-│   │   ├── hunt-style.md                     # `hunt` report style: defect and health register
-│   │   ├── hunt-legacy.md                    # `hunt (legacy)` variant: verdict, journeys, domain findings
-│   │   ├── audit-legacy.md                   # `audit (legacy)` variant: metadata-first audit layout
-│   │   ├── brief-style.md                    # `brief` report style: compact status-driven decision brief
-│   │   ├── review-legacy.md                  # `review (legacy)` variant: execution register, evidence levels, retests
-│   │   ├── structure-review.md               # Structure Review section and structure-variant contract
-│   │   └── report-closing.md                 # Exclusions, limitations, handoff, validation, references
-│   ├── report-contract.md                    # One-page mechanically enforced report contract
-│   ├── report-reformat.md                    # `reformat report` operation: mechanical pass + pipeline
-│   ├── report-benchmark.md                   # External-report comparison benchmark and skill-gap extraction
-│   ├── knowledge-transfer.md                 # External-source knowledge extraction and gated adoption
-│   ├── report-parity.md                      # Audit parity checklist and consistency gate before final
-│   ├── readiness-scoring.md                  # Deterministic scores, confidence, maturity, and readiness gates
-│   ├── run-state.md                          # Run-state artifact: phase and gate record, resume, reconciliation
-│   ├── self-healing.md                       # Evidence-gated self-repair loop for this skill
-│   ├── skill-activation.md                   # Enable-mode intake, enablement response, and standby
-│   ├── session-review.md                     # Session review: findings, approval gate, review modes
-│   └── stack-feed.md                         # External standards intake into references/ digests, gated
-├── assessment/
-│   ├── README.md                             # Assessment-file index: core files, conditional files
-│   ├── testing-review.md                     # Test pyramid (unit/integration/e2e), TDD, coverage, testability
-│   ├── design-principles.md                  # SOLID, cohesion and coupling, DRY, separation of concerns
-│   ├── code-quality.md                       # Static analysis, type safety, complexity, duplication, dead code
-│   ├── correctness-review.md                 # Functional correctness: defect-pattern census, shipped-surface completeness
-│   ├── best-practices.md                     # Stack idioms, framework conventions, ecosystem layout, deprecated APIs
-│   ├── dependency-review.md                  # Dependency freshness, vulnerabilities, licenses, lockfiles, SBOM
-│   ├── deployment-review.md                  # Build pipeline, release process, frequency, absent-automation assessment
-│   ├── rollback-review.md                    # Rollback mechanism, deploy safety, versioning
-│   ├── maintainability-review.md             # Modularity, coupling, structure, technical debt
-│   ├── structure-review.md                   # Directory layout, file placement, naming, component boundaries
-│   ├── code-style.md                         # In-code naming, style consistency, readability, conventions
-│   ├── change-management.md                  # Feature flags, ADRs, release governance
-│   ├── documentation-review.md               # Entry, API, inline docs, onboarding, knowledge transfer
-│   ├── nfr-review.md                         # Performance, scalability, availability, reliability, resilience
-│   ├── security-review.md                    # Auth, authorization, input validation, OWASP, data exposure
-│   ├── compliance-review.md                  # Data protection, privacy, regulatory scope, licensing, audit trail
-│   ├── observability-review.md               # Logging, metrics, tracing, alerting
-│   ├── error-handling.md                     # Exceptions, retries, fallbacks, user-facing errors
-│   ├── frontend-review.md                    # Client injection, storage residue, a11y, dead features
-│   ├── operational-readiness.md              # Runbooks, on-call, capacity, backups, incident response
-│   ├── generated-code.md                     # Explicit provenance, generated-artifact validation, SDLC evidence
-│   ├── ai-system.md                          # (conditional) AI lifecycle, evaluation, safety, and provenance
-│   ├── copyright-review.md                   # Code originality, license compliance, attribution
-│   ├── data-flow.md                          # (conditional) DFD, trust boundaries, inter-process flows
-│   ├── design-patterns.md                    # (conditional) GoF/POSA pattern fitness and anti-patterns
-│   ├── threat-model.md                       # (conditional) STRIDE threat enumeration per trust boundary
-│   ├── api-contract.md                       # (conditional) API spec conformance, RFC 9457, OWASP API Top 10
-│   ├── skill-definition.md                   # (conditional) Agent Skills spec conformance
-│   ├── agent-guidance.md                     # (conditional) Agent-guidance set topology and authority
-│   ├── standards-conformance.md              # (conditional) Project development standards conformance and quality
-│   ├── requirements-conformance.md           # (conditional) Declared product requirements and acceptance criteria
-│   ├── baseline-conformance.md               # (conditional) Engineering floor against bundled stack/purpose baselines
-│   └── api-compatibility.md                  # (conditional) API compat gates, versioning, breaking-change tracking
-├── synthesis/
-│   ├── README.md                             # Synthesis index: report-assembly files
-│   ├── risk-register.md                      # Unified risk register with FND cross-referencing
-│   ├── project-scorecard.md                  # Project scorecard, rubric, and scale display rules
-│   ├── solution-comparison.md                # Engineering trade-offs in standalone table and embedded findings
-│   ├── remediation-roadmap.md                # Actionable remediation roadmap with priority matrix and classification
-│   ├── report-triangulation.md               # Contradiction register and external-report reconciliation
-│   ├── debt-register.md                      # (conditional) TDR inventory with CISQ/SQALE cost model
-│   ├── reaudit-plan.md                       # (conditional) Verification ownership, sign-off gates, re-audit triggers
-│   └── report-comparison.md                  # (conditional) Previous report discovery, revisions, comparison
-├── references/
-│   ├── README.md                             # Lookup-table index
-│   ├── stack-standards.md                    # Stack, supply-chain, and AI reference sources
-│   ├── cwe-analyzer.md                       # CWE to static-analyzer-rule cross-reference per ecosystem
-│   ├── dependency-manifests.md               # Text-only manifest readers, source-derived component inventory
-│   ├── census-commands.md                    # Canonical reproducible census methods
-│   ├── check-surface.md                      # Declared check census, commission proposal, verification passes
-│   ├── domain-profiles.md                    # Project-nature classification and mandatory stack/purpose checks
-│   ├── audit-taxonomy.md                     # Canonical audit types, coverage statuses, source corpus
-│   ├── evidence-schema.md                    # Evidence kinds, outcome states, sufficiency, coverage labels
-│   ├── criteria-catalogue.md                 # Criteria records, families, applicability freeze
-│   ├── criteria-catalogue.json               # Fixed policy-3 criteria catalogue and severity anchors
-│   ├── organization-model.md                 # Area map and responsibility inventory method
-│   ├── naming-and-layout.md                  # Cross-stack naming matrices, code-division rules, 11-stack fixtures
-│   ├── language-conventions.md               # Per-ecosystem style yardstick snapshot for code style
-│   ├── sbom-schema.md                        # Report-level source-derived component inventory schema
-│   ├── history-schema.md                     # Canonical history.json dataset schema for lifecycle interfaces
-│   ├── license-compliance.md                 # License classes, copyleft, notices, ownership checks
-│   ├── delivery-checklist.md                 # Authored-side delivery checklist and gate contract
-│   ├── delivery-practice.md                  # DORA proxies, bus-factor rubric, continuity evidence
-│   ├── exploitability-narrative.md           # Theoretical attack-path narrative format and tiers
-│   ├── agent-skills.md                       # Agent Skills specification corpus, live-check baseline
-│   ├── agent-configuration.md                # AGENTS.md, rules, plugin, subagent, MCP, guidance-set baselines
-│   ├── source-catalog.md                     # Authoritative source registry and corpus index
-│   ├── stacks/                               # Per-stack offline baselines, indexed in source-catalog.md
-│   ├── methodology/                          # Methodology digests, indexed in source-catalog.md
-│   └── topics/                               # Domain digests, indexed in source-catalog.md
-├── instructions/
-│   ├── README.md                             # Instruction-set index, availability and application contract
-│   └── Software-Audit-Agent-Instructions.md  # Independent blind software-engineering audit instructions
-├── assets/
-│   ├── history-pipeline/                     # Reference dataset pipeline copied into history workspaces
-│   │   ├── README.md                         # Stages, configuration, continuation, adaptation
-│   │   ├── common.py                         # Shared configuration, buckets, modules, commit classifier
-│   │   ├── extract_git.py                    # Commits, version eras, boundary stats, dependency and tag-milestone events
-│   │   ├── extract_docs.py                   # Development and milestone records, report fields, changelog items
-│   │   └── build_history.py                  # Merge into history.json, the shim, and the manifest
-│   └── visualisation-shell.html              # Bundled single-file visualisation viewer shell (no dataset)
-├── scripts/
-│   ├── format-table.py                       # Source-width Markdown table formatter
-│   ├── align-comments.py                     # Plain-text `#` comment column aligner
-│   ├── link-glossary.py                      # Glossary body-link inserter, run before the linker
-│   ├── link-references.py                    # Register-identifier linker and anchor repairer
-│   ├── validate-report.py                    # Audit and Review report validator (`--dump-contract` JSON)
-│   ├── render-contract.py                    # Regenerates the report-contract enumeration block
-│   ├── reformat-report.py                    # Mechanical report reformatter (`--check` dry run)
-│   ├── render-tables.py                      # Renders score, criteria, requirements, and register tables
-│   ├── extract-requirements.py               # Requirement-id inventory extractor
-│   ├── compare-models.py                     # Side-by-side policy-3 model comparison
-│   ├── new-report.py                         # Report skeleton generator (audit, hunt, or review)
-│   ├── finalize-report.py                    # Runs links, format, and validate in order on a report
-│   ├── validate-skill.py                     # Dependency-light Agent Skill validator
-│   ├── check-references.py                   # Relative-reference integrity checker
-│   ├── check-contents.py                     # Contents-table versus heading drift checker
-│   ├── check-update.py                       # Git upstream self-update checker for the skill repo
-│   ├── scan-standards.py                     # Supplied-standards corpus manifest for digest refresh
-│   ├── scan-structure.py                     # Audited-tree file census for the responsibility inventory
-│   ├── style-census.py                       # Identifier-shape census for the code-style assessment
-│   ├── check-model.py                        # Audit-model checker with --fix record recompute
-│   ├── lint-polish.py                        # Polish report linter for calques and typography
-│   ├── map-translation.py                    # English-mapped copy of a translated report for validation
-│   ├── check-translation.py                  # Polish-report checker: titles, counts, sentence length
-│   ├── lint-prose.py                         # Pre-assembly prose linter for report drafts
-│   ├── validate-history.py                   # history.json dataset validator (schema 2 contract)
-│   ├── pack-visualisation.py                 # Packs history.json into the viewer shell as one HTML file
-│   ├── extract-visualisation.py              # Extracts history.json back out of a packed HTML file
-│   ├── repair-history.py                     # Repairs a dataset's category registry to the canonical contract
-│   ├── continue-history.py                   # Continues a dataset from a prior visualisation
-│   ├── common-helpers.py                     # Shared helpers for skill-maintenance tools
-│   └── README.md                             # Tool usage, safety, and cleanup rules
-├── tests/                                    # Focused `unittest` contract tests for the tools
-└── translations/
-    ├── README.md                             # Report-language index
-    └── polish-language.md                    # Polish rendering: vocabulary and style rules
-```
+| Path            | Role                                                                   |
+|-----------------|------------------------------------------------------------------------|
+| `SKILL.md`      | Root router - load this first                                          |
+| `AGENTS.md`     | Agent-facing entry point for repository authoring                      |
+| `docs/`         | Repository-governance documents, indexed by `docs/README.md`           |
+| `principles/`   | Evaluation rules and output style                                      |
+| `process/`      | Audit workflow, report formats, and other operations                   |
+| `assessment/`   | Core and conditional assessment categories                             |
+| `synthesis/`    | Report-assembly files                                                  |
+| `references/`   | Lookup tables and source digests                                       |
+| `translations/` | Per-language report rendering                                          |
+| `instructions/` | Ready-to-use standalone agent instructions                             |
+| `assets/`       | History pipeline and visualisation viewer shell                        |
+| `scripts/`      | Report-production and skill-maintenance tools, per `scripts/README.md` |
+| `tests/`        | Tool contract tests                                                    |
+| `evals/`        | Behavioral regression prompts                                          |
 
 The `scripts/` utilities are report-production and skill-maintenance tools.
 
@@ -730,7 +459,7 @@ That file compiles Markdown text style, table formatting, and Agent Skills docum
 
 Lens conforms to the [Agent Skills specification](https://agentskills.io/specification).
 
-The `SKILL.md` file declares `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools` in YAML frontmatter, and the repository follows the conventional `scripts/`, `references/` layout with progressive disclosure.
+The `SKILL.md` file declares `name`, `description`, `license`, `compatibility`, and `metadata` in YAML frontmatter, and the repository follows the conventional `scripts/`, `references/` layout with progressive disclosure.
 
 Verify the structure and file references:
 
@@ -749,10 +478,9 @@ This repository contains Markdown instructions, not an application build or an a
 
 When changing the skill, follow `docs/MAINTENANCE.md` and:
 
-- Run `python scripts/validate-skill.py .`, `python scripts/check-references.py .`, `python scripts/check-contents.py .`, and the `tests/` suite (`python -m unittest discover -s tests`) after changing skill files.
+- Run `python3 scripts/check-all.py` after changing skill files.
 - The repository runs no CI workflow by deliberate choice.
-  The checklist above is the standing pre-merge gate, and the maintainer runs it on every change before merging.
-- Run `git diff --check` to detect whitespace errors.
+  That command is the standing pre-merge gate, and the maintainer runs it on every change before merging.
 - Format edited tables using an automated source-width formatter per `docs/STYLE.md`.
 - Check Contents tables in files over 300 lines and preserve encoding and line endings.
 - Review router, workflow, templates, synthesis guides, and translations for agreement.

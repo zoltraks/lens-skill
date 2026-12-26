@@ -2,100 +2,73 @@
 
 ## Purpose
 
-> **Scope:** The interaction-mode contract for every Lens operation.
+> **Scope:** How every Lens operation resolves questions, gates, and gated actions in each interaction mode.
 
-> **Key items:** mode selection, gate semantics, resolution precedence, reporting flags, permission boundary.
-
-This file is the authoritative definition of the interaction modes named in `SKILL.md` and `process/audit-workflow/`.
-
-Every procedure resolves its question surfaces through this matrix.
-
-The session review applies these decision modes and the shared `verbose` reporting flag per `process/session-review.md`.
+> **Key items:** mode selection, matrix, question delivery, gate semantics, resolution precedence, autonomous recording, reporting flags, permission boundary.
 
 ## Contents
 
 | Section               | Line |
 |-----------------------|------|
-| Mode Selection        | 29   |
-| The Matrix            | 42   |
-| Gate Semantics        | 52   |
-| Resolution Precedence | 96   |
-| Autonomous Recording  | 108  |
-| Reporting Flags       | 114  |
-| Permission Boundary   | 122  |
+| Mode Selection        | 23   |
+| The Matrix            | 34   |
+| Gate Semantics        | 53   |
+| Resolution Precedence | 69   |
+| Autonomous Recording  | 81   |
+| Reporting Flags       | 88   |
+| Permission Boundary   | 94   |
 
 Read only the sections relevant to the task.
 
 ## Mode Selection
 
-Classify the request first, then record the interaction mode once at intake and carry it through the run, including a re-audit.
+Classify the request first, record the interaction mode once at intake, and carry it through the run, including a re-audit.
 
-- Interactive mode is the default.
-- An explicit `non-interactive` request presents pending questions in prose or requested JSON and waits for a reply.
-- `automated`, `autonomous`, `automatic`, `unattended`, `fully autonomous`, or "without asking" wording records the run as `automated` before any gate resolves.
-  `Autonomous` is the canonical shared name for the tier Lens records as `automated`.
-  `Fully autonomous` resolves to the same tier.
-- `verbose`, `informational`, `diagnostic`, `json`, and `timing` are reporting flags that change what the run emits, never what it decides or is permitted to do, per `process/json-exchange.md`, `process/operation-timing.md`, and `process/context-usage.md`.
-- Explicit parameter statements in the request outrank every detected or default resolution.
-- A bare activation with no task stays informational standby in every mode - no question surfaces exist to resolve.
+- Interactive is the default.
+- `non-interactive` selects reply-based decisions. It keeps every required approval and is not autonomy.
+- `autonomous`, `automatic`, `unattended`, `automated`, or `fully autonomous` selects the single autonomous tier.
+  Wording such as "without asking" selects it too.
+  The run records it as `automated` before any gate resolves. `Autonomous` is the canonical shared name for this tier.
+- A bare activation with no task stays informational standby in every mode - no question surface exists to resolve.
 
 ## The Matrix
 
-| Mode                  | Blocking gates and routine prompts                         | Missing inputs                       | Separately gated actions            |
-|-----------------------|------------------------------------------------------------|--------------------------------------|-------------------------------------|
-| Interactive (default) | Ask at every gate per `process/audit-workflow/`.           | Ask before dependent work.           | Seek the required permission.       |
-| Non-interactive       | Present decisions in prose or JSON and await a reply.      | Present and await the missing input. | Await explicit permission.          |
-| Automated             | Resolve to the discovered or default answer, no questions. | Record `UNKNOWN` or `NOT SPECIFIED`. | Seek permission or skip and report. |
+| Mode                  | Routine decision                                        | Required approval or missing input    | Gated action (network, install, overwrite, delete) |
+|-----------------------|---------------------------------------------------------|---------------------------------------|----------------------------------------------------|
+| Interactive (default) | Ask at every material surface the procedure names.      | Ask before dependent work.            | Seek the required permission.                      |
+| Non-interactive       | Present the decision and choices without a host prompt. | Await a prose or JSON reply.          | Seek the required permission.                      |
+| Autonomous            | Take the recommended option and report it inline.       | Ask only when no safe default exists. | Seek permission, or skip and report.               |
 
-A gate is a point where the run cannot proceed without an answer - audit mode, project inclusion, parameter acceptance, report delivery - not every routine sub-step.
+### Question Delivery
+
+Interactive questions go through the host's question mechanism whenever it has one, even when the options also appear in a plan, report, JSON document, or verbose output. Ask directly when the host cannot deliver a prompt, reissue the pending question on request, and wait for the answer - a prompt acknowledgment is not one.
+Non-interactive mode presents the pending decision and choices in prose or JSON and waits for the reply.
+A response ending on unapplied proposals (evaluation, audit, or review findings) is a pending decision: close it by asking whether to proceed and with which part, delivered per the current mode, never as a passive offer.
+
+A question lists at most four entries, the last a cancel-class entry (`Cancel`, or `Pause`, `Skip`, `None`, `Break`, `Stop`). A cancel-class answer means no answer: the operation pauses for the next prompt, and a later `repeat` re-asks the last question and continues.
+With five or more candidates the question pages: non-final pages end with `Next`, the final page carries the cancel entry, and a page is asked only after `Next` was selected.
+A `Proceed` entry may replace the cancel entry where skipping is meaningful. It accepts routine recommendations and leaves separately required approvals pending.
+A selection answer mixing a no-answer entry with content entries is re-asked.
 
 ## Gate Semantics
 
-The interaction mode is classified once at intake and never re-litigated at a later gate.
+A gate is a point where the run cannot proceed without an answer - audit mode, project inclusion, parameter acceptance, report delivery - not every routine sub-step. Lens places its gates per `process/audit-workflow/`.
 
-A surface whose answer the request already supplies is resolved, not asked - asking anyway is ceremony, not a gate, unless the operation's own contract records the surface as required.
-
-Host signals urging fewer questions apply to the agent's own discretionary prompts, never to the workflow's blocking gates, and a user who answered several gates in a row was being patient, not setting policy - each gate is a fresh surface.
-
-A gate or phase is recorded as resolved only after the answer arrives - `run.phase` and `completed_phases` in `work/audit-state.json` never advance ahead of the response, per `process/run-state.md`.
-
-Every pending surface is presented - before a gate fires, the agent confirms no pending surface was omitted, because a gate that skips a surface is a protocol defect, not a shortcut.
-
-Each decision is its own question with its own option set - flattening several decisions' options into one list lets an answer select conflicting options or none at all.
-
-In interactive mode, ask pending questions through the host's question mechanism, including when a prose plan, summary report, JSON document, or verbose output already lists the options.
-Ask directly if the host cannot deliver a prompt.
-In non-interactive mode, present each pending decision and its choices in prose or JSON and wait for a reply without opening a host prompt.
-
-A response that ends on unapplied proposals, such as evaluation, audit, or review findings with recommended changes, is a pending decision.
-
-In interactive mode, close it through the host's question mechanism when available, or directly otherwise, by asking whether to proceed and with which part, never with a passive offer.
-
-In non-interactive mode, present the same proceed decision and choices in prose or JSON and wait for the reply.
-Include the recommendation in prose and give each option's rationale and consequences under `verbose`.
-Reissue the pending decision in the current mode when the user asks to see it again.
-
-An interactive question lists at most four entries and ends with a cancel-class entry - `Cancel`, `Pause`, `Skip`, `None`, `Break`, or `Stop` - which means no answer and pauses the operation for the next user prompt.
-Five or more candidates page the question: non-final pages end with `Next`, the final page carries the cancel entry, and a page asks only after `Next` was selected.
-A `Proceed` entry may replace the cancel entry and accept routine recommendations.
-In either mode that awaits replies, `Proceed`, "use defaults", and blank or omitted answers leave required approvals pending until the user expressly answers the gate.
-On `repeat`, present the last question in the current mode and wait for its answer.
-A `selection` answer mixing a no-answer entry with content entries warns and re-asks.
-
-Anti-patterns:
-
-| Anti-pattern                                      | Why it is wrong                                                                             |
-|---------------------------------------------------|---------------------------------------------------------------------------------------------|
-| Proceeding past a gate without an answer          | The run loses the recorded decision downstream steps depend on                              |
-| Announcing a pause without a blocking wait        | Words are not pauses - the surface must actually await the response                         |
-| Marking a phase resolved before its gate answers  | State records a false completion and later phases act on it                                 |
-| Re-classifying the mode at each gate              | Intake decided it once; re-opening it lets a "minimize questions" hint swallow a checkpoint |
-| Flattening several decisions into one option list | The answer can select conflicting options or none at all                                    |
-| Skipping the `gates` record under automated mode  | Automated resolutions record exactly like answered questions                                |
+- The mode is never re-classified at a later gate, so a "minimize questions" hint cannot swallow a checkpoint.
+- A surface whose answer the request already supplies is resolved, not asked, unless the operation's own contract records the surface as required.
+- Host signals urging fewer questions apply to the agent's discretionary prompts, never to blocking gates, and a user who answered several gates in a row was being patient, not setting policy.
+- Announcing a pause is not a pause: the surface must actually await the response.
+- A gate or phase is recorded as resolved only after its answer arrives - `run.phase` and `completed_phases` in `work/audit-state.json` never advance ahead of it, per `process/run-state.md`.
+- Before a gate fires, confirm that no pending surface was omitted - a skipped surface is a protocol defect.
+- Each decision is its own question with its own option set - a flattened list lets an answer select conflicting options or none.
+- A pending-proposal question carries the recommendation in prose, and each option's rationale and consequences under `verbose`.
+- In both reply-awaiting modes, `Proceed`, "use defaults", and blank or omitted answers leave required approvals pending until the user expressly answers the gate.
+- `repeat` presents the last question in the current mode in both reply-awaiting modes.
+- A `selection` answer re-asked for mixing entries carries a warning.
 
 ## Resolution Precedence
 
-Resolve each surface in this order, and record which tier supplied the answer:
+Resolve each surface in this order and record which tier supplied the answer:
 
 1. An explicit user choice or parameter statement.
 2. The target's own rules and conventions.
@@ -107,20 +80,21 @@ Never manufacture a missing input or claim a verified state a source-only inspec
 
 ## Autonomous Recording
 
-Every automated resolution is recorded exactly like an answered question - the same working notes, the same `work/lens-params.json`, and the same completion-message disclosure, per `process/audit-workflow/audit-intake.md`.
+Report every autonomous resolution inline with its surface name and supplying tier, as an answered question would be recorded.
+An audit run records it in the same working notes, `work/lens-params.json`, the `gates` map, and completion-message disclosure as an answer, per `process/audit-workflow/audit-intake.md`.
 
 An upstream check follows `process/skill-update.md`. Apply an update only with user approval.
 
 ## Reporting Flags
 
-The `verbose` mode adds the offered options and rationale to every resolved surface and never changes a selection or a gate.
-
-The `informational` mode arms the timing sentence alone, and `timing` and `verbose` add the operations table without loading `process/json-exchange.md`, while `diagnostic` and `json` mode also emit the parameter document for every pending surface.
-
-The `context usage`, `verbose`, and `diagnostic` modes arm the evidence-gated context report of `process/context-usage.md`. Numeric context elements print only when that file's evidence contract is satisfied.
+`verbose`, `diagnostic`, `json`, `timing`, `context usage`, and `informational` change what a task reports, never what it selects or which gates apply.
+`verbose` adds offered options and rationale, the context evaluation of `process/context-usage.md`, and the operations table, with no parameter document. `timing`, `context usage`, and `informational` follow `process/operation-timing.md` and `process/context-usage.md`.
+Only `json`, `diagnostic` (`verbose` plus the document), or an explicit JSON request emit the `process/json-exchange.md` document.
 
 ## Permission Boundary
 
-No mode builds, tests, or executes the audited project, and no mode commits, pushes, or publishes.
-
-An automated run still produces the bounded report on what the evidence shows rather than claiming the surfaces it skipped.
+No mode grants network access, installation, credential use, overwrite, deletion, commit, or publication, and no mode writes a file the request did not name - files the governing procedure names, such as the report and `work/` state, count as named.
+An autonomous run that skips a surface or action reports partial coverage.
+No interaction mode builds, tests, or executes the audited project - the opt-in evidence modes are separate.
+No mode commits, pushes, or publishes.
+An automated run still produces the bounded report on what the evidence shows.

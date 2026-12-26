@@ -70,7 +70,7 @@ Check REST, MCP, background work, and direct library calls separately where appl
 
 When the evidence mode permits execution, the per-transport check extends to probes: the same defeat payload runs against every transport exposing the control, and a pass on one transport never credits another.
 Transports diverge in the path forms, normalization order, and filter placement they feed the same policy function, so the probe - not the shared implementation - decides whether the control holds everywhere.
-A control-verification pair that probes one transport and passes is half a verdict; record the unprobed transports as limitations or probe them.
+A control-verification pair that probes one transport and passes is half a verdict - record the unprobed transports as limitations or probe them.
 
 Indirection aliasing is a mandatory payload class for path-scoped controls: a symlink, junction, or alias that reaches a protected target tests whether the scope check evaluates the canonical target path or the lexical alias the caller supplied.
 A filter that matches the lexical form passes the probe input past containment logic that the canonical form would defeat - the correct behavior on one form never evidences the other.
