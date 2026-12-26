@@ -13,11 +13,11 @@
 | When To Emit        | 24   |
 | JSON Mode Output    | 29   |
 | Emitted Document    | 36   |
-| Parameter Catalog   | 113  |
-| Returned Document   | 146  |
-| Autonomous Surfaces | 157  |
-| Authority           | 163  |
-| What Does Not Apply | 170  |
+| Parameter Catalog   | 115  |
+| Returned Document   | 148  |
+| Autonomous Surfaces | 159  |
+| Authority           | 165  |
+| What Does Not Apply | 172  |
 
 Read only the sections relevant to the task.
 
@@ -40,21 +40,23 @@ A key without a value is omitted, never emitted empty, `null`, or as a placehold
 
 Parameter keys, in this order, `default` always last:
 
-| Key           | Meaning                                                                                                                                                  |
-|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `id`          | Stable kebab-case identifier                                                                                                                             |
-| `question`    | The literal question wording                                                                                                                             |
-| `answer`      | Empty reply slot: `""`, or `[]` for `selection`                                                                                                          |
-| `description` | What the parameter controls and the evidence behind its default                                                                                          |
-| `when`        | Optional condition over earlier parameters (`a is X`, `and`, `or`, parentheses). Unsatisfied: not asked, no default, returned answer ignored             |
-| `type`        | `choice`, `selection`, or `text`                                                                                                                         |
-| `menu`        | Letter-keyed options for `choice` and `selection`, recommended one marked `(recommended)`, every candidate listed, cancel entry last; omitted for `text` |
-| `open`        | Whether free text is accepted beyond the menu                                                                                                            |
-| `default`     | Letter or text applied when the answer is empty (array of pre-checked letters for `selection`), never the cancel entry                                   |
+| Key           | Meaning                                                                                                                                                                                                                |
+|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `id`          | Stable kebab-case identifier                                                                                                                                                                                           |
+| `question`    | The literal question wording                                                                                                                                                                                           |
+| `answer`      | Empty reply slot: `""`, or `[]` for `selection`                                                                                                                                                                        |
+| `description` | What the parameter controls and the evidence behind its default                                                                                                                                                        |
+| `when`        | Optional condition over earlier parameters (`a is X`, `and`, `or`, parentheses). Unsatisfied: not asked, no default, returned answer ignored                                                                           |
+| `type`        | `choice`, `selection`, or `text`                                                                                                                                                                                       |
+| `menu`        | Letter-keyed options for `choice` and `selection` - sequential `A`, `B`, `C` by default, surface-owned meaningful letters allowed - recommended one marked `(recommended)`, every candidate listed; omitted for `text` |
+| `open`        | Whether free text is accepted beyond the menu                                                                                                                                                                          |
+| `default`     | Letter or text applied when the answer is empty (array of pre-checked letters for `selection`), never the cancel entry                                                                                                 |
 
 The question limits in `process/decision-modes.md` (candidate limit, paging, `Proceed`) govern prompts - the document always carries the full menu.
-The cancel entry of every `choice` and `selection` menu is `Cancel - abort the operation`.
+A decisive gate - approval, permission, or operation-shaping choice - ends its menu with a cancel-class entry (`Cancel - abort the operation` or a surface-owned label), and a parameter-collection question whose empty answer applies meaningful defaults may omit it.
 Routine prompts' trailing `Use default: <value>` and `Use defaults for all remaining questions` options are not `menu` entries - the `default` key and the returned document's "use defaults" cover them.
+
+Where the host can execute scripts, validate the document with `python3 scripts/validate-intake.py` before presenting it, and correct and re-validate a failing document rather than presenting it as-is.
 
 ```json
 {

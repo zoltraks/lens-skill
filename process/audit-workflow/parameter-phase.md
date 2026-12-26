@@ -14,23 +14,23 @@ On completion, proceed to `process/audit-workflow/scope-definition.md`.
 
 ## Contents
 
-| Section                                    | Line | What it covers                             |
-|--------------------------------------------|------|--------------------------------------------|
-| Parameter Configuration                    | 37   | Parameter Configuration                    |
-| Saved Parameters (`work/lens-params.json`) | 125  | Saved Parameters (`work/lens-params.json`) |
-| Parameter Prompts                          | 142  | Parameter Prompts                          |
-| Delivery And Output File                   | 163  | Delivery And Output File                   |
-| Previous Report Files                      | 272  | Previous Report Files                      |
-| Report Language                            | 288  | Report Language                            |
-| Report Style                               | 302  | Report Style                               |
-| Project Layout                             | 340  | Project Layout                             |
-| Evidence Mode                              | 349  | Evidence Mode                              |
-| Detail Level                               | 376  | Detail Level                               |
-| Evaluation Scale                           | 388  | Evaluation Scale                           |
-| Improvement Suggestions                    | 414  | Improvement Suggestions                    |
-| Trade-off Analysis                         | 426  | Trade-off Analysis                         |
-| Descriptive Mode                           | 438  | Descriptive Mode                           |
-| Bypass Rule                                | 449  | Bypass Rule                                |
+| Section                                    | Line |
+|--------------------------------------------|------|
+| Parameter Configuration                    | 37   |
+| Saved Parameters (`work/lens-params.json`) | 125  |
+| Parameter Prompts                          | 142  |
+| Delivery And Output File                   | 163  |
+| Previous Report Files                      | 272  |
+| Report Language                            | 288  |
+| Report Style                               | 302  |
+| Project Layout                             | 340  |
+| Evidence Mode                              | 349  |
+| Detail Level                               | 376  |
+| Evaluation Scale                           | 388  |
+| Improvement Suggestions                    | 414  |
+| Trade-off Analysis                         | 426  |
+| Descriptive Mode                           | 438  |
+| Bypass Rule                                | 449  |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 

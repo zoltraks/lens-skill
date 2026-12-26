@@ -20,10 +20,10 @@ All scripts require Python 3.10 or later.
 | Section                   | Line |
 |---------------------------|------|
 | Tool Classes              | 30   |
-| Commands                  | 273  |
-| Validation Order          | 313  |
-| Limitations               | 326  |
-| Document-Formatting Tools | 337  |
+| Commands                  | 275  |
+| Validation Order          | 315  |
+| Limitations               | 328  |
+| Document-Formatting Tools | 339  |
 
 Read only the sections relevant to the task.
 
@@ -188,6 +188,8 @@ These tools inspect the skill itself and do not need to be copied into an audite
 They honor the repository's root `.gitignore`, so the `work/` tree of audit artifacts and session documents is never scanned.
 
 `validate-skill.py` checks `SKILL.md` frontmatter, router references, file budgets, and `evals/evals.json`.
+
+`validate-intake.py` checks a JSON intake parameter document against the `process/json-exchange.md` emission contract - key order, types, menu shape, `when` references, and default rules.
 
 It exempts report artifacts from the large-file Contents check:
 files whose names begin with `AUDIT`, `AUDYT`, `REVIEW`, or `PRZEGLĄD`, or end in `-REVIEW` or `-PRZEGLĄD`, because reports follow `process/report-format.md` instead.

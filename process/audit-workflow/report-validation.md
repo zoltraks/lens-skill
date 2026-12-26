@@ -12,12 +12,12 @@ Follow it after Synthesis.
 
 ## Contents
 
-| Section                      | Line | What it covers               |
-|------------------------------|------|------------------------------|
-| Validation                   | 24   | Validation                   |
-| Typed Claim Verification     | 232  | Typed Claim Verification     |
-| Evidence And Decision Checks | 273  | Evidence And Decision Checks |
-| Double Verification          | 290  | Double Verification          |
+| Section                      | Line |
+|------------------------------|------|
+| Validation                   | 24   |
+| Typed Claim Verification     | 232  |
+| Evidence And Decision Checks | 273  |
+| Double Verification          | 290  |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
