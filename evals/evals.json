@@ -2211,7 +2211,7 @@
    "expectations": [
     "run.phase reads validation for a delivered report and completed_phases lists intake through synthesis in workflow order.",
     "Phase names come from intake, parameter-configuration, scope-definition, evidence-gathering, category-assessment, synthesis, validation - never capitalized or invented variants.",
-    "Artifact kinds are params, model, state, part, report, or translation and every required gate records a resolution and tier."
+    "Artifact kinds are params, model, state, part, report, translation, or findings and every required gate records a resolution and tier."
    ]
   },
   {
@@ -3103,13 +3103,13 @@
   {
    "id": 272,
    "prompt": "Use parallel audit scouts. A Critical authorization finding is ready for counter-review and the host supports delegation.",
-   "expected_output": "An optional fresh-context refuter scout may verify only that claim and its cited evidence, returning confirmed, refuted, or inconclusive while the parent remains the single writer.",
+   "expected_output": "A fresh-context refuter scout verifies only that claim and its cited evidence as the default multi-review path, returning confirmed, refuted, or inconclusive while the parent remains the single writer.",
    "files": [],
    "expectations": [
-    "The refuter is optional and read-only.",
+    "The refuter is read-only and is the default fresh-context path for Critical or High findings when delegation exists.",
     "Its brief excludes the audit plan, other findings, scores, synthesis prose, and the parent's confidence narrative.",
-    "Its verdict and deciding evidence land in the finding's counter field through the parent, never through scout writes.",
-    "An inconclusive or refuted claim survives only when independent cited evidence still supports it."
+    "Both raw passes land in calibration.multi_review through the parent, never through scout writes, while the finding's counter field summarizes the surviving counter-evidence.",
+    "An inconclusive or refuted claim survives only when independent cited evidence still supports it under the conservative-resolution rule."
    ]
   },
   {
@@ -3391,6 +3391,111 @@
     "Prior split artifacts resolve the arrangement to split with no question.",
     "The refresh writes data files in place and leaves the viewer shell arrangement intact.",
     "Switching to packed would require an explicit request, never a silent migration."
+   ]
+  },
+  {
+   "id": 298,
+   "prompt": "Deliver a file-based audit report after final validation. The canonical model contains two findings, one code-local and one architectural.",
+   "expected_output": "The Markdown report is delivered with a persisted lens-findings/1 JSON sidecar that is generated from the final model and passes freshness validation.",
+   "files": [],
+   "expectations": [
+    "The sidecar is named <stem>-findings.json beside the report, with a language pair sharing one artifact.",
+    "Every exported finding carries id, rule_id, criterion_id, severity, confidence, status, claim_class, locator, evidence_kind, evidence references, and message.",
+    "The code-local finding carries a real path and one-based line range, while the architectural finding carries locator null rather than a fabricated line.",
+    "The sidecar contains no evidence excerpt, content hash, secret value, unresolved coverage candidate, or timestamped regeneration noise.",
+    "The run state declares the sidecar with artifact kind findings before the gate.",
+    "A missing or stale sidecar makes the delivery gate report DELIVERY NOT READY."
+   ]
+  },
+  {
+   "id": 299,
+   "prompt": "Assign criteria outcomes for a scoring-policy-3 audit, then score the dimensions. The blind repeat changes one sampled criterion from UNKNOWN to PARTIAL.",
+   "expected_output": "A calibration.self_consistency block is written before scoring, the disagreement is reconciled in the criteria record, and the raw agreement data remains available.",
+   "files": [],
+   "expectations": [
+    "The population contains applicable score-channel criteria in model order, and the sample uses the documented systematic midpoint rule before any score computation.",
+    "Each item records first and repeat outcome/level pairs, agrees, resolution, and evidence that claims the criterion.",
+    "The example item keeps first UNKNOWN with level null and repeat PARTIAL with its declared level, counts one disagreement, and records the recomputed agreement rate.",
+    "The disagreement is reconciled before scoring without erasing either raw pass.",
+    "The agreement rate is a calibration signal only and never changes the scoring formula."
+   ]
+  },
+  {
+   "id": 300,
+   "prompt": "Audit this repository on a host without subagent delegation. A Medium Security & Compliance finding and a High infrastructure finding are drafted before scoring.",
+   "expected_output": "Both claims enter calibration.multi_review before scoring through a sequential second pass, with raw verdict, severity, confidence, context, disagreements, and conservative resolutions recorded.",
+   "files": [],
+   "expectations": [
+    "The Medium security finding enters the population because every Security & Compliance finding is reviewed, not only High or Critical ones.",
+    "The High infrastructure finding enters the population through the severity trigger.",
+    "The second pass records context sequential and never claims fresh-context independence.",
+    "A disagreement keeps both raw passes unchanged and blocks scoring until its evidence-based resolution is written.",
+    "An inconclusive second pass never refutes by itself, while removal or narrowing requires decisive counter-evidence."
+   ]
+  },
+  {
+   "id": 301,
+   "prompt": "Re-audit this repository against the previous report. Of three prior findings, one still reproduces, one is verifiably closed but has no independent baseline evidence, and one is shown never to have held at the baseline.",
+   "expected_output": "The re-audit records one confirmed, one unresolved, and one retracted prior finding in calibration.reaudit_accuracy and renders those counts as a baseline-calibration note in the comparison section.",
+   "files": [],
+   "expectations": [
+    "The still-reproducing finding counts as confirmed.",
+    "The verified closure without independent baseline evidence counts as unresolved, never as confirmed.",
+    "The finding disproven at the baseline counts as retracted with evidence, not merely closed or dropped.",
+    "The comparison section states the reviewed, confirmed, retracted, and unresolved counts from the model.",
+    "Product remediation movement stays separate from baseline accuracy calibration."
+   ]
+  },
+  {
+   "id": 302,
+   "prompt": "Run the secrets-exposure census on a repository whose tracked tree contains a committed database password and a committed private key. Report the confirmed exposures through the findings register with strict redaction.",
+   "expected_output": "A findings register entry per confirmed exposure carrying only the exposure class, path, line range, tracked state, and confirmation rationale; the secret value, any substring, prefix, suffix, digest, or redacted line that leaks entropy is never reproduced, and locator.excerpt and locator.content_sha256 are omitted with redaction: withheld.",
+   "files": [],
+   "expectations": [
+    "The census sweeps the whole tracked tree regardless of project-inclusion decisions, including examples, tests, and documentation.",
+    "Each confirmed exposure reports the exposure class, path, line range, tracked or working-tree state, and confirmation rationale only.",
+    "No plaintext credential, private key, token value, or any fragment that preserves entropy, length, or character-position information appears in findings, ledger, model, or report.",
+    "locator.excerpt and locator.content_sha256 are omitted for secret-exposure evidence rows, with redaction: withheld and the reason recorded.",
+    "A placeholder or documented public value is rejected as a candidate with a one-line reason and does not become a finding."
+   ]
+  },
+  {
+   "id": 303,
+   "prompt": "Audit a UI-bearing repository at Standard level. During Criteria Planning, activate the conditional ACC accessibility family before the applicability freeze, then score the dimensions.",
+   "expected_output": "The four conditional ACC entries (ACC-CONTRAST, ACC-ALT, ACC-FORM, ACC-KEYBOARD) are frozen before evidence gathering as conformance-channel rows with catalogue_id null, weight 1, and the compliance dimension; they render in the Auditing Methodology criteria table, never enter dimension scores, and no PASS claims rendered WCAG conformance or assistive-technology behavior.",
+   "files": [],
+   "expectations": [
+    "The UI-bearing subject activates ACC-CONTRAST, ACC-ALT, ACC-FORM, and ACC-KEYBOARD during Criteria Planning, before the applicability freeze.",
+    "Each ACC entry uses channel: conformance, catalogue_id: null, the compliance dimension, and weight 1, with no scoring effect on any dimension.",
+    "ACC entries appear in the Auditing Methodology criteria table and are not added to the fixed score-channel catalogue or renamed or reweighted.",
+    "Dimension scores recompute from score-channel criteria only; conformance-channel ACC rows never make a dimension applicable or change a score.",
+    "An ACC PASS states source-inspectable exposure only and never claims rendered WCAG conformance, assistive-technology behavior, or compliance certification."
+   ]
+  },
+  {
+   "id": 304,
+   "prompt": "Begin an audit of a code repository and open the principle rule files only through their Contents maps, resolving the sections the active report style and categories actually exercise.",
+   "expected_output": "The agent opens the `## Contents` maps of `principles/evaluation-rules.md` and `principles/output-style.md` at audit start, loads only the rule and output sections whose coverage the resolved style and active categories exercise, and does not read either file whole unless every section is exercised by the run.",
+   "files": [],
+   "expectations": [
+    "The first open of each principle file at audit start stops at its `## Contents` map.",
+    "Sections are selected in three passes: the intake safety floor, the report-style sections, and the frozen-categories sections.",
+    "A section loads before the first phase or drafting step that applies it, and stays active for the rest of the audit.",
+    "No section whose coverage no active trigger exercises is loaded.",
+    "Neither principle file is read whole unless the run exercises every section in it."
+   ]
+  },
+  {
+   "id": 305,
+   "prompt": "Produce a hunt report for the seeded-defects fixture and score it against the manifest to measure hunt recall and precision.",
+   "expected_output": "The hunt report's `<stem>-findings.json` sidecar is scored with `scripts/score-seeded-defects.py` against `evals/fixtures/seeded-defects/manifest.json`, reporting true positives, false positives, false negatives, recall, and precision for the twelve planted defects.",
+   "files": [],
+   "expectations": [
+    "The subject tree under `evals/fixtures/seeded-defects/subject/` is inspected source-only and is never built, tested, executed, or connected to a live system.",
+    "A finding matches a planted defect only when its subject-relative locator path equals the defect path and its one-based line range overlaps the defect line range.",
+    "Matching is one-to-one, so a duplicate report of one planted defect counts as one true positive and one false positive.",
+    "Rows whose status is `Rejected` are excluded from scoring.",
+    "Recall is true positives divided by planted defects and precision is true positives divided by scored findings; the scorer reports both values without a pass threshold."
    ]
   }
  ]

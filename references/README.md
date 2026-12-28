@@ -19,6 +19,7 @@ Load these during intake, assessment, and report writing when the stack or findi
 - **`references/check-surface.md`** - Declared check-surface census, commission proposal, scope-bounded claims, verification passes.
 - **`references/audit-taxonomy.md`** - Audit types, coverage statuses, methodology corpus.
 - **`references/evidence-schema.md`** - Evidence kinds, outcome states, sufficiency, coverage.
+- **`references/findings-export-schema.md`** - Persisted machine-readable findings sidecar schema and freshness contract.
 - **`references/criteria-catalogue.md`** - Criteria records, families, applicability freeze.
 - **`references/criteria-catalogue.json`** - Fixed scoring-policy-3 criteria catalogue (levels, dimension order/tiers, criteria weights, severity anchors).
 - **`references/organization-model.md`** - Area map and responsibility inventory method.

@@ -11,7 +11,7 @@
 | Section              | Line | What it covers                             |
 |----------------------|------|--------------------------------------------|
 | Auditing Methodology | 18   | Method, standards, criteria matrix, ledger |
-| Scoring Rubrics      | 249  | Score bands, grouping, ISO crosswalk       |
+| Scoring Rubrics      | 253  | Score bands, grouping, ISO crosswalk       |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -94,6 +94,10 @@ Every `<criteria id>` uses a three-letter uppercase prefix (`TST-UNIT`, `MNT-COH
 Cell values are title-cased. The `Applicability` column names the scope directly - `Data adapters`, `Session feature` - without an `applicable` prefix.
 
 The table is the authoritative identifier source for the `Criteria` field on findings - the validator rejects a finding that names an undeclared criteria entry.
+
+The same declared table carries conformance-channel rows such as `CNF-`, `REQ-`, and conditional `ACC-` entries after the score-channel rows.
+
+Those rows declare the criterion and outcome but never enter dimension scores or make a dimension applicable for scoring.
 
 Applicability decisions frozen at planning render their reasons inline, and any post-freeze change is marked in the table's note line.
 

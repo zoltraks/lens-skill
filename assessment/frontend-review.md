@@ -8,7 +8,7 @@
 
 This file guides assessment of subjects that ship a rendered user interface - a browser SPA, a server-rendered UI, or a desktop shell.
 
-It is conditional: it applies only when the subject's domain profile classifies a project as `frontend`, per `references/domain-profiles.md`.
+It is conditional: it applies when the subject's domain profile classifies a project as `frontend` per `references/domain-profiles.md`, or when inspected evidence shows production rendered UI while that profile is still being corrected.
 
 Apply `principles/evaluation-rules.md` throughout.
 
@@ -49,9 +49,15 @@ Sensitive residue - session tokens, object identifiers with names or numbers, br
 
 ### Accessibility Census
 
-Count the markers per `references/census-commands.md`: `aria-` attributes, `role=`, `tabIndex`, `htmlFor`, keyboard handlers, dialog semantics, and the `lang` attribute against the UI language.
+Resolve the conditional `ACC-CONTRAST`, `ACC-ALT`, `ACC-FORM`, and `ACC-KEYBOARD` entries per `references/topics/accessibility-baseline.md` before assigning the accessibility part of this category's status.
 
-A near-zero count on a rendered UI is a finding of absence, graded against `references/topics/accessibility-baseline.md`.
+Run the accessibility census per `references/census-commands.md`: enumerate production non-text content, form controls, interactive and custom widgets, and author-specified color pairs, then count occurrences of `aria-` attributes, `role=`, `tabIndex`, `htmlFor`, keyboard handlers, dialog semantics, and the `lang` attribute against the UI language.
+
+Marker density is an input to the criteria outcomes, never a verdict by itself.
+
+A near-zero count on a rendered UI is evidence of absence, while the four `ACC` entries record the bounded per-class outcomes and denominators.
+
+Source-only outcomes never claim rendered WCAG conformance or assistive-technology behavior.
 
 ### Dead-Feature Census
 
@@ -72,9 +78,9 @@ Apply the coupled-client reconciliation in `assessment/api-contract.md`, extende
 
 ## Status Criteria
 
-- `PASS`: No unsanitized sinks, storage cleaned at logout, accessibility markers present at meaningful density, affordances backed by real behavior, and the wire contract agrees, with evidence.
-- `PARTIAL`: Coverage exists but censuses show gaps - unguarded sinks in bounded areas, partial cleanup, thin a11y coverage, or drift on some pairs.
-- `FAIL`: Unguarded injection surface on user data, sensitive residue surviving logout, or systematic contract disagreement, with evidence.
+- `PASS`: No unsanitized sinks, storage cleaned at logout, applicable `ACC` entries pass, affordances backed by real behavior, and the wire contract agrees, with evidence.
+- `PARTIAL`: Coverage exists but censuses show gaps - unguarded sinks in bounded areas, partial cleanup, `ACC` entries partial or bounded unknown, or drift on some pairs.
+- `FAIL`: Unguarded injection surface on user data, sensitive residue surviving logout, an `ACC` family failure on a primary UI path, or systematic contract disagreement, with evidence.
 - `UNKNOWN`: Client source was not provided or could not be inspected.
 
 ## Common Risks
@@ -88,7 +94,7 @@ Apply the coupled-client reconciliation in `assessment/api-contract.md`, extende
 
 - A censused sink list with a sanitization verdict each, not a sampled impression.
 - Enumerated storage keys reconciled against the logout path.
-- Accessibility density measured against a baseline, not asserted.
+- Accessibility density plus per-class `ACC` denominators measured against the baseline, not asserted.
 - The contract reconciliation run in both directions per `assessment/api-contract.md`.
 
 Mark each missing signal explicitly rather than inferring its presence.

@@ -4,7 +4,7 @@
 
 > **Scope:** Locating a previously created audit report, assigning and naming the new report revision, and building the Changes Since Previous Audit section
 
-> **Key items:** previous report discovery, iterative revisions, revisioned filenames, status transitions, `FND-XXX` continuity, fresh audit
+> **Key items:** previous report discovery, iterative revisions, revisioned filenames, status transitions, baseline accuracy calibration, `FND-XXX` continuity, fresh audit
 
 This file defines how an audit incorporates a previously created audit report.
 
@@ -16,21 +16,22 @@ A status transition is asserted only from evidence in the current audit, never a
 
 ## Contents
 
-| Section                          | Line | What it covers                             |
-|----------------------------------|------|--------------------------------------------|
-| When This Applies                | 37   | Baseline discovery and confirmation        |
-| Fresh Audit                      | 97   | What does and does not carry over          |
-| Cross-Subject Parity Baseline    | 116  | Any-subject baseline for the parity gate   |
-| Report Revision                  | 124  | Revision numbering                         |
-| Output Filename                  | 142  | Revisioned filename rules                  |
-| Comparison Content               | 183  | What the Changes section compares          |
-| Re-Audit With Changed Params     | 210  | Parameter-change comparison                |
-| Evidence Transitions             | 224  | Finding, evidence, and capability deltas   |
-| Observation Folding              | 236  | Attaching new defects to existing findings |
-| Identifier Continuity            | 244  | FND/RSK/REC sequence rules                 |
-| Status, Change, And Verification | 264  | Status/Change vocabulary for re-audits     |
-| Legacy Field Names               | 291  | Old-schema-to-current name mapping         |
-| Rules                            | 326  | Comparison constraints                     |
+| Section                          | Line | What it covers                              |
+|----------------------------------|------|---------------------------------------------|
+| When This Applies                | 38   | Baseline discovery and confirmation         |
+| Fresh Audit                      | 98   | What does and does not carry over           |
+| Cross-Subject Parity Baseline    | 117  | Any-subject baseline for the parity gate    |
+| Report Revision                  | 125  | Revision numbering                          |
+| Output Filename                  | 143  | Revisioned filename rules                   |
+| Comparison Content               | 184  | What the Changes section compares           |
+| Re-Audit With Changed Params     | 211  | Parameter-change comparison                 |
+| Evidence Transitions             | 225  | Finding, evidence, and capability deltas    |
+| Baseline Accuracy Calibration    | 237  | Confirmed, retracted, and unresolved counts |
+| Observation Folding              | 260  | Attaching new defects to existing findings  |
+| Identifier Continuity            | 268  | FND/RSK/REC sequence rules                  |
+| Status, Change, And Verification | 288  | Status/Change vocabulary for re-audits      |
+| Legacy Field Names               | 315  | Old-schema-to-current name mapping          |
+| Rules                            | 350  | Comparison constraints                      |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -232,6 +233,29 @@ Distinguish three kinds of delta in the Changes Since Previous Audit section.
 A refined figure does not change a finding's status by itself.
 
 State the corrected value, name the counting method when the difference is methodological, and keep the finding status it supports.
+
+## Baseline Accuracy Calibration
+
+A re-audit also measures whether the baseline report's adverse findings were accurate.
+This calibration is separate from remediation status: `Closed` means the current tree no longer reproduces the defect, while `confirmed` and `retracted` judge the baseline claim itself.
+
+Build the accuracy register in `calibration.reaudit_accuracy` per `process/audit-model.md` from the prior-finding mapping table.
+Use exactly these verdicts:
+
+- `confirmed` - current or baseline-revision evidence independently establishes that the original defect claim held at the baseline.
+- `retracted` - evidence establishes that the original defect claim did not hold at the baseline.
+- `unresolved` - the current audit cannot decide whether the original claim held.
+
+A verified closure without independent baseline evidence stays `unresolved`.
+Absence from the current tree is never a retraction by itself, because the product may have changed after the baseline.
+A capability change or parameter change never enters the accuracy counts.
+
+The comparison section carries a baseline-calibration note immediately after its finding-transition or change table.
+The note states the number of prior findings reviewed and the confirmed, retracted, and unresolved counts exactly as the model records them, then names any retraction with its evidence reference.
+When the report style gives each project its own comparison subsection, the combined note covers the whole population and each project subsection may add its own breakdown rendered from the same items.
+
+The note is a calibration signal for report consumers and future catalogue work.
+It never reclassifies a fixed defect as a false positive, never converts a false positive into product progress, and never changes score deltas mechanically.
 
 ## Observation Folding
 

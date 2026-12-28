@@ -26,13 +26,13 @@
 | Evidence And Decision Quality      | 299  | Evidence strength and verification limits           |
 | Core Principles                    | 343  | Evaluation constraints and status rules             |
 | Report Format                      | 355  | Report structure, identifiers, and style            |
-| When To Use This Skill             | 386  | Supported requests and exclusions                   |
-| What's Inside                      | 410  | Documents, references, tools, and conditional files |
-| Document Style                     | 450  | Pointer to the style rules file                     |
-| Specification                      | 458  | Agent Skills specification conformance              |
-| Verification For Skill Maintenance | 475  | Maintenance checks and regression scenarios         |
-| License                            | 495  | License for the skill itself                        |
-| Credits                            | 501  | Authorship and attribution                          |
+| When To Use This Skill             | 388  | Supported requests and exclusions                   |
+| What's Inside                      | 412  | Documents, references, tools, and conditional files |
+| Document Style                     | 453  | Pointer to the style rules file                     |
+| Specification                      | 461  | Agent Skills specification conformance              |
+| Verification For Skill Maintenance | 478  | Maintenance checks and regression scenarios         |
+| License                            | 498  | License for the skill itself                        |
+| Credits                            | 504  | Authorship and attribution                          |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -50,7 +50,7 @@ The intake, evidence gathering, and assessment pipeline is shared by all report 
 
 The default output is an Audit report with twenty-two baseline sections: Document Information, the Audit Coverage table, Executive Summary, System Context (including the technology stack), a source-derived Software Bill of Materials, License Compliance, Health Dashboard, Delivery Practice, High-Level Observations, Auditing Methodology, Scoring Rubrics, Architectural Assessment, Structure Review, Solution Comparison, Strengths and What's Working, Technical Findings with theoretical exploitability narratives on serious security findings, Risk Register, Remediation Roadmap, Scope Exclusions, Known Limitations, Validation Protocol, and Reference Sources.
 
-Conditional sections appear only when the subject warrants them: Data Flow Diagram, Design Patterns, Architecture Decision Records, Threat Model, API Contract Conformance, Skill Definition Conformance, Guidance Conformance, AI System Assessment, Standards Conformance, Baseline Conformance, Structure Conformance, Code Style, API Compatibility & Versioning Discipline, Technical Debt Register, Changes Since Previous Audit, and Follow-up Plan.
+Conditional sections appear only when the subject warrants them: Data Flow Diagram, Design Patterns, Architecture Decision Records, Threat Model, API Contract Conformance, Skill Definition Conformance, Guidance Conformance, AI System Assessment, Standards Conformance, Requirements Conformance, Baseline Conformance, Structure Conformance, Code Style, API Compatibility & Versioning Discipline, Technical Debt Register, Changes Since Previous Audit, and Follow-up Plan.
 
 At Standard and Detailed detail levels the Remediation Roadmap closes with a Recommendation Classification subsection that assigns every recommendation a `Recommended`, `Optional`, or `Not recommended` class, and with a Follow-up Plan subsection when the roadmap carries a P1 or P2 recommendation, so the report can serve directly as a basis for change documents.
 
@@ -379,6 +379,8 @@ This format keeps the report readable in plain-text consoles while preserving de
 
 Audit reports follow `process/report-format.md` and carry `AUDIT-<revision>.md` filenames.
 
+File-delivered audit, hunt, brief, and review reports also carry a persisted `<stem>-findings.json` machine-readable companion beside the Markdown file, generated from the canonical model per `references/findings-export-schema.md`.
+
 Review reports follow the execution-register contract in `process/report-format/review-legacy.md` - or the structure-review variant in `process/report-format/structure-review.md` - and carry `REVIEW.md` / `REVIEW-<revision>.md` filenames.
 
 ---
@@ -424,7 +426,8 @@ Review reports follow the execution-register contract in `process/report-format/
 | `assets/`       | History pipeline and visualisation viewer shell                        |
 | `scripts/`      | Report-production and skill-maintenance tools, per `scripts/README.md` |
 | `tests/`        | Tool contract tests                                                    |
-| `evals/`        | Behavioral regression prompts                                          |
+| `evals/`        | Behavioral regression prompts and anonymized evaluation fixtures       |
+| `platform/`     | Verified host-placement install notes                                  |
 
 The `scripts/` utilities are report-production and skill-maintenance tools.
 

@@ -70,7 +70,7 @@ Extended probe sets by nature:
 
 - `service` adds pagination bounds and the public auth-surface abuse verdict - rate limiting, lockout, enumeration oracle - per `assessment/security-review.md`.
 - `pipeline` adds multi-resource mutation ordering per `references/topics/data-persistence.md`.
-- `frontend` adds client-storage residue after logout, the accessibility census per `references/topics/accessibility-baseline.md`, the DOM-sink census per `references/topics/frontend-security.md`, and the dead-feature and frontend-backend agreement checks per `assessment/frontend-review.md`.
+- `frontend` adds client-storage residue after logout, the accessibility census and conditional `ACC` criteria family per `references/topics/accessibility-baseline.md`, the DOM-sink census per `references/topics/frontend-security.md`, and the dead-feature and frontend-backend agreement checks per `assessment/frontend-review.md`.
 
 ## Cross-Cutting Probes
 

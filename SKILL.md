@@ -11,7 +11,7 @@ compatibility: >-
   Python 3.10+ is used for bundled tools. External sources and upstream checks require network
   access.
 metadata:
-  version: "3.4.5"
+  version: "3.4.6"
   author: Filip Golewski
 ---
 
@@ -50,22 +50,23 @@ Resolve and present pending questions under [decision modes](process/decision-mo
 
 ## Operations
 
-| Request                                                              | Read first                                                                                         |
-|----------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
-| Audit software, hunt for defects, or review engineering or structure | [Audit workflow](process/audit-workflow.md) and [evaluation rules](principles/evaluation-rules.md) |
-| Explain a subject or its observed engineering properties inline      | [Audit intake](process/audit-workflow/audit-intake.md), descriptive route                          |
-| Reformat an existing audit report                                    | [Report reformat](process/report-reformat.md)                                                      |
-| Compare or benchmark external audit reports                          | [Report benchmark](process/report-benchmark.md)                                                    |
-| Transfer or adopt knowledge from a named source                      | [Knowledge transfer](process/knowledge-transfer.md)                                                |
-| Prepare an audit prompt for another agent                            | [Audit request](process/audit-request.md)                                                          |
-| Produce a project history dataset                                    | [History visualisation](process/history-visualisation.md)                                          |
-| Update a prior history visualisation from its last version           | [History visualisation](process/history-visualisation.md), Continuation section                    |
-| Compile a dataset into a history visualisation                       | [Visualisation build](process/visualisation-build.md)                                              |
-| Feed external standards into this skill                              | [Stack feed](process/stack-feed.md)                                                                |
-| List available agent instruction sets                                | [Instructions index](instructions/README.md)                                                       |
-| Apply a named agent instruction set                                  | [Instructions index](instructions/README.md), then the named document                              |
+| Request                                                              | Read first                                                                         |
+|----------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| Audit software, hunt for defects, or review engineering or structure | [Audit workflow](process/audit-workflow.md) and its Principle Section Loading rule |
+| Explain a subject or its observed engineering properties inline      | [Audit intake](process/audit-workflow/audit-intake.md), descriptive route          |
+| Reformat an existing audit report                                    | [Report reformat](process/report-reformat.md)                                      |
+| Compare or benchmark external audit reports                          | [Report benchmark](process/report-benchmark.md)                                    |
+| Transfer or adopt knowledge from a named source                      | [Knowledge transfer](process/knowledge-transfer.md)                                |
+| Prepare an audit prompt for another agent                            | [Audit request](process/audit-request.md)                                          |
+| Produce a project history dataset                                    | [History visualisation](process/history-visualisation.md)                          |
+| Update a prior history visualisation from its last version           | [History visualisation](process/history-visualisation.md), Continuation section    |
+| Compile a dataset into a history visualisation                       | [Visualisation build](process/visualisation-build.md)                              |
+| Feed external standards into this skill                              | [Stack feed](process/stack-feed.md)                                                |
+| List available agent instruction sets                                | [Instructions index](instructions/README.md)                                       |
+| Apply a named agent instruction set                                  | [Instructions index](instructions/README.md), then the named document              |
 
 For an audit, use the workflow's intake and parameter phase before assessing the subject.
+The Contents-first Principle Section Loading rule governs [evaluation rules](principles/evaluation-rules.md) and [output style](principles/output-style.md).
 Honor supplied parameters and the documented defaults bypass.
 Read [report contract](process/report-contract.md) and [navigation](process/navigation-rules.md) before planning a report, then open the selected style and section rules from [report format](process/report-format.md).
 From the report contract read `Every Report`, `Field Blocks`, `Token Casing`, `Scorecard And Overall Score`, and the resolved style's section only, plus `Multi-Project` when intake keeps more than one project. From the report format skip `Report Delivery And Parameter Configuration`, which the parameter phase already resolved, and read only the resolved detail level inside `Detail Level Configuration`.
@@ -96,6 +97,9 @@ Scripts are report-production tooling, not analysis of the audited project - run
 ## Evaluation Prompts
 
 - **`evals/evals.json`** - Behavioral regression prompts and expectations.
+- **`evals/fixtures/`** - Anonymized fixture trees and manifests consumed by the
+  skill's evaluation tooling, such as the seeded-defect recall and precision
+  measurement in `scripts/score-seeded-defects.py`.
 
 ## Repository Files
 

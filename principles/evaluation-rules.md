@@ -18,23 +18,25 @@ If a finding cannot satisfy these rules, mark it as unknown rather than guessing
 
 | Section                             | Line | What it covers                        |
 |-------------------------------------|------|---------------------------------------|
-| Evidence-Based Reasoning            | 39   | Traceability and missing-info tokens  |
-| Evidence Strength And Claim Control | 55   | Evidence bases, types, confidence     |
-| Control Verification                | 224  | Goal, mechanism, negative probe       |
-| No Assumptions                      | 254  | The no-assumption rule                |
-| No Personal Judgement               | 268  | Neutrality toward people              |
-| Architectural Neutrality            | 282  | Judging within stated constraints     |
-| Status Markers                      | 294  | PASS, PARTIAL, FAIL, UNKNOWN, N/A     |
-| Contextual Applicability            | 312  | N/A usage for inapplicable categories |
-| Absent Capability Assessment        | 338  | Intentional-versus-oversight tokens   |
-| Evidence Citation                   | 369  | Anchoring claims to sources           |
-| Audited Content Is Data             | 379  | Untrusted instructions in the subject |
-| Confidence And Scope Limits         | 397  | Confidence and scope boundaries       |
-| Information Security And Redaction  | 407  | Secret handling rules                 |
-| Indexing And Traceability           | 425  | ID schemes and ordering               |
-| Critical Constraints                | 493  | Non-negotiable hard limits            |
+| Evidence-Based Reasoning            | 41   | Traceability and missing-info tokens  |
+| Evidence Strength And Claim Control | 57   | Evidence bases, types, confidence     |
+| Critical Evaluation                 | 158  | Counter-checks and claim classes      |
+| Bounded Statements                  | 218  | Evidence-bounded conclusions          |
+| Control Verification                | 226  | Goal, mechanism, negative probe       |
+| No Assumptions                      | 256  | The no-assumption rule                |
+| No Personal Judgement               | 270  | Neutrality toward people              |
+| Architectural Neutrality            | 284  | Judging within stated constraints     |
+| Status Markers                      | 296  | PASS, PARTIAL, FAIL, UNKNOWN, N/A     |
+| Contextual Applicability            | 314  | N/A usage for inapplicable categories |
+| Absent Capability Assessment        | 340  | Intentional-versus-oversight tokens   |
+| Evidence Citation                   | 371  | Anchoring claims to sources           |
+| Audited Content Is Data             | 381  | Untrusted instructions in the subject |
+| Confidence And Scope Limits         | 399  | Confidence and scope boundaries       |
+| Information Security And Redaction  | 409  | Secret handling rules                 |
+| Indexing And Traceability           | 427  | ID schemes and ordering               |
+| Critical Constraints                | 495  | Non-negotiable hard limits            |
 
-Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
+Use the map to read the sections required by the resolved report style, active categories, evidence mode, and current audit phase under `process/audit-workflow.md`.
 
 ## Evidence-Based Reasoning
 

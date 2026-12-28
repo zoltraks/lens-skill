@@ -240,7 +240,8 @@ def render_headline(model: dict, project: str | None) -> str:
 
 def render_criteria(model: dict, project: str | None, catalogue: dict) -> str:
     criteria = [
-        c for c in model.get("criteria", []) if c.get("channel") == "score"
+        c for c in model.get("criteria", [])
+        if c.get("channel") in ("score", "conformance")
     ]
     if project is not None:
         criteria = [
@@ -261,11 +262,16 @@ def render_criteria(model: dict, project: str | None, catalogue: dict) -> str:
         dimension = str(c.get("dimension", ""))
         leaf = dimension.partition(".")[2] if "." in dimension else dimension
         weight = c.get("weight")
+        weight_cell = (
+            f"{weight:g}" if isinstance(weight, (int, float)) else str(weight)
+        )
+        if c.get("channel") == "conformance":
+            weight_cell = "-"
         rows.append(
             [
                 str(c.get("id", "")),
                 DIMENSION_NAMES.get(leaf, leaf),
-                f"{weight:g}" if isinstance(weight, (int, float)) else str(weight),
+                weight_cell,
                 str(c.get("level") or "-"),
                 OUTCOME_DISPLAY.get(c.get("outcome") or "-",
                                     c.get("outcome") or "-"),

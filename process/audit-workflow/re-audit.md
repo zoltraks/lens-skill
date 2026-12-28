@@ -4,7 +4,7 @@
 
 > **Scope:** The audit-mode decision once a previous report is found, and the re-audit procedure after a confirmed re-audit
 
-> **Key items:** audit-mode gate, parameter recovery, changed-parameter flow, fresh audit with a previous report, prior-finding mapping, capability delta
+> **Key items:** audit-mode gate, parameter recovery, changed-parameter flow, fresh audit with a previous report, prior-finding mapping, accuracy calibration, capability delta
 
 This file is a conditional part of the audit workflow indexed by `process/audit-workflow.md`.
 
@@ -96,9 +96,13 @@ The baseline report encodes the format of the skill version that wrote it, not t
 Record what changed since the previous audit and which findings moved status, so progress is comparable over time.
 
 Build a prior-finding mapping table in the working notes before synthesis:
-one row per prior `FND-XXX` recording its current disposition (`carried`, `closed`, `superseded`, `dropped`), the evidence that justifies it, and the current identifier it maps to.
+one row per prior `FND-XXX` recording its current disposition (`carried`, `closed`, `superseded`, `dropped`), its accuracy verdict (`confirmed`, `retracted`, `unresolved`), the evidence that justifies both judgments, the resolution rationale, and the current identifier it maps to.
 
-The Changes Since Previous Audit section is assembled from this table, not improvised from memory of the baseline.
+Accuracy verdicts follow `process/audit-model.md` - a still-reproducing defect can confirm the baseline claim, decisive baseline-focused evidence can retract it, and a verified closure without independent baseline evidence stays unresolved rather than confirming accuracy.
+
+Freeze the mapping into `calibration.reaudit_accuracy` in `work/audit-model.json` before synthesis, with population, confirmed, retracted, and unresolved counts recomputed from the rows.
+
+The Changes Since Previous Audit section is assembled from this table, not improvised from memory of the baseline, and its baseline-calibration note renders the model counts.
 
 Verify remediation claims from current-tree evidence, never from changelogs, commit messages, or issue trackers alone.
 

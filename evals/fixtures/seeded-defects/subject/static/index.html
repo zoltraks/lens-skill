@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Service</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <img src="/static/logo.svg" class="brand-logo">
+    <img src="/static/rule.svg" alt="" class="header-rule">
+    <p class="brand-caption">Document and account dashboard</p>
+  </header>
+  <main>
+    <form action="/search" method="get">
+      <label for="query">Document search</label>
+      <input id="query" name="q" type="search">
+      <input name="email" type="email" placeholder="Email address">
+      <button type="submit">Search</button>
+    </form>
+    <section aria-labelledby="actions-heading">
+      <h2 id="actions-heading">Actions</h2>
+      <div class="button" onclick="saveDocument()">Save document</div>
+      <button type="button" onclick="closePanel()">Close panel</button>
+    </section>
+  </main>
+</body>
+</html>

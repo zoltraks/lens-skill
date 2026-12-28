@@ -17,12 +17,12 @@ It applies inside `process/audit-workflow/` - the phase order, canonical model, 
 | Section                      | Line |
 |------------------------------|------|
 | Applicability                | 29   |
-| Scout Roles                  | 40   |
-| Scout Contract               | 59   |
-| Merge Discipline             | 81   |
-| Provenance                   | 97   |
-| Sequential Fallback          | 103  |
-| Report Generation Delegation | 111  |
+| Scout Roles                  | 42   |
+| Scout Contract               | 61   |
+| Merge Discipline             | 84   |
+| Provenance                   | 100  |
+| Sequential Fallback          | 106  |
+| Report Generation Delegation | 115  |
 
 Read only the sections relevant to the task.
 
@@ -37,20 +37,22 @@ When either condition fails, the audit runs the sequential workflow unchanged.
 
 Parallelism never changes what is audited - it changes only who reads the evidence.
 
+The `refuter` role is different from optional evidence-gathering parallelism: when the host supports a fresh bounded context, it runs for the multi-review population even on an audit surface too small for parallel evidence gathering.
+
 ## Scout Roles
 
 Choose roles from the pool per audit shape, merging roles when the surface is small.
 
 State which roles ran and why in the Auditing Methodology section.
 
-| Role             | Focus                                                                 |
-|------------------|-----------------------------------------------------------------------|
-| `file-inventory` | Module map, entry points, generated vs hand-written code, key files   |
-| `architecture`   | Layering, patterns, execution flows, data layer, module coupling      |
-| `context`        | Tests and coverage, manifests, consumers, integrations, doc drift     |
-| `security-trace` | Auth paths, trust boundaries, every input-to-filesystem path          |
-| `refuter`        | Optional fresh-context verification of Critical and High findings     |
-| `delivery`       | Git history, versioning, CI and release automation, contributor shape |
+| Role             | Focus                                                                    |
+|------------------|--------------------------------------------------------------------------|
+| `file-inventory` | Module map, entry points, generated vs hand-written code, key files      |
+| `architecture`   | Layering, patterns, execution flows, data layer, module coupling         |
+| `context`        | Tests and coverage, manifests, consumers, integrations, doc drift        |
+| `security-trace` | Auth paths, trust boundaries, every input-to-filesystem path             |
+| `refuter`        | Fresh-context verification of security-pillar and Critical/High findings |
+| `delivery`       | Git history, versioning, CI and release automation, contributor shape    |
 
 File-inventory output ranks key files with a confidence note and a one-line reason each.
 
@@ -70,13 +72,14 @@ Every scout prompt carries the same invariants.
 
 A scout that cannot finish reports partial coverage and the gap it hit - the parent covers the gap itself rather than treating the area as audited.
 
-The optional `refuter` role is a read-only fresh-context verifier for Critical and High findings.
+The `refuter` role is the default fresh-context second evaluation for the multi-review population defined in `process/audit-model.md`: every Security & Compliance finding and every Critical or High finding.
 
-Its brief carries only the claim, its evidence citations, and the audit root - not the audit plan, other findings, scores, synthesis prose, or the parent's confidence narrative.
+Its brief carries only the claim, its evidence citations, the audit root, and the active evidence exclusions - not the audit plan, other findings, scores, synthesis prose, or the parent's confidence narrative.
 
-It returns `confirmed`, `refuted`, or `inconclusive` with the deciding evidence and uncertainty.
+It returns `confirmed`, `refuted`, or `inconclusive` with the deciding evidence, severity judgment, confidence, and uncertainty.
 
-The parent remains the single writer and records the verdict in the finding's `counter` field, keeping an inconclusive or refuted claim open only when the surviving evidence independently supports it.
+The parent remains the single writer and records both raw passes in `calibration.multi_review`, while the finding's `counter` field summarizes the surviving counter-evidence.
+An inconclusive or refuted claim stays open only when the surviving evidence independently supports it under the conservative-resolution rule.
 
 ## Merge Discipline
 
@@ -103,6 +106,7 @@ A finding never cites "the scout" as evidence - the `file:line` reference is the
 ## Sequential Fallback
 
 Without subagent capability the parent performs every scout role itself in the order the evidence demands - the role list becomes a reading checklist, not a skip list.
+The multi-review second pass then runs sequentially with `context` recorded as `sequential`, and the absence of a fresh context is never treated as a reason to skip the population.
 
 An explicit user requirement to spawn scouts is different from parallelism chosen as the agent's own optimization. When that requirement fails because the host cannot delegate, the parent reports the blocker and asks whether to proceed sequentially, retry later, adjust, or stop before dependent work continues, unless the user already authorized the fallback.
 

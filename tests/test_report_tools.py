@@ -1521,6 +1521,263 @@ class TestCheckModel(unittest.TestCase):
         self.assertIn("coverage item kind 'instrument' is not declared", joined)
         self.assertIn("coverage item lacks the skipped_reason field", joined)
 
+    def _calibration(self):
+        def result(outcome, level):
+            return {"outcome": outcome, "level": level}
+
+        return {
+            "self_consistency": {
+                "method": "systematic-blind-repeat",
+                "population": 3,
+                "sample_size": 3,
+                "agreements": 3,
+                "disagreements": 0,
+                "agreement_rate": 1.0,
+                "items": [
+                    {"criteria": "SEC-AUTHZ",
+                     "first": result("PASS", "PASS"),
+                     "second": result("PASS", "PASS"),
+                     "agrees": True, "resolution": None,
+                     "evidence": ["EVD-001"]},
+                    {"criteria": "SEC-INJ",
+                     "first": result("PARTIAL", "P25"),
+                     "second": result("PARTIAL", "P25"),
+                     "agrees": True, "resolution": None,
+                     "evidence": ["EVD-002"]},
+                    {"criteria": "SEC-CRYPTO",
+                     "first": result("UNKNOWN", None),
+                     "second": result("UNKNOWN", None),
+                     "agrees": True, "resolution": None,
+                     "evidence": ["EVD-001"]},
+                ],
+            }
+        }
+
+    def _calibrated_model(self):
+        model = self._valid_model()
+        model["evidence"][0]["claims"].append("SEC-CRYPTO")
+        model["calibration"] = self._calibration()
+        return model
+
+    def test_self_consistency_calibration_passes(self):
+        self.assertEqual(self.check(self._calibrated_model()), [])
+
+    def test_self_consistency_systematic_positions(self):
+        self.assertEqual(
+            [
+                self.checker.calibration_sample_size(n)
+                for n in (0, 1, 3, 10, 11, 50, 100)
+            ],
+            [0, 1, 3, 3, 3, 10, 10],
+        )
+        self.assertEqual(
+            self.checker.calibration_sample_indices(20, 4),
+            [2, 7, 12, 17],
+        )
+
+    def test_self_consistency_rate_and_selection_recompute(self):
+        model = self._calibrated_model()
+        model["calibration"]["self_consistency"]["agreement_rate"] = 0.5
+        model["calibration"]["self_consistency"]["items"][:2] = (
+            model["calibration"]["self_consistency"]["items"][:2][::-1]
+        )
+        joined = "\n".join(self.check(model))
+        self.assertIn("agreement_rate 0.5 does not recompute to 1.0", joined)
+        self.assertIn("criteria selection does not equal the systematic midpoint sample", joined)
+
+    def test_self_consistency_disagreement_is_recorded(self):
+        model = self._calibrated_model()
+        item = model["calibration"]["self_consistency"]["items"][2]
+        item["second"] = {"outcome": "PASS", "level": "PASS"}
+        item["agrees"] = False
+        item["resolution"] = "second pass separated key storage from key use"
+        block = model["calibration"]["self_consistency"]
+        block["agreements"] = 2
+        block["disagreements"] = 1
+        block["agreement_rate"] = 0.667
+        self.assertEqual(self.check(model), [])
+
+    def test_self_consistency_disagreement_requires_resolution(self):
+        model = self._calibrated_model()
+        item = model["calibration"]["self_consistency"]["items"][2]
+        item["second"] = {"outcome": "PASS", "level": "PASS"}
+        item["agrees"] = False
+        item["resolution"] = None
+        block = model["calibration"]["self_consistency"]
+        block["agreements"] = 2
+        block["disagreements"] = 1
+        block["agreement_rate"] = 0.667
+        joined = "\n".join(self.check(model))
+        self.assertIn("resolution must explain a disagreement", joined)
+
+    def test_self_consistency_evidence_must_claim_criterion(self):
+        model = self._calibrated_model()
+        model["evidence"][0]["claims"].remove("SEC-CRYPTO")
+        joined = "\n".join(self.check(model))
+        self.assertIn("no cited evidence record claims SEC-CRYPTO", joined)
+
+    def _multi_review(self):
+        def result(verdict, severity, confidence, context=None):
+            record = {"verdict": verdict, "severity": severity,
+                      "confidence": confidence}
+            if context is not None:
+                record["context"] = context
+            return record
+
+        return {
+            "method": "independent-claim-review",
+            "population": 1,
+            "agreements": 1,
+            "disagreements": 0,
+            "agreement_rate": 1.0,
+            "items": [
+                {"target": "FND-SEC-001",
+                 "trigger": ["security-pillar", "severity"],
+                 "first": result("confirmed", "HIGH", "HIGH"),
+                 "second": result("confirmed", "HIGH", "HIGH", "fresh-context"),
+                 "agrees": True, "resolution": None,
+                 "evidence": ["EVD-002"]},
+            ],
+        }
+
+    def _multi_review_model(self):
+        model = self._calibrated_model()
+        model["calibration"]["multi_review"] = self._multi_review()
+        return model
+
+    def test_multi_review_passes(self):
+        self.assertEqual(self.check(self._multi_review_model()), [])
+
+    def test_multi_review_is_independent_of_self_consistency(self):
+        model = self._valid_model()
+        model["calibration"] = {"multi_review": self._multi_review()}
+        self.assertEqual(self.check(model), [])
+
+    def test_calibration_sibling_errors_validate_independently(self):
+        model = self._valid_model()
+        model["calibration"] = {
+            "self_consistency": "not-an-object",
+            "multi_review": {},
+            "reaudit_accuracy": {},
+        }
+        joined = "\n".join(self.check(model))
+        self.assertIn("calibration.self_consistency must be an object", joined)
+        self.assertIn("calibration.multi_review lacks the method field", joined)
+        self.assertIn("calibration.reaudit_accuracy lacks the method field", joined)
+
+    def test_multi_review_requires_published_security_or_high_targets(self):
+        model = self._multi_review_model()
+        block = model["calibration"]["multi_review"]
+        block["items"] = []
+        block["population"] = 0
+        block["agreements"] = 0
+        block["agreement_rate"] = None
+        joined = "\n".join(self.check(model))
+        self.assertIn(
+            "published security or high-severity finding FND-SEC-001 has no multi-review item",
+            joined,
+        )
+
+    def test_multi_review_disagreement_is_recorded(self):
+        model = self._multi_review_model()
+        item = model["calibration"]["multi_review"]["items"][0]
+        item["second"] = {"verdict": "inconclusive", "severity": None,
+                          "confidence": "LOW", "context": "sequential"}
+        item["agrees"] = False
+        item["resolution"] = "the reach path stayed unresolved, so confidence was lowered"
+        block = model["calibration"]["multi_review"]
+        block["agreements"] = 0
+        block["disagreements"] = 1
+        block["agreement_rate"] = 0.0
+        self.assertEqual(self.check(model), [])
+
+    def test_multi_review_disagreement_requires_resolution(self):
+        model = self._multi_review_model()
+        item = model["calibration"]["multi_review"]["items"][0]
+        item["second"] = {"verdict": "refuted", "severity": None,
+                          "confidence": "HIGH", "context": "fresh-context"}
+        item["agrees"] = False
+        item["resolution"] = None
+        block = model["calibration"]["multi_review"]
+        block["agreements"] = 0
+        block["disagreements"] = 1
+        block["agreement_rate"] = 0.0
+        joined = "\n".join(self.check(model))
+        self.assertIn("resolution must explain a disagreement", joined)
+
+    def test_multi_review_target_and_trigger_are_checked(self):
+        model = self._multi_review_model()
+        item = model["calibration"]["multi_review"]["items"][0]
+        item["target"] = "CND-999"
+        item["trigger"] = ["severity"]
+        joined = "\n".join(self.check(model))
+        self.assertIn("target is neither a declared finding nor a coverage item", joined)
+        self.assertIn("has no multi-review item", joined)
+
+    def test_multi_review_verdict_shape_is_checked(self):
+        model = self._multi_review_model()
+        item = model["calibration"]["multi_review"]["items"][0]
+        item["second"] = {"verdict": "refuted", "severity": "HIGH",
+                          "confidence": "HIGH", "context": "fresh-context"}
+        item["agrees"] = False
+        item["resolution"] = "counter-evidence defeated reachability"
+        block = model["calibration"]["multi_review"]
+        block["agreements"] = 0
+        block["disagreements"] = 1
+        block["agreement_rate"] = 0.0
+        joined = "\n".join(self.check(model))
+        self.assertIn("severity must be null unless the verdict is confirmed", joined)
+
+    def _reaudit_accuracy(self):
+        return {
+            "method": "prior-finding-verification",
+            "baseline": {"path": "audit/AUDIT-1.0.md", "revision": "1.0"},
+            "population": 1,
+            "confirmed": 1,
+            "retracted": 0,
+            "unresolved": 0,
+            "items": [
+                {"prior_finding": "FND-SEC-001",
+                 "current_finding": "FND-SEC-001",
+                 "disposition": "carried", "accuracy": "confirmed",
+                 "resolution": "current evidence reproduces the baseline defect claim",
+                 "evidence": ["EVD-002"]},
+            ],
+        }
+
+    def _reaudit_model(self):
+        model = self._calibrated_model()
+        model["calibration"]["reaudit_accuracy"] = self._reaudit_accuracy()
+        return model
+
+    def test_reaudit_accuracy_passes(self):
+        self.assertEqual(self.check(self._reaudit_model()), [])
+
+    def test_reaudit_accuracy_counts_recompute(self):
+        model = self._reaudit_model()
+        model["calibration"]["reaudit_accuracy"]["confirmed"] = 0
+        joined = "\n".join(self.check(model))
+        self.assertIn("calibration.reaudit_accuracy.confirmed 0 does not recompute to 1", joined)
+
+    def test_reaudit_accuracy_references_are_checked(self):
+        model = self._reaudit_model()
+        item = model["calibration"]["reaudit_accuracy"]["items"][0]
+        item["current_finding"] = "FND-SEC-999"
+        item["evidence"] = ["EVD-999"]
+        joined = "\n".join(self.check(model))
+        self.assertIn("current_finding 'FND-SEC-999' is undeclared", joined)
+        self.assertIn("cites unknown evidence 'EVD-999'", joined)
+
+    def test_reaudit_accuracy_vocabulary_is_checked(self):
+        model = self._reaudit_model()
+        item = model["calibration"]["reaudit_accuracy"]["items"][0]
+        item["disposition"] = "fixed"
+        item["accuracy"] = "correct"
+        model["calibration"]["reaudit_accuracy"]["confirmed"] = 0
+        joined = "\n".join(self.check(model))
+        self.assertIn("disposition 'fixed' is not declared", joined)
+        self.assertIn("accuracy 'correct' is not declared", joined)
+
     def test_broken_model_reports_each_failure(self):
         model = self._valid_model()
         model["evidence"][0]["claims"] = ["SEC-NOPE-01"]
@@ -2414,6 +2671,19 @@ Security's interval [4-5] bounds the unresolved criteria.
             fails,
         )
 
+    def test_x2_conformance_entry_does_not_activate_dimension(self):
+        model = self._model()
+        model["criteria"].append(
+            {"id": "ACC-ALT", "catalogue_id": None,
+             "channel": "conformance", "dimension": "compliance",
+             "outcome": "PASS", "weight": 1.0, "mastery": None}
+        )
+        fails = self._check(model=model)
+        self.assertFalse(
+            any("omits applicable dimension Compliance" in f for f in fails),
+            fails,
+        )
+
     def test_x3_overall_value_differs(self):
         text = self.REPORT.replace("| Overall score | 5.0/10 |",
                                    "| Overall score | 5.5/10 |")
@@ -2584,6 +2854,31 @@ class TestStateConsistency(unittest.TestCase):
             work.mkdir()
             (Path(tmp) / "report.md").write_text("x", encoding="utf-8")
             self.assertEqual(self._check(self._state(), tmp), [])
+
+    def test_findings_artifact_kind_is_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "work"
+            work.mkdir()
+            (Path(tmp) / "report.md").write_text("x", encoding="utf-8")
+            (Path(tmp) / "report-findings.json").write_text("{}", encoding="utf-8")
+            state = self._state()
+            state["artifacts"].append(
+                {"path": "report-findings.json", "kind": "findings",
+                 "declared_phase": "validation"}
+            )
+            self.assertEqual(self._check(state, tmp), [])
+
+    def test_predeclared_findings_artifact_is_gate_reconciled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "work"
+            work.mkdir()
+            (Path(tmp) / "report.md").write_text("x", encoding="utf-8")
+            state = self._state()
+            state["artifacts"].append(
+                {"path": "report-findings.json", "kind": "findings",
+                 "declared_phase": "validation"}
+            )
+            self.assertEqual(self._check(state, tmp), [])
 
     def test_s2_wrong_phase_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -3359,7 +3654,7 @@ class TestCheckModelPolicy3(unittest.TestCase):
                             channel="conformance"))
         failures = self.check(model)
         self.assertIn(
-            "SKL-DEPS: conformance criteria use the CNF- or REQ- prefix",
+            "SKL-DEPS: conformance criteria use the CNF-, REQ-, or ACC- prefix",
             failures)
 
         model = self._valid_model()
@@ -3369,6 +3664,23 @@ class TestCheckModelPolicy3(unittest.TestCase):
         failures = self.check(model)
         self.assertFalse(
             [f for f in failures if f.startswith("CNF-STYLE")], failures)
+
+        model = self._valid_model()
+        model["criteria"].append(
+            self._criteria_entry("ACC-ALT", "compliance", "PASS",
+                            catalogue_id=None, channel="conformance"))
+        failures = self.check(model)
+        self.assertFalse(
+            [f for f in failures if f.startswith("ACC-ALT")], failures)
+
+        model = self._valid_model()
+        model["criteria"].append(
+            self._criteria_entry("ACC-ALT", "compliance", "PASS",
+                            channel="conformance"))
+        failures = self.check(model)
+        self.assertIn(
+            "ACC-ALT: ACC conformance criteria carry null catalogue_id",
+            failures)
 
     def test_c8_requirements_registry(self):
         model = self._valid_model()
@@ -3658,6 +3970,9 @@ class TestRenderTables(unittest.TestCase):
                 {"id": "CNF-STYLE", "catalogue_id": None,
                  "channel": "conformance", "dimension": "skill_definition",
                  "weight": 1, "level": None, "outcome": "PASS"},
+                {"id": "ACC-ALT", "catalogue_id": None,
+                 "channel": "conformance", "dimension": "compliance",
+                 "weight": 1, "level": None, "outcome": "PASS"},
             ],
             "requirements": [
                 {"id": "A-01", "obligation": "mandatory", "status": "PASS",
@@ -3813,8 +4128,14 @@ class TestRenderTables(unittest.TestCase):
                 {"id": "SEC-AUTHZ"}, {"id": "SEC-INJ"},
             ]
         }
+        model = self._model()
+        by_id = {c["id"]: c for c in model["criteria"]}
+        model["criteria"] = [
+            by_id["CNF-STYLE"], by_id["SEC-INJ"],
+            by_id["ACC-ALT"], by_id["SEC-AUTHZ"],
+        ]
         text = self.renderer.render_criteria(
-            self._model(), None, catalogue)
+            model, None, catalogue)
         lines = text.splitlines()
         self.assertTrue(lines[0].startswith("| Criteria"))
         self.assertIn("| Dimension", lines[0])
@@ -3822,8 +4143,14 @@ class TestRenderTables(unittest.TestCase):
         self.assertIn("| Level", lines[0])
         self.assertIn("| Outcome", lines[0])
         ids = [line.split("|")[1].strip() for line in lines[2:]]
-        self.assertEqual(ids, ["SEC-AUTHZ", "SEC-INJ"])
-        self.assertNotIn("CNF-STYLE", text)
+        self.assertEqual(ids, ["SEC-AUTHZ", "SEC-INJ", "CNF-STYLE", "ACC-ALT"])
+        rows = {
+            line.split("|")[1].strip(): [cell.strip() for cell in line.split("|")]
+            for line in lines[2:]
+        }
+        self.assertEqual(rows["CNF-STYLE"][3], "-")
+        self.assertEqual(rows["ACC-ALT"][3], "-")
+        self.assertIn("| ACC-ALT", text)
 
     def test_requirements_table(self):
         text = self.renderer.render_requirements(self._model(), None)
@@ -4445,8 +4772,274 @@ class TestRecResolves(unittest.TestCase):
         self.assertFalse(any("truncation" in f for f in fails))
 
 
+class TestExportFindings(unittest.TestCase):
+    """Canonical findings-export shape and freshness checks."""
+
+    def setUp(self):
+        self.exporter = load_script("export-findings.py")
+
+    def _model(self):
+        return {
+            "scope": {
+                "subject": "demo", "revision": "abc123",
+                "evidence_mode": "source-only", "scoring_policy": 3,
+                "catalogue_version": 1,
+                "projects": [{"path": ".", "name": "demo"}],
+            },
+            "criteria": [
+                {"id": "SEC-INJ", "catalogue_id": "SEC-INJ",
+                 "channel": "score", "dimension": "security"},
+            ],
+            "evidence": [
+                {"id": "EVD-001", "kind": "DECLARED",
+                 "locator": {"path": "docs/spec.md"}},
+                {"id": "EVD-002", "kind": "INSPECTED",
+                 "locator": {"path": "src/db.py", "lines": [12, 18],
+                             "excerpt": "db.execute(query)",
+                             "content_sha256": "secret-free-digest"}},
+            ],
+            "findings": [
+                {"id": "FND-SEC-001", "criteria": "SEC-INJ",
+                 "severity": "HIGH", "confidence": "HIGH", "status": "Open",
+                 "claim_class": "confirmed defect",
+                 "observation": "User input reaches the query string.",
+                 "evidence": ["EVD-001", "EVD-002"]},
+            ],
+        }
+
+    def _write_inputs(self, tmp, model=None, report_name="AUDIT-1.0-EN.md"):
+        root = Path(tmp)
+        report = root / report_name
+        report.write_text("# Report\n", encoding="utf-8")
+        model_path = root / "audit-model.json"
+        model_path.write_text(
+            json.dumps(self._model() if model is None else model),
+            encoding="utf-8",
+        )
+        return report, model_path
+
+    def test_export_writes_canonical_sidecar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report, model_path = self._write_inputs(tmp)
+            rc = self.exporter.main([str(report), "--model", str(model_path)])
+            self.assertEqual(rc, 0)
+            sidecar = report.with_name("AUDIT-1.0-findings.json")
+            self.assertTrue(sidecar.is_file())
+            raw = sidecar.read_text(encoding="utf-8")
+            self.assertNotIn("excerpt", raw)
+            self.assertNotIn("content_sha256", raw)
+            data = json.loads(raw)
+            self.assertEqual(data["schema"], "lens-findings/1")
+            self.assertEqual(data["report"]["stem"], "AUDIT-1.0")
+            row = data["findings"][0]
+            self.assertEqual(row["rule_id"], "SEC-INJ")
+            self.assertEqual(row["criterion_id"], "SEC-INJ")
+            self.assertEqual(row["severity"], "HIGH")
+            self.assertEqual(row["confidence"], "HIGH")
+            self.assertEqual(
+                row["locator"], {"path": "src/db.py", "line": 12, "end_line": 18}
+            )
+            self.assertEqual(row["evidence_kind"], "INSPECTED")
+            self.assertEqual(row["evidence"], ["EVD-001", "EVD-002"])
+            self.assertEqual(row["message"], "User input reaches the query string.")
+
+    def test_report_language_pair_shares_one_sidecar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report, model_path = self._write_inputs(
+                tmp, report_name="AUDIT-1.0-PL.md"
+            )
+            self.assertEqual(
+                self.exporter.main([str(report), "--model", str(model_path)]), 0
+            )
+            self.assertTrue(report.with_name("AUDIT-1.0-findings.json").is_file())
+
+    def test_export_uses_neighboring_report_line_endings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report, model_path = self._write_inputs(tmp)
+            report.write_bytes(b"# Report\r\n\r\nbody\r\n")
+            self.assertEqual(
+                self.exporter.main([str(report), "--model", str(model_path)]), 0
+            )
+            payload = report.with_name("AUDIT-1.0-findings.json").read_bytes()
+            self.assertIn(b"\r\n", payload)
+            self.assertNotIn(b"\n", payload.replace(b"\r\n", b""))
+
+    def test_empty_finding_register_exports_empty_array(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model = self._model()
+            model["findings"] = []
+            report, model_path = self._write_inputs(tmp, model)
+            self.assertEqual(
+                self.exporter.main([str(report), "--model", str(model_path)]), 0
+            )
+            data = json.loads(
+                report.with_name("AUDIT-1.0-findings.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(data["findings"], [])
+
+    def test_check_accepts_current_and_rejects_stale_sidecar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report, model_path = self._write_inputs(tmp)
+            self.assertEqual(
+                self.exporter.main([str(report), "--model", str(model_path)]), 0
+            )
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                current = self.exporter.main(
+                    [str(report), "--model", str(model_path), "--check"]
+                )
+            self.assertEqual(current, 0)
+            self.assertIn("PASS findings export current", out.getvalue())
+            sidecar = report.with_name("AUDIT-1.0-findings.json")
+            data = json.loads(sidecar.read_text(encoding="utf-8"))
+            data["findings"][0]["severity"] = "LOW"
+            sidecar.write_text(json.dumps(data), encoding="utf-8")
+            stale = io.StringIO()
+            with contextlib.redirect_stdout(stale):
+                rc = self.exporter.main(
+                    [str(report), "--model", str(model_path), "--check"]
+                )
+            self.assertEqual(rc, 1)
+            self.assertIn("differs in severity", stale.getvalue())
+
+    def test_missing_evidence_blocks_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model = self._model()
+            model["findings"][0]["evidence"] = []
+            report, model_path = self._write_inputs(tmp, model)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = self.exporter.main([str(report), "--model", str(model_path)])
+            self.assertEqual(rc, 1)
+            self.assertIn("cites no evidence", out.getvalue())
+            self.assertFalse(report.with_name("AUDIT-1.0-findings.json").exists())
+
+    def test_non_code_evidence_exports_null_locator(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model = self._model()
+            model["findings"][0]["evidence"] = ["EVD-001"]
+            report, model_path = self._write_inputs(tmp, model)
+            self.assertEqual(
+                self.exporter.main([str(report), "--model", str(model_path)]), 0
+            )
+            data = json.loads(
+                report.with_name("AUDIT-1.0-findings.json").read_text(encoding="utf-8")
+            )
+            row = data["findings"][0]
+            self.assertIsNone(row["locator"])
+            self.assertEqual(row["evidence_kind"], "DECLARED")
+
+    def test_absolute_primary_path_blocks_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model = self._model()
+            model["evidence"][1]["locator"]["path"] = "/tmp/src/db.py"
+            report, model_path = self._write_inputs(tmp, model)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = self.exporter.main([str(report), "--model", str(model_path)])
+            self.assertEqual(rc, 1)
+            self.assertIn("is not repository-relative", out.getvalue())
+
+    def test_multi_project_export_carries_owner(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model = self._model()
+            model["scope"]["projects"] = [
+                {"path": "api", "name": "api"},
+                {"path": "cli", "name": "cli"},
+            ]
+            model["criteria"][0]["dimension"] = "api.security"
+            report, model_path = self._write_inputs(tmp, model)
+            self.assertEqual(
+                self.exporter.main([str(report), "--model", str(model_path)]), 0
+            )
+            data = json.loads(
+                report.with_name("AUDIT-1.0-findings.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(data["findings"][0]["project"], "api")
+
+
+class TestBriefFindingsSidecar(unittest.TestCase):
+    """Brief reports validate the canonical shared findings export."""
+
+    def _write(self, tmp, entries):
+        root = Path(tmp)
+        report = root / "BRIEF-1.0.md"
+        report.write_text("### FND-SEC-001 Example\n", encoding="utf-8")
+        (root / "BRIEF-1.0-findings.json").write_text(
+            json.dumps({"schema": "lens-findings/1", "findings": entries}),
+            encoding="utf-8",
+        )
+        return report
+
+    def test_canonical_export_shape_passes_brief_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = self._write(
+                tmp,
+                [{"id": "FND-SEC-001", "status": "Open"}],
+            )
+            validator = load_script("validate-report.py")
+            failures = validator.check_brief_sidecar(
+                report, report.read_text(encoding="utf-8")
+            )
+            self.assertEqual(failures, [])
+
+    def test_brief_status_and_numbering_still_apply(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = self._write(
+                tmp,
+                [
+                    {"id": "FND-SEC-002", "status": "Closed"},
+                    {"id": "FND-SEC-001", "status": "Open"},
+                ],
+            )
+            validator = load_script("validate-report.py")
+            joined = "\n".join(
+                validator.check_brief_sidecar(
+                    report, report.read_text(encoding="utf-8")
+                )
+            )
+            self.assertIn("status 'Closed' is not one of", joined)
+            self.assertIn("numbering is not contiguous", joined)
+
+
 class TestFinalizeGate(unittest.TestCase):
     """--gate delivery battery verdicts."""
+
+    def _export_model(self):
+        return {
+            "scope": {"projects": [{"path": ".", "name": "demo"}]},
+            "criteria": [
+                {"id": "SEC-INJ", "catalogue_id": "SEC-INJ",
+                 "channel": "score", "dimension": "security"},
+            ],
+            "evidence": [
+                {"id": "EVD-001", "kind": "INSPECTED",
+                 "locator": {"path": "src/db.py", "lines": [3, 3]}},
+            ],
+            "findings": [
+                {"id": "FND-SEC-001", "criteria": "SEC-INJ",
+                 "severity": "HIGH", "confidence": "HIGH",
+                 "status": "Open", "claim_class": "confirmed defect",
+                 "observation": "Input reaches a query.",
+                 "evidence": ["EVD-001"]},
+            ],
+        }
+
+    def _install_export_run(self, mod):
+        exporter = load_script("export-findings.py")
+        real_run = mod.run
+
+        def fake_run(tool, step_target, extra=None):
+            if "check-model" in tool.name:
+                return 0
+            if "export-findings" in tool.name:
+                return exporter.main(
+                    [str(step_target), "--model", (extra or [])[1]]
+                )
+            return 0
+
+        mod.run = fake_run
+        return real_run
 
     def test_gate_functions_exist(self):
         mod = load_script("finalize-report.py")
@@ -4468,3 +5061,66 @@ class TestFinalizeGate(unittest.TestCase):
             target.write_text("| Time taken | 12:34 |" + chr(10), encoding="utf-8")
             mod = load_script("finalize-report.py")
             self.assertEqual(mod.run_gate(target, None, None, SCRIPTS, None), 0)
+
+    def test_gate_writes_findings_export_after_model_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "AUDIT-1.0.md"
+            target.write_text("| Time taken | 12:34 |\n", encoding="utf-8")
+            model_path = root / "audit-model.json"
+            model_path.write_text(json.dumps(self._export_model()), encoding="utf-8")
+            mod = load_script("finalize-report.py")
+            real_run = self._install_export_run(mod)
+            try:
+                self.assertEqual(
+                    mod.run_gate(target, str(model_path), None, SCRIPTS, None), 0
+                )
+            finally:
+                mod.run = real_run
+            sidecar = root / "AUDIT-1.0-findings.json"
+            self.assertTrue(sidecar.is_file())
+            data = json.loads(sidecar.read_text(encoding="utf-8"))
+            self.assertEqual(data["findings"][0]["locator"]["line"], 3)
+
+    def test_gate_requires_findings_artifact_declaration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "AUDIT-1.0.md"
+            target.write_text("| Time taken | 12:34 |\n", encoding="utf-8")
+            model_path = root / "audit-model.json"
+            model_path.write_text(json.dumps(self._export_model()), encoding="utf-8")
+            work = root / "work"
+            work.mkdir()
+            state_path = work / "audit-state.json"
+            state = {
+                "artifacts": [
+                    {"path": "AUDIT-1.0.md", "kind": "report",
+                     "declared_phase": "validation"},
+                ]
+            }
+            state_path.write_text(json.dumps(state), encoding="utf-8")
+            mod = load_script("finalize-report.py")
+            real_run = self._install_export_run(mod)
+            try:
+                first = io.StringIO()
+                with contextlib.redirect_stdout(first):
+                    rc = mod.run_gate(
+                        target, str(model_path), str(state_path), SCRIPTS, None
+                    )
+                self.assertEqual(rc, 1)
+                self.assertIn("Undeclared artifacts: AUDIT-1.0-findings.json", first.getvalue())
+
+                state["artifacts"].append(
+                    {"path": "AUDIT-1.0-findings.json", "kind": "findings",
+                     "declared_phase": "validation"}
+                )
+                state_path.write_text(json.dumps(state), encoding="utf-8")
+                second = io.StringIO()
+                with contextlib.redirect_stdout(second):
+                    rc = mod.run_gate(
+                        target, str(model_path), str(state_path), SCRIPTS, None
+                    )
+                self.assertEqual(rc, 0)
+                self.assertIn("GATE artifacts: PASS", second.getvalue())
+            finally:
+                mod.run = real_run

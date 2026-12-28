@@ -21,14 +21,14 @@ Do not perform credential harvesting or offensive actions, this is a defensive r
 | What To Evaluate                          | 35   | Assessment dimensions                      |
 | Evidence To Look For                      | 43   | Signal locations                           |
 | Control Verification                      | 54   | End-to-end tracing, scope and trust checks |
-| Weakness And Vulnerability Classification | 181  | CWE and CVSS mapping                       |
-| Analyzer Cross-Reference                  | 217  | Static-analyzer rule equivalents           |
-| Exploitability Narrative                  | 235  | Attack-path reasoning                      |
-| Standards Coverage                        | 247  | OWASP and ASVS baselines                   |
-| Tool Corroboration                        | 269  | Scanner corroboration rules                |
-| Status Criteria                           | 285  | PASS/PARTIAL/FAIL/UNKNOWN                  |
-| Common Risks                              | 292  | Recurring risk patterns                    |
-| What Raises Confidence                    | 300  | Positive signals                           |
+| Weakness And Vulnerability Classification | 187  | CWE and CVSS mapping                       |
+| Analyzer Cross-Reference                  | 223  | Static-analyzer rule equivalents           |
+| Exploitability Narrative                  | 241  | Attack-path reasoning                      |
+| Standards Coverage                        | 253  | OWASP and ASVS baselines                   |
+| Tool Corroboration                        | 275  | Scanner corroboration rules                |
+| Status Criteria                           | 291  | PASS/PARTIAL/FAIL/UNKNOWN                  |
+| Common Risks                              | 298  | Recurring risk patterns                    |
+| What Raises Confidence                    | 306  | Positive signals                           |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -164,6 +164,12 @@ Each fallback step is evidence.
 A chain terminating in a committed file or a default literal is the finding, and the finding cites the chain, not just the leak site.
 
 The secret-shape census that feeds this tracing covers the whole tracked tree per `references/census-commands.md` - a committed credential in a directory the project-inclusion gate excluded is still a finding.
+
+The dedicated secrets-exposure census classifies candidates across credential assignments, provider token shapes, JWT-shaped strings, private-key material, connection strings, and secret-bearing artifacts before this tracing begins.
+
+Confirm each candidate by reading its local context, and never test a credential by using it.
+
+Secret findings and evidence follow the strict redaction contract in `references/census-commands.md` and `references/evidence-schema.md`: they cite class, path, line range, and resolution-chain evidence without reproducing the value, a fragment, a digest, or a decoded form.
 
 The user-code-by-design rubric, shared with `references/exploitability-narrative.md`, separates intentional execution of supplied code - plugin systems, template engines, scripting surfaces - from unintended execution.
 

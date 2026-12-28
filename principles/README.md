@@ -8,6 +8,8 @@
 
 Open this index when a phase needs a `principles/` file the routed procedure does not name.
 
+For audit operations, open `evaluation-rules.md` and `output-style.md` through the Contents-first section rule in `process/audit-workflow.md`.
+
 ## Files
 
 - **`principles/evaluation-rules.md`** - Evidence-only reasoning, no assumptions, neutrality, status markers, absent-capability assessment.

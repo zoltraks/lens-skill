@@ -195,6 +195,14 @@ Present a table of findings that changed remediation state or first appeared sin
 
 A previous finding that no longer reproduces stays in the table as `Closed` with the evidence that closes it, it is never silently dropped.
 
+**Baseline calibration**
+
+Immediately after the finding-transition table, write one short calibration note rendered from `calibration.reaudit_accuracy`.
+State how many prior findings were reviewed and how many were confirmed, retracted, or unresolved.
+Explain in one sentence that `confirmed` means independent evidence supports the original claim at the baseline, while `retracted` means evidence shows the claim did not hold there.
+A verified closure without independent baseline evidence remains unresolved and never counts as confirmation.
+Name every retraction with its evidence reference in the comparison detail.
+
 **Score delta**
 
 Present a per-dimension score comparison:

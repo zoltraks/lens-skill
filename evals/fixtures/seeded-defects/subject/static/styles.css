@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 2rem;
+  background: #ffffff;
+  color: #17202a;
+}
+
+.brand-logo {
+  width: 3rem;
+  height: 3rem;
+}
+
+.brand-caption {
+  color: #888888;
+  background: #ffffff;
+}
+
+.button,
+button {
+  display: inline-block;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #204060;
+  border-radius: 0.25rem;
+  background: #204060;
+  color: #ffffff;
+}
+
+button:focus-visible {
+  outline: 3px solid #805a00;
+  outline-offset: 2px;
+}

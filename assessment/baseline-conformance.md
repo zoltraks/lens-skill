@@ -58,6 +58,7 @@ Rows drawn from the bundled digests apply only when their applicability signals 
 | MCP tool schema and transport integrity          | Subject is `agent-tooling` over MCP, `references/topics/mcp-server.md`                           |
 | UI-automation read-only contract and calibration | Subject is `automation` nature, `references/topics/ui-automation.md`                             |
 | Performance budgets enforced                     | Subject declares budgets or is production-bound, `references/topics/performance-budgets.md`      |
+| Accessibility high-frequency floor               | Subject is UI-bearing, `references/topics/accessibility-baseline.md`                             |
 | Inline/glue scripting discipline                 | Repository ships `.bat`/`.cmd`/`.ps1`/embedded scripts - `references/topics/inline-scripting.md` |
 | Persistence transaction and migration discipline | Subject persists data - `references/topics/data-persistence.md`                                  |
 | Own standards anatomy                            | Subject ships standards docs - `references/topics/standards-anatomy.md`                          |
@@ -81,7 +82,8 @@ Rows drawn from the bundled digests apply only when their applicability signals 
 | CI exercise                | Workflow steps that run the linter, formatter check, or tests          |
 | Test floor                 | `tests/`, `*test*`, CI `test` step, coverage config                    |
 | Purpose baseline signals   | `mcp.json`/`tools/list` shape, UIA/WebDriver imports, `.bat`/`.ps1`    |
-| Secrets hygiene            | `.gitignore` coverage, no `secrets.json`/`*.env` committed             |
+| Secrets hygiene            | `.gitignore` coverage plus the redacted secrets-exposure census result |
+| Accessibility floor        | `ACC` census denominators and outcomes from the frontend review        |
 | Documented-but-unrun check | Config exists but no CI step consumes it - an unenforced floor         |
 
 ## Requirement Interpretation
@@ -90,6 +92,7 @@ Rows drawn from the bundled digests apply only when their applicability signals 
 - A missing baseline is an observation when the subject's role does not depend on it, and it is a finding only where the subject's purpose makes the control load-bearing.
 - Cross-feed rows into the other categories: a missing lockfile feeds `dependency-review`, a missing test floor feeds `testing-review`, secrets findings feed `security-review`.
   This section reports the aggregate floor, not every individual gap.
+- A UI-bearing subject's accessibility floor summarizes the `ACC` outcomes and never duplicates their per-class detail from `assessment/frontend-review.md`.
 - A subject's own documented standard overrides the bundled baseline where they conflict - record the override rather than silently applying the stricter external rule.
 
 ## Common Risks

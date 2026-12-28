@@ -36,6 +36,7 @@ Extend or adjust the existing coverage rather than adding a parallel rule, and w
 | `scripts/`      | Report-production and skill-maintenance scripts              |
 | `tests/`        | Focused `unittest` contract tests for the scripts            |
 | `evals/`        | Behavioral regression prompts and expectations               |
+| `platform/`     | Verified host-placement install notes                        |
 | `docs/`         | Repository-governance documents, indexed by `docs/README.md` |
 
 Root files govern the repository itself: `SKILL.md`, `README.md`, `AGENTS.md`, and `LICENSE.md`.
@@ -226,6 +227,8 @@ Register each tool in `SKILL.md` and in the workflow or validation order where i
 Lens audits are source-only, so never add a tool that builds, tests, scans, or executes the audited project.
 
 Keep evaluation JSON valid, with a matching `skill_name`, unique integer IDs, non-empty prompts, and non-empty expectation lists.
+
+Removed eval ids are never reused, so gaps in the numeric sequence are expected.
 
 Update or add evaluation prompts when a change alters activation, assessment, reporting, or tool behavior.
 

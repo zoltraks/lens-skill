@@ -6,7 +6,7 @@
 
 > **Key items:** assessment file routing, evidence and tagging rules, report skeleton and style rules, multi-project and conditional-section rules
 
-- Always apply `principles/evaluation-rules.md` and `principles/output-style.md` to every report.
+- Always apply the sections of `principles/evaluation-rules.md` and `principles/output-style.md` selected under Principle Section Loading in `process/audit-workflow.md` to every report.
 - The `audit` report style is the default deliverable.
   A `review` style report renders per `process/report-format/review-legacy.md`, and a structure-scoped review renders the variant contract in `process/report-format/structure-review.md`.
 - Never compile, build, test, or execute the audited project, and never run linters, scanners, or generators against it - `executed-readonly` permits only commissioned non-mutating analyzers.
@@ -66,6 +66,6 @@
 - Multi-project reports: a condensed combined Executive Summary and Changes follow the Project Inventory, combined Solution Comparison holds only cross-project trade-offs, and one consolidated Remediation Roadmap closes the register sections just before `Reference Sources`, merging every project's recommendations - per-project roadmap and classification blocks never render.
 - Each `translations/` file defines one report language, loaded only when needed.
 - Prefer the narrowest assessment file matching the request:
-  a single-dimension request loads that one file plus `principles/` and produces the matching finding pillar and risk row only.
+  a single-dimension request loads that one file plus the principle sections required by its category and delivery shape, and produces the matching finding pillar and risk row only.
 - Trade-offs appear in Solution Comparison after Architectural Assessment and embedded in findings, per `synthesis/solution-comparison.md`.
-- For a full audit, load `principles/`, `process/`, every relevant `assessment/` file, and all `synthesis/` files, marking inapplicable categories `N/A` with justification.
+- For a full audit, load the principle sections selected for its active categories, `process/`, every relevant `assessment/` file, and all `synthesis/` files, marking inapplicable categories `N/A` with justification.

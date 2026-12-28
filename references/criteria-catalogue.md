@@ -23,9 +23,9 @@ Under scoring policy 3 the planner starts from the fixed catalogue in `reference
 | Criteria Records       | 32   |
 | Applicability Freeze   | 61   |
 | Criteria Families      | 81   |
-| Criticality And Weight | 126  |
-| Catalogue Cardinality  | 134  |
-| Crosswalk Integrity    | 142  |
+| Criticality And Weight | 131  |
+| Catalogue Cardinality  | 139  |
+| Crosswalk Integrity    | 147  |
 
 Read only the sections relevant to the task.
 
@@ -105,11 +105,16 @@ Add or adapt families when the product profile justifies it, and record the adap
 | `DOC`  | Documentation presence, currency, operator coverage, and interface reference      |
 | `CMP`  | Interface and version compatibility across contracts and stored data              |
 | `INT`  | Product-appropriate interaction: CLI scripting, errors, or UI behavior            |
+| `ACC`  | Conditional conformance: source-inspectable accessibility of UI-bearing subjects  |
 | `DLY`  | Process: delivery practice, commit history, bus factor, release cadence           |
 | `CPR`  | Process: copyright, originality, and license declarations                         |
 | `SKL`  | Process/conformance: Agent Skill and agent-guidance artifacts                     |
 | `SAF`  | Conditional: hazards, fail-safe behavior where consequences warrant               |
 | `MDL`  | Conditional: model/retrieval quality where the product depends on it              |
+
+The `ACC` family is a conditional conformance family defined in `references/topics/accessibility-baseline.md`, not a score-channel addition to the canonical catalogue.
+
+Its entries use `channel: "conformance"` and `catalogue_id: null`, so the fixed scoring-policy-3 catalogue remains at 99 entries and dimension scores stay unchanged.
 
 `FNC` criteria are planned and evidenced per `assessment/correctness-review.md`, which owns the defect-pattern and shipped-surface completeness censuses.
 

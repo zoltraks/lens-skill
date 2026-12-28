@@ -248,7 +248,7 @@ Lens scores remain the existing rubric, and process/governance dimensions are co
 | Functional Suitability | Required behavior, correctness, contract tests          |
 | Performance Efficiency | NFR measurements and resource use                       |
 | Compatibility          | Interface and interoperability checks                   |
-| Interaction Capability | User workflows, accessibility, error prevention         |
+| Interaction Capability | User workflows, `ACC` outcomes, error prevention        |
 | Reliability            | Tests, resilience, recovery evidence                    |
 | Security               | Security controls and dependency findings               |
 | Maintainability        | Design, code quality, testability, documentation        |

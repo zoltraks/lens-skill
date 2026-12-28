@@ -29,7 +29,7 @@ Two audits of similar systems should produce reports of similar shape, vocabular
 | Report Termination             | 308  | End-of-report rules              |
 | Determinism                    | 324  | Repeatability guarantees         |
 
-Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
+Use the map to read the sections required by the resolved report style, active categories, delivery shape, and current audit phase under `process/audit-workflow.md`.
 
 ## Tone And Register
 

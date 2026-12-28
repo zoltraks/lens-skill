@@ -17,11 +17,11 @@ On completion, proceed to `process/audit-workflow/report-validation.md`.
 | Section                           | Line |
 |-----------------------------------|------|
 | Synthesis                         | 28   |
-| Report Part Assembly              | 101  |
-| Register-and-block Reconciliation | 167  |
-| Forced-compression Disclosure     | 173  |
-| Inherited-ledger Reconciliation   | 179  |
-| Counter-evidence Review           | 196  |
+| Report Part Assembly              | 104  |
+| Register-and-block Reconciliation | 170  |
+| Forced-compression Disclosure     | 176  |
+| Inherited-ledger Reconciliation   | 182  |
+| Counter-evidence Review           | 199  |
 
 Read only the sections relevant to the task.
 
@@ -48,6 +48,9 @@ Under the default scope the tier is `Theoretical` or `Static-Confirmed`.
 Build the unified risk register from the risks surfaced during assessment, using `synthesis/risk-register.md`.
 
 Every risk must reference its source `FND-XXX`.
+
+Confirm `calibration.self_consistency` is populated and every disagreement is reconciled before any score-bearing table is built.
+Confirm `calibration.multi_review` covers every security-pillar, `CRITICAL`, and `HIGH` finding and every disagreement is conservatively resolved before scoring, since a resolution can change severity caps and readiness gates.
 
 Build the project scorecard using `synthesis/project-scorecard.md` and `process/readiness-scoring.md`.
 
@@ -102,7 +105,7 @@ Add the Production Readiness Threshold paragraph to it at this stage, tying cond
 
 Before composing the report body, run a tooling probe against the report-production scripts:
 
-copy `scripts/link-glossary.py`, `scripts/link-references.py`, `scripts/format-table.py`, and `scripts/validate-report.py` (or `scripts/finalize-report.py`, which orchestrates all four) into the audited repository under `.tmp.` names, run them on a stub report carrying one canonical populated instance of every fixed field token (`- **Absence:**`, `- **Exploitability:**`, `- **Status:**`, and so on), and confirm the tools behave as specified.
+copy `scripts/link-glossary.py`, `scripts/link-references.py`, `scripts/format-table.py`, `scripts/validate-report.py`, and `scripts/export-findings.py` (or `scripts/finalize-report.py`, which orchestrates the first four and invokes the exporter in its delivery gate) into the audited repository under `.tmp.` names, run the report-text tools on a stub report carrying one canonical populated instance of every fixed field token (`- **Absence:**`, `- **Exploitability:**`, `- **Status:**`, and so on), and confirm those tools behave as specified.
 
 Before drafting registers, read `validate-report.py --dump-contract` output for the mechanically enforced contract - required sections, field lists, token vocabularies - so blocks are composed to the enforced shape rather than corrected into it.
 
@@ -198,3 +201,4 @@ When the audit edits an existing report file instead of composing parts, for exa
 During the Validation phase, run the second-pass review defined in `process/audit-model.md` once the mechanical validation in `process/audit-workflow/report-validation.md` reports zero issues.
 
 Challenge both inflated praise and unsupported defect claims, and record retained disagreements and their dispositions in the model.
+This final pass does not repeat the completed self-consistency or multi-review aggregation passes - a missing multi-review item is a publication stop, not a gap to paper over here.

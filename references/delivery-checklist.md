@@ -4,7 +4,7 @@
 
 > **Scope:** The authored-side checklist run before report assembly and the delivery gate run before the completion message
 
-> **Key items:** register shapes, link semantics, ordering, parity, timing
+> **Key items:** register shapes, link semantics, ordering, findings export, parity, timing
 
 The checklist consolidates what the validator enforces so authoring lands it on the first pass - run it against the assembled report before the delivery gate, and run the gate before the completion message.
 
@@ -42,6 +42,7 @@ Apply these while building the report file.
 Run the gate as the last operation before the completion message.
 
 - `finalize-report.py --gate --model work/audit-model.json --state work/audit-state.json --skill-root <skill checkout>` must print `DELIVERY READY` - a `SKIPPED` model check means the reduced-scope caveat is disclosed, never silent.
+- A file-delivered report carries the exported `<stem>-findings.json` beside it, the artifact is declared with kind `findings` in the run state before the gate, and the gate's findings-export and artifact checks pass.
 - The git-status delta against intake is reported, never silently left.
 - `Time taken` is written last, after the gate passes - the `TT:TT` placeholder never ships.
 - The secrets sweep and redaction check complete before the completion message.

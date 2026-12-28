@@ -3,8 +3,9 @@
 
 Validates the canonical audit model before report generation: required shape,
 referential integrity across evidence/criteria/findings/risks/requirements/
-recommendations, catalogue membership and level/outcome consistency, and
-recomputation of the scoring engine's outputs (mastery, interval bounds,
+recommendations, catalogue membership and level/outcome consistency, optional
+coverage, self-consistency, multi-review, and re-audit calibration registers,
+and recomputation of the scoring engine's outputs (mastery, interval bounds,
 coverage, eligibility, caps, headline records) under scoring policy 3 per
 `process/readiness-scoring.md` and `references/criteria-catalogue.json`.
 
@@ -45,6 +46,16 @@ COVERAGE_ITEM_PREFIX = {"candidate": "CND", "probe": "PRB", "check": "CHK"}
 COVERAGE_ITEM_DISPOSITIONS = {
     "investigated", "no-change", "needs-evidence", "not-investigated",
 }
+CALIBRATION_METHOD = "systematic-blind-repeat"
+MULTI_REVIEW_METHOD = "independent-claim-review"
+MULTI_REVIEW_VERDICTS = {"confirmed", "refuted", "inconclusive"}
+MULTI_REVIEW_CONTEXTS = {"fresh-context", "sequential"}
+MULTI_REVIEW_TRIGGERS = {"security-pillar", "severity"}
+CONFIDENCE_VALUES = {"HIGH", "MEDIUM", "LOW"}
+REAUDIT_METHOD = "prior-finding-verification"
+REAUDIT_DISPOSITIONS = {"carried", "closed", "superseded", "dropped"}
+REAUDIT_ACCURACY = {"confirmed", "retracted", "unresolved"}
+REAUDIT_FINDING_SHAPE = re.compile(r"^FND-(?:[A-Z]{3}-)?[0-9]{3}$")
 TOP_LEVEL = [
     "model_version", "scope", "inventory", "criteria", "requirements", "evidence",
     "findings", "risks", "recommendations", "readiness", "scores", "coverage",
@@ -90,7 +101,7 @@ PRODUCT_NATURES = (
     "agent-tooling", "frontend", "automation", "unclassified",
 )
 CRITERIA_CHANNELS = ("score", "conformance")
-CONFORMANCE_PREFIXES = ("CNF-", "REQ-")
+CONFORMANCE_PREFIXES = ("CNF-", "REQ-", "ACC-")
 LEVEL_OUTCOME = {
     "PASS": "PASS", "P75": "PARTIAL", "P50": "PARTIAL",
     "P25": "PARTIAL", "FAIL": "FAIL",
@@ -146,6 +157,22 @@ def criteria_mastery(entry: dict) -> Fraction:
 
 def criteria_weight(entry: dict) -> Fraction:
     return Fraction(str(entry.get("weight", 1.0)))
+
+
+def calibration_sample_size(population: int) -> int:
+    """Fixed self-consistency sample size - 20 percent, bounded for cost."""
+    if population <= 0:
+        return 0
+    return min(population, max(3, math.ceil(population * 0.2)), 10)
+
+
+def calibration_sample_indices(population: int, size: int) -> list[int]:
+    """Midpoint systematic sample positions over the model-order population."""
+    if population <= 0 or size <= 0:
+        return []
+    if size >= population:
+        return list(range(population))
+    return [(2 * index + 1) * population // (2 * size) for index in range(size)]
 
 
 def recompute_dimension(criteria: list[dict], backing: dict[str, set[str]]):
@@ -759,7 +786,11 @@ def check_model(
         if channel == "conformance":
             if not str(cid).startswith(CONFORMANCE_PREFIXES):
                 failures.append(
-                    f"{cid}: conformance criteria use the CNF- or REQ- prefix"
+                    f"{cid}: conformance criteria use the CNF-, REQ-, or ACC- prefix"
+                )
+            if str(cid).startswith("ACC-") and c.get("catalogue_id") is not None:
+                failures.append(
+                    f"{cid}: ACC conformance criteria carry null catalogue_id"
                 )
         outcome = c.get("outcome")
         if channel == "score" and catalogue_ok:
@@ -1126,6 +1157,524 @@ def check_model(
         finding = item.get("finding")
         if finding not in (None, "") and finding not in fnd_ids:
             failures.append(f"{iid}: coverage item cites unknown finding {finding!r}")
+
+    calibration = model.get("calibration")
+    if calibration is not None:
+        label = "calibration.self_consistency"
+        if not isinstance(calibration, dict):
+            failures.append("calibration must be an object when present")
+            calibration = {}
+        self_consistency = calibration.get("self_consistency")
+        if self_consistency is not None and not isinstance(self_consistency, dict):
+            failures.append(f"{label} must be an object when present")
+        if isinstance(self_consistency, dict):
+            for key in (
+                "method", "population", "sample_size", "agreements",
+                "disagreements", "agreement_rate", "items",
+            ):
+                if key not in self_consistency:
+                    failures.append(f"{label} lacks the {key} field")
+            if self_consistency.get("method") != CALIBRATION_METHOD:
+                failures.append(
+                    f"{label}.method {self_consistency.get('method')!r} is not "
+                    f"{CALIBRATION_METHOD!r}"
+                )
+
+            population_entries = [
+                c for c in criteria
+                if c.get("channel") == "score"
+                and c.get("outcome") != "NOT_APPLICABLE"
+            ]
+            population_count = len(population_entries)
+            expected_size = calibration_sample_size(population_count)
+            expected_positions = calibration_sample_indices(
+                population_count, expected_size
+            )
+            expected_ids = [
+                population_entries[index].get("id") for index in expected_positions
+            ]
+            population = self_consistency.get("population")
+            if type(population) is not int or population != population_count:
+                failures.append(
+                    f"{label}.population {population!r} does not recompute to "
+                    f"{population_count}"
+                )
+            sample_size = self_consistency.get("sample_size")
+            if type(sample_size) is not int or sample_size != expected_size:
+                failures.append(
+                    f"{label}.sample_size {sample_size!r} does not recompute to "
+                    f"{expected_size}"
+                )
+
+            items = self_consistency.get("items", [])
+            if not isinstance(items, list):
+                failures.append(f"{label}.items must be a list")
+                items = []
+            if len(items) != expected_size:
+                failures.append(
+                    f"{label}.items carries {len(items)} entries, expected "
+                    f"{expected_size}"
+                )
+            actual_ids = [
+                item.get("criteria") if isinstance(item, dict) else None
+                for item in items
+            ]
+            if actual_ids != expected_ids:
+                failures.append(
+                    f"{label}.items criteria selection does not equal the "
+                    "systematic midpoint sample"
+                )
+
+            agreements_seen = 0
+            disagreements_seen = 0
+            evidence_by_id = {e.get("id"): e for e in evidence}
+            population_ids = {
+                entry.get("id")
+                for entry in population_entries
+                if isinstance(entry.get("id"), str)
+            }
+            for position, item in enumerate(items, start=1):
+                if not isinstance(item, dict):
+                    failures.append(f"{label}.items entry {position} is not an object")
+                    continue
+                for key in (
+                    "criteria", "first", "second", "agrees", "resolution", "evidence",
+                ):
+                    if key not in item:
+                        failures.append(f"{label}.items entry {position} lacks the {key} field")
+                cid = item.get("criteria")
+                item_label = f"{label}.items[{cid if cid is not None else position}]"
+                if not isinstance(cid, str) or cid not in crit_ids:
+                    failures.append(f"{item_label}: criteria {cid!r} is undeclared")
+                    continue
+                if cid not in population_ids:
+                    failures.append(
+                        f"{item_label}: criteria {cid!r} is outside the applicable "
+                        "score-channel population"
+                    )
+                criterion = crit_by_id.get(cid, {})
+                catalogue_entry = cat_entries.get(criterion.get("catalogue_id"), {})
+                allowed_levels = set(catalogue_entry.get("levels", {}))
+                pass_results = {}
+                for pass_name in ("first", "second"):
+                    result = item.get(pass_name)
+                    if not isinstance(result, dict):
+                        failures.append(f"{item_label}.{pass_name} must be an object")
+                        result = {}
+                    else:
+                        for key in ("outcome", "level"):
+                            if key not in result:
+                                failures.append(
+                                    f"{item_label}.{pass_name} lacks the {key} field"
+                                )
+                    outcome = result.get("outcome")
+                    if outcome not in CRITERIA_OUTCOMES or outcome == "NOT_APPLICABLE":
+                        failures.append(
+                            f"{item_label}.{pass_name}.outcome {outcome!r} is not "
+                            "an applicable criteria state"
+                        )
+                    level = result.get("level")
+                    if outcome in RESOLVED:
+                        if not isinstance(level, str) or level not in allowed_levels:
+                            failures.append(
+                                f"{item_label}.{pass_name}.level {level!r} is not "
+                                "allowed by the catalogue"
+                            )
+                        elif LEVEL_OUTCOME.get(level) != outcome:
+                            failures.append(
+                                f"{item_label}.{pass_name}.level {level} does not "
+                                f"match outcome {outcome}"
+                            )
+                    elif level is not None:
+                        failures.append(
+                            f"{item_label}.{pass_name}.level {level!r} must be null "
+                            "for an unresolved outcome"
+                        )
+                    pass_results[pass_name] = (outcome, level)
+
+                pair_equal = pass_results.get("first") == pass_results.get("second")
+                agrees = item.get("agrees")
+                if type(agrees) is not bool:
+                    failures.append(f"{item_label}.agrees must be boolean")
+                elif agrees != pair_equal:
+                    failures.append(
+                        f"{item_label}.agrees {agrees!r} does not equal the "
+                        "outcome-and-level comparison"
+                    )
+                else:
+                    if agrees:
+                        agreements_seen += 1
+                    else:
+                        disagreements_seen += 1
+                resolution = item.get("resolution")
+                if agrees is True and resolution is not None:
+                    failures.append(
+                        f"{item_label}.resolution must be null when the passes agree"
+                    )
+                if agrees is False and not (
+                    isinstance(resolution, str) and resolution.strip()
+                ):
+                    failures.append(
+                        f"{item_label}.resolution must explain a disagreement"
+                    )
+
+                item_evidence = item.get("evidence")
+                if not isinstance(item_evidence, list) or not item_evidence:
+                    failures.append(f"{item_label}.evidence must be a non-empty list")
+                    item_evidence = []
+                claims_criterion = False
+                for evidence_id in item_evidence:
+                    record = (
+                        evidence_by_id.get(evidence_id)
+                        if isinstance(evidence_id, str)
+                        else None
+                    )
+                    if record is None:
+                        failures.append(
+                            f"{item_label}: cites unknown evidence {evidence_id!r}"
+                        )
+                    elif cid in record.get("claims", []):
+                        claims_criterion = True
+                if item_evidence and not claims_criterion:
+                    failures.append(
+                        f"{item_label}: no cited evidence record claims {cid}"
+                    )
+
+            agreements = self_consistency.get("agreements")
+            if type(agreements) is not int or agreements != agreements_seen:
+                failures.append(
+                    f"{label}.agreements {agreements!r} does not recompute to "
+                    f"{agreements_seen}"
+                )
+            disagreements = self_consistency.get("disagreements")
+            if type(disagreements) is not int or disagreements != disagreements_seen:
+                failures.append(
+                    f"{label}.disagreements {disagreements!r} does not recompute to "
+                    f"{disagreements_seen}"
+                )
+            rate = self_consistency.get("agreement_rate")
+            if not items:
+                if rate is not None:
+                    failures.append(
+                        f"{label}.agreement_rate must be null for an empty sample"
+                    )
+            elif not isinstance(rate, (int, float)) or isinstance(rate, bool):
+                failures.append(f"{label}.agreement_rate must be numeric")
+            else:
+                expected_rate = round(agreements_seen / len(items), 3)
+                if not math.isclose(rate, expected_rate, abs_tol=0.0005):
+                    failures.append(
+                        f"{label}.agreement_rate {rate!r} does not recompute to "
+                        f"{expected_rate}"
+                    )
+
+        multi_review = calibration.get("multi_review")
+        if multi_review is not None:
+            label = "calibration.multi_review"
+            if not isinstance(multi_review, dict):
+                failures.append(f"{label} must be an object when present")
+            else:
+                for key in (
+                    "method", "population", "agreements", "disagreements",
+                    "agreement_rate", "items",
+                ):
+                    if key not in multi_review:
+                        failures.append(f"{label} lacks the {key} field")
+                if multi_review.get("method") != MULTI_REVIEW_METHOD:
+                    failures.append(
+                        f"{label}.method {multi_review.get('method')!r} is not "
+                        f"{MULTI_REVIEW_METHOD!r}"
+                    )
+
+                review_items = multi_review.get("items", [])
+                if not isinstance(review_items, list):
+                    failures.append(f"{label}.items must be a list")
+                    review_items = []
+                population = multi_review.get("population")
+                if type(population) is not int or population != len(review_items):
+                    failures.append(
+                        f"{label}.population {population!r} does not recompute to "
+                        f"{len(review_items)}"
+                    )
+
+                review_targets: set[str] = set()
+                agreements_seen = 0
+                disagreements_seen = 0
+                for position, item in enumerate(review_items, start=1):
+                    if not isinstance(item, dict):
+                        failures.append(f"{label}.items entry {position} is not an object")
+                        continue
+                    for key in (
+                        "target", "trigger", "first", "second", "agrees",
+                        "resolution", "evidence",
+                    ):
+                        if key not in item:
+                            failures.append(f"{label}.items entry {position} lacks the {key} field")
+                    target = item.get("target")
+                    item_label = f"{label}.items[{target if target is not None else position}]"
+                    if not isinstance(target, str) or not target.strip():
+                        failures.append(f"{item_label}: target is missing or empty")
+                        continue
+                    if target in review_targets:
+                        failures.append(f"{item_label}: duplicate multi-review target")
+                    review_targets.add(target)
+                    finding = next(
+                        (f for f in findings if f.get("id") == target), None
+                    )
+                    if finding is None and target not in item_ids:
+                        failures.append(
+                            f"{item_label}: target is neither a declared finding "
+                            "nor a coverage item"
+                        )
+
+                    triggers = item.get("trigger")
+                    if not isinstance(triggers, list) or not triggers:
+                        failures.append(f"{item_label}.trigger must be a non-empty list")
+                        trigger_set = set()
+                    else:
+                        trigger_set = set(triggers)
+                        for trigger in triggers:
+                            if trigger not in MULTI_REVIEW_TRIGGERS:
+                                failures.append(
+                                    f"{item_label}.trigger entry {trigger!r} is not declared"
+                                )
+                    if finding is not None:
+                        expected_triggers = set()
+                        if target.startswith("FND-SEC-"):
+                            expected_triggers.add("security-pillar")
+                        if finding.get("severity") in ("CRITICAL", "HIGH"):
+                            expected_triggers.add("severity")
+                        missing_triggers = expected_triggers - trigger_set
+                        if missing_triggers:
+                            failures.append(
+                                f"{item_label}.trigger omits "
+                                f"{sorted(missing_triggers)}"
+                            )
+
+                    pass_results = {}
+                    for pass_name in ("first", "second"):
+                        result = item.get(pass_name)
+                        if not isinstance(result, dict):
+                            failures.append(f"{item_label}.{pass_name} must be an object")
+                            result = {}
+                        else:
+                            for key in ("verdict", "severity", "confidence"):
+                                if key not in result:
+                                    failures.append(
+                                        f"{item_label}.{pass_name} lacks the {key} field"
+                                    )
+                            if pass_name == "second" and "context" not in result:
+                                failures.append(
+                                    f"{item_label}.second lacks the context field"
+                                )
+                        verdict = result.get("verdict")
+                        if verdict not in MULTI_REVIEW_VERDICTS:
+                            failures.append(
+                                f"{item_label}.{pass_name}.verdict {verdict!r} is not declared"
+                            )
+                        severity = result.get("severity")
+                        if verdict == "confirmed":
+                            if severity not in SEVERITIES:
+                                failures.append(
+                                    f"{item_label}.{pass_name}.severity {severity!r} is not "
+                                    "a finding severity for a confirmed verdict"
+                                )
+                        elif severity is not None:
+                            failures.append(
+                                f"{item_label}.{pass_name}.severity must be null unless "
+                                "the verdict is confirmed"
+                            )
+                        confidence = result.get("confidence")
+                        if confidence not in CONFIDENCE_VALUES:
+                            failures.append(
+                                f"{item_label}.{pass_name}.confidence {confidence!r} is not declared"
+                            )
+                        if pass_name == "second":
+                            context = result.get("context")
+                            if context not in MULTI_REVIEW_CONTEXTS:
+                                failures.append(
+                                    f"{item_label}.second.context {context!r} is not declared"
+                                )
+                        pass_results[pass_name] = (verdict, severity, confidence)
+
+                    pair_equal = pass_results.get("first") == pass_results.get("second")
+                    agrees = item.get("agrees")
+                    if type(agrees) is not bool:
+                        failures.append(f"{item_label}.agrees must be boolean")
+                    elif agrees != pair_equal:
+                        failures.append(
+                            f"{item_label}.agrees {agrees!r} does not equal the "
+                            "verdict-severity-confidence comparison"
+                        )
+                    else:
+                        if agrees:
+                            agreements_seen += 1
+                        else:
+                            disagreements_seen += 1
+                    resolution = item.get("resolution")
+                    if agrees is True and resolution is not None:
+                        failures.append(
+                            f"{item_label}.resolution must be null when the passes agree"
+                        )
+                    if agrees is False and not (
+                        isinstance(resolution, str) and resolution.strip()
+                    ):
+                        failures.append(
+                            f"{item_label}.resolution must explain a disagreement"
+                        )
+
+                    item_evidence = item.get("evidence")
+                    if not isinstance(item_evidence, list) or not item_evidence:
+                        failures.append(f"{item_label}.evidence must be a non-empty list")
+                        item_evidence = []
+                    for evidence_id in item_evidence:
+                        if evidence_id not in evd_ids:
+                            failures.append(
+                                f"{item_label}: cites unknown evidence {evidence_id!r}"
+                            )
+
+                required_targets = {
+                    f.get("id")
+                    for f in findings
+                    if isinstance(f.get("id"), str)
+                    and (
+                        f.get("severity") in ("CRITICAL", "HIGH")
+                        or f.get("id").startswith("FND-SEC-")
+                    )
+                }
+                for target in sorted(required_targets - review_targets):
+                    failures.append(
+                        f"{label}: published security or high-severity finding "
+                        f"{target} has no multi-review item"
+                    )
+
+                agreements = multi_review.get("agreements")
+                if type(agreements) is not int or agreements != agreements_seen:
+                    failures.append(
+                        f"{label}.agreements {agreements!r} does not recompute to "
+                        f"{agreements_seen}"
+                    )
+                disagreements = multi_review.get("disagreements")
+                if type(disagreements) is not int or disagreements != disagreements_seen:
+                    failures.append(
+                        f"{label}.disagreements {disagreements!r} does not recompute to "
+                        f"{disagreements_seen}"
+                    )
+                rate = multi_review.get("agreement_rate")
+                if not review_items:
+                    if rate is not None:
+                        failures.append(
+                            f"{label}.agreement_rate must be null for an empty population"
+                        )
+                elif not isinstance(rate, (int, float)) or isinstance(rate, bool):
+                    failures.append(f"{label}.agreement_rate must be numeric")
+                else:
+                    expected_rate = round(agreements_seen / len(review_items), 3)
+                    if not math.isclose(rate, expected_rate, abs_tol=0.0005):
+                        failures.append(
+                            f"{label}.agreement_rate {rate!r} does not recompute to "
+                            f"{expected_rate}"
+                        )
+
+        reaudit = calibration.get("reaudit_accuracy")
+        if reaudit is not None:
+            label = "calibration.reaudit_accuracy"
+            if not isinstance(reaudit, dict):
+                failures.append(f"{label} must be an object when present")
+            else:
+                for key in (
+                    "method", "baseline", "population", "confirmed", "retracted",
+                    "unresolved", "items",
+                ):
+                    if key not in reaudit:
+                        failures.append(f"{label} lacks the {key} field")
+                if reaudit.get("method") != REAUDIT_METHOD:
+                    failures.append(
+                        f"{label}.method {reaudit.get('method')!r} is not "
+                        f"{REAUDIT_METHOD!r}"
+                    )
+                baseline = reaudit.get("baseline")
+                if not isinstance(baseline, dict):
+                    failures.append(f"{label}.baseline must be an object")
+                else:
+                    for key in ("path", "revision"):
+                        if not isinstance(baseline.get(key), str) or not baseline.get(key).strip():
+                            failures.append(
+                                f"{label}.baseline requires a non-empty {key}"
+                            )
+
+                accuracy_items = reaudit.get("items", [])
+                if not isinstance(accuracy_items, list):
+                    failures.append(f"{label}.items must be a list")
+                    accuracy_items = []
+                population = reaudit.get("population")
+                if type(population) is not int or population != len(accuracy_items):
+                    failures.append(
+                        f"{label}.population {population!r} does not recompute to "
+                        f"{len(accuracy_items)}"
+                    )
+
+                seen_prior: set[str] = set()
+                counts_seen = {"confirmed": 0, "retracted": 0, "unresolved": 0}
+                for position, item in enumerate(accuracy_items, start=1):
+                    if not isinstance(item, dict):
+                        failures.append(f"{label}.items entry {position} is not an object")
+                        continue
+                    for key in (
+                        "prior_finding", "current_finding", "disposition", "accuracy",
+                        "resolution", "evidence",
+                    ):
+                        if key not in item:
+                            failures.append(f"{label}.items entry {position} lacks the {key} field")
+                    prior = item.get("prior_finding")
+                    item_label = f"{label}.items[{prior if prior is not None else position}]"
+                    if not isinstance(prior, str) or not REAUDIT_FINDING_SHAPE.fullmatch(prior):
+                        failures.append(
+                            f"{item_label}: prior_finding {prior!r} is not a finding identifier"
+                        )
+                    elif prior in seen_prior:
+                        failures.append(f"{item_label}: duplicate prior finding")
+                    if isinstance(prior, str):
+                        seen_prior.add(prior)
+
+                    current = item.get("current_finding")
+                    if current is not None and current not in fnd_ids:
+                        failures.append(
+                            f"{item_label}: current_finding {current!r} is undeclared"
+                        )
+                    disposition = item.get("disposition")
+                    if disposition not in REAUDIT_DISPOSITIONS:
+                        failures.append(
+                            f"{item_label}.disposition {disposition!r} is not declared"
+                        )
+                    accuracy = item.get("accuracy")
+                    if accuracy not in REAUDIT_ACCURACY:
+                        failures.append(
+                            f"{item_label}.accuracy {accuracy!r} is not declared"
+                        )
+                    else:
+                        counts_seen[accuracy] += 1
+                    resolution = item.get("resolution")
+                    if not isinstance(resolution, str) or not resolution.strip():
+                        failures.append(f"{item_label}.resolution must explain the verdict")
+
+                    item_evidence = item.get("evidence")
+                    if not isinstance(item_evidence, list) or not item_evidence:
+                        failures.append(f"{item_label}.evidence must be a non-empty list")
+                        item_evidence = []
+                    for evidence_id in item_evidence:
+                        if evidence_id not in evd_ids:
+                            failures.append(
+                                f"{item_label}: cites unknown evidence {evidence_id!r}"
+                            )
+
+                for key in ("confirmed", "retracted", "unresolved"):
+                    recorded = reaudit.get(key)
+                    if type(recorded) is not int or recorded != counts_seen[key]:
+                        failures.append(
+                            f"{label}.{key} {recorded!r} does not recompute to "
+                            f"{counts_seen[key]}"
+                        )
 
     dimensions: dict[str, list[dict]] = {}
     for c in criteria:

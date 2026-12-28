@@ -48,9 +48,11 @@ GitHub may attempt fingerprint generation when fingerprints are missing, but dup
 
 ## Part B - Optional Lens Export Mapping
 
-A future optional export script may map Lens model findings to SARIF without changing report generation.
+The canonical Lens delivery sidecar is the JSON artifact defined in `references/findings-export-schema.md`.
 
-The mapping is not part of the audit and never replaces the Markdown report.
+A downstream optional translator may map that export or the underlying model findings to SARIF without changing report generation.
+
+The mapping is not part of the audit and never replaces the Markdown report or canonical JSON sidecar.
 
 Use one deterministic `ruleId` per Lens defect class or criteria-backed finding type, never per report wording.
 

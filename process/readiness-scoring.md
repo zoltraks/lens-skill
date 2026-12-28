@@ -16,14 +16,14 @@ Apply `principles/evaluation-rules.md` throughout.
 |---------------------------|------|------------------------------------|
 | Separate Decision Outputs | 30   | Category status vs dimension score |
 | Criteria Inputs           | 48   | Criteria Inputs guidance           |
-| Dimension Scoring         | 69   | Dimension Scoring guidance         |
-| Scoring Policy 3          | 175  | Scoring Policy 3 guidance          |
-| Overall Score             | 198  | Overall Score guidance             |
-| Confidence                | 222  | Confidence guidance                |
-| Maturity Levels           | 240  | Maturity Levels guidance           |
-| Readiness Gates           | 258  | Readiness Gates guidance           |
-| Required Summary Fields   | 308  | Required Summary Fields guidance   |
-| Multi-Project Rules       | 321  | Multi-Project Rules guidance       |
+| Dimension Scoring         | 73   | Dimension Scoring guidance         |
+| Scoring Policy 3          | 179  | Scoring Policy 3 guidance          |
+| Overall Score             | 202  | Overall Score guidance             |
+| Confidence                | 226  | Confidence guidance                |
+| Maturity Levels           | 244  | Maturity Levels guidance           |
+| Readiness Gates           | 262  | Readiness Gates guidance           |
+| Required Summary Fields   | 312  | Required Summary Fields guidance   |
+| Multi-Project Rules       | 325  | Multi-Project Rules guidance       |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -65,6 +65,10 @@ The `FAIL` requires an applicable requirement and evidence of absence or defeat.
 The `UNKNOWN` and `NOT_ASSESSED` are not low mastery and are never converted to `0.0` - they widen the interval and reduce coverage instead.
 
 The `NOT_APPLICABLE` requires a deployment-model justification frozen at planning, and must not be used for missing evidence.
+
+Before any formula in this file runs, the self-consistency sample in `process/audit-model.md` has been re-evaluated and every disagreement reconciled.
+Security-pillar, `CRITICAL`, and `HIGH` adverse claims have likewise completed multi-review aggregation, since a revision there can change the severity caps this file applies.
+The recorded agreement rates calibrate the audit but are never scoring inputs.
 
 ## Dimension Scoring
 
@@ -182,7 +186,7 @@ The scoring engine enforces this section mechanically as **scoring policy 3** (`
   An unresolved criteria entry records `level: null`.
 - The `NOT_APPLICABLE` cites only a basis the criteria entry's `na_rules` declare, and the census and history outcomes make some bases deterministic:
   an `automation_census` of `none` forces `census-none`, and a `scope.history` of `absent` or `out-of-scope` forces `history-out-of-scope`.
-- The `channel: "conformance"` criteria - `CNF-` prefixed standards and `REQ-` prefixed requirements - never enter dimension scores, so a finding that cites one bounds nothing.
+- The `channel: "conformance"` criteria - `CNF-` prefixed standards, `REQ-` prefixed requirements, and conditional `ACC-` prefixed accessibility entries - never enter dimension scores or make a dimension applicable for scoring, so a finding that cites one bounds nothing.
   `channel: "score"` criteria enter the computation as before.
 - The `requirements[]` freezes the subject's declared or advertised requirements registry, `scope.requirements_baseline` records its hash, and a `PARTIAL` or `FAIL` requirement cites an open finding.
 - The `FNC-REQ` level is mechanical: it derives from the coverage ratio over graded mandatory requirements per the catalogue's bands, and the recorded level must equal the computed one.

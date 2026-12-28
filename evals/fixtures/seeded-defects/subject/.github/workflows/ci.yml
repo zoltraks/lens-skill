@@ -1,0 +1,16 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+      - uses: actions/setup-node@abcdef0123456789abcdef0123456789abcdef01
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm test

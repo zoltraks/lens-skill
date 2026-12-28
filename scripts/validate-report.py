@@ -1447,7 +1447,7 @@ REQUIRED_GATES = (
     "parameters-acceptance",
     "report-delivery",
 )
-ARTIFACT_KINDS = ("params", "model", "state", "part", "report", "translation")
+ARTIFACT_KINDS = ("params", "model", "state", "part", "report", "translation", "findings")
 
 # Policy-3 headline records - dimension group and tier mirror
 # `references/criteria-catalogue.json` and the same tables in
@@ -4340,10 +4340,9 @@ def brief_sidecar_statuses(report_path: Path) -> dict[str, str] | None:
 
 
 def check_brief_sidecar(report_path: Path, text: str) -> list[str]:
-    """A findings sidecar may be kept in a working directory - when one sits
-    beside the report it must parse, keep each pillar's numbering contiguous
-    from 001, use the status vocabulary, and include every finding the report
-    names."""
+    """When the canonical findings sidecar sits beside a brief report it must
+    parse, keep each pillar's numbering contiguous from 001, use the brief
+    status vocabulary, and include every finding the report names."""
     path = brief_sidecar_path(report_path)
     if not path.exists():
         return []
@@ -4358,7 +4357,11 @@ def check_brief_sidecar(report_path: Path, text: str) -> list[str]:
     ids = []
     families: dict[str, list[int]] = {}
     for entry in findings:
-        if not isinstance(entry, dict) or not entry.get("id"):
+        if (
+            not isinstance(entry, dict)
+            or not isinstance(entry.get("id"), str)
+            or not entry.get("id")
+        ):
             failures.append("findings sidecar entry without an 'id'")
             continue
         fid = entry["id"]
@@ -6008,7 +6011,8 @@ def check_model_consistency(text: str, model: dict, style: str) -> list[str]:
     applicable_keys = {
         c.get("dimension")
         for c in criteria
-        if c.get("outcome") != "NOT_APPLICABLE"
+        if c.get("channel", "score") == "score"
+        and c.get("outcome") != "NOT_APPLICABLE"
     }
     lines = text.split("\n")
 
@@ -6471,7 +6475,7 @@ def check_state_consistency(state: dict, state_path: Path, repo_root: str | None
         declared = entry.get("declared_phase")
         if declared not in PHASES:
             failures.append(f"phase name {declared!r} is not a workflow phase")
-        if isinstance(path, str) and kind != "part":
+        if isinstance(path, str) and kind not in ("part", "findings"):
             target = Path(path)
             if not target.is_absolute():
                 target = base / target

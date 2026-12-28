@@ -20,10 +20,10 @@ All scripts require Python 3.10 or later.
 | Section                   | Line |
 |---------------------------|------|
 | Tool Classes              | 30   |
-| Commands                  | 275  |
-| Validation Order          | 315  |
-| Limitations               | 328  |
-| Document-Formatting Tools | 339  |
+| Commands                  | 288  |
+| Validation Order          | 329  |
+| Limitations               | 342  |
+| Document-Formatting Tools | 353  |
 
 Read only the sections relevant to the task.
 
@@ -31,7 +31,7 @@ Read only the sections relevant to the task.
 
 ### Report-Production Tools
 
-Copy `link-glossary.py`, `link-references.py`, `format-table.py`, `align-comments.py`, `validate-report.py`, and - for Polish reports - `lint-polish.py`, `map-translation.py`, and `check-translation.py` into the audited repository's `work/` directory under a `.tmp.` name before use.
+Copy `link-glossary.py`, `link-references.py`, `format-table.py`, `align-comments.py`, `validate-report.py`, `export-findings.py`, and - for Polish reports - `lint-polish.py`, `map-translation.py`, and `check-translation.py` into the audited repository's `work/` directory under a `.tmp.` name before use.
 
 If `work/` does not exist, use an existing `temp` or `temporary` directory.
 
@@ -63,12 +63,18 @@ The validator's `claim language` check flags high-precision typed-claim defects 
 It never decides obligations - the auditor freezes the list.
 
 `render-tables.py <audit-model.json> --part scorecard|headline|criteria|requirements|findings|risks|roadmap|evidence|coverage|registers|all` renders the report's number-bearing tables mechanically from the canonical model, so scores and rows are never retyped by hand.
+The `criteria` part renders score-channel rows first and conformance-channel rows after them, with conformance weights rendered as `-` because those rows never enter dimension scores.
 The `coverage` part renders the `coverage.items[]` rollup and no-change, unresolved, and skipped item detail when the trust register is populated.
 `findings`, `risks`, `roadmap`, and `evidence` render the register tables.
 `registers` emits all four - `all` emits every part, omitting empty optional coverage.
 `--project NAME` selects a project inside a multi-project model.
 For a `combined` multi-project report the shared tables carry a leading `Project` column per `process/report-format/multi-project.md` - `render-tables.py` emits the per-project fragments (`--project`) and whole-model tables, and the combined assembly composes those rows under the contract's column rules.
 `--splice REPORT.md` replaces the first table after the part's section marker inside the report in place, carrying `<title>` cells from the report's own `###` block headings - supported for `scorecard`, `criteria`, `requirements`, `findings`, `risks`, `roadmap`, and `evidence`.
+
+`export-findings.py <report.md> --model <audit-model.json>` writes the persisted `<stem>-findings.json` sidecar beside the report in the schema owned by `references/findings-export-schema.md`.
+The export carries criteria identity, severity, confidence, lifecycle status, evidence kind, evidence references, a non-fabricated file locator, and the finding message, never evidence excerpts or content hashes.
+`--check` compares an existing sidecar with a fresh derivation and fails on missing, stale, reordered, duplicated, or schema-incompatible records.
+`finalize-report.py --gate` writes this export after `check-model.py` passes, so the delivered artifact is fresh by construction.
 
 `compare-models.py <model.json> <model.json> [...] [--json] [--anyway]` compares policy-3 audit models: headline records, per-dimension deltas, finding and requirement diffs, and a ranking line that names each side's flag state.
 It refuses to rank across unpublished or mismatched-flag records and exits 2 when the inputs differ in catalogue version, scoring policy, scale, or (without `--anyway`) detail level.
@@ -225,9 +231,16 @@ Single-word identifiers carry no case signal, so they classify as `camelCase` - 
 
 It reads source files as data and never executes the subject, and two runs on the same tree produce identical output.
 
+`score-seeded-defects.py <findings.json> --manifest <manifest.json>` scores a
+`lens-findings/1` findings sidecar against the seeded-defects fixture in
+`evals/fixtures/seeded-defects/`. It matches exported findings to the planted
+defects one-to-one and reports recall and precision for the hunt evaluation.
+Pass `--json` to emit the measurement as machine-readable JSON. It reads the
+sidecar and manifest as data and never executes the fixture.
+
 `check-model.py --fix` recomputes the mechanically derived records in place - criteria mastery, mechanical criteria, the requirements baseline, dimension scores with caps, and the `product` / `process` / `single` or `per_project` headline - then runs the check, so the model is authored by declaring outcomes rather than by hand-computing score records.
 
-`check-model.py` verifies a `work/audit-model.json` before report generation - referential integrity across records, criteria-outcome validity, optional `coverage.items[]` trust-register shape and references, and recomputation of each dimension's score, interval bounds, coverage, and eligibility per `process/readiness-scoring.md`.
+`check-model.py` verifies a `work/audit-model.json` before report generation - referential integrity across records, criteria-outcome validity, optional `coverage.items[]` trust-register shape and references, independently optional `calibration.self_consistency`, `calibration.multi_review`, and `calibration.reaudit_accuracy` shape and recomputation, and recomputation of each dimension's score, interval bounds, coverage, and eligibility per `process/readiness-scoring.md`.
 
 It reads the model as data and treats a failed check as a reason not to generate from it.
 
@@ -283,6 +296,7 @@ python scripts/scan-standards.py path/to/standards-dir [--json]
 python scripts/scan-structure.py path/to/repo [--json] [--no-git] [--output path/to/file]
 python scripts/style-census.py path/to/repo [--json]
 python scripts/check-model.py path/to/work/audit-model.json [--json]
+python scripts/export-findings.py path/to/AUDIT.md --model path/to/work/audit-model.json [--check]
 python scripts/lint-prose.py path/to/draft.md [--no-sentence-breaks]
 python scripts/link-references.py path/to/AUDIT.md
 python scripts/format-table.py path/to/AUDIT.md [--check] [--drop-empty-columns]

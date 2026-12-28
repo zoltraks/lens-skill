@@ -21,12 +21,12 @@ The report-level `Basis` vocabulary (`inspected`, `reported`, `inferred`, `execu
 | Evidence Kinds                   | 33   |
 | Outcome States                   | 65   |
 | Evidence Records                 | 86   |
-| Supplied And Historical Evidence | 136  |
-| Coverage And Collection          | 144  |
-| Claim Sufficiency                | 158  |
-| Closure Rules                    | 177  |
-| Advisory States                  | 189  |
-| Coverage Labels                  | 214  |
+| Supplied And Historical Evidence | 148  |
+| Coverage And Collection          | 156  |
+| Claim Sufficiency                | 170  |
+| Closure Rules                    | 189  |
+| Advisory States                  | 201  |
+| Coverage Labels                  | 226  |
 
 Read only the sections relevant to the task.
 
@@ -132,6 +132,18 @@ Favorable claims carry the same record discipline as unfavorable ones.
 Never retain raw credentials, tokens, passwords, or keys in records, snippets, or logs.
 
 A redacted example still demonstrates the mechanism - record `[REDACTED]` in place of the value per `principles/evaluation-rules.md`.
+
+Secret-exposure census evidence carries a stricter rule because even fragments can replay or narrow a credential.
+
+Omit `locator.excerpt` and `locator.content_sha256` for those rows and record `redaction` as `withheld` with the reason.
+
+Never retain the value, a substring, a decoded form, a digest, a prefix or suffix, or a redacted line that preserves entropy, length, or character-position information.
+
+The sufficient locator is the exposure class, path, line range, tracked or working-tree state, and confirmation rationale.
+
+A variable, setting, or connection key may be named only when it carries no credential material or account-identifying value embedded in the secret.
+
+A file or directory name that carries credential material is likewise withheld to the nearest safe parent path.
 
 ## Supplied And Historical Evidence
 

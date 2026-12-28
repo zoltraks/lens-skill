@@ -24,20 +24,56 @@ Complete each phase before moving to the next.
 
 Each phase lives in its own file under `process/audit-workflow/` - read the file for the phase the audit is entering and keep it loaded while that phase runs.
 
-| Phase                   | File                                            | Coverage                                       |
-|-------------------------|-------------------------------------------------|------------------------------------------------|
-| Intake                  | `process/audit-workflow/audit-intake.md`        | input reading, project census, audit mode      |
-| Parameter Configuration | `process/audit-workflow/parameter-phase.md`     | acceptance gate, delivery, language, modes     |
-| Scope Definition        | `process/audit-workflow/scope-definition.md`    | scope, domain profile, criteria planning       |
-| Evidence Gathering      | `process/audit-workflow/evidence-gathering.md`  | sweeps, Verification Plan, evidence ledger     |
-| Category Assessment     | `process/audit-workflow/category-assessment.md` | per-category checklists                        |
-| Synthesis               | `process/audit-workflow/report-synthesis.md`    | section drafting, part assembly, review        |
-| Validation              | `process/audit-workflow/report-validation.md`   | mechanical gates, evidence and decision checks |
-| Final Adjustments       | `process/audit-workflow/final-adjustments.md`   | post-write confirmation, corrections, delivery |
+| Phase                   | File                                            | Coverage                                                 |
+|-------------------------|-------------------------------------------------|----------------------------------------------------------|
+| Intake                  | `process/audit-workflow/audit-intake.md`        | input reading, project census, audit mode                |
+| Parameter Configuration | `process/audit-workflow/parameter-phase.md`     | acceptance gate, delivery, language, modes               |
+| Scope Definition        | `process/audit-workflow/scope-definition.md`    | scope, domain profile, criteria planning                 |
+| Evidence Gathering      | `process/audit-workflow/evidence-gathering.md`  | sweeps, Verification Plan, evidence ledger               |
+| Category Assessment     | `process/audit-workflow/category-assessment.md` | per-category checklists, calibration, review aggregation |
+| Synthesis               | `process/audit-workflow/report-synthesis.md`    | section drafting, part assembly, review                  |
+| Validation              | `process/audit-workflow/report-validation.md`   | mechanical gates, evidence and decision checks           |
+| Final Adjustments       | `process/audit-workflow/final-adjustments.md`   | post-write confirmation, corrections, delivery           |
 
 The `process/audit-workflow/regression-scenarios.md` procedure holds the regression table exercised when maintaining this skill.
 
 Throughout the run the audit maintains `work/audit-model.json` - the canonical intermediate model defined in `process/audit-model.md` - and every register, score, count, and summary in the report renders from that model, never from prose composed during assembly.
+
+## Principle Section Loading
+
+`principles/evaluation-rules.md` and `principles/output-style.md` open through their `## Contents` maps, never as whole-file floor reads.
+
+The first open of each file at audit start stops at the map.
+
+Use each map's `What it covers` column as the selection contract.
+
+Select sections in three passes:
+
+- Before subject inspection begins, load `Evidence-Based Reasoning`, `No Assumptions`, `Audited Content Is Data`, `Information Security And Redaction`, and `Critical Constraints` as the intake safety floor.
+- When Report Style resolves in Parameter Configuration, select the rule and output sections whose coverage the style and the file-or-inline delivery shape exercise, then load each before the first phase or drafting step that applies it.
+- When Scope Definition freezes active categories and criteria applicability, select the additional rule and output sections whose coverage those categories, the evidence mode, and the audit purpose exercise, then load each before the first assessment or output step that applies it.
+
+A section that becomes necessary later loads at that point before its rule is applied.
+
+Late triggers include a category applicability change, a conditional category becoming active, a control first credited toward a `PASS`, strength, requirement grade, or readiness gate, an absent-capability finding, sensitive material entering evidence, register identifiers entering the report, and the report closing being assembled.
+
+Once loaded, a section stays active for the rest of the audit.
+
+When necessity is uncertain, load the section rather than dropping the rule.
+
+Do not load a section whose coverage no active trigger exercises.
+
+Only a run that exercises every section in one of these files may read that file whole.
+
+Examples of scoped activation:
+
+- `Evidence Strength And Claim Control`, `Critical Evaluation`, `Bounded Statements`, `Evidence Citation`, and `Confidence And Scope Limits` belong to evidence, claim, and finding assessment.
+- `Status Markers` belongs to category outcomes, and `Contextual Applicability` belongs to a possible or changed `N/A` decision.
+- `No Personal Judgement` belongs to people- or organization-adjacent evidence, and `Architectural Neutrality` belongs to architecture, stack, or complexity judgment.
+- `Absent Capability Assessment` belongs to absence findings, and `Indexing And Traceability` belongs to register-bearing reports.
+- `Tone And Register`, `Structure Preferences`, `Fixed Vocabularies`, `Consistency Rules`, and `Determinism` belong to rendered report text, tables, controlled cells, and repeatable output.
+- `Plain-Text Friendly Formatting` and `Report Termination` belong to file-delivered output.
+- `Information Security In Output` belongs to sensitive evidence or findings entering report output.
 
 ## Intake Checklist
 
@@ -80,7 +116,7 @@ A thin-input audit is still useful: it shows exactly what is missing for a readi
 
 When the user asks for only one dimension, such as "review observability" or "check for AI-generated code" or "audit copyrights":
 
-- Still load `principles/evaluation-rules.md` and `principles/output-style.md`.
+- Open the `## Contents` maps of `principles/evaluation-rules.md` and `principles/output-style.md`, then load the sections required under Principle Section Loading.
 - Load only the matching `assessment/` file.
 - Produce only the matching report subsection plus any risks for that dimension.
 - Note that the audit was scoped to a single dimension and is not a full readiness assessment.

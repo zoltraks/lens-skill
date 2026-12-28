@@ -147,3 +147,18 @@ These are reasoning checks, not proof of improvement from an independent model b
 | Automated path can silently destroy user data   | Severity floor High, Critical when a documented core guarantee breaks            |
 | Re-audit, no source delta since baseline        | Hunting depth unchanged, seam sweep and probes still run in full                 |
 | Debounce or throttle mechanism observed         | Composition participant, never a strength before the seam verdict RESISTS        |
+| Secret-shaped hit in excluded documentation     | Tree-wide redacted census, confirms by reading, no value or fragment reproduced  |
+| Credential validity cannot be determined        | No live-use test, exposure stays open until rotation or placeholder evidence     |
+| UI-bearing subject reaches criteria planning    | Four `ACC` conformance entries frozen before evidence gathering                  |
+| Conformance-only accessibility row              | No scoring-dimension activation, outcome renders in criteria table               |
+| Dynamic theme colors in UI source               | Contrast outcome bounded by unresolved rows, no rendered WCAG claim              |
+| File report reaches delivery                    | `<stem>-findings.json` beside report, schema-valid and model-current             |
+| Sidecar missing at delivery gate                | `DELIVERY NOT READY`, no silent Markdown-only delivery                           |
+| Findings artifact undeclared in run state       | Gate artifact check fails even when the sidecar exists                           |
+| Criteria outcomes assigned before scoring       | Systematic sample blindly re-evaluated, agreement rate recorded                  |
+| Calibration repeat disagrees                    | Both passes retained, evidence resolution written before scoring                 |
+| Medium security finding drafted                 | Multi-review population includes it despite the non-High severity                |
+| Host cannot delegate a refuter                  | Sequential second pass recorded, population never skipped                        |
+| Multi-review second pass inconclusive           | No refutation by itself, conservative resolution before scoring                  |
+| Re-audit verifies only current closure          | Baseline accuracy unresolved, never confirmed without baseline evidence          |
+| Prior finding disproven at baseline             | Accuracy retracted, count and evidence in calibration note                       |

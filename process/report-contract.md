@@ -238,7 +238,7 @@ Every Health Dashboard section carries: `Risk Map`, `Scorecard Summary`, `Team &
 - Phases in order: `intake`, `parameter-configuration`, `scope-definition`, `evidence-gathering`, `category-assessment`, `synthesis`, `validation`.
 - Gate tiers: `explicit`, `convention`, `discovered`, `default`, `automated`, `unknown`.
 - Required gates: `audit-mode`, `project-inclusion`, `parameters-acceptance`, `report-delivery`.
-- Artifact kinds: `params`, `model`, `state`, `part`, `report`, `translation`.
+- Artifact kinds: `params`, `model`, `state`, `part`, `report`, `translation`, `findings`.
 
 ### Validation Protocol
 

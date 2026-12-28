@@ -110,6 +110,12 @@ Build the audit's criteria table from `references/criteria-catalogue.md` using t
 
 Under scoring policy 3 the start point is the fixed catalogue in `references/criteria-catalogue.json` - ids, dimensions, weights, criticality, level anchors, and `na_rules` are declared there, so planning assigns each criteria entry its channel, outcome, and level instead of adapting the records.
 
+When the project is UI-bearing under the rule in `references/topics/accessibility-baseline.md`, add the conditional `ACC-CONTRAST`, `ACC-ALT`, `ACC-FORM`, and `ACC-KEYBOARD` entries before the applicability freeze.
+
+These rows use `channel: "conformance"` and `catalogue_id: null`, so they extend the declared criteria set without changing the fixed score-channel catalogue, entering dimension scores, or making a dimension applicable for scoring.
+
+When no UI-bearing surface exists, omit the family and record the deliberate omission for Scope Exclusions.
+
 Run `scripts/extract-requirements.py <doc.md> ...` over the subject's requirement documents to inventory requirement ids with obligation and kind hints, then freeze the confirmed set into the model's `requirements[]` registry - the script proposes the inventory, the auditor decides the obligations.
 
 The registry carries normative requirement clauses only - rows the extractor classifies `scenario` (use-case, scenario, example, or walkthrough sections) and statements the auditor reads as contextual or aspirational are disclosed as coverage notes, never frozen into `requirements[]` or counted in the mandatory denominator.

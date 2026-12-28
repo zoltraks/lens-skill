@@ -15,8 +15,9 @@ repository so the tools are found in its ``scripts/`` directory instead.
 Usage: python finalize-report.py [--polish] [--skill-root <dir>]
      [--model <audit-model.json>] [--state <audit-state.json>] <report.md>
 ``--gate`` runs the delivery battery after the standard steps - model
-parity, declared-artifact reconciliation, git-status parity, and the
-timing placeholder check - then prints DELIVERY READY or NOT READY.
+parity, findings-export generation, declared-artifact reconciliation,
+git-status parity, and the timing placeholder check - then prints
+DELIVERY READY or NOT READY.
 
 ``--polish`` runs the translated-report gates instead of the English
 validator: ``link-glossary.py --lang pl``, ``lint-polish.py --rules``,
@@ -30,6 +31,7 @@ Exit code 0 means formatting, linting, and validation all pass.
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -96,6 +98,25 @@ def repo_root(path: Path) -> Path | None:
     return Path(probe.stdout.strip()) if probe.returncode == 0 else None
 
 
+def findings_sidecar_path(report_path: Path) -> Path:
+    """Canonical machine-readable findings companion for a report."""
+    base = re.sub(r"-(?:EN|PL)$", "", report_path.stem)
+    return report_path.with_name(f"{base}-findings.json")
+
+
+def state_artifact_path(raw_path: str, state_path: Path) -> Path:
+    """Resolve a run-state artifact path the way run-state reconciliation does."""
+    path = Path(raw_path)
+    if path.is_absolute():
+        return path
+    base = (
+        state_path.parent.parent
+        if state_path.parent.name == "work"
+        else state_path.parent
+    )
+    return base / path
+
+
 def run_gate(
     target: Path,
     model: str | None,
@@ -108,37 +129,79 @@ def run_gate(
     failures = 0
     lines: list[str] = []
 
+    model_result = None
     if model is None:
         lines.append("GATE model: SKIPPED (no --model)")
     else:
-        result = run(locate(directory, "check-model", skill_root),
-                     Path(model), [])
-        lines.append(f"GATE model: {'PASS' if result == 0 else 'FAIL'}")
-        failures += result != 0
+        model_result = run(locate(directory, "check-model", skill_root),
+                           Path(model), [])
+        lines.append(f"GATE model: {'PASS' if model_result == 0 else 'FAIL'}")
+        failures += model_result != 0
+
+    if model is None:
+        lines.append("GATE findings export: SKIPPED (no --model)")
+    elif model_result != 0:
+        lines.append("GATE findings export: FAIL (model check did not pass)")
+        failures += 1
+    else:
+        try:
+            exporter = locate(directory, "export-findings", skill_root)
+        except SystemExit as exc:
+            lines.append(f"GATE findings export: FAIL ({exc})")
+            failures += 1
+        else:
+            result = run(exporter, target, ["--model", model])
+            lines.append(f"GATE findings export: {'PASS' if result == 0 else 'FAIL'}")
+            failures += result != 0
 
     if state is None:
         lines.append("GATE artifacts: SKIPPED (no --state)")
     else:
         missing: list[str] = []
+        undeclared: list[str] = []
+        state_path = Path(state)
+        sidecar_declared = False
+        state_error = False
         try:
             import json
-            declared = json.loads(Path(state).read_text()).get("artifacts", [])
+            declared = json.loads(state_path.read_text()).get("artifacts", [])
         except Exception as exc:
             lines.append(f"GATE artifacts: FAIL ({exc})")
             declared = []
             failures += 1
+            state_error = True
+        if not isinstance(declared, list):
+            declared = []
         for entry in declared:
-            path = Path(entry.get("path", ""))
-            if not path.exists():
+            if not isinstance(entry, dict):
+                continue
+            raw_path = entry.get("path", "")
+            if not isinstance(raw_path, str) or not raw_path.strip():
                 missing.append(
-                    f"{path} ({entry.get('kind','?')}, declared in "
+                    f"<invalid path> ({entry.get('kind','?')}, declared in "
                     f"{entry.get('declared_phase','?')})"
                 )
-        if missing:
+                continue
+            path = state_artifact_path(raw_path, state_path)
+            if not path.exists():
+                missing.append(
+                    f"{raw_path} ({entry.get('kind','?')}, declared in "
+                    f"{entry.get('declared_phase','?')})"
+                )
+            if entry.get("kind") == "findings" and model is not None:
+                expected = findings_sidecar_path(target)
+                if path.resolve() == expected.resolve():
+                    sidecar_declared = True
+        if model is not None and not state_error and not sidecar_declared:
+            undeclared.append(
+                f"{findings_sidecar_path(target).name} (findings)"
+            )
+        if missing or undeclared:
             lines.append("GATE artifacts: FAIL")
             lines += [f"  Missing artifacts: {name}" for name in missing]
+            lines += [f"  Undeclared artifacts: {name}" for name in undeclared]
             failures += 1
-        else:
+        elif not state_error:
             lines.append("GATE artifacts: PASS")
 
     root = repo_root(target.resolve().parent)
@@ -149,11 +212,13 @@ def run_gate(
             ["git", "-C", str(root), "status", "--porcelain"],
             capture_output=True, text=True, check=False,
         )
-        expected = str(target.resolve().relative_to(root))
+        expected = {str(target.resolve().relative_to(root))}
+        if model is not None:
+            expected.add(str(findings_sidecar_path(target.resolve()).relative_to(root)))
         unexpected = [
             line[3:].strip()
             for line in probe.stdout.splitlines()
-            if line[3:].strip() != expected
+            if line[3:].strip() not in expected
             and not line[3:].strip().startswith("work/")
         ]
         if unexpected:

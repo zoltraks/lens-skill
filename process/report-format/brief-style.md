@@ -27,18 +27,18 @@ Style changes presentation, never what must be found.
 | Section                       | Line | What it covers                                  |
 |-------------------------------|------|-------------------------------------------------|
 | Shared Contract               | 45   | Carried-over rules from the shared format specs |
-| Deliverables                  | 58   | One self-contained report file                  |
-| Section Order                 | 66   | Required and conditional section sequence       |
-| Document Information          | 81   | Metadata table and executive summary            |
-| Current State                 | 91   | Status-driven readiness and gate block          |
-| Findings                      | 122  | Canonical defect register                       |
-| Plan                          | 182  | Prioritized action plan                         |
-| Known And Deferred            | 193  | Accepted and deferred items                     |
-| Evidence And Trust            | 206  | Evidence mode and confidence statement          |
-| Changes Since Previous Report | 220  | Revision comparison block                       |
-| Detail Levels                 | 248  | Standard, detailed, and brief depth             |
-| Polish Edition                | 254  | Polish rendering notes                          |
-| Output Filename               | 258  | Brief filename convention                       |
+| Deliverables                  | 58   | Report file plus findings export                |
+| Section Order                 | 70   | Required and conditional section sequence       |
+| Document Information          | 85   | Metadata table and executive summary            |
+| Current State                 | 95   | Status-driven readiness and gate block          |
+| Findings                      | 126  | Canonical defect register                       |
+| Plan                          | 186  | Prioritized action plan                         |
+| Known And Deferred            | 197  | Accepted and deferred items                     |
+| Evidence And Trust            | 210  | Evidence mode and confidence statement          |
+| Changes Since Previous Report | 224  | Revision comparison block                       |
+| Detail Levels                 | 254  | Standard, detailed, and brief depth             |
+| Polish Edition                | 260  | Polish rendering notes                          |
+| Output Filename               | 264  | Brief filename convention                       |
 
 Read only the sections relevant to the task.
 
@@ -57,11 +57,15 @@ The brief replaces the shared finding block schema with its own canonical record
 
 ## Deliverables
 
-The brief produces exactly one artifact:
+The brief produces one human-readable artifact plus the shared machine-readable companion:
 
 - `<STEM>-<rev>-<lang>.md` - the brief report itself, no more than 250 lines and 20 KB for a single-project subject.
+- `<STEM>-<rev>-findings.json` - the persisted findings export beside the report, shared by a language pair and shaped per `references/findings-export-schema.md`.
 
-Working artifacts - an evidence extraction or a findings JSON holding one record per finding with every field from the analysis - may be kept in a temporary or working directory for the run's own diffing needs. They are never delivered beside the report.
+For this style the companion additionally keeps per-pillar numbering contiguous from 001 and uses the brief status vocabulary, which `scripts/validate-report.py` checks when the companion is present.
+
+Working artifacts - an evidence extraction or a run-private findings draft holding every analysis field - may be kept in a temporary or working directory for the run's own diffing needs.
+Those drafts are never delivered beside the report, and they are distinct from the canonical exported companion.
 
 ## Section Order
 
@@ -231,6 +235,8 @@ One table, one row per prior or newly-tracked finding:
 Identifiers stay stable across revisions - a finding keeps its `FND-<pillar>-NNN` for life.
 
 The counts reconcile: the previous report's statuses plus the change table equal the current status count table.
+
+After the table, carry the baseline-calibration note defined in `synthesis/report-comparison.md`, rendered from `calibration.reaudit_accuracy` with confirmed, retracted, and unresolved counts.
 
 ## Glossary
 

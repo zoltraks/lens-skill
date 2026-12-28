@@ -16,25 +16,26 @@ On completion, proceed to `process/audit-workflow/category-assessment.md`.
 
 | Section                                           | Line |                                   |
 |---------------------------------------------------|------|-----------------------------------|
-| Evidence Gathering                                | 41   |                                   |
-| Organization Model                                | 49   |                                   |
-| Cross-boundary Traces                             | 55   |                                   |
-| Seam-composition Sweep                            | 69   | Seam grading per hazard class     |
-| Per-entry-point Operation Matrix                  | 82   |                                   |
-| Advertised-capability Reality Check               | 91   |                                   |
-| Toolchain Compatibility Check                     | 98   |                                   |
-| Verification Control-plane Census                 | 104  | Verification control-plane census |
-| Correctness Defect Census                         | 116  |                                   |
-| Lifecycle And Defaults Sweep                      | 126  |                                   |
-| Collected Evidence Coverage                       | 180  |                                   |
-| Read-depth Floor                                  | 193  |                                   |
-| Check-execution Reconciliation                    | 201  |                                   |
-| Candidate And Check Coverage                      | 213  |                                   |
-| Shared Evidence Capture (`work/audit-model.json`) | 250  |                                   |
-| Verification Plan                                 | 269  |                                   |
-| No Execution                                      | 307  |                                   |
-| Evidence Ledger                                   | 325  |                                   |
-| Claim And Evidence Traceability                   | 356  |                                   |
+| Evidence Gathering                                | 42   |                                   |
+| Organization Model                                | 50   |                                   |
+| Cross-boundary Traces                             | 56   |                                   |
+| Seam-composition Sweep                            | 70   | Seam grading per hazard class     |
+| Per-entry-point Operation Matrix                  | 83   |                                   |
+| Advertised-capability Reality Check               | 92   |                                   |
+| Toolchain Compatibility Check                     | 99   |                                   |
+| Verification Control-plane Census                 | 105  | Verification control-plane census |
+| Correctness Defect Census                         | 117  |                                   |
+| Secrets Exposure Census                           | 127  | Redacted credential sweep         |
+| Lifecycle And Defaults Sweep                      | 165  |                                   |
+| Collected Evidence Coverage                       | 219  |                                   |
+| Read-depth Floor                                  | 232  |                                   |
+| Check-execution Reconciliation                    | 240  |                                   |
+| Candidate And Check Coverage                      | 252  |                                   |
+| Shared Evidence Capture (`work/audit-model.json`) | 289  |                                   |
+| Verification Plan                                 | 308  |                                   |
+| No Execution                                      | 346  |                                   |
+| Evidence Ledger                                   | 364  |                                   |
+| Claim And Evidence Traceability                   | 395  |                                   |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -123,6 +124,44 @@ The census separates mechanical enumeration from judgment: deterministic searche
 
 When trust coverage is tracked, the census carries its candidate disposition ledger in the `coverage.items[]` register described below: confirmed, rejected, duplicate, out-of-scope, and unexamined because the evidence budget closed. Rejected and duplicate candidates keep a one-line reason so the report does not confuse silence with absence, and unexamined candidates become a limitation rather than a hidden gap. When candidates exceed the evidence budget, selection follows severity, criticality, and blast radius rather than convenience.
 
+## Secrets Exposure Census
+
+On every subject with inspectable repository files, run the dedicated secrets-exposure census per `references/census-commands.md` before credential lifecycle tracing.
+
+The pass sweeps the whole tracked tree for the canonical exposure classes: credential assignments, provider token shapes, JWT-shaped strings, private-key material, credential-bearing connection strings, and secret-bearing artifact paths.
+
+It uses read-only file listing, search, and inspection only.
+
+It never executes a secret scanner, never uses a candidate value, and never tests a credential against a live system.
+
+The sweep covers every tracked path regardless of project-inclusion decisions, including examples, tests, documentation, generated files, and vendored files.
+
+A hit in an excluded directory still belongs to the audited tree.
+
+When tracked source references an untracked or ignored configuration or credential file, inspect that file under the working-tree evidence rule in the Lifecycle And Defaults Sweep and apply this census's redaction contract.
+
+Every pattern hit is a candidate, never a finding by itself.
+
+Confirm or reject each candidate by reading enough surrounding context to classify real secret material, a documented placeholder or public value, or an unresolved credential-shaped value.
+
+Record the disposition in `coverage.items[]` when that register is populated, and record rejected or unresolved candidates with their one-line reasons.
+
+Never validate or invalidate a candidate by using it.
+
+A value whose validity cannot be determined stays exposure evidence until rotation, revocation, expiry, or placeholder status is evidenced.
+
+Secret evidence cites only the class, path, line range, tracked or working-tree state, and confirmation rationale.
+
+Never reproduce the value, a substring, a decoded form, a digest, a prefix or suffix, or a redacted line that still leaks entropy, length, or character-position information in evidence, findings, audit-model excerpts, logs, or the report.
+
+Omit `locator.excerpt` and `locator.content_sha256` for these rows and record `redaction: "withheld"` with the reason.
+
+Name the variable, setting, or connection key only when the name itself carries no credential material or account-identifying value embedded in the secret.
+
+A clean sweep still produces evidence naming the exposure classes, exact patterns, denominator, and zero candidate count.
+
+Confirmed exposure feeds `SEC-SECRET` and the fallback-chain trace in `assessment/security-review.md`.
+
 ## Lifecycle And Defaults Sweep
 
 For identity, session, token, key, and credential objects, trace issuance, expiry, revocation, rotation, and behavior after identity removal or demotion.
@@ -157,7 +196,7 @@ The exclusion targets generated and vendored content, not project-owned configur
 
 When tracked source loads an untracked config or credential file (for example an `access.json` or `.env` file referenced by auth code), inspect it for security posture.
 
-Record such a file as working-tree evidence, never count it in the tracked file inventory, and never reproduce secret values per `principles/evaluation-rules.md`.
+Record such a file as working-tree evidence, never count it in the tracked file inventory, and never reproduce secret values, per the strict redaction contract in `references/census-commands.md` and `references/evidence-schema.md`.
 
 Before asserting that a file is committed repository content, verify its tracked status with `git ls-files` and its ignore status with `git check-ignore`, per the Tracked Artifacts methods in `references/census-commands.md`.
 

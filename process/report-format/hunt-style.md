@@ -22,9 +22,9 @@ The pre-redesign layout - verdict block, domain ratings, journey traces, and rem
 | Findings              | 131  | Canonical defect register                       |
 | Remediation Plan      | 196  | Prioritized action plan                         |
 | Previous Findings     | 210  | Delta against the previous report               |
-| Scope and Limitations | 225  | Boundaries and exclusions                       |
-| Detail Levels         | 231  | Compact, standard, and detailed forms           |
-| Output Filename       | 238  | Naming and stems                                |
+| Scope and Limitations | 227  | Boundaries and exclusions                       |
+| Detail Levels         | 233  | Compact, standard, and detailed forms           |
+| Output Filename       | 240  | Naming and stems                                |
 
 Read only the sections relevant to the task.
 
@@ -219,6 +219,8 @@ On a re-hunt, a compact change table - one row per prior or newly-tracked findin
 Identifiers stay stable across revisions - a finding keeps its `FND-<pillar>-NNN` for life, and an identifier is never reassigned to a different problem.
 
 A `Resolved` or `Retired` row needs no `### FND-` block - the identifier cites in a code span when it has no definition in this report, per `process/report-format.md`.
+
+After the table, carry the baseline-calibration note defined in `synthesis/report-comparison.md`, rendered from `calibration.reaudit_accuracy` with confirmed, retracted, and unresolved counts.
 
 On a first hunt the section states that this is the first assessment.
 

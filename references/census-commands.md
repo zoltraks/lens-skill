@@ -16,19 +16,20 @@ A census figure without its counting rule is not comparable across reports.
 
 | Section                 | Line |
 |-------------------------|------|
-| Recording Rule          | 35   |
-| Snapshot Identity       | 41   |
-| Git History             | 54   |
-| Conditional Directives  | 76   |
-| Catch Clauses           | 89   |
-| Test Inventory          | 106  |
-| Declaration Census      | 116  |
-| Marker Census           | 124  |
-| Identifier Shape Census | 130  |
-| Tracked Artifacts       | 148  |
-| Source Probes           | 158  |
-| Attribution Census      | 195  |
-| Anchor Precision        | 209  |
+| Recording Rule          | 36   |
+| Snapshot Identity       | 42   |
+| Git History             | 55   |
+| Conditional Directives  | 77   |
+| Catch Clauses           | 90   |
+| Test Inventory          | 107  |
+| Declaration Census      | 117  |
+| Marker Census           | 125  |
+| Identifier Shape Census | 131  |
+| Tracked Artifacts       | 149  |
+| Source Probes           | 159  |
+| Secrets Exposure Census | 198  |
+| Attribution Census      | 286  |
+| Anchor Precision        | 300  |
 
 Read only the sections relevant to the task.
 
@@ -166,6 +167,7 @@ Each is a search pattern or file enumeration, never an executed build or test.
 | Import census          | Enumerate `import`/`require`/`use`/`using`/`#include` statements per file, dedupe to the external-module set                                                                              | Which declared dependencies are actually used, and which imports lack a manifest entry  |
 | Engines drift          | Compare `engines`, `requires-*`, `go`, or `<TargetFramework>` floors against syntax features used                                                                                         | Whether code can run at the declared floor                                              |
 | Secret-shape scan      | Search credential-shaped patterns (`AKIA`, `BEGIN.*PRIVATE KEY`, `password\s*=`, `api[_-]?key\s*[:=]`) across every `git ls-files` path. Count and locate matches, never reproduce values | Candidate secret locations for tracing                                                  |
+| Secrets census         | Run the Secrets Exposure Census over every tracked path plus referenced credential files. Confirm candidates by context, and record only redacted class, path, and line evidence          | Committed or referenced credential exposure                                             |
 | Unimplemented-surface  | Declaration-shaped patterns for unimplemented throws (`NotImplementedException`, `NotImplementedError`, `unimplemented!()`, `todo!()`) and empty public type declarations                 | Completeness of the shipped public surface                                              |
 | Missing-file checklist | Enumerate expected files per stack (`LICENSE.md` or `LICENSE`, `README`, lockfile, CI config, `.gitignore`) against `git ls-files`                                                        | Absent baseline artifacts                                                               |
 | Lockfile census        | Count resolved entries per lockfile (`package-lock.json` `packages` keys, `Cargo.lock` `[[package]]`, `go.sum` module lines)                                                              | Component totals, direct/transitive split                                               |
@@ -179,6 +181,7 @@ Each is a search pattern or file enumeration, never an executed build or test.
 | Dead-comment share     | Count lines inside block comments (`/* */`, `<!-- -->`, `'''`/`"""`) and wholly commented-out files against production line totals                                                        | Share of shipped source that is dead commentary                                         |
 | DOM-sink census        | Search markup/execution sinks (`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `dangerouslySetInnerHTML`, `document.write`, `eval(`) in client source                                     | Client-side injection surface, per `references/topics/frontend-security.md`             |
 | Accessibility markers  | Count `aria-`, `role=`, `tabIndex`, `htmlFor`, `onKeyDown`, `Escape`, `autoFocus` occurrences in UI source                                                                                | Accessibility implementation density, per `references/topics/accessibility-baseline.md` |
+| Accessibility census   | Enumerate production non-text content, form controls, interactive and custom widgets, and author-specified color pairs in UI source per `references/topics/accessibility-baseline.md`     | Denominators for the conditional `ACC` criteria family                                  |
 | Client-storage census  | Enumerate `localStorage`/`sessionStorage` keys written and the keys cleared at logout                                                                                                     | Sensitive residue surviving logout                                                      |
 | Storage-vs-writes diff | Diff the repository's `findById`-style read accessors against entities carrying tombstone flags                                                                                           | Read paths that can serve deleted rows                                                  |
 
@@ -191,6 +194,94 @@ Where the subject's own lint or compiler configuration enforces the property (a 
 The secret-shape scan sweeps the whole tracked tree regardless of which projects the inclusion gate selected - exposure in an excluded example, test, or docs directory is still a finding in the audited tree.
 
 A probe result is a candidate set - each candidate is confirmed by reading the file before it becomes a finding.
+
+## Secrets Exposure Census
+
+The secrets-exposure census is the dedicated source-only sweep for committed or referenced credential material.
+
+It uses file listing, read-only search, and direct inspection only.
+
+It never executes a secret scanner, never uses a candidate value, and never tests a credential against a live system.
+
+A separately commissioned scanner belongs to an executed evidence mode and never replaces this census's redaction or candidate-disposition rules.
+
+Committed scanner output is reported evidence only, and every secret-shaped row in it still follows candidate confirmation and strict redaction.
+
+### Exposure Classes
+
+| Class                   | Shape family                                                                    | Confirmation question                                                                |
+|-------------------------|---------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
+| Credential assignment   | Credential-named keys assigned to literals                                      | Is the literal reusable secret material rather than a placeholder or public example? |
+| Provider token          | Vendor-prefix or high-entropy token shape                                       | Does the surrounding context treat the value as an issued credential or token?       |
+| JWT-shaped string       | Three base64url segments carrying a signature-shaped final segment              | Is the value an issued token rather than a documented fixture or public example?     |
+| Private-key material    | PEM, OpenSSH, PGP, or key-file private-key material                             | Does the file or block contain private-key material, even in encrypted form?         |
+| Connection string       | URI userinfo or credential-bearing database, cloud, or service connection value | Does the connection value embed reusable credential material?                        |
+| Secret-bearing artifact | Credential file, key store, private key, or environment-file path               | Does the artifact hold private credential material or a credential store?            |
+
+Canonical seed patterns are shape families, not proof:
+
+- Credential assignments use one case-insensitive probe per key name, with an optional closing quote before the separator: `\bpassword\b\s*["']?\s*[:=]`, `\bpasswd\b\s*["']?\s*[:=]`, `\bpwd\b\s*["']?\s*[:=]`, `\bsecret\b\s*["']?\s*[:=]`, `\btoken\b\s*["']?\s*[:=]`, `\bapi_key\b\s*["']?\s*[:=]`, `\bapikey\b\s*["']?\s*[:=]`, `\bsecret_key\b\s*["']?\s*[:=]`, `\bsecretkey\b\s*["']?\s*[:=]`, `\bclient_secret\b\s*["']?\s*[:=]`, `\bclientsecret\b\s*["']?\s*[:=]`, `\baccess_key\b\s*["']?\s*[:=]`, `\baccesskey\b\s*["']?\s*[:=]`, `\bprivate_key\b\s*["']?\s*[:=]`, `\bprivatekey\b\s*["']?\s*[:=]`, `\baccess_token\b\s*["']?\s*[:=]`, `\baccesstoken\b\s*["']?\s*[:=]`, `\brefresh_token\b\s*["']?\s*[:=]`, and `\brefreshtoken\b\s*["']?\s*[:=]`.
+  Add subject-specific credential key names discovered in the configuration schema as one probe per key.
+- Provider-token probes cover vendor-documented prefixes and high-entropy shapes such as `AKIA[0-9A-Z]{16}`, `ASIA[0-9A-Z]{16}`, `ghp_[A-Za-z0-9_]{20,}`, `github_pat_[A-Za-z0-9_]{20,}`, `glpat-[A-Za-z0-9_-]{20,}`, `xox[baprs]-[A-Za-z0-9-]{10,}`, `AIza[0-9A-Za-z_-]{20,}`, `sk-proj-[A-Za-z0-9_-]{20,}`, `sk-ant-[A-Za-z0-9_-]{20,}`, and `sk-[A-Za-z0-9]{20,}`.
+- Generic key-shaped probes cover `[A-Za-z0-9_-]{32,}` and `[A-Fa-f0-9]{32,}` only in files or lines already tied to credential context, because a raw entropy sweep across all source is dominated by hashes and ordinary identifiers.
+- JWT-shaped probes cover three base64url segments separated by dots, with a non-empty final segment.
+- Private-key probes cover the literal headers `-----BEGIN PRIVATE KEY-----`, `-----BEGIN RSA PRIVATE KEY-----`, `-----BEGIN EC PRIVATE KEY-----`, `-----BEGIN OPENSSH PRIVATE KEY-----`, `-----BEGIN PGP PRIVATE KEY BLOCK-----`, and `-----BEGIN ENCRYPTED PRIVATE KEY-----`.
+- Connection-string probes cover URI userinfo shaped as `[A-Za-z][A-Za-z0-9+.-]*://[^/@\s]+:[^/@\s]+@` plus one probe per credential key used by the subject's connection formats, such as `Password=`, `Pwd=`, `secret=`, `access_key=`, and `private_key=`.
+- Artifact paths cover `.env`, `.env.*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.keystore`, `*.jks`, `id_rsa`, `id_ed25519`, `credentials`, `credentials.*`, `secrets.*`, `.netrc`, `.npmrc`, `.pypirc`, `kubeconfig`, and `kubeconfig.*`.
+
+A probe pattern that matches a public key, certificate without private-key material, documented placeholder, or non-secret random identifier produces a candidate, never a finding by itself.
+
+### Census Method
+
+1. Build the denominator from `git ls-files` for the audited revision.
+   The denominator is the audited repository tree once, never a subset chosen by the project-inclusion gate.
+   When no Git metadata exists, use the inventory file list and label the denominator a filesystem census rather than a tracked-tree census.
+2. Search every denominator path for every exposure class, using output modes that print paths or counts rather than matching lines.
+   Duplicate hits for one path and exposure class collapse into one candidate before counting.
+   The whole tracked tree stays in scope, including examples, tests, documentation, generated files, and vendored files.
+3. Add untracked or ignored working-tree credential files referenced by tracked source, marked as working-tree evidence rather than tracked content.
+4. Inspect each candidate with enough surrounding context to classify it as confirmed exposure, placeholder-or-public value, or unresolved.
+   Record the class, path, line range, tracked or working-tree state, and confirmation rationale.
+5. Record the exact probe patterns, denominator, candidate count, confirmed count, rejected count, and unresolved count in the evidence ledger.
+   A clean sweep is evidence, not silence.
+6. Confirm findings through the fallback-chain and lifecycle tracing in `assessment/security-review.md`.
+   A committed value does not need proof of current validity to count as exposure when revocation, rotation, expiry, or placeholder status is not evidenced.
+
+Binary and archive paths count as artifact-path candidates from their filenames and metadata alone.
+
+Do not decode, decompress, or extract them to hunt for secrets during a source-only audit.
+
+### Candidate Confirmation
+
+Placeholder and fixture status needs surrounding evidence, such as a documented example, a test fixture with no deployment path, or a value deliberately published as nonfunctional.
+
+A generic word such as `test`, `example`, or `dummy` inside the value is not sufficient by itself.
+
+Public keys, certificates without private keys, and documented sample values are rejected candidates when their public or non-secret purpose is clear.
+
+Rejecting a placeholder as secret exposure never erases a separate committed-credential-file hygiene finding, such as a tracked `.env` file that policy forbids regardless of its values.
+
+A candidate whose status cannot be resolved stays unresolved and becomes a limitation or `needs-evidence` coverage item, never a silent pass.
+
+When candidates are carried in `coverage.items[]`, the item question names the exposure class and file without reproducing the value, and investigation stays within that file plus its resolution chain.
+
+### Strict Redaction
+
+Secret evidence never reproduces the candidate value.
+
+Do not record the value, a substring, a prefix or suffix, a decoded form, a digest, or a redacted line that preserves entropy, length, or character-position information.
+
+Omit `locator.excerpt` and `locator.content_sha256` for secret-exposure evidence rows and record `redaction: "withheld"` with the reason.
+
+The report, model, ledger, findings, validation notes, and copied console output may carry only the class, path, line range, tracked or working-tree state, and confirmation rationale.
+
+Name the variable, setting, or connection key only when that name itself carries no credential material or account-identifying value embedded in the secret.
+
+When a file or directory name embeds credential material, withhold that name as well and cite the nearest safe parent path with the line range where one exists.
+
+Never validate a credential by using it, and never connect it to a live system.
+
+A recommendation may require rotation or revocation without repeating the exposed value.
 
 ## Attribution Census
 

@@ -15,9 +15,9 @@ Follow it after Synthesis.
 | Section                      | Line |
 |------------------------------|------|
 | Validation                   | 24   |
-| Typed Claim Verification     | 232  |
-| Evidence And Decision Checks | 273  |
-| Double Verification          | 290  |
+| Typed Claim Verification     | 240  |
+| Evidence And Decision Checks | 281  |
+| Double Verification          | 299  |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -27,7 +27,8 @@ Use the map to read the sections relevant to the task, unless the active procedu
 
 Its `claim language` check mechanically mirrors the high-precision language rules in Typed Claim Verification below.
 
-Run `scripts/check-model.py work/audit-model.json` first - a model that fails is never generated from - then run `validate-report.py` with `--model work/audit-model.json` and `--state work/audit-state.json` so scorecard cells, overall scores, register blocks, evidence citations, criteria outcomes, and the run-state vocabulary reconcile with the records they render from.
+Run `scripts/check-model.py work/audit-model.json` first - a model that fails is never generated from, and the model check covers the self-consistency calibration block when present.
+Then run `validate-report.py` with `--model work/audit-model.json` and `--state work/audit-state.json` so scorecard cells, overall scores, register blocks, evidence citations, criteria outcomes, and the run-state vocabulary reconcile with the records they render from.
 Combined multi-project reports attribute scorecard rows through their leading `Project` column, so the model cross-check covers that layout as well as per-project `##` blocks.
 `finalize-report.py` accepts the same two flags and passes them through.
 
@@ -38,7 +39,9 @@ compare the report's `##` heading map against the contract's required and condit
 A structural deviance is repaired by regenerating the affected sections from `scripts/new-report.py` scaffolding and `scripts/render-tables.py` tables, never by hand-editing prose into shape, and the validator's `section structure` check must report zero issues before the remaining checks continue.
 A report whose section map deviates from the contract is never a deliverable.
 
-Re-check every finding against `principles/evaluation-rules.md`.
+Re-check every finding against the evaluation-rule sections loaded under Principle Section Loading in `process/audit-workflow.md`.
+
+Load any additional section whose trigger the finding activates before applying it.
 
 Confirm no finding rests on an assumption, that every status has evidence or a gap token, and that no language evaluates people.
 
@@ -75,6 +78,8 @@ On a fresh audit over an existing report, confirm the new report carries no Chan
 When the previous report predates the current schema, read its field and column names through the legacy mapping in `synthesis/report-comparison.md` before comparing, and name the rename as a capability change in the Changes Since Previous Audit section.
 
 When a Changes Since Previous Audit section is present, confirm the previous report file still matches the checksum recorded at baseline confirmation, the new filename carries the incremented revision, every transition cites current evidence, and no identifier from the previous report was reused for a different finding.
+Confirm the baseline-calibration note is present and its reviewed, confirmed, retracted, and unresolved counts equal `calibration.reaudit_accuracy`, with closures never counted as confirmations unless independent baseline evidence exists.
+This stays a model-to-report reconciliation check rather than a validator-extracted prose count because Typed Claim Verification defers free-prose count extraction - the mechanical control is the recomputed `calibration.reaudit_accuracy` register, and the required note remains the rendering surface checked here.
 
 Confirm each conditional section was evaluated: it is either present because its criteria are met, or omitted with a deliberate one-line justification in Scope Exclusions.
 
@@ -200,7 +205,10 @@ Stage any validation working copies, `.tmp.` script copies, and intermediate rep
 Run the Mandatory Core Checklist and Consistency Gate in `process/report-parity.md`.
 
 Run the delivery gate as the last operation before the completion message - `finalize-report.py --gate --model work/audit-model.json --state work/audit-state.json --skill-root <skill checkout>` - and deliver only on `DELIVERY READY`.
-The `--skill-root` flag (or `LENS_SKILL_ROOT`) lets the gate find `check-model.py`, which the `.tmp.` copy set never carries - without it the gate exits on a locate error instead of printing a verdict.
+After the model check passes, the gate writes `<stem>-findings.json` beside a file-delivered report through `scripts/export-findings.py`.
+Declare the expected path in the run state with kind `findings` before invoking the gate, then confirm the artifact exists and passes `--check` when revalidated.
+`validate-report.py` tolerates the not-yet-written declaration because the delivery gate performs that artifact's existence check after writing it.
+The `--skill-root` flag (or `LENS_SKILL_ROOT`) lets the gate find `check-model.py` and `export-findings.py` when the `.tmp.` copy set does not carry them - without resolvable copies the gate reports a findings-export failure instead of silently skipping the artifact.
 
 A report that still carries open validator findings is never a deliverable:
 malformed tables, a broken Contents list, or an invalid SBOM are mechanical contract violations the validator exists to catch, and presenting such a report as finished is a workflow failure, not a formatting nit.
@@ -275,6 +283,7 @@ Full prose-to-claim extraction is deferred because Lens report fields do not yet
 - Verify every `file:line` locator mechanically against the assessed snapshot in one batched pass before the report is written, not after - a locator verified only in post-write review is a predictable correction cycle, and a wrong line number in a delivered report misroutes the engineer the finding is assigned to.
 - Reconcile all counts with their source and scope, including tests, findings, risks, and scores.
 - Ensure every `Critical` and `High` finding records a counter-check and verification limit.
+- Confirm every Security & Compliance finding and every `Critical` or `High` finding carries a reconciled `calibration.multi_review` item, with fresh-context or sequential context honestly recorded.
 - Keep build, test, scanner, and runtime claims consistent with the evidence ledger.
 - Confirm no build, test, or tool execution was performed or implied by the audit.
 - Distinguish observed defects, unverified threats, and missing evidence in every summary.

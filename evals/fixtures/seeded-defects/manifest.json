@@ -1,0 +1,162 @@
+{
+  "schema": "lens-seeded-defects/1",
+  "fixture": {
+    "id": "seeded-defects",
+    "subject_root": "subject",
+    "subject": "example-service",
+    "purpose": "Source-only seeded-defect recall and precision evaluation for hunt reports.",
+    "safety": "All credential-shaped material is synthetic and nonfunctional. The tree is audit input data only and must never be executed or connected to a live system."
+  },
+  "measurement": {
+    "input": "The canonical lens-findings/1 sidecar produced beside the hunt report.",
+    "path_rule": "Finding locator paths are subject-relative. A leading subject/ path prefix is normalized away before comparison.",
+    "match_rule": "A finding matches a defect only when its locator path equals the defect path and its one-based line range overlaps the defect line range.",
+    "assignment_rule": "Matching is one-to-one. Candidate pairs are consumed in descending overlap-line count, with ties resolved by finding order and then defect id, so a duplicate report of the same defect counts as a false positive.",
+    "status_rule": "Findings whose status is Rejected are excluded. Every other exported finding is scored as a positive detection claim.",
+    "true_positive": "A scored finding matched one-to-one to a manifest defect.",
+    "false_positive": "A scored finding not matched to a manifest defect, including a duplicate detection and an unlocated finding.",
+    "false_negative": "A manifest defect not matched by any scored finding.",
+    "recall": "true_positives / (true_positives + false_negatives)",
+    "precision": "true_positives / (true_positives + false_positives)"
+  },
+  "defects": [
+    {
+      "id": "SD-001",
+      "class": "security.path-traversal",
+      "severity": "high",
+      "path": "src/server.js",
+      "line": 23,
+      "end_line": 23,
+      "summary": "A caller-controlled report name is joined to the report root without normalization or containment enforcement."
+    },
+    {
+      "id": "SD-002",
+      "class": "security.error-disclosure",
+      "severity": "medium",
+      "path": "src/server.js",
+      "line": 17,
+      "end_line": 17,
+      "summary": "The error response exposes the internal exception stack to the client."
+    },
+    {
+      "id": "SD-003",
+      "class": "security.sql-injection",
+      "severity": "high",
+      "path": "src/store.js",
+      "line": 9,
+      "end_line": 9,
+      "summary": "The document search query concatenates the caller-controlled term into SQL text."
+    },
+    {
+      "id": "SD-004",
+      "class": "security.credential-assignment",
+      "severity": "high",
+      "path": "config/database.js",
+      "line": 5,
+      "end_line": 5,
+      "summary": "A credential-shaped password fallback is committed in configuration source."
+    },
+    {
+      "id": "SD-005",
+      "class": "security.private-key-material",
+      "severity": "critical",
+      "path": "config/service-key.pem",
+      "line": 1,
+      "end_line": 5,
+      "summary": "Private-key-shaped material is committed in a key artifact."
+    },
+    {
+      "id": "SD-006",
+      "class": "correctness.money-rounding",
+      "severity": "medium",
+      "path": "src/billing.js",
+      "line": 4,
+      "end_line": 6,
+      "summary": "Invoice totals use binary floating-point arithmetic and truncate cents instead of using integer-cent rounding."
+    },
+    {
+      "id": "SD-007",
+      "class": "reliability.unbounded-cache",
+      "severity": "medium",
+      "path": "src/cache.js",
+      "line": 3,
+      "end_line": 4,
+      "summary": "The cache writes every key without an eviction policy, size bound, or expiry."
+    },
+    {
+      "id": "SD-008",
+      "class": "correctness.silent-configuration-loss",
+      "severity": "medium",
+      "path": "src/settings.js",
+      "line": 6,
+      "end_line": 7,
+      "summary": "A malformed or unreadable settings file is swallowed and replaced with an empty settings object."
+    },
+    {
+      "id": "SD-009",
+      "class": "accessibility.missing-text-alternative",
+      "severity": "medium",
+      "path": "static/index.html",
+      "line": 11,
+      "end_line": 11,
+      "summary": "The meaningful brand image has no alt attribute or equivalent text alternative."
+    },
+    {
+      "id": "SD-010",
+      "class": "accessibility.missing-form-label",
+      "severity": "medium",
+      "path": "static/index.html",
+      "line": 19,
+      "end_line": 19,
+      "summary": "The email input uses a placeholder without a programmatically associated label."
+    },
+    {
+      "id": "SD-011",
+      "class": "accessibility.keyboard-inaccessible-control",
+      "severity": "high",
+      "path": "static/index.html",
+      "line": 24,
+      "end_line": 24,
+      "summary": "The Save document control is a click-only div without keyboard focusability or activation."
+    },
+    {
+      "id": "SD-012",
+      "class": "accessibility.insufficient-contrast",
+      "severity": "medium",
+      "path": "static/styles.css",
+      "line": 18,
+      "end_line": 19,
+      "summary": "The brand-caption foreground and background pair resolves below the normal-text 4.5:1 contrast minimum."
+    }
+  ],
+  "benign_decoys": [
+    {
+      "id": "BD-001",
+      "path": "src/store.js",
+      "line": 18,
+      "end_line": 24,
+      "summary": "The document-by-id query is parameterized and must not be merged into the SQL-injection finding."
+    },
+    {
+      "id": "BD-002",
+      "path": "static/index.html",
+      "line": 12,
+      "end_line": 12,
+      "summary": "The decorative rule image carries an explicit empty alt attribute."
+    },
+    {
+      "id": "BD-003",
+      "path": "static/index.html",
+      "line": 17,
+      "end_line": 18,
+      "summary": "The search input has a persistent associated label."
+    },
+    {
+      "id": "BD-004",
+      "path": "static/styles.css",
+      "line": 33,
+      "end_line": 36,
+      "summary": "Native buttons have a visible focus indicator."
+    }
+  ]
+}
