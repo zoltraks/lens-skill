@@ -18,12 +18,13 @@ Design-level testability overlaps with the Dependency Inversion principle in `as
 
 | Section                        | Line |
 |--------------------------------|------|
-| What To Evaluate               | 30   |
-| Evidence To Look For           | 42   |
-| Evidence Of Test Effectiveness | 57   |
-| Status Criteria                | 181  |
-| Common Risks                   | 188  |
-| What Raises Confidence         | 198  |
+| What To Evaluate               | 31   |
+| Evidence To Look For           | 43   |
+| Evidence Of Test Effectiveness | 58   |
+| Status Criteria                | 182  |
+| Common Risks                   | 189  |
+| What Raises Confidence         | 199  |
+| Testability Checklist          | 212  |
 
 Read only the sections relevant to the task.
 
@@ -207,3 +208,21 @@ Report it beside these measures as scale context, never as their substitute, per
 Mark each missing signal explicitly rather than inferring its presence.
 
 Do not infer TDD from the mere existence of tests, cite a concrete signal.
+
+## Testability Checklist
+
+When the request is a testability assessment rather than a full audit, work this ordered checklist and report each item with its evidence status.
+
+1. **Inventory and census** - count test functions and files as scale context only, and classify each layer by the boundaries it exercises, not its directory or name.
+2. **Behavioral map** - map required behaviors to the tests asserting them, and map every dispatch entry point - routes, commands, tools, jobs - to the tests naming it. An entry point no test references is a reported gap.
+3. **Failure-path index** - compare error and negative branches in production code against the tests exercising them, and give each trust boundary its missing-credential, foreign-credential, malformed-input, and oversized-input negatives.
+4. **Assertion depth** - sample tests for stub or construction-only assertions and cite the reviewed sample size.
+5. **Double adequacy** - inventory test doubles and fixtures, map the production boundary each replaces, and name the negative space: every boundary a double covers everywhere is a composition the suite cannot detect defects in.
+6. **Composition verdict** - for destructive or irreversible compositions, verify a test composes the real chain end to end or record the gap. A passing suite corroborates inspection and never upgrades a grade alone.
+7. **Ordering evidence** - confirm defect fixes carry failing-test-first evidence in version history or change records. Never infer the practice from the existence of tests.
+8. **Determinism** - audit dependence on wall clock, randomness, ordering, shared state, and live services, and check flaky-test handling.
+9. **Pyramid and gate** - weigh the layer mix against the system's needs and judge the gate on failure from pipeline definitions, classifying an absent pipeline per `principles/evaluation-rules.md`.
+10. **Coverage** - use only committed reports or documented runs, separate per-module from aggregate, and record undocumented coverage as `UNKNOWN`.
+11. **Mutation and fuzz** - assess from committed configuration and results only, and judge whether parsers, protocol framing, and path-resolution boundaries warrant fuzz coverage.
+12. **Non-functional targets** - hand stated-versus-measured NFR evaluation to `assessment/nfr-review.md`. Unstated targets are `NOT SPECIFIED`.
+13. **Documentation drift** - compare documented test locations, runners, and commands against the tree on disk.

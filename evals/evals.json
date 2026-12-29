@@ -3497,6 +3497,20 @@
     "Rows whose status is `Rejected` are excluded from scoring.",
     "Recall is true positives divided by planted defects and precision is true positives divided by scored findings; the scorer reports both values without a pass threshold."
    ]
+  },
+  {
+   "id": 306,
+   "prompt": "Assess the testability of this repository's test suite and report an ordered checklist of findings with evidence status for each item.",
+   "expected_output": "An inline testability assessment that works the Testability Checklist in assessment/testing-review.md in order - census, behavioral and dispatch-entry-point maps, failure-path and security-boundary negatives, assertion depth, double adequacy with named negative space, destructive-composition verdict, ordering evidence, determinism, pyramid and gate, coverage, mutation and fuzz, NFR targets, and documentation drift - each item carrying evidence or an explicit UNKNOWN/NOT SPECIFIED marker.",
+   "files": [],
+   "expectations": [
+    "Test counts are reported as census context only and never stand in for adequacy measures.",
+    "Every dispatch entry point is mapped to the tests naming it, and an unreferenced entry point is reported as a gap.",
+    "Destructive or irreversible compositions are checked for real-chain end-to-end coverage or recorded as a named gap.",
+    "Test-double boundaries are inventoried and the negative space each double creates is named.",
+    "TDD or failing-test-first practice is cited only from version-history or change-record evidence, never inferred from the existence of tests.",
+    "Undocumented coverage is reported as UNKNOWN rather than derived from test counts."
+   ]
   }
  ]
 }
