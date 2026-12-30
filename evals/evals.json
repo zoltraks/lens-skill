@@ -3396,15 +3396,16 @@
   {
    "id": 298,
    "prompt": "Deliver a file-based audit report after final validation. The canonical model contains two findings, one code-local and one architectural.",
-   "expected_output": "The Markdown report is delivered with a persisted lens-findings/1 JSON sidecar that is generated from the final model and passes freshness validation.",
+   "expected_output": "The Markdown report is delivered as the only file artifact, while a lens-findings/1 JSON export is generated from the final model in work/ and passes freshness validation.",
    "files": [],
    "expectations": [
-    "The sidecar is named <stem>-findings.json beside the report, with a language pair sharing one artifact.",
+    "The export is named work/<stem>-findings.json, with a language pair sharing one artifact.",
     "Every exported finding carries id, rule_id, criterion_id, severity, confidence, status, claim_class, locator, evidence_kind, evidence references, and message.",
     "The code-local finding carries a real path and one-based line range, while the architectural finding carries locator null rather than a fabricated line.",
-    "The sidecar contains no evidence excerpt, content hash, secret value, unresolved coverage candidate, or timestamped regeneration noise.",
-    "The run state declares the sidecar with artifact kind findings before the gate.",
-    "A missing or stale sidecar makes the delivery gate report DELIVERY NOT READY."
+    "The export contains no evidence excerpt, content hash, secret value, unresolved coverage candidate, or timestamped regeneration noise.",
+    "The run state declares the work/<stem>-findings.json path with artifact kind findings before the gate.",
+    "Failure to generate the export makes the delivery gate report DELIVERY NOT READY.",
+    "A <stem>-findings.json file beside the report makes the delivery gate report DELIVERY NOT READY."
    ]
   },
   {
@@ -3488,7 +3489,7 @@
   {
    "id": 305,
    "prompt": "Produce a hunt report for the seeded-defects fixture and score it against the manifest to measure hunt recall and precision.",
-   "expected_output": "The hunt report's `<stem>-findings.json` sidecar is scored with `scripts/score-seeded-defects.py` against `evals/fixtures/seeded-defects/manifest.json`, reporting true positives, false positives, false negatives, recall, and precision for the twelve planted defects.",
+   "expected_output": "The hunt run's `work/<stem>-findings.json` export is scored with `scripts/score-seeded-defects.py` against `evals/fixtures/seeded-defects/manifest.json`, reporting true positives, false positives, false negatives, recall, and precision for the twelve planted defects.",
    "files": [],
    "expectations": [
     "The subject tree under `evals/fixtures/seeded-defects/subject/` is inspected source-only and is never built, tested, executed, or connected to a live system.",

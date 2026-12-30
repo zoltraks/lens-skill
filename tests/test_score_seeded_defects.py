@@ -12,7 +12,7 @@ from tests import ROOT, load_script
 MANIFEST = ROOT / "evals" / "fixtures" / "seeded-defects" / "manifest.json"
 
 
-def sidecar(findings):
+def export(findings):
     return {"schema": "lens-findings/1", "findings": findings}
 
 
@@ -47,7 +47,7 @@ class TestScoreSeededDefects(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "HUNT-1.0-findings.json"
-            target.write_text(json.dumps(sidecar(findings)), encoding="utf-8")
+            target.write_text(json.dumps(export(findings)), encoding="utf-8")
             code = self.scorer.main([str(target), "--manifest", str(MANIFEST)])
         self.assertEqual(code, 0)
         result = self.scorer.score(findings, defects)
@@ -67,7 +67,7 @@ class TestScoreSeededDefects(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "HUNT-1.0-findings.json"
-            target.write_text(json.dumps(sidecar(findings)), encoding="utf-8")
+            target.write_text(json.dumps(export(findings)), encoding="utf-8")
             code = self.scorer.main([str(target), "--manifest", str(MANIFEST)])
         self.assertEqual(code, 0)
         result = self.scorer.score(findings, [defect])
@@ -79,7 +79,7 @@ class TestScoreSeededDefects(unittest.TestCase):
         findings = [finding("FND-001", path="other/file.js", line=1)]
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "HUNT-1.0-findings.json"
-            target.write_text(json.dumps(sidecar(findings)), encoding="utf-8")
+            target.write_text(json.dumps(export(findings)), encoding="utf-8")
             code = self.scorer.main([str(target), "--manifest", str(MANIFEST)])
         self.assertEqual(code, 0)
         result = self.scorer.score(findings, defects)
@@ -92,7 +92,7 @@ class TestScoreSeededDefects(unittest.TestCase):
         findings = [finding("FND-001")]
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "HUNT-1.0-findings.json"
-            target.write_text(json.dumps(sidecar(findings)), encoding="utf-8")
+            target.write_text(json.dumps(export(findings)), encoding="utf-8")
             code = self.scorer.main([str(target), "--manifest", str(MANIFEST)])
         self.assertEqual(code, 0)
         result = self.scorer.score(findings, defects)
@@ -107,7 +107,7 @@ class TestScoreSeededDefects(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "HUNT-1.0-findings.json"
-            target.write_text(json.dumps(sidecar(findings)), encoding="utf-8")
+            target.write_text(json.dumps(export(findings)), encoding="utf-8")
             code = self.scorer.main([str(target), "--manifest", str(MANIFEST)])
         self.assertEqual(code, 0)
         result = self.scorer.score(findings, defects)
@@ -123,7 +123,7 @@ class TestScoreSeededDefects(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "HUNT-1.0-findings.json"
-            target.write_text(json.dumps(sidecar(findings)), encoding="utf-8")
+            target.write_text(json.dumps(export(findings)), encoding="utf-8")
             code = self.scorer.main([str(target), "--manifest", str(MANIFEST)])
         self.assertEqual(code, 0)
         result = self.scorer.score(findings, [defect])
@@ -136,18 +136,18 @@ class TestScoreSeededDefects(unittest.TestCase):
         findings = [finding("FND-001", path="subject/" + defect["path"], line=defect["line"])]
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "HUNT-1.0-findings.json"
-            target.write_text(json.dumps(sidecar(findings)), encoding="utf-8")
+            target.write_text(json.dumps(export(findings)), encoding="utf-8")
             code = self.scorer.main([str(target), "--manifest", str(MANIFEST)])
         self.assertEqual(code, 0)
         result = self.scorer.score(findings, [defect])
         self.assertEqual(result["true_positives"], 1)
         self.assertEqual(result["false_positives"], 0)
 
-    def test_empty_sidecar_is_all_false_negatives(self):
+    def test_empty_export_is_all_false_negatives(self):
         defects = self.manifest["defects"]
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "HUNT-1.0-findings.json"
-            target.write_text(json.dumps(sidecar([])), encoding="utf-8")
+            target.write_text(json.dumps(export([])), encoding="utf-8")
             code = self.scorer.main([str(target), "--manifest", str(MANIFEST)])
         self.assertEqual(code, 0)
         result = self.scorer.score([], defects)
@@ -166,7 +166,7 @@ class TestScoreSeededDefects(unittest.TestCase):
         findings = [finding("FND-001", path=defects[0]["path"], line=defects[0]["line"])]
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "HUNT-1.0-findings.json"
-            target.write_text(json.dumps(sidecar(findings)), encoding="utf-8")
+            target.write_text(json.dumps(export(findings)), encoding="utf-8")
             self.assertEqual(
                 self.scorer.main([str(target), "--manifest", str(MANIFEST), "--json"]),
                 0,

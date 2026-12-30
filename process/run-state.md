@@ -66,7 +66,7 @@ Phase names are the canonical workflow vocabulary: `intake`, `parameter-configur
 Artifact `kind` is one of `params`, `model`, `state`, `part`, `report`, `translation`, `findings`.
 `part` files consumed by assembly are exempt from the on-disk reconciliation in `scripts/validate-report.py`.
 A declared `findings` artifact is exempt there as well because the delivery gate generates it later, and the gate performs the on-disk reconciliation instead.
-The `findings` kind names the persisted `<stem>-findings.json` export delivered beside a file report - unlike the scratch model, that artifact is expected to survive delivery.
+The `findings` kind names the `<stem>-findings.json` export written in the gitignored `work/` tree for delivery validation - like the scratch model, that artifact follows the `work/` retention rule after delivery.
 
 The `gates` map records one entry per resolved question surface - the surface name from the phase files under `process/audit-workflow/` (`audit-mode`, `project-inclusion`, `parameters-acceptance`, `report-delivery`, and so on), the resolution reached, and the precedence tier that supplied it per `process/decision-modes.md` (`explicit`, `convention`, `discovered`, `default`, `automated`, `unknown`).
 The four surfaces named here are the required set a finalized state records.
@@ -79,7 +79,7 @@ Early gates that already resolved (audit mode, project inclusion) are recorded i
 
 Every later phase boundary and gate resolution updates the file:
 `run.phase` moves to the current phase, `completed_phases` appends a phase only after that phase's exit surface has resolved, and `artifacts` gains an entry each time the run declares an output file.
-Before the delivery gate runs, the run declares the expected `<stem>-findings.json` path with kind `findings` in the `validation` phase, so the gate can verify both the written file and its declaration.
+Before the delivery gate runs, the run declares the expected `work/<stem>-findings.json` path with kind `findings` in the `validation` phase, so the gate can verify both the written file and its declaration.
 
 The state file has a single writer - the audit's parent agent.
 

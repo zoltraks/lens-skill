@@ -4184,7 +4184,7 @@ def check_brief_sections(lines: list[str], fences: list[bool]) -> list[str]:
 
 
 def check_brief_state(
-    text: str, sidecar: dict[str, str] | None = None
+    text: str, export: dict[str, str] | None = None
 ) -> list[str]:
     """Current State carries the verdict, gate results, and a status-count
     table reconciling against the Findings summary."""
@@ -4244,7 +4244,7 @@ def check_brief_state(
         digits = re.sub(r"[^\d]", "", row[cidx])
         declared[token] = int(digits) if digits else 0
     actual: dict[str, int] = {}
-    merged = dict(sidecar or {})
+    merged = dict(export or {})
     merged.update(brief_summary_statuses(text))
     for status in merged.values():
         actual[status] = actual.get(status, 0) + 1
@@ -4314,15 +4314,32 @@ def check_brief_blocks(lines: list[str]) -> list[str]:
     return failures
 
 
-def brief_sidecar_path(report_path: Path) -> Path:
+def brief_findings_export_path(
+    report_path: Path,
+    model_path: str | None = None,
+    state_path: str | None = None,
+) -> Path:
     base = re.sub(r"-(?:EN|PL)$", "", report_path.stem)
-    return report_path.with_name(f"{base}-findings.json")
+    name = f"{base}-findings.json"
+    if model_path is not None:
+        return Path(model_path).parent / name
+    if state_path is not None:
+        return Path(state_path).parent / name
+    probe = report_path.resolve().parent
+    for directory in (probe, *probe.parents):
+        if (directory / "work").is_dir():
+            return directory / "work" / name
+    return Path("work") / name
 
 
-def brief_sidecar_statuses(report_path: Path) -> dict[str, str] | None:
+def brief_findings_statuses(
+    report_path: Path,
+    model_path: str | None = None,
+    state_path: str | None = None,
+) -> dict[str, str] | None:
     """fid -> status from the `<stem>-findings.json` canonical register, or
-    None when the sidecar is absent or unparseable."""
-    path = brief_sidecar_path(report_path)
+    None when the export is absent or unparseable."""
+    path = brief_findings_export_path(report_path, model_path, state_path)
     if not path.exists():
         return None
     try:
@@ -4339,20 +4356,25 @@ def brief_sidecar_statuses(report_path: Path) -> dict[str, str] | None:
     }
 
 
-def check_brief_sidecar(report_path: Path, text: str) -> list[str]:
-    """When the canonical findings sidecar sits beside a brief report it must
+def check_brief_findings_export(
+    report_path: Path,
+    text: str,
+    model_path: str | None = None,
+    state_path: str | None = None,
+) -> list[str]:
+    """When the canonical findings export exists in the audit work tree it must
     parse, keep each pillar's numbering contiguous from 001, use the brief
     status vocabulary, and include every finding the report names."""
-    path = brief_sidecar_path(report_path)
+    path = brief_findings_export_path(report_path, model_path, state_path)
     if not path.exists():
         return []
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError) as exc:
-        return [f"findings sidecar '{path.name}' does not parse - {exc}"]
+        return [f"findings export '{path.name}' does not parse - {exc}"]
     findings = data.get("findings") if isinstance(data, dict) else None
     if not isinstance(findings, list):
-        return [f"findings sidecar '{path.name}' carries no 'findings' list"]
+        return [f"findings export '{path.name}' carries no 'findings' list"]
     failures: list[str] = []
     ids = []
     families: dict[str, list[int]] = {}
@@ -4362,25 +4384,25 @@ def check_brief_sidecar(report_path: Path, text: str) -> list[str]:
             or not isinstance(entry.get("id"), str)
             or not entry.get("id")
         ):
-            failures.append("findings sidecar entry without an 'id'")
+            failures.append("findings export entry without an 'id'")
             continue
         fid = entry["id"]
         ids.append(fid)
         pillar = re.match(r"FND-([A-Z]{3})-(\d{3})", str(fid))
         if not pillar:
-            failures.append(f"findings sidecar id '{fid}' is not FND-<pillar>-NNN")
+            failures.append(f"findings export id '{fid}' is not FND-<pillar>-NNN")
             continue
         families.setdefault(pillar.group(1), []).append(int(pillar.group(2)))
         status = entry.get("status", "")
         if status not in BRIEF_STATUS:
             failures.append(
-                f"findings sidecar {fid} status '{status}' is not one of "
+                f"findings export {fid} status '{status}' is not one of "
                 f"{'/'.join(BRIEF_STATUS)}"
             )
     for pillar, numbers in families.items():
         if numbers != list(range(1, len(numbers) + 1)):
             failures.append(
-                f"findings sidecar FND-{pillar} numbering is not contiguous "
+                f"findings export FND-{pillar} numbering is not contiguous "
                 "from 001 in register order"
             )
     named = set(
@@ -4388,13 +4410,13 @@ def check_brief_sidecar(report_path: Path, text: str) -> list[str]:
     ) | brief_oneliner_ids(text.split("\n"))
     for fid in sorted(named - set(ids)):
         failures.append(
-            f"report names {fid} but the findings sidecar does not define it"
+            f"report names {fid} but the findings export does not define it"
         )
     return failures
 
 
 def check_brief_plan(
-    text: str, lines: list[str], sidecar: dict[str, str] | None = None
+    text: str, lines: list[str], export: dict[str, str] | None = None
 ) -> list[str]:
     """The Plan cites defined findings, and every Planned or In Progress
     finding is planned exactly once."""
@@ -4405,7 +4427,7 @@ def check_brief_plan(
     defined = {
         match.group(1)
         for match in re.finditer(r"^###\s+(FND-[A-Z]{3}-\d{3})", text, re.MULTILINE)
-    } | brief_oneliner_ids(lines) | set(brief_summary_statuses(text)) | set(sidecar or {})
+    } | brief_oneliner_ids(lines) | set(brief_summary_statuses(text)) | set(export or {})
     cited = re.findall(r"FND-[A-Z]{3}-\d{3}", block)
     for fid in sorted(set(cited) - defined):
         failures.append(f"Plan cites {fid} but the report defines no such finding")
@@ -6907,13 +6929,13 @@ def main(
             print(f"  {step}")
         return 2
     kind = report_kind(path, text)
-    sidecar = (
-        brief_sidecar_statuses(Path(path))
+    export = (
+        brief_findings_statuses(Path(path), model_path, state_path)
         if is_brief(text)
         else None
     )
     external = (
-        set(sidecar or {})
+        set(export or {})
         | set(brief_summary_statuses(text))
         | brief_oneliner_ids(lines)
         if is_brief(text)
@@ -7062,9 +7084,14 @@ def main(
                 checks.extend(
                     [
                         ("brief sections", check_brief_sections(lines, fences)),
-                        ("brief sidecar", check_brief_sidecar(Path(path), text)),
-                        ("brief current state", check_brief_state(text, sidecar)),
-                        ("brief plan", check_brief_plan(text, lines, sidecar)),
+                        (
+                            "brief findings export",
+                            check_brief_findings_export(
+                                Path(path), text, model_path, state_path
+                            ),
+                        ),
+                        ("brief current state", check_brief_state(text, export)),
+                        ("brief plan", check_brief_plan(text, lines, export)),
                         ("brief known and deferred", check_brief_known(text)),
                         ("brief delta", check_brief_delta(text)),
                         ("brief budget", check_brief_budget(lines, text)),

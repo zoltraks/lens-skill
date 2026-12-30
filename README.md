@@ -26,13 +26,13 @@
 | Evidence And Decision Quality      | 299  | Evidence strength and verification limits           |
 | Core Principles                    | 343  | Evaluation constraints and status rules             |
 | Report Format                      | 355  | Report structure, identifiers, and style            |
-| When To Use This Skill             | 388  | Supported requests and exclusions                   |
-| What's Inside                      | 412  | Documents, references, tools, and conditional files |
-| Document Style                     | 453  | Pointer to the style rules file                     |
-| Specification                      | 461  | Agent Skills specification conformance              |
-| Verification For Skill Maintenance | 478  | Maintenance checks and regression scenarios         |
-| License                            | 498  | License for the skill itself                        |
-| Credits                            | 504  | Authorship and attribution                          |
+| When To Use This Skill             | 389  | Supported requests and exclusions                   |
+| What's Inside                      | 413  | Documents, references, tools, and conditional files |
+| Document Style                     | 454  | Pointer to the style rules file                     |
+| Specification                      | 462  | Agent Skills specification conformance              |
+| Verification For Skill Maintenance | 479  | Maintenance checks and regression scenarios         |
+| License                            | 499  | License for the skill itself                        |
+| Credits                            | 505  | Authorship and attribution                          |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -379,7 +379,8 @@ This format keeps the report readable in plain-text consoles while preserving de
 
 Audit reports follow `process/report-format.md` and carry `AUDIT-<revision>.md` filenames.
 
-File-delivered audit, hunt, brief, and review reports also carry a persisted `<stem>-findings.json` machine-readable companion beside the Markdown file, generated from the canonical model per `references/findings-export-schema.md`.
+File-delivered audit, hunt, brief, and review reports are validated against a `<stem>-findings.json` machine-readable export generated from the canonical model per `references/findings-export-schema.md`.
+The export stays in the audited repository's gitignored `work/` tree, and the Markdown report is the only file-delivered artifact.
 
 Review reports follow the execution-register contract in `process/report-format/review-legacy.md` - or the structure-review variant in `process/report-format/structure-review.md` - and carry `REVIEW.md` / `REVIEW-<revision>.md` filenames.
 

@@ -38,7 +38,7 @@ Standard project files such as a readme, license, lockfile, test file, ignore fi
 
 The evaluation produces a `hunt` report for the subject through the normal Lens workflow.
 
-The canonical `<stem>-findings.json` sidecar is the scoring input.
+The canonical `<stem>-findings.json` export is the scoring input.
 
 The manifest defines the scoring rules in machine-readable form.
 
@@ -60,7 +60,7 @@ It has no pass threshold because the first purpose of the fixture is calibration
 
 ## Scoring Command
 
-Run the scorer from the Lens repository after a manual evaluation run has produced a findings sidecar:
+Run the scorer from the Lens repository after a manual evaluation run has produced a findings export:
 
 ```bash
 python3 scripts/score-seeded-defects.py path/to/HUNT-1.0-findings.json --manifest evals/fixtures/seeded-defects/manifest.json

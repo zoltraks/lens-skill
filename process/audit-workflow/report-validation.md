@@ -205,7 +205,7 @@ Stage any validation working copies, `.tmp.` script copies, and intermediate rep
 Run the Mandatory Core Checklist and Consistency Gate in `process/report-parity.md`.
 
 Run the delivery gate as the last operation before the completion message - `finalize-report.py --gate --model work/audit-model.json --state work/audit-state.json --skill-root <skill checkout>` - and deliver only on `DELIVERY READY`.
-After the model check passes, the gate writes `<stem>-findings.json` beside a file-delivered report through `scripts/export-findings.py`.
+After the model check passes, the gate writes `work/<stem>-findings.json` for a file-delivered report through `scripts/export-findings.py`.
 Declare the expected path in the run state with kind `findings` before invoking the gate, then confirm the artifact exists and passes `--check` when revalidated.
 `validate-report.py` tolerates the not-yet-written declaration because the delivery gate performs that artifact's existence check after writing it.
 The `--skill-root` flag (or `LENS_SKILL_ROOT`) lets the gate find `check-model.py` and `export-findings.py` when the `.tmp.` copy set does not carry them - without resolvable copies the gate reports a findings-export failure instead of silently skipping the artifact.

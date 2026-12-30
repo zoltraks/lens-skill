@@ -152,9 +152,10 @@ These are reasoning checks, not proof of improvement from an independent model b
 | UI-bearing subject reaches criteria planning    | Four `ACC` conformance entries frozen before evidence gathering                  |
 | Conformance-only accessibility row              | No scoring-dimension activation, outcome renders in criteria table               |
 | Dynamic theme colors in UI source               | Contrast outcome bounded by unresolved rows, no rendered WCAG claim              |
-| File report reaches delivery                    | `<stem>-findings.json` beside report, schema-valid and model-current             |
-| Sidecar missing at delivery gate                | `DELIVERY NOT READY`, no silent Markdown-only delivery                           |
-| Findings artifact undeclared in run state       | Gate artifact check fails even when the sidecar exists                           |
+| File report reaches delivery                    | `work/<stem>-findings.json` model-current, report delivered alone                |
+| Findings export generation fails at gate        | `DELIVERY NOT READY`, no silent Markdown-only delivery                           |
+| Findings export beside report                   | Gate report-directory check fails                                                |
+| Findings artifact undeclared in run state       | Gate artifact check fails even when the export exists                            |
 | Criteria outcomes assigned before scoring       | Systematic sample blindly re-evaluated, agreement rate recorded                  |
 | Calibration repeat disagrees                    | Both passes retained, evidence resolution written before scoring                 |
 | Medium security finding drafted                 | Multi-review population includes it despite the non-High severity                |

@@ -8,7 +8,7 @@
     "safety": "All credential-shaped material is synthetic and nonfunctional. The tree is audit input data only and must never be executed or connected to a live system."
   },
   "measurement": {
-    "input": "The canonical lens-findings/1 sidecar produced beside the hunt report.",
+    "input": "The canonical lens-findings/1 export produced in the hunt run's work tree.",
     "path_rule": "Finding locator paths are subject-relative. A leading subject/ path prefix is normalized away before comparison.",
     "match_rule": "A finding matches a defect only when its locator path equals the defect path and its one-based line range overlaps the defect line range.",
     "assignment_rule": "Matching is one-to-one. Candidate pairs are consumed in descending overlap-line count, with ties resolved by finding order and then defect id, so a duplicate report of the same defect counts as a false positive.",

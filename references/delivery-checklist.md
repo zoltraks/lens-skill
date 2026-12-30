@@ -42,7 +42,7 @@ Apply these while building the report file.
 Run the gate as the last operation before the completion message.
 
 - `finalize-report.py --gate --model work/audit-model.json --state work/audit-state.json --skill-root <skill checkout>` must print `DELIVERY READY` - a `SKIPPED` model check means the reduced-scope caveat is disclosed, never silent.
-- A file-delivered report carries the exported `<stem>-findings.json` beside it, the artifact is declared with kind `findings` in the run state before the gate, and the gate's findings-export and artifact checks pass.
+- A file-delivered report has a current `work/<stem>-findings.json` export, the artifact is declared with kind `findings` in the run state before the gate, the gate's findings-export and artifact checks pass, and no JSON export remains beside the report.
 - The git-status delta against intake is reported, never silently left.
 - `Time taken` is written last, after the gate passes - the `TT:TT` placeholder never ships.
 - The secrets sweep and redaction check complete before the completion message.

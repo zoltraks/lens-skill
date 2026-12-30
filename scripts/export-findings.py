@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Export the canonical model's findings beside a Lens report.
+"""Export the canonical model's findings into a Lens work tree.
 
-The export is the persisted machine-readable companion defined in
+The export is the machine-readable validation artifact defined in
 `references/findings-export-schema.md`. It is derived only from
 `work/audit-model.json`, carries no evidence excerpts or content hashes, and
 is deterministic for a stable model and report filename.
@@ -10,7 +10,7 @@ Usage:
     python3 scripts/export-findings.py path/to/AUDIT.md --model path/to/work/audit-model.json
     python3 scripts/export-findings.py path/to/AUDIT.md --model path/to/work/audit-model.json --check
 
-Exit code 0 means the export was written or the existing sidecar is current,
+Exit code 0 means the export was written or the existing export is current,
 1 means export-shape or freshness failures, and 2 means usage, read, or parse
 errors.
 """
@@ -42,9 +42,10 @@ def report_stem(report_path: Path) -> str:
     return re.sub(r"-(?:EN|PL)$", "", report_path.stem)
 
 
-def sidecar_path(report_path: Path) -> Path:
-    """Canonical sidecar path for a report, shared by a language pair."""
-    return report_path.with_name(f"{report_stem(report_path)}-findings.json")
+def export_path(report_path: Path, model_path: Path) -> Path:
+    """Canonical scratch export path for a report, shared by a language pair."""
+    name = f"{report_stem(report_path)}-findings.json"
+    return model_path.parent / name
 
 
 def positive_int(value) -> bool:
@@ -287,42 +288,42 @@ def build_export(model: dict, report_path: Path) -> tuple[dict, list[str]]:
 
 
 def compare_export(expected: dict, actual) -> list[str]:
-    """Compare a parsed sidecar against the freshly derived export object."""
+    """Compare a parsed export against the freshly derived export object."""
     if not isinstance(actual, dict):
-        return ["findings sidecar top-level value is not an object"]
+        return ["findings export top-level value is not an object"]
     failures: list[str] = []
     for key in sorted(set(actual) - set(expected)):
-        failures.append(f"findings sidecar carries unexpected top-level key {key!r}")
+        failures.append(f"findings export carries unexpected top-level key {key!r}")
     for key in sorted(set(expected) - set(actual)):
-        failures.append(f"findings sidecar lacks top-level key {key!r}")
+        failures.append(f"findings export lacks top-level key {key!r}")
     if actual.get("schema") != expected.get("schema"):
         failures.append(
-            f"findings sidecar schema {actual.get('schema')!r} is not {expected.get('schema')!r}"
+            f"findings export schema {actual.get('schema')!r} is not {expected.get('schema')!r}"
         )
     if actual.get("report") != expected.get("report"):
-        failures.append("findings sidecar report metadata differs from the model and filename")
+        failures.append("findings export report metadata differs from the model and filename")
     actual_rows = actual.get("findings")
     if not isinstance(actual_rows, list):
-        failures.append("findings sidecar findings is not a list")
+        failures.append("findings export findings is not a list")
         actual_rows = []
     expected_rows = expected.get("findings", [])
     actual_by_id = {}
     duplicates = set()
     for row in actual_rows:
         if not isinstance(row, dict) or not isinstance(row.get("id"), str) or not row.get("id"):
-            failures.append("findings sidecar has an entry without an id")
+            failures.append("findings export has an entry without an id")
             continue
         finding_id = row["id"]
         if finding_id in actual_by_id:
             duplicates.add(finding_id)
         actual_by_id[finding_id] = row
     for finding_id in sorted(duplicates):
-        failures.append(f"findings sidecar duplicates {finding_id}")
+        failures.append(f"findings export duplicates {finding_id}")
     expected_ids = [row.get("id") for row in expected_rows]
     for finding_id in expected_ids:
         actual_row = actual_by_id.get(finding_id)
         if actual_row is None:
-            failures.append(f"findings sidecar is missing {finding_id}")
+            failures.append(f"findings export is missing {finding_id}")
             continue
         expected_row = next(row for row in expected_rows if row.get("id") == finding_id)
         if actual_row != expected_row:
@@ -331,16 +332,16 @@ def compare_export(expected: dict, actual) -> list[str]:
                 if actual_row.get(key) != expected_row.get(key)
             )
             failures.append(
-                f"findings sidecar {finding_id} differs in {', '.join(fields)}"
+                f"findings export {finding_id} differs in {', '.join(fields)}"
             )
     extra = sorted(set(actual_by_id) - set(expected_ids))
     for finding_id in extra:
-        failures.append(f"findings sidecar carries stale finding {finding_id}")
+        failures.append(f"findings export carries stale finding {finding_id}")
     actual_order = [row.get("id") for row in actual_rows if isinstance(row, dict)]
     if actual_order != expected_ids and not any(
         "missing" in failure or "stale" in failure for failure in failures
     ):
-        failures.append("findings sidecar finding order differs from model order")
+        failures.append("findings export finding order differs from model order")
     return failures
 
 
@@ -359,14 +360,14 @@ def print_failures(failures: list[str]) -> None:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(
-        description="Export model findings beside a Lens report"
+        description="Export model findings into the Lens work tree"
     )
     parser.add_argument("report", help="path to the Markdown report")
     parser.add_argument("--model", required=True, help="path to work/audit-model.json")
     parser.add_argument(
         "--check",
         action="store_true",
-        help="validate the existing canonical sidecar instead of writing it",
+        help="validate the existing canonical export instead of writing it",
     )
     args = parser.parse_args(argv)
 
@@ -390,13 +391,13 @@ def main(argv: list[str]) -> int:
     if failures:
         print_failures(failures)
         return 1
-    output = sidecar_path(report_path)
+    output = export_path(report_path, model_path)
 
     if args.check:
         if not output.is_file():
-            print(f"export-findings: missing findings sidecar: {output}")
+            print(f"export-findings: missing findings export: {output}")
             return 1
-        actual, error = read_json(output, "findings sidecar")
+        actual, error = read_json(output, "findings export")
         if error:
             print(error)
             return 1

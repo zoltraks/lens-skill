@@ -35,11 +35,11 @@ A present-but-empty section signals a gap, a missing section hides it.
 |---------------------------------------------|------|---------------------------------------------|
 | Formatting Rules                            | 46   | Formatting Rules guidance                   |
 | Report Delivery And Parameter Configuration | 320  | Report delivery and output configuration    |
-| Detail Level Configuration                  | 364  | Standard, detailed, and brief reports       |
-| Conditional Sections                        | 458  | Inclusion criteria for conditional sections |
-| Section Order                               | 511  | Single-project and multi-project order      |
-| Specification Files                         | 595  | Per-section specification file index        |
-| Pre-Delivery Mechanical Checklist           | 638  | Final mechanical checks                     |
+| Detail Level Configuration                  | 365  | Standard, detailed, and brief reports       |
+| Conditional Sections                        | 459  | Inclusion criteria for conditional sections |
+| Section Order                               | 512  | Single-project and multi-project order      |
+| Specification Files                         | 596  | Per-section specification file index        |
+| Pre-Delivery Mechanical Checklist           | 639  | Final mechanical checks                     |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -355,11 +355,12 @@ The `Custom report file` asks the user to specify the location and filename befo
 
 For a single-dimension request that produces only a short subsection, returning the result inline is acceptable without asking, unless the user asked for a file.
 
-Every file-delivered Markdown report carries a persisted machine-readable findings companion beside it, named `<stem>-findings.json` per `references/findings-export-schema.md`.
-The companion is generated from `work/audit-model.json` during the delivery gate, declared in the run state with artifact kind `findings`, and retained after the scratch model and report parts are removed.
-A language pair shares one companion because both renderings draw on the same finding register.
-Inline-only delivery has no report sibling and therefore produces no companion.
-When the inline result is later saved as a report file, the exporter can generate the companion against that path.
+Every file-delivered Markdown report is checked against a machine-readable findings export named `<stem>-findings.json` per `references/findings-export-schema.md`.
+The export is generated from `work/audit-model.json` during the delivery gate, declared in the run state with artifact kind `findings`, and written beside the model in the gitignored `work/` tree.
+A language pair shares one export because both renderings draw on the same finding register.
+The export is validation scratch, not a report sibling or tracked delivery artifact, and follows the `work/` retention rule after delivery.
+Inline-only delivery has no report stem and therefore produces no export.
+When the inline result is later saved as a report file, the exporter can generate the export against that path.
 
 ## Detail Level Configuration
 
@@ -665,7 +666,7 @@ It consolidates the mechanical rules from this file and `principles/output-style
 | Registers        | Every RSK cites an FND, every REC cites an FND, risk-map covers rated risks                                                                  |
 | Classification   | At Standard/Detailed, the Recommendation Classification subsection of the Remediation Roadmap lists every REC exactly once                   |
 | Project scope    | Inventory lists only intake-confirmed projects, exclusions disclosed in Scope Exclusions                                                     |
-| Findings export  | File-delivered report carries a current `<stem>-findings.json` companion generated from the model                                            |
+| Findings export  | File-delivered report validation uses a current `work/<stem>-findings.json` export generated from the model                                  |
 | Location         | Report path matches the output directory recorded during intake                                                                              |
 | Ending           | Reference Sources is the last section, no closing line after it                                                                              |
 
@@ -678,6 +679,6 @@ Pass `--no-sentence-breaks` only when linting a report whose flowing layout the 
 The `scripts/validate-report.py` tool runs the scriptable items in this checklist plus finding-block field, register cross-reference, and PAR-row checks, copy and run it the same way.
 
 The `scripts/finalize-report.py` tool orchestrates the full sequence - glossary linking, register-reference linking, table formatting, then report validation - against sibling `.tmp.` copies in one call, or against the skill repository directly with `--skill-root <path>` or `LENS_SKILL_ROOT`.
-Its `--gate` mode also writes the findings sidecar after the model check.
+Its `--gate` mode also writes the findings export into `work/` after the model check.
 
 The `scripts/new-report.py --style audit|hunt|review` emits a validated skeleton carrying these sections, table headers, and field-labeled template blocks, so the structure is correct before any content is written.

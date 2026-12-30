@@ -2,46 +2,48 @@
 
 ## Purpose
 
-> **Scope:** The canonical machine-readable findings sidecar delivered beside a Lens Markdown report
+> **Scope:** The canonical machine-readable findings export generated in a Lens work tree
 
-> **Key items:** filename, top-level shape, finding fields, locator rules, freshness validation, CI use
+> **Key items:** work placement, filename, top-level shape, finding fields, locator rules, freshness validation, CI use
 
-This file defines the persisted JSON artifact produced from `work/audit-model.json` by `scripts/export-findings.py`.
+This file defines the machine-readable JSON artifact produced from `work/audit-model.json` by `scripts/export-findings.py`.
 
-The sidecar lets continuous-integration systems consume the audit finding register without parsing report prose.
+The export lets continuous-integration systems consume the audit finding register inside the validation workspace without parsing report prose.
 
-The model remains scratch under the model-retention rule, while the sidecar is part of delivery and persists beside the report.
+The model and the export remain scratch under the model-retention and `work/` retention rules, while the Markdown report is the only file-delivered artifact.
+A consumer that needs the export after the run copies it onward explicitly.
+Lens never writes it beside the report.
 
 ## Contents
 
 | Section                  | Line |
 |--------------------------|------|
-| Canonical Artifact       | 30   |
-| Top Level                | 46   |
-| Report Metadata          | 71   |
-| Finding Record           | 79   |
-| Locator Record           | 123  |
-| Population Rules         | 142  |
-| Validation And Freshness | 156  |
-| SARIF Relation           | 169  |
+| Canonical Artifact       | 32   |
+| Top Level                | 48   |
+| Report Metadata          | 73   |
+| Finding Record           | 81   |
+| Locator Record           | 125  |
+| Population Rules         | 144  |
+| Validation And Freshness | 158  |
+| SARIF Relation           | 171  |
 
 Read only the sections relevant to the task.
 
 ## Canonical Artifact
 
-The sidecar filename derives from the report stem as `<stem>-findings.json`.
+The export filename derives from the report stem as `<stem>-findings.json`.
 
 For `AUDIT-1.0.md` the artifact is `AUDIT-1.0-findings.json`, and for a language pair such as `AUDIT-1.0-EN.md` and `AUDIT-1.0-PL.md` the shared artifact is still `AUDIT-1.0-findings.json`.
 
 The language suffix is stripped because the model holds one finding register for the pair, not one register per rendering language.
 
-The artifact is written beside the Markdown report, never inside the audited repository's scratch `work/` tree.
+The artifact is written as `work/<stem>-findings.json` beside `work/audit-model.json`, never beside the Markdown report.
 
 It is overwritten only when the same report revision is corrected or regenerated.
 
-A new report revision receives a new stem and therefore a new sidecar.
+A new report revision receives a new stem and therefore a new export.
 
-The artifact carries no timestamp and uses the neighboring report's line-ending sequence, so a stable model, report stem, and report line ending produce byte-stable UTF-8 content.
+The artifact carries no timestamp and uses the corresponding report's line-ending sequence, so a stable model, report stem, and report line ending produce byte-stable UTF-8 content.
 
 ## Top Level
 
@@ -145,7 +147,7 @@ Every record in the model's `findings[]` register exports, including closed and 
 
 Coverage candidates, probes, and checks do not export until they become `FND` findings.
 
-A model with no findings produces a sidecar whose `findings` array is empty, because consumers still need the explicit empty result.
+A model with no findings produces an export whose `findings` array is empty, because consumers still need the explicit empty result.
 
 Finding order equals model order and never sorts by severity, so the artifact remains diff-stable against the report register.
 
@@ -157,18 +159,18 @@ An incomplete or inconsistent model fails export instead of receiving invented v
 
 `python3 scripts/export-findings.py <report> --model <audit-model.json>` writes the canonical artifact after validating the fields it consumes.
 
-`python3 scripts/export-findings.py <report> --model <audit-model.json> --check` parses the existing sidecar and compares it with a fresh derivation from the same model and report stem.
+`python3 scripts/export-findings.py <report> --model <audit-model.json> --check` parses the existing export and compares it with a fresh derivation from the same model and report stem.
 
 The check reports missing, stale, reordered, duplicated, or schema-incompatible records and exits nonzero.
 
-The delivery gate in `scripts/finalize-report.py` runs the write mode after the model check passes, so the artifact delivered beside the report is fresh by construction.
+The delivery gate in `scripts/finalize-report.py` runs the write mode after the model check passes, so the validation artifact is fresh by construction.
 The run state declares the expected path with artifact kind `findings` before that gate, and the gate reconciles both the written file and the declaration.
 
-Manual edits to the sidecar are not authoritative - edit the model, regenerate the report registers, and re-export.
+Manual edits to the export are not authoritative - edit the model, regenerate the report registers, and re-export.
 
 ## SARIF Relation
 
-This JSON artifact is the canonical Lens delivery export because it preserves Lens claim classes, evidence kinds, status vocabulary, and criteria identity without loss.
+This JSON artifact is the canonical Lens machine-readable export because it preserves Lens claim classes, evidence kinds, status vocabulary, and criteria identity without loss.
 
 The SARIF mapping in `references/topics/sarif-interchange.md` remains an optional downstream interoperability mapping for tools that already consume SARIF.
 

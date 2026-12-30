@@ -242,7 +242,7 @@ Scope-model determinations are contracted so two auditors reach the same partiti
   When partial evidence exists the criteria entry grades at the level that evidence supports - `UNKNOWN` is never a shortcut for a hard grading call.
 
 The artifact lives until validation passes, then follows the `work/` retention rule for report parts - deleted before delivery unless the user asks to keep it.
-The `<stem>-findings.json` export derived from it is a delivery artifact, not scratch, and persists beside the report per `references/findings-export-schema.md`.
+The `<stem>-findings.json` export derived from it is validation scratch written beside the model in `work/` per `references/findings-export-schema.md`, and it follows the same retention rule after delivery.
 
 The sibling `work/audit-state.json` tracks the run itself - phases, gate resolutions, and declared artifacts - per `process/run-state.md`.
 The model holds audit data, the state file holds run progress, and neither duplicates a field the other owns.

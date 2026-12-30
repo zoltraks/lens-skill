@@ -2860,10 +2860,10 @@ class TestStateConsistency(unittest.TestCase):
             work = Path(tmp) / "work"
             work.mkdir()
             (Path(tmp) / "report.md").write_text("x", encoding="utf-8")
-            (Path(tmp) / "report-findings.json").write_text("{}", encoding="utf-8")
+            (Path(tmp) / "work" / "report-findings.json").write_text("{}", encoding="utf-8")
             state = self._state()
             state["artifacts"].append(
-                {"path": "report-findings.json", "kind": "findings",
+                {"path": "work/report-findings.json", "kind": "findings",
                  "declared_phase": "validation"}
             )
             self.assertEqual(self._check(state, tmp), [])
@@ -2875,7 +2875,7 @@ class TestStateConsistency(unittest.TestCase):
             (Path(tmp) / "report.md").write_text("x", encoding="utf-8")
             state = self._state()
             state["artifacts"].append(
-                {"path": "report-findings.json", "kind": "findings",
+                {"path": "work/report-findings.json", "kind": "findings",
                  "declared_phase": "validation"}
             )
             self.assertEqual(self._check(state, tmp), [])
@@ -4811,21 +4811,27 @@ class TestExportFindings(unittest.TestCase):
         root = Path(tmp)
         report = root / report_name
         report.write_text("# Report\n", encoding="utf-8")
-        model_path = root / "audit-model.json"
+        work = root / "work"
+        work.mkdir()
+        model_path = work / "audit-model.json"
         model_path.write_text(
             json.dumps(self._model() if model is None else model),
             encoding="utf-8",
         )
         return report, model_path
 
-    def test_export_writes_canonical_sidecar(self):
+    def _export_path(self, tmp):
+        return Path(tmp) / "work" / "AUDIT-1.0-findings.json"
+
+    def test_export_writes_canonical_export(self):
         with tempfile.TemporaryDirectory() as tmp:
             report, model_path = self._write_inputs(tmp)
             rc = self.exporter.main([str(report), "--model", str(model_path)])
             self.assertEqual(rc, 0)
-            sidecar = report.with_name("AUDIT-1.0-findings.json")
-            self.assertTrue(sidecar.is_file())
-            raw = sidecar.read_text(encoding="utf-8")
+            export = self._export_path(tmp)
+            self.assertTrue(export.is_file())
+            self.assertFalse(report.with_name("AUDIT-1.0-findings.json").exists())
+            raw = export.read_text(encoding="utf-8")
             self.assertNotIn("excerpt", raw)
             self.assertNotIn("content_sha256", raw)
             data = json.loads(raw)
@@ -4843,7 +4849,7 @@ class TestExportFindings(unittest.TestCase):
             self.assertEqual(row["evidence"], ["EVD-001", "EVD-002"])
             self.assertEqual(row["message"], "User input reaches the query string.")
 
-    def test_report_language_pair_shares_one_sidecar(self):
+    def test_report_language_pair_shares_one_export(self):
         with tempfile.TemporaryDirectory() as tmp:
             report, model_path = self._write_inputs(
                 tmp, report_name="AUDIT-1.0-PL.md"
@@ -4851,7 +4857,7 @@ class TestExportFindings(unittest.TestCase):
             self.assertEqual(
                 self.exporter.main([str(report), "--model", str(model_path)]), 0
             )
-            self.assertTrue(report.with_name("AUDIT-1.0-findings.json").is_file())
+            self.assertTrue(self._export_path(tmp).is_file())
 
     def test_export_uses_neighboring_report_line_endings(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -4860,7 +4866,7 @@ class TestExportFindings(unittest.TestCase):
             self.assertEqual(
                 self.exporter.main([str(report), "--model", str(model_path)]), 0
             )
-            payload = report.with_name("AUDIT-1.0-findings.json").read_bytes()
+            payload = self._export_path(tmp).read_bytes()
             self.assertIn(b"\r\n", payload)
             self.assertNotIn(b"\n", payload.replace(b"\r\n", b""))
 
@@ -4873,11 +4879,11 @@ class TestExportFindings(unittest.TestCase):
                 self.exporter.main([str(report), "--model", str(model_path)]), 0
             )
             data = json.loads(
-                report.with_name("AUDIT-1.0-findings.json").read_text(encoding="utf-8")
+                self._export_path(tmp).read_text(encoding="utf-8")
             )
             self.assertEqual(data["findings"], [])
 
-    def test_check_accepts_current_and_rejects_stale_sidecar(self):
+    def test_check_accepts_current_and_rejects_stale_export(self):
         with tempfile.TemporaryDirectory() as tmp:
             report, model_path = self._write_inputs(tmp)
             self.assertEqual(
@@ -4890,10 +4896,10 @@ class TestExportFindings(unittest.TestCase):
                 )
             self.assertEqual(current, 0)
             self.assertIn("PASS findings export current", out.getvalue())
-            sidecar = report.with_name("AUDIT-1.0-findings.json")
-            data = json.loads(sidecar.read_text(encoding="utf-8"))
+            export = self._export_path(tmp)
+            data = json.loads(export.read_text(encoding="utf-8"))
             data["findings"][0]["severity"] = "LOW"
-            sidecar.write_text(json.dumps(data), encoding="utf-8")
+            export.write_text(json.dumps(data), encoding="utf-8")
             stale = io.StringIO()
             with contextlib.redirect_stdout(stale):
                 rc = self.exporter.main(
@@ -4912,7 +4918,7 @@ class TestExportFindings(unittest.TestCase):
                 rc = self.exporter.main([str(report), "--model", str(model_path)])
             self.assertEqual(rc, 1)
             self.assertIn("cites no evidence", out.getvalue())
-            self.assertFalse(report.with_name("AUDIT-1.0-findings.json").exists())
+            self.assertFalse(self._export_path(tmp).exists())
 
     def test_non_code_evidence_exports_null_locator(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -4923,7 +4929,7 @@ class TestExportFindings(unittest.TestCase):
                 self.exporter.main([str(report), "--model", str(model_path)]), 0
             )
             data = json.loads(
-                report.with_name("AUDIT-1.0-findings.json").read_text(encoding="utf-8")
+                self._export_path(tmp).read_text(encoding="utf-8")
             )
             row = data["findings"][0]
             self.assertIsNone(row["locator"])
@@ -4953,19 +4959,23 @@ class TestExportFindings(unittest.TestCase):
                 self.exporter.main([str(report), "--model", str(model_path)]), 0
             )
             data = json.loads(
-                report.with_name("AUDIT-1.0-findings.json").read_text(encoding="utf-8")
+                self._export_path(tmp).read_text(encoding="utf-8")
             )
             self.assertEqual(data["findings"][0]["project"], "api")
 
 
-class TestBriefFindingsSidecar(unittest.TestCase):
+class TestBriefFindingsExport(unittest.TestCase):
     """Brief reports validate the canonical shared findings export."""
 
     def _write(self, tmp, entries):
         root = Path(tmp)
-        report = root / "BRIEF-1.0.md"
+        report_dir = root / "docs" / "audit"
+        report_dir.mkdir(parents=True)
+        report = report_dir / "BRIEF-1.0.md"
         report.write_text("### FND-SEC-001 Example\n", encoding="utf-8")
-        (root / "BRIEF-1.0-findings.json").write_text(
+        work = root / "work"
+        work.mkdir()
+        (work / "BRIEF-1.0-findings.json").write_text(
             json.dumps({"schema": "lens-findings/1", "findings": entries}),
             encoding="utf-8",
         )
@@ -4978,7 +4988,7 @@ class TestBriefFindingsSidecar(unittest.TestCase):
                 [{"id": "FND-SEC-001", "status": "Open"}],
             )
             validator = load_script("validate-report.py")
-            failures = validator.check_brief_sidecar(
+            failures = validator.check_brief_findings_export(
                 report, report.read_text(encoding="utf-8")
             )
             self.assertEqual(failures, [])
@@ -4994,7 +5004,7 @@ class TestBriefFindingsSidecar(unittest.TestCase):
             )
             validator = load_script("validate-report.py")
             joined = "\n".join(
-                validator.check_brief_sidecar(
+                validator.check_brief_findings_export(
                     report, report.read_text(encoding="utf-8")
                 )
             )
@@ -5067,7 +5077,9 @@ class TestFinalizeGate(unittest.TestCase):
             root = Path(tmp)
             target = root / "AUDIT-1.0.md"
             target.write_text("| Time taken | 12:34 |\n", encoding="utf-8")
-            model_path = root / "audit-model.json"
+            work = root / "work"
+            work.mkdir()
+            model_path = work / "audit-model.json"
             model_path.write_text(json.dumps(self._export_model()), encoding="utf-8")
             mod = load_script("finalize-report.py")
             real_run = self._install_export_run(mod)
@@ -5077,20 +5089,34 @@ class TestFinalizeGate(unittest.TestCase):
                 )
             finally:
                 mod.run = real_run
-            sidecar = root / "AUDIT-1.0-findings.json"
-            self.assertTrue(sidecar.is_file())
-            data = json.loads(sidecar.read_text(encoding="utf-8"))
+            export = work / "AUDIT-1.0-findings.json"
+            self.assertTrue(export.is_file())
+            self.assertFalse(target.with_name("AUDIT-1.0-findings.json").exists())
+            data = json.loads(export.read_text(encoding="utf-8"))
             self.assertEqual(data["findings"][0]["locator"]["line"], 3)
+
+    def test_gate_rejects_findings_export_beside_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "AUDIT-1.0.md"
+            target.write_text("| Time taken | 12:34 |\n", encoding="utf-8")
+            (root / "AUDIT-1.0-findings.json").write_text("{}", encoding="utf-8")
+            mod = load_script("finalize-report.py")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = mod.run_gate(target, None, None, SCRIPTS, None)
+            self.assertEqual(rc, 1)
+            self.assertIn("findings export beside report", out.getvalue())
 
     def test_gate_requires_findings_artifact_declaration(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             target = root / "AUDIT-1.0.md"
             target.write_text("| Time taken | 12:34 |\n", encoding="utf-8")
-            model_path = root / "audit-model.json"
-            model_path.write_text(json.dumps(self._export_model()), encoding="utf-8")
             work = root / "work"
             work.mkdir()
+            model_path = work / "audit-model.json"
+            model_path.write_text(json.dumps(self._export_model()), encoding="utf-8")
             state_path = work / "audit-state.json"
             state = {
                 "artifacts": [
@@ -5108,10 +5134,10 @@ class TestFinalizeGate(unittest.TestCase):
                         target, str(model_path), str(state_path), SCRIPTS, None
                     )
                 self.assertEqual(rc, 1)
-                self.assertIn("Undeclared artifacts: AUDIT-1.0-findings.json", first.getvalue())
+                self.assertIn("Undeclared artifacts: work/AUDIT-1.0-findings.json", first.getvalue())
 
                 state["artifacts"].append(
-                    {"path": "AUDIT-1.0-findings.json", "kind": "findings",
+                    {"path": "work/AUDIT-1.0-findings.json", "kind": "findings",
                      "declared_phase": "validation"}
                 )
                 state_path.write_text(json.dumps(state), encoding="utf-8")

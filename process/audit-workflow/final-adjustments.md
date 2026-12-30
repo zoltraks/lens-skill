@@ -34,7 +34,8 @@ Confirm no `<placeholder>` cell, template token, or stale vocabulary survives in
 
 Confirm every artifact declared in `work/audit-state.json` exists on disk.
 
-For file delivery, confirm `<stem>-findings.json` sits beside the report and `scripts/export-findings.py <report> --model work/audit-model.json --check` reports it current against the final model.
+For file delivery, confirm `work/<stem>-findings.json` exists and `scripts/export-findings.py <report> --model work/audit-model.json --check` reports it current against the final model.
+Confirm no `<stem>-findings.json` file remains beside the report.
 
 Confirm the redaction sweep: no plaintext secrets, credentials, keys, internal addresses, or personal identifiers anywhere in the report or findings export.
 

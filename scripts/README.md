@@ -71,10 +71,10 @@ The `coverage` part renders the `coverage.items[]` rollup and no-change, unresol
 For a `combined` multi-project report the shared tables carry a leading `Project` column per `process/report-format/multi-project.md` - `render-tables.py` emits the per-project fragments (`--project`) and whole-model tables, and the combined assembly composes those rows under the contract's column rules.
 `--splice REPORT.md` replaces the first table after the part's section marker inside the report in place, carrying `<title>` cells from the report's own `###` block headings - supported for `scorecard`, `criteria`, `requirements`, `findings`, `risks`, `roadmap`, and `evidence`.
 
-`export-findings.py <report.md> --model <audit-model.json>` writes the persisted `<stem>-findings.json` sidecar beside the report in the schema owned by `references/findings-export-schema.md`.
+`export-findings.py <report.md> --model <audit-model.json>` writes the `<stem>-findings.json` export beside the model in the audited repository's gitignored `work/` tree, in the schema owned by `references/findings-export-schema.md`.
 The export carries criteria identity, severity, confidence, lifecycle status, evidence kind, evidence references, a non-fabricated file locator, and the finding message, never evidence excerpts or content hashes.
-`--check` compares an existing sidecar with a fresh derivation and fails on missing, stale, reordered, duplicated, or schema-incompatible records.
-`finalize-report.py --gate` writes this export after `check-model.py` passes, so the delivered artifact is fresh by construction.
+`--check` compares an existing export with a fresh derivation and fails on missing, stale, reordered, duplicated, or schema-incompatible records.
+`finalize-report.py --gate` writes this export after `check-model.py` passes, so the validation artifact is fresh by construction.
 
 `compare-models.py <model.json> <model.json> [...] [--json] [--anyway]` compares policy-3 audit models: headline records, per-dimension deltas, finding and requirement diffs, and a ranking line that names each side's flag state.
 It refuses to rank across unpublished or mismatched-flag records and exits 2 when the inputs differ in catalogue version, scoring policy, scale, or (without `--anyway`) detail level.
@@ -232,11 +232,11 @@ Single-word identifiers carry no case signal, so they classify as `camelCase` - 
 It reads source files as data and never executes the subject, and two runs on the same tree produce identical output.
 
 `score-seeded-defects.py <findings.json> --manifest <manifest.json>` scores a
-`lens-findings/1` findings sidecar against the seeded-defects fixture in
+`lens-findings/1` findings export against the seeded-defects fixture in
 `evals/fixtures/seeded-defects/`. It matches exported findings to the planted
 defects one-to-one and reports recall and precision for the hunt evaluation.
 Pass `--json` to emit the measurement as machine-readable JSON. It reads the
-sidecar and manifest as data and never executes the fixture.
+export and manifest as data and never executes the fixture.
 
 `check-model.py --fix` recomputes the mechanically derived records in place - criteria mastery, mechanical criteria, the requirements baseline, dimension scores with caps, and the `product` / `process` / `single` or `per_project` headline - then runs the check, so the model is authored by declaring outcomes rather than by hand-computing score records.
 

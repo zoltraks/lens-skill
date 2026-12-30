@@ -98,10 +98,22 @@ def repo_root(path: Path) -> Path | None:
     return Path(probe.stdout.strip()) if probe.returncode == 0 else None
 
 
-def findings_sidecar_path(report_path: Path) -> Path:
-    """Canonical machine-readable findings companion for a report."""
+def report_export_name(report_path: Path) -> str:
+    """Findings-export filename shared by a report language pair."""
     base = re.sub(r"-(?:EN|PL)$", "", report_path.stem)
-    return report_path.with_name(f"{base}-findings.json")
+    return f"{base}-findings.json"
+
+
+def findings_export_path(
+    report_path: Path, model: str | None = None, state: str | None = None
+) -> Path:
+    """Canonical machine-readable findings export in the audit work tree."""
+    name = report_export_name(report_path)
+    if model is not None:
+        return Path(model).parent / name
+    if state is not None:
+        return Path(state).parent / name
+    return Path("work") / name
 
 
 def state_artifact_path(raw_path: str, state_path: Path) -> Path:
@@ -160,7 +172,7 @@ def run_gate(
         missing: list[str] = []
         undeclared: list[str] = []
         state_path = Path(state)
-        sidecar_declared = False
+        findings_declared = False
         state_error = False
         try:
             import json
@@ -189,12 +201,12 @@ def run_gate(
                     f"{entry.get('declared_phase','?')})"
                 )
             if entry.get("kind") == "findings" and model is not None:
-                expected = findings_sidecar_path(target)
+                expected = findings_export_path(target, model, state)
                 if path.resolve() == expected.resolve():
-                    sidecar_declared = True
-        if model is not None and not state_error and not sidecar_declared:
+                    findings_declared = True
+        if model is not None and not state_error and not findings_declared:
             undeclared.append(
-                f"{findings_sidecar_path(target).name} (findings)"
+                f"work/{findings_export_path(target, model, state).name} (findings)"
             )
         if missing or undeclared:
             lines.append("GATE artifacts: FAIL")
@@ -203,6 +215,16 @@ def run_gate(
             failures += 1
         elif not state_error:
             lines.append("GATE artifacts: PASS")
+
+    sibling = target.with_name(report_export_name(target))
+    canonical = findings_export_path(target, model, state)
+    if sibling.exists() and sibling.resolve() != canonical.resolve():
+        lines.append(
+            f"GATE report directory: FAIL (findings export beside report: {sibling.name})"
+        )
+        failures += 1
+    else:
+        lines.append("GATE report directory: PASS")
 
     root = repo_root(target.resolve().parent)
     if root is None:
@@ -213,8 +235,6 @@ def run_gate(
             capture_output=True, text=True, check=False,
         )
         expected = {str(target.resolve().relative_to(root))}
-        if model is not None:
-            expected.add(str(findings_sidecar_path(target.resolve()).relative_to(root)))
         unexpected = [
             line[3:].strip()
             for line in probe.stdout.splitlines()

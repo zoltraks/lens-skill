@@ -24,21 +24,21 @@ Style changes presentation, never what must be found.
 
 ## Contents
 
-| Section                       | Line | What it covers                                  |
-|-------------------------------|------|-------------------------------------------------|
-| Shared Contract               | 45   | Carried-over rules from the shared format specs |
-| Deliverables                  | 58   | Report file plus findings export                |
-| Section Order                 | 70   | Required and conditional section sequence       |
-| Document Information          | 85   | Metadata table and executive summary            |
-| Current State                 | 95   | Status-driven readiness and gate block          |
-| Findings                      | 126  | Canonical defect register                       |
-| Plan                          | 186  | Prioritized action plan                         |
-| Known And Deferred            | 197  | Accepted and deferred items                     |
-| Evidence And Trust            | 210  | Evidence mode and confidence statement          |
-| Changes Since Previous Report | 224  | Revision comparison block                       |
-| Detail Levels                 | 254  | Standard, detailed, and brief depth             |
-| Polish Edition                | 260  | Polish rendering notes                          |
-| Output Filename               | 264  | Brief filename convention                       |
+| Section                       | Line | What it covers                                   |
+|-------------------------------|------|--------------------------------------------------|
+| Shared Contract               | 45   | Carried-over rules from the shared format specs  |
+| Deliverables                  | 58   | Single report file and scratch validation export |
+| Section Order                 | 71   | Required and conditional section sequence        |
+| Document Information          | 86   | Metadata table and executive summary             |
+| Current State                 | 96   | Status-driven readiness and gate block           |
+| Findings                      | 127  | Canonical defect register                        |
+| Plan                          | 187  | Prioritized action plan                          |
+| Known And Deferred            | 198  | Accepted and deferred items                      |
+| Evidence And Trust            | 211  | Evidence mode and confidence statement           |
+| Changes Since Previous Report | 225  | Revision comparison block                        |
+| Detail Levels                 | 255  | Standard, detailed, and brief depth              |
+| Polish Edition                | 261  | Polish rendering notes                           |
+| Output Filename               | 265  | Brief filename convention                        |
 
 Read only the sections relevant to the task.
 
@@ -57,15 +57,16 @@ The brief replaces the shared finding block schema with its own canonical record
 
 ## Deliverables
 
-The brief produces one human-readable artifact plus the shared machine-readable companion:
+The brief produces one human-readable artifact:
 
 - `<STEM>-<rev>-<lang>.md` - the brief report itself, no more than 250 lines and 20 KB for a single-project subject.
-- `<STEM>-<rev>-findings.json` - the persisted findings export beside the report, shared by a language pair and shaped per `references/findings-export-schema.md`.
 
-For this style the companion additionally keeps per-pillar numbering contiguous from 001 and uses the brief status vocabulary, which `scripts/validate-report.py` checks when the companion is present.
+During validation the shared machine-readable export is written as `work/<STEM>-<rev>-findings.json`, shared by a language pair and shaped per `references/findings-export-schema.md`.
 
-Working artifacts - an evidence extraction or a run-private findings draft holding every analysis field - may be kept in a temporary or working directory for the run's own diffing needs.
-Those drafts are never delivered beside the report, and they are distinct from the canonical exported companion.
+For this style the export additionally keeps per-pillar numbering contiguous from 001 and uses the brief status vocabulary, which `scripts/validate-report.py` checks when the export is present.
+
+Working artifacts - an evidence extraction, a run-private findings draft holding every analysis field, and the canonical export - may be kept in a temporary or working directory for the run's own diffing needs.
+Those artifacts are never delivered beside the report.
 
 ## Section Order
 

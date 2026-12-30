@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Score a Lens findings sidecar against the seeded-defects fixture manifest.
+"""Score a Lens findings export against the seeded-defects fixture manifest.
 
-Reads a lens-findings/1 sidecar and the seeded-defects fixture manifest,
+Reads a lens-findings/1 export and the seeded-defects fixture manifest,
 matches exported findings to planted defects one-to-one, and reports
 recall and precision for the hunt-style evaluation.
 
@@ -170,9 +170,9 @@ def print_report(result: dict) -> None:
 
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Score a Lens findings sidecar against the seeded-defects fixture manifest."
+        description="Score a Lens findings export against the seeded-defects fixture manifest."
     )
-    parser.add_argument("findings", help="path to the lens-findings/1 sidecar JSON")
+    parser.add_argument("findings", help="path to the lens-findings/1 export JSON")
     parser.add_argument(
         "--manifest",
         required=True,
@@ -187,14 +187,14 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     findings_path = Path(args.findings)
     if not findings_path.is_file():
-        print(f"score-seeded-defects: findings sidecar not found: {findings_path}", file=sys.stderr)
+        print(f"score-seeded-defects: findings export not found: {findings_path}", file=sys.stderr)
         return 1
     manifest_path = Path(args.manifest)
     if not manifest_path.is_file():
         print(f"score-seeded-defects: manifest not found: {manifest_path}", file=sys.stderr)
         return 1
 
-    findings_doc = load_json(findings_path, "findings sidecar")
+    findings_doc = load_json(findings_path, "findings export")
     if findings_doc is None:
         return 1
     manifest = load_json(manifest_path, "manifest")
@@ -202,11 +202,11 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 1
 
     if not isinstance(findings_doc, dict) or findings_doc.get("schema") != SCHEMA:
-        print(f"score-seeded-defects: sidecar schema is not {SCHEMA}", file=sys.stderr)
+        print(f"score-seeded-defects: export schema is not {SCHEMA}", file=sys.stderr)
         return 1
     findings = findings_doc.get("findings")
     if not isinstance(findings, list):
-        print("score-seeded-defects: sidecar findings is not a list", file=sys.stderr)
+        print("score-seeded-defects: export findings is not a list", file=sys.stderr)
         return 1
 
     defects = manifest.get("defects")
